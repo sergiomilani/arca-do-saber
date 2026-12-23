@@ -1,0 +1,7 @@
+Blockly Games - Copyright Google LLC - Apache License 2.0 (LICENSE-blockly-games.txt)
+https://github.com/google/blockly-games
+Inclui Blockly (Google, Apache 2.0), JS-Interpreter (Neil Fraser, Apache 2.0) e SoundJS (gskinner.com, MIT).
+Sons do jogo Música: FluidR3 GM (via midi-js-soundfonts) e Salamander Grand Piano, de Alexander Holm - Creative Commons Attribution 3.0.
+  https://github.com/gleitz/midi-js-soundfonts  |  https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
+MODIFICADO para a Brinquedoteca: só português do Brasil, sem Google Analytics, sem galeria/envio, sem links externos,
+menu, bichos, fundos e bandeira redesenhados. Telas, cenarios e personagens originais da Arca do Saber nos seis jogos.
