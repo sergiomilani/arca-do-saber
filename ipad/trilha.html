@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="apple-touch-icon" href="icone.png">
+<script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
+<script src="antigo.js"></script>
+
+<script src="familia.js"></script>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trilha dos Cubos</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+
+:root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #58CC02; --okd: #3E9A00; --bad: #FF4B4B; --badd: #C93434; --gold: #FFC800; --paper: #FFFDF6; --blue: #1CB0F6; --blued: #1289C0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { font: 800 18px Nunito, system-ui, sans-serif; color: var(--ink); background: linear-gradient(#8FD3FF, #D8F1FF 60%); overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+.px { font-family: 'Press Start 2P', monospace; letter-spacing: 0; }
+.scr { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: none; flex-direction: column; padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) 0 env(safe-area-inset-left, 0); }
+.scr.on { display: flex; }.btn > * + * { margin-left: 8px; } .btn { display: inline-flex; align-items: center; justify-content: center; ; min-height: 54px; padding: 0 22px; border-radius: 10px; font-weight: 900; font-size: 18px; letter-spacing: .5px; text-transform: uppercase; background: #fff; border: 3px solid #D7D7D7; box-shadow: 0 5px 0 #D7D7D7; transition: transform .08s; }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 currentColor; }
+.btn.go { background: var(--ok); border-color: var(--okd); box-shadow: 0 5px 0 var(--okd); color: #fff; }
+.btn.blue { background: var(--blue); border-color: var(--blued); box-shadow: 0 5px 0 var(--blued); color: #fff; }
+.btn.red { background: var(--bad); border-color: var(--badd); box-shadow: 0 5px 0 var(--badd); color: #fff; }
+.btn:disabled { background: #E5E5E5; border-color: #E5E5E5; box-shadow: 0 5px 0 #CFCFCF; color: #AFAFAF; }
+.ib { width: 48px; height: 48px; border-radius: 10px; font-size: 22px; display: grid; place-items: center; background: #fff; border: 3px solid #D7D7D7; box-shadow: 0 4px 0 #D7D7D7; flex: none; }
+.grass { height: 26px; background: repeating-linear-gradient(90deg, #6CC24A 0 20px, #5DB53D 20px 40px); border-bottom: 10px solid #8B5A2B; flex: none; }
+
+
+#scr-title { align-items: center; overflow-y: auto; }#scr-title .top > * + * { margin-top: 10px; } #scr-title .top { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; ; padding: 20px 14px; text-align: center; width: 100%; }
+#scr-title h1 { font-size: max(20px, min(6vw, 34px)); line-height: 1.4; margin: 0; color: #fff; text-shadow: 3px 3px 0 #2B6CB0, -2px -2px 0 #2B6CB0, 2px -2px 0 #2B6CB0, -2px 2px 0 #2B6CB0; }
+#scr-title p { margin: 0; font-size: 18px; }
+#scr-title .tito { width: 120px; }.profiles > * { margin: calc(12px / 2) calc(12px / 2); } .profiles { display: flex; flex-wrap: wrap; ; justify-content: center; margin-top: 8px; }
+.pcard { width: 124px; padding: 10px 8px 12px; display: grid; justify-items: center; gap: 2px; background: #fff; border: 3px solid #D7D7D7; border-radius: 12px; box-shadow: 0 5px 0 #D7D7D7; }
+.pcard .av { font-size: 42px; line-height: 1.1; }
+.pcard small { color: #777; }
+.pcard.add { background: #FFF4C2; border-color: #E8C548; box-shadow: 0 5px 0 #E8C548; }
+
+
+#scr-map { background: linear-gradient(#8FD3FF, #CDEBFF); }.bar > * + * { margin-left: 8px; } .bar { display: flex; align-items: center; ; padding: 8px 10px; background: #fff; border-bottom: 3px solid #E5E5E5; flex: none; }
+.bar { flex-wrap: wrap; } .stats { margin-left: auto; }.tabs > * + * { margin-left: 6px; } .tabs { display: flex; ; order: 9; flex: 1 0 100%; }
+.tab { flex: 1; min-width: 0; height: 48px; border-radius: 10px; border: 3px solid #D7D7D7; box-shadow: 0 4px 0 #D7D7D7; background: #fff; font-weight: 900; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
+.tab.on { background: #DDF4FF; border-color: var(--blue); box-shadow: 0 4px 0 var(--blue); color: var(--blued); }.stats > * + * { margin-left: 10px; } .stats { display: flex; ; font-weight: 900; white-space: nowrap; }.stats span > * + * { margin-left: 2px; } .stats span { display: inline-flex; align-items: center; ; }
+.stats .fire.off { filter: grayscale(1); opacity: .6; }.goal > * + * { margin-left: 8px; } .goal { margin: 0 auto; max-width: 520px; width: calc(100% - 20px); display: flex; align-items: center; ; padding: 6px 10px; font-size: 15px; background: #ffffffcc; border-radius: 10px; margin-top: 8px; flex: none; }
+.pbar { flex: 1; height: 16px; border-radius: 99px; background: #E5E5E5; overflow: hidden; }
+.pbar i { display: block; height: 100%; border-radius: 99px; background: var(--gold); box-shadow: inset 0 -4px 0 #0001, inset 0 4px 0 #fff6; transition: width .5s; }
+.path { flex: 1; overflow-y: auto; padding: 10px 0 110px; scroll-behavior: smooth; }.unit > * + * { margin-left: 10px; } .unit { max-width: 520px; margin: 16px auto 10px; width: calc(100% - 20px); border-radius: 12px; padding: 12px 16px; color: #fff; background: var(--b); box-shadow: 0 5px 0 var(--bd); display: flex; align-items: center; ; }
+.unit div { flex: 1; }
+.unit small { font-size: 11px; opacity: .9; }
+.unit h3 { margin: 4px 0 0; font-size: 21px; }
+.unit .ue { font-size: 34px; }
+.unit .fr { background: #fff; color: #8A5200; border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 900; white-space: nowrap; } .unit .fr.ok { color: #2B6E00; }
+#rev { position: fixed; z-index: 30; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); min-height: 48px; border-radius: 16px; padding: 6px 16px; background: #FFC800; color: #3C3C3C; font-size: 18px; font-weight: 900; box-shadow: 0 5px 0 #C99A00; } #rev[hidden] { display: none; } #rev b { background: #fff; border-radius: 99px; padding: 0 9px; margin-left: 4px; }
+.qv.gap { flex-direction: column; } .qv.gap b { font-size: 30px; text-align: center; } .qv.gap i { font-style: normal; color: #A560E8; border-bottom: 4px solid #A560E8; margin: 0 4px; } .qv.gap span { font-size: 19px; color: #666; }
+.qv.ty .em { font-size: 60px; line-height: 1; }
+.abc { display: grid; gap: 8px; max-width: 620px; width: 100%; margin: 0 auto; }.abc div > * + * { margin-left: 5px; } .abc div { display: flex; justify-content: center; ; }
+.abc button { flex: 1 1 0; min-width: 0; max-width: 56px; height: 50px; border-radius: 9px; background: #fff; border: 2px solid #E5E5E5; box-shadow: 0 3px 0 #E5E5E5; font-size: 22px; font-weight: 900; padding: 0; } .abc .del { max-width: 72px; background: #FFF3E0; }
+.node { position: relative; display: block; width: 92px; height: 92px; margin: 6px auto; transform: translateX(var(--o)); }
+.node svg { width: 100%; height: 100%; filter: drop-shadow(0 5px 0 #0002); }
+.node.cur svg { animation: hop 1.4s ease-in-out infinite; }
+.node.lock { opacity: .85; }
+.node .tip { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); background: #fff; color: var(--okd); border: 3px solid #E5E5E5; border-radius: 10px; padding: 3px 10px; font-size: 13px; white-space: nowrap; animation: bob 1.4s ease-in-out infinite; }
+.node .side { position: absolute; top: 4px; width: 78px; pointer-events: none; }
+.node .side.r { left: 104px; } .node .side.l { right: 104px; }
+.endcard { text-align: center; padding: 20px; }
+.keypad .del { font-size: 20px; background: #FFF3E0; }.racecard > * + * { margin-left: 10px; } .racecard { display: flex; align-items: center; ; max-width: 520px; width: calc(100% - 20px); margin: 12px auto 0; padding: 10px 16px; border-radius: 14px; background: #FF9600; color: #fff; box-shadow: 0 5px 0 #CC7800; font-weight: 900; font-size: 19px; text-align: left; }
+.racecard .em { font-size: 30px; } .racecard small { display: block; font-weight: 700; font-size: 14px; opacity: .9; }
+.raceq { font-size: 64px; font-weight: 900; text-align: center; line-height: 1.1; }
+@keyframes rshake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.answer.shake { animation: rshake .3s; border-color: #FF4B4B; }
+@keyframes hop { 50% { transform: translateY(-8px); } }
+@keyframes bob { 50% { transform: translate(-50%, -4px); } }
+
+
+#scr-lesson { background: var(--paper); }.lt > * + * { margin-left: 12px; } .lt { display: flex; align-items: center; ; padding: 10px 14px; max-width: 760px; width: 100%; margin: 0 auto; flex: none; }
+.lt .pbar { height: 20px; }
+.lt .pbar i { background: var(--ok); }
+.hearts { font-weight: 900; color: var(--bad); white-space: nowrap; }.lbody > * + * { margin-top: 14px; } .lbody { flex: 1; overflow-y: auto; max-width: 760px; width: 100%; margin: 0 auto; padding: 4px 16px 16px; display: flex; flex-direction: column; ; }.ins > * + * { margin-left: 10px; } .ins { display: flex; align-items: center; ; font-size: 23px; font-weight: 900; line-height: 1.25; }
+.ins .spk { width: 52px; height: 52px; font-size: 24px; border-radius: 12px; background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blued); flex: none; }
+.ins b.en { color: #A560E8; text-decoration: underline dotted; }
+.new { align-self: flex-start; font-size: 12px; color: #A560E8; background: #F3E6FF; padding: 4px 8px; border-radius: 8px; }.qv > * { margin: calc(10px / 2) calc(10px / 2); } .qv { display: flex; justify-content: center; align-items: center; ; flex-wrap: wrap; min-height: 40px; }
+.qv .big { font-size: 96px; line-height: 1; }
+.qv .eq { font-size: 40px; font-weight: 900; }.qv .say > * + * { margin-left: 12px; } .qv .say { display: flex; ; }
+.qv .say button { width: 110px; height: 96px; font-size: 46px; border-radius: 16px; background: var(--blue); color: #fff; box-shadow: 0 6px 0 var(--blued); }
+.qv .say button.slow { width: 76px; font-size: 32px; }.mascot > * + * { margin-left: 10px; } .mascot { display: flex; align-items: flex-end; ; }
+.mascot .tito { width: 84px; flex: none; }
+.mascot .bub { background: #fff; border: 3px solid #E5E5E5; border-radius: 14px; padding: 10px 14px; font-size: 20px; position: relative; }
+.opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.opts.three { grid-template-columns: repeat(3, 1fr); }.opt > * + * { margin-top: 4px; } .opt { min-height: 96px; padding: 8px; border-radius: 14px; background: #fff; border: 3px solid #E5E5E5; box-shadow: 0 5px 0 #E5E5E5; display: flex; flex-direction: column; align-items: center; justify-content: center; ; font-size: 22px; font-weight: 900; }
+.opt .em { font-size: 54px; line-height: 1; }
+.opt.txt { min-height: 70px; }
+.opt.sel { background: #DDF4FF; border-color: var(--blue); box-shadow: 0 5px 0 var(--blue); color: var(--blued); }
+.opt.done { opacity: .35; pointer-events: none; }
+.opt.wrong { animation: shake .4s; border-color: var(--bad); }
+.opt.right { background: #D7FFB8; border-color: var(--ok); box-shadow: 0 5px 0 var(--ok); }
+.opt svg { max-width: 100%; height: auto; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pairs .col { display: grid; gap: 10px; }
+.pairs .opt { min-height: 70px; }
+.pairs .opt .em { font-size: 42px; }.line > * { margin: calc(8px / 2) calc(8px / 2); } .line { min-height: 64px; border-bottom: 3px solid #E5E5E5; display: flex; flex-wrap: wrap; ; align-content: flex-start; padding: 6px 0; }.bank > * { margin: calc(8px / 2) calc(8px / 2); } .bank { display: flex; flex-wrap: wrap; ; justify-content: center; }
+.tile { padding: 10px 14px; border-radius: 12px; background: #fff; border: 3px solid #E5E5E5; box-shadow: 0 4px 0 #E5E5E5; font-size: 20px; font-weight: 900; }
+.tile.used { visibility: hidden; }
+.keypad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 420px; width: 100%; margin: 0 auto; }
+.keypad button { height: 54px; border-radius: 10px; background: #fff; border: 3px solid #E5E5E5; box-shadow: 0 4px 0 #E5E5E5; font-size: 24px; font-weight: 900; }
+.answer { min-width: 140px; min-height: 64px; margin: 0 auto; border-radius: 12px; border: 3px dashed #BDBDBD; display: grid; place-items: center; font-size: 36px; font-weight: 900; background: #fff; padding: 0 16px; }
+.teach { align-self: center; text-align: center; background: #fff; border: 3px solid #E5E5E5; border-radius: 18px; box-shadow: 0 6px 0 #E5E5E5; padding: 18px 28px; display: grid; gap: 6px; justify-items: center; }
+.teach .em { font-size: 100px; line-height: 1.05; }
+.teach .w { font-size: 34px; color: #A560E8; }
+.teach .pt { font-size: 20px; color: #777; }
+.lfoot { flex: none; border-top: 3px solid #E5E5E5; padding: 14px 16px max(14px, env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; }
+.lfoot .btn { width: 100%; max-width: 480px; }
+.lfoot.ok { background: #D7FFB8; border-color: #D7FFB8; } .lfoot.bad { background: #FFDFE0; border-color: #FFDFE0; }
+.fb { width: 100%; max-width: 760px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
+.fb h3 { margin: 0; font-size: 23px; }
+.lfoot.ok h3 { color: var(--okd); } .lfoot.bad h3, .lfoot.bad p { color: var(--badd); }
+.fb p { margin: 2px 0 0; font-size: 17px; }
+.fb .btn { width: auto; min-width: 170px; }
+.cube3 { display: inline-block; }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+
+#scr-done { background: var(--paper); align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 20px; overflow-y: auto; }
+#scr-done h2 { color: #E5A400; font-size: max(18px, min(5vw, 26px)); line-height: 1.5; margin: 0; }
+#scr-done .tito { width: 140px; animation: hop 1s ease-in-out infinite; }.cards > * { margin: calc(10px / 2) calc(10px / 2); } .cards { display: flex; ; flex-wrap: wrap; justify-content: center; }
+.sc { width: 120px; border-radius: 12px; border: 3px solid var(--c); overflow: hidden; background: #fff; }
+.sc small { display: block; background: var(--c); color: #fff; font-weight: 900; font-size: 13px; padding: 4px; }
+.sc b { display: block; padding: 10px 4px; font-size: 22px; color: var(--c); }
+
+
+#modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #0007; display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+#modal.on { display: flex; }
+.card { background: #fff; border-radius: 16px; padding: 20px; max-width: 420px; width: 100%; display: grid; gap: 12px; text-align: center; max-height: 92vh; overflow-y: auto; }
+.card h2 { margin: 0; font-size: 24px; }
+.card input { font: inherit; font-size: 22px; padding: 10px 12px; border: 3px solid #E5E5E5; border-radius: 10px; width: 100%; }.pick > * { margin: calc(8px / 2) calc(8px / 2); } .pick { display: flex; flex-wrap: wrap; ; justify-content: center; }
+.pick button { min-width: 54px; height: 54px; border-radius: 10px; border: 3px solid #E5E5E5; box-shadow: 0 4px 0 #E5E5E5; font-size: 24px; background: #fff; }
+.pick button.on { border-color: var(--blue); box-shadow: 0 4px 0 var(--blue); background: #DDF4FF; }.row > * { margin: calc(10px / 2) calc(10px / 2); } .row { display: flex; ; justify-content: center; flex-wrap: wrap; }
+.skins { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.skins button { border: 3px solid #E5E5E5; border-radius: 12px; padding: 8px; background: #fff; display: grid; justify-items: center; gap: 2px; }
+.skins button.on { border-color: var(--ok); background: #EFFFE2; }
+.skins .tito { width: 70px; }
+.toast { position: fixed; left: 50%; bottom: 120px; transform: translateX(-50%); background: #2B2B2B; color: #fff; padding: 10px 16px; border-radius: 10px; z-index: 60; font-size: 16px; pointer-events: none; }
+
+@media (max-width: 480px) { .tab { flex: 1 1 auto; font-size: 14px; padding: 0 2px; letter-spacing: -.2px; } .opts.three .opt { font-size: 18px; line-height: 1.2; padding: 6px 4px; } .opts.three .opt .em { font-size: 46px; } }
+
+@media (min-width: 700px) { .tabs { order: 0; flex: 1 1 0; } .stats { margin-left: 0; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .tabs { order: 0; flex: 1 1 0; } .stats { margin-left: 0; }
+  #scr-title .top { flex-direction: row; flex-wrap: wrap; padding: 10px; }
+  #scr-title .tito { width: 80px; }
+  .grass { height: 14px; border-bottom-width: 6px; }
+  .bar { padding: 4px 10px; } .ib, .tab { height: 44px; } .ib { width: 44px; }
+  .goal { margin-top: 4px; padding: 3px 10px; }
+  .lt { padding: 4px 14px; }
+  .lbody { gap: 8px; padding-bottom: 8px; }
+  .ins { font-size: 19px; } .ins .spk { width: 42px; height: 42px; }
+  .lbody.tem-1 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; align-content: start; } .lbody.tem-1 .ins, .lbody.tem-1 .abc { grid-column: 1 / -1; } .lbody.tem-1 .answer { min-width: 240px; align-self: center; } .qv.ty button { height: 50px !important; width: 74px !important; } .qv.ty .em { font-size: 44px; }
+  .abc { gap: 5px; } .abc button { height: 44px; } .qv.gap b { font-size: 26px; } .qv.gap { gap: 4px; }
+  .lbody.tem-2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 20px; align-content: start; }
+  .lbody.tem-2 .ins { grid-column: 1 / -1; } .lbody.tem-2 .qv, .lbody.tem-2 .raceq { grid-column: 1; grid-row: 2 / 4; align-self: center; }
+  .lbody.tem-2 .keypad { align-content: start; } .lbody.tem-2 .answer, .lbody.tem-2 .keypad { grid-column: 2; }
+  .line { min-height: 46px; } .tile { padding: 6px 12px; font-size: 18px; min-height: 44px; } .bank { gap: 6px; }
+  .lbody > .qv.tem-3 svg { max-height: 104px; }
+  .lbody > * { flex-shrink: 0; } .qv svg { max-height: 122px; width: auto; max-width: 100%; }
+  .qv .big { font-size: 48px; line-height: 1.1; }
+  .qv .say button { height: 64px; font-size: 34px; }
+  .opts { grid-template-columns: repeat(4, 1fr); } .opts.three { grid-template-columns: repeat(3, 1fr); }
+  .opt { min-height: 72px; } .opt .em { font-size: 40px; }
+  .mascot .tito { width: 56px; }
+  .lfoot { padding: 8px 16px max(8px, env(safe-area-inset-bottom, 0px)); }
+  .btn { min-height: 46px; }
+  .teach { padding: 4px 20px; gap: 2px; } .teach .em { font-size: 56px; } .teach .w { font-size: 30px; }
+  .pairs { gap: 24px; } .pairs .col { grid-template-columns: 1fr 1fr; gap: 8px; } .pairs .opt { min-height: 60px; } .pairs .opt .em { font-size: 34px; }
+  .keypad button { height: 44px; } .answer { min-height: 46px; font-size: 30px; }
+  .racecard { margin: 6px auto 0; } .raceq { font-size: 48px; }
+  #scr-done { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+  #scr-done .tito { width: 90px; }
+  .card { max-width: 720px; padding: 12px 18px; gap: 7px; } .card h2 { font-size: 20px; } .card input { padding: 6px 10px; font-size: 19px; }
+  .pick button { height: 44px; min-width: 46px; font-size: 21px; } #np-av { flex-wrap: nowrap; } .card .tito { width: 70px; justify-self: center; }
+}
+
+#scr-title, #scr-map, #scr-lesson { padding-left: 0; padding-right: 0; --el: env(safe-area-inset-left, 0px); --er: env(safe-area-inset-right, 0px); }
+#scr-title .top { padding-left: max(14px, var(--el)); padding-right: max(14px, var(--er)); } .bar, .lt { padding-left: max(10px, var(--el)); padding-right: max(10px, var(--er)); } .lt { box-sizing: border-box; max-width: calc(760px + var(--el) + var(--er)); }
+.lfoot { padding-left: max(16px, var(--el)); padding-right: max(16px, var(--er)); } .lbody { box-sizing: border-box; }
+.node.cur { margin-top: 38px; } .ins .spk, .bub .ib, .spk.ib { min-width: 44px; min-height: 44px; } .tile { min-width: 44px; min-height: 44px; }
+#modal { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.card .tito { width: 120px; justify-self: center; } .skins .tito { width: 70px; }
+@media (max-height: 520px) and (orientation: landscape) { .card .tito { width: 70px; } .path { padding-bottom: 40px; } .lbody { padding-left: max(16px, var(--el)); padding-right: max(16px, var(--er)); max-width: calc(760px + var(--el) + var(--er)); } #modal { padding-block: 8px; } .card { max-height: 100%; } }
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) { .tab { flex: 1 1 auto; font-size: 14px; padding: 0 4px; } .tabs { gap: 5px; } .stats { gap: 6px; font-size: 16px; } .bar { gap: 6px; } }
+@media (min-width: 700px) and (min-height: 521px) { .card { max-width: 540px; } }
+@media (min-width: 1000px) and (min-height: 700px) { .lbody { zoom: 1.2; } .lt { max-width: 912px; } } @media (min-width: 1200px) and (min-height: 900px) { .lbody { zoom: 1.4; } .lt { max-width: 1064px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<section id="scr-title" class="scr on" aria-label="Início">
+  <div class="top">
+    <div id="t-tito"></div>
+    <div>
+      <h1 class="px">Trilha<br>dos Cubos</h1>
+      <p>Inglês, Matemática e Bíblia, um bloco de cada vez!</p>
+    </div>
+    <div style="width:100%"><p>Quem vai jogar?</p><div class="profiles" id="profiles"></div></div>
+  </div>
+  <div class="grass" style="width:100%"></div>
+</section>
+
+<section id="scr-map" class="scr" aria-label="Trilha">
+  <div class="bar">
+    <button class="ib" data-act="toTitle" aria-label="Trocar de jogador">◀</button>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-act="course" data-c="ing">🔤 Inglês</button>
+      <button class="tab" role="tab" data-act="course" data-c="mat">🔢 Matemática</button>
+      <button class="tab" role="tab" data-act="course" data-c="bib">📖 Bíblia</button>
+    </div>
+    <div class="stats"><span class="fire" id="s-fire"></span><span id="s-gem"></span></div>
+    <button class="ib" data-act="shop" aria-label="Loja do Tito">🛒</button>
+    <button class="ib" data-act="mute" aria-label="Som">🔊</button>
+  </div>
+  <div class="goal"><span>⚡ Meta do dia</span><div class="pbar"><i id="g-bar"></i></div><span id="g-txt"></span></div>
+  <div class="path" id="path"></div>
+  <button id="rev" data-act="review" hidden></button>
+</section>
+
+<section id="scr-lesson" class="scr" aria-label="Lição">
+  <div class="lt">
+    <button class="ib" data-act="quit" aria-label="Sair da lição">✕</button>
+    <div class="pbar"><i id="l-bar"></i></div>
+    <span class="hearts" id="l-hearts"></span>
+  </div>
+  <div class="lbody" id="lbody"></div>
+  <div class="lfoot" id="lfoot"></div>
+</section>
+
+<section id="scr-done" class="scr" aria-label="Lição completa"></section>
+<div id="modal" role="dialog" aria-modal="true"></div>
+
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const MUTE_Q = /[?&]mute=1\b/.test(location.search);
+const KEY = 'trilha.v1';
+let DB = { profiles: [], cur: null, mute: false };
+try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && Array.isArray(d.profiles)) DB = Object.assign(DB, d); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} };
+const P = () => DB.profiles.find(p => p.id === DB.cur) || null;
+const quiet = () => MUTE_Q || DB.mute;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rnd = n => Math.floor(Math.random() * n), pickR = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dayStr = (o = 0) => { const d = new Date(); d.setDate(d.getDate() + o); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const AVS = ['🦊', '🐱', '🐶', '🐼', '🐸', '🦄', '🐯', '🐰'];
+
+/* ---------- som ---------- */
+const SFX = (() => { let ac; const ctx = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); return ac; };
+  const tone = (f, t0, d, type = 'square', v = .12) => { const c = ctx(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, c.currentTime + t0); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + t0 + d); o.connect(g).connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + d + .02); };
+  const play = fn => { if (quiet()) return; try { fn(); } catch (e) {} };
+  return { tap: () => play(() => tone(660, 0, .06, 'square', .06)), ok: () => play(() => { tone(660, 0, .1); tone(880, .1, .18); }), bad: () => play(() => { tone(220, 0, .18, 'triangle', .09); tone(170, .15, .25, 'triangle', .09); }),
+    win: () => play(() => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .2))), gem: () => play(() => { tone(1200, 0, .08, 'triangle', .15); tone(1600, .08, .14, 'triangle', .15); }) }; })();
+const hasTTS = 'speechSynthesis' in window; const V = {};
+function loadV() { if (!hasTTS) return; const vs = speechSynthesis.getVoices(); V.pt = vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)); V.en = vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)); }
+if (hasTTS) { loadV(); speechSynthesis.onvoiceschanged = loadV; }
+const clean = t => String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu, '').replace(/[“”"]/g, '').replace(/\s+/g, ' ').trim();
+function speak(parts) { if (!hasTTS || quiet()) return; speechSynthesis.cancel();
+  parts.forEach(([t, l, r]) => { t = clean(t); if (!/[\p{L}\p{N}]/u.test(t)) return; const u = new SpeechSynthesisUtterance(t); u.lang = l === 'en' ? 'en-US' : 'pt-BR'; if (V[l]) u.voice = V[l]; u.rate = r || (l === 'en' ? .8 : 1); speechSynthesis.speak(u); }); }
+const hush = () => { if (hasTTS) speechSynthesis.cancel(); };
+
+/* ---------- desenhos ---------- */
+const SKINS = [['Laranja', '#F28C28', 0], ['Azul', '#3D8BE8', 30], ['Verde', '#3FB34F', 60], ['Roxo', '#9B5DE5', 90], ['Ouro', '#E8B600', 150], ['Neve', '#E9EEF5', 200]];
+const sh = (c, f) => { const n = parseInt(c.slice(1), 16), a = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f)); return '#' + a.map(v => v.toString(16).padStart(2, '0')).join(''); };
+const r_ = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+function tito(mood = 'happy', col) { const p = P(), c = col || SKINS[(p && p.skin) || 0][1], d = sh(c, -.25), l = sh(c, .3), m = '#FFF6E8';
+  const mouth = mood === 'sad' ? r_(40, 68, 20, 5, '#7A3B2B') + r_(35, 73, 6, 5, '#7A3B2B') + r_(59, 73, 6, 5, '#7A3B2B') : mood === 'wow' ? r_(43, 64, 14, 12, '#7A3B2B') : r_(40, 70, 20, 5, '#7A3B2B') + r_(35, 65, 6, 6, '#7A3B2B') + r_(59, 65, 6, 6, '#7A3B2B');
+  return `<svg class="tito" viewBox="0 0 104 112" aria-hidden="true" shape-rendering="crispEdges">${r_(74, 84, 20, 12, c)}${r_(90, 78, 10, 12, m)}${r_(26, 80, 50, 28, c)}${r_(38, 84, 26, 22, m)}${r_(26, 104, 14, 8, d)}${r_(62, 104, 14, 8, d)}
+  ${r_(12, 4, 20, 20, c)}${r_(72, 4, 20, 20, c)}${r_(18, 10, 8, 10, '#3A2A1C')}${r_(78, 10, 8, 10, '#3A2A1C')}${r_(8, 20, 88, 62, c)}${r_(8, 20, 88, 8, l)}${r_(88, 20, 8, 62, d)}
+  ${r_(26, 52, 50, 30, m)}${r_(27, 38, 12, 12, '#222')}${r_(65, 38, 12, 12, '#222')}${r_(29, 40, 4, 4, '#fff')}${r_(67, 40, 4, 4, '#fff')}${r_(45, 52, 14, 8, '#222')}${r_(14, 58, 9, 6, '#FF8FA8')}${r_(81, 58, 9, 6, '#FF8FA8')}${mouth}</svg>`; }
+const CUBE = { grass: ['#7BD158', '#8B5A2B', '#6E4420', '#5DB53D'], gold: ['#FFE066', '#E0A812', '#C08A0A'], stone: ['#C2C8D0', '#959CA6', '#7A818B'], chest: ['#C98A4A', '#9B6234', '#7A4A22'], gem: ['#9FF5F0', '#3CC6C6', '#2A9E9E'], obs: ['#8E6CC9', '#5E3E99', '#4A2E7A'] };
+function cubeSVG(k, icon = '', lock = false) { const [t, a, b, g] = CUBE[k];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 94,28 50,50 6,28" fill="${t}"/><polygon points="6,28 50,50 50,96 6,74" fill="${a}"/><polygon points="94,28 50,50 50,96 94,74" fill="${b}"/>
+  ${g ? `<polygon points="6,28 50,50 50,60 6,38" fill="${g}"/><polygon points="94,28 50,50 50,60 94,38" fill="${sh(g, -.15)}"/>` : ''}${k === 'chest' ? '<rect x="44" y="56" width="12" height="14" fill="#FFD23F" stroke="#7A4A22" stroke-width="2"/>' : ''}
+  <polygon points="50,6 94,28 50,50 6,28" fill="none" stroke="#0003" stroke-width="2"/><text x="50" y="36" text-anchor="middle" font-size="24" ${lock ? 'opacity=".6"' : ''}>${icon}</text></svg>`; }
+function blocks(n, o = {}) { const per = o.per || 5, s = o.s || 40, col = o.c || '#3D8BE8', x0 = o.cross || 0; const rows = Math.ceil(n / per) || 1, w = Math.min(n, per) * s + 4, h = rows * s + 4; let g = '';
+  for (let i = 0; i < n; i++) { const x = 2 + (i % per) * s, y = 2 + Math.floor(i / per) * s, crossed = i >= n - x0, c = crossed ? '#C9CED6' : col;
+    g += `<rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s - 2}" fill="${c}"/><rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s * .2}" fill="${sh(c, .35)}"/><rect x="${x + s * .75}" y="${y + 1}" width="${s * .25 - 1}" height="${s - 2}" fill="${sh(c, -.22)}"/><rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s - 2}" fill="none" stroke="#0005" stroke-width="1.5"/>`
+      + (crossed ? `<path d="M${x + 6} ${y + 6}L${x + s - 6} ${y + s - 6}M${x + s - 6} ${y + 6}L${x + 6} ${y + s - 6}" stroke="#E5484D" stroke-width="4"/>` : ''); }
+  return `<svg class="cube3" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${n} blocos">${g}</svg>`; }
+function tens(t, u, c = '#3FB34F') { const s = 22, w = t * (s + 6) + (u ? Math.ceil(u / 5) * s + 10 : 0) + 4, h = 10 * s + 4; let g = '';
+  for (let i = 0; i < t; i++) for (let j = 0; j < 10; j++) g += `<rect x="${2 + i * (s + 6)}" y="${2 + j * s}" width="${s}" height="${s}" fill="${j % 2 ? c : sh(c, .15)}" stroke="#0005" stroke-width="1.5"/>`;
+  for (let k = 0; k < u; k++) g += `<rect x="${2 + t * (s + 6) + 6 + Math.floor(k / 5) * s}" y="${2 + 10 * s - (k % 5 + 1) * s}" width="${s}" height="${s}" fill="#F28C28" stroke="#0005" stroke-width="1.5"/>`;
+  return `<svg class="cube3" width="${w * .8}" height="${h * .8}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${t} dezenas e ${u} unidades">${g}</svg>`; }
+const COLS = ['#3D8BE8', '#F28C28', '#3FB34F', '#9B5DE5', '#E5484D'];
+
+/* ---------- conteúdo ---------- */
+const BIO = [['#58CC02', '#3E9A00', '🌳'], ['#1CB0F6', '#1289C0', '🌊'], ['#E5A400', '#B88300', '🏜️'], ['#7FB7D9', '#5B93B5', '❄️'], ['#9B5DE5', '#7340B0', '💎'], ['#E5484D', '#B03034', '🌋'], ['#2E9E5B', '#1E7442', '🌴'], ['#E86AA6', '#B9427E', '🌸'], ['#5C6BC0', '#3B4A9C', '🌙'], ['#C98A2B', '#9A6516', '🏰']];
+const EN = [
+  { t: 'Cores', e: '🎨', w: [['red', 'vermelho', '🟥'], ['blue', 'azul', '🟦'], ['green', 'verde', '🟩'], ['yellow', 'amarelo', '🟨'], ['orange', 'laranja', '🟧'], ['purple', 'roxo', '🟪'], ['black', 'preto', '⬛'], ['white', 'branco', '⬜']],
+    s: [['The ball is red', 'A bola é vermelha'], ['I like blue', 'Eu gosto de azul'], ['The sun is yellow', 'O sol é amarelo']] },
+  { t: 'Animais', e: '🐶', w: [['dog', 'cachorro', '🐶'], ['cat', 'gato', '🐱'], ['fish', 'peixe', '🐟'], ['bird', 'pássaro', '🐦'], ['cow', 'vaca', '🐮'], ['pig', 'porco', '🐷'], ['horse', 'cavalo', '🐴'], ['sheep', 'ovelha', '🐑'], ['bee', 'abelha', '🐝']],
+    s: [['The cat is black', 'O gato é preto'], ['I have a dog', 'Eu tenho um cachorro'], ['The pig is pink', 'O porco é rosa']] },
+  { t: 'Números', e: '🔢', w: [['one', 'um', '1️⃣'], ['two', 'dois', '2️⃣'], ['three', 'três', '3️⃣'], ['four', 'quatro', '4️⃣'], ['five', 'cinco', '5️⃣'], ['six', 'seis', '6️⃣'], ['seven', 'sete', '7️⃣'], ['eight', 'oito', '8️⃣'], ['nine', 'nove', '9️⃣'], ['ten', 'dez', '🔟']],
+    s: [['I have two cats', 'Eu tenho dois gatos'], ['I am eight', 'Eu tenho oito anos'], ['Three red balls', 'Três bolas vermelhas']] },
+  { t: 'Comida', e: '🍎', w: [['apple', 'maçã', '🍎'], ['bread', 'pão', '🍞'], ['milk', 'leite', '🥛'], ['water', 'água', '💧'], ['egg', 'ovo', '🥚'], ['cake', 'bolo', '🍰'], ['banana', 'banana', '🍌'], ['cheese', 'queijo', '🧀'], ['carrot', 'cenoura', '🥕']],
+    s: [['I like apples', 'Eu gosto de maçãs'], ['The cake is good', 'O bolo é bom'], ['I want water', 'Eu quero água']] },
+  { t: 'Família e casa', e: '🏠', w: [['mom', 'mãe', '👩'], ['dad', 'pai', '👨'], ['baby', 'bebê', '👶'], ['brother', 'irmão', '👦'], ['sister', 'irmã', '👧'], ['house', 'casa', '🏠'], ['bed', 'cama', '🛏️'], ['door', 'porta', '🚪'], ['ball', 'bola', '⚽'], ['book', 'livro', '📖']],
+    s: [['I love my mom', 'Eu amo minha mãe'], ['My sister has a ball', 'Minha irmã tem uma bola'], ['The book is big', 'O livro é grande']] },
+  { t: 'Frases', e: '💬', w: [['hello', 'olá', '👋'], ['good morning', 'bom dia', '🌅'], ['good night', 'boa noite', '🌙'], ['thank you', 'obrigado', '🙏'], ['please', 'por favor', '🥺'], ['yes', 'sim', '👍'], ['no', 'não', '👎'], ['happy', 'feliz', '😄'], ['sad', 'triste', '😢']],
+    s: [['I am happy', 'Eu estou feliz'], ['Good morning mom', 'Bom dia mamãe'], ['Thank you dad', 'Obrigado papai'], ['Yes please', 'Sim por favor']] },
+  { t: 'Corpo', e: '✋', w: [['head', 'cabeça', '🙂'], ['eye', 'olho', '👁️'], ['nose', 'nariz', '👃'], ['mouth', 'boca', '👄'], ['ear', 'orelha', '👂'], ['hand', 'mão', '✋'], ['foot', 'pé', '🦶'], ['hair', 'cabelo', '💇'], ['tooth', 'dente', '🦷']],
+    s: [['I have two hands', 'Eu tenho duas mãos'], ['My hair is black', 'Meu cabelo é preto'], ['Open your mouth', 'Abra a sua boca']] },
+  { t: 'Roupas', e: '👕', w: [['shirt', 'camiseta', '👕'], ['pants', 'calça', '👖'], ['dress', 'vestido', '👗'], ['shoes', 'sapatos', '👟'], ['hat', 'chapéu', '🎩'], ['socks', 'meias', '🧦'], ['coat', 'casaco', '🧥'], ['glasses', 'óculos', '👓']],
+    s: [['My dress is blue', 'Meu vestido é azul'], ['The hat is red', 'O chapéu é vermelho'], ['I like my shoes', 'Eu gosto dos meus sapatos']] },
+  { t: 'Natureza', e: '🌤️', w: [['sun', 'sol', '☀️'], ['moon', 'lua', '🌙'], ['star', 'estrela', '⭐'], ['rain', 'chuva', '🌧️'], ['snow', 'neve', '❄️'], ['tree', 'árvore', '🌳'], ['flower', 'flor', '🌸'], ['cloud', 'nuvem', '☁️'], ['rainbow', 'arco-íris', '🌈']],
+    s: [['The sun is hot', 'O sol está quente'], ['I see a star', 'Eu vejo uma estrela'], ['The flower is pink', 'A flor é rosa']] },
+  { t: 'Ações', e: '🏃', w: [['run', 'correr', '🏃'], ['jump', 'pular', '🦘'], ['eat', 'comer', '🍽️'], ['drink', 'beber', '🥤'], ['sleep', 'dormir', '😴'], ['swim', 'nadar', '🏊'], ['read', 'ler', '📚'], ['sing', 'cantar', '🎤'], ['dance', 'dançar', '💃']],
+    s: [['I like to swim', 'Eu gosto de nadar'], ['I want to sleep', 'Eu quero dormir'], ['We sing and dance', 'Nós cantamos e dançamos']] },
+];
+const MA = [{ t: 'Contar', e: '🧮' }, { t: 'Somar', e: '➕' }, { t: 'Subtrair', e: '➖' }, { t: 'Maior, menor e sequências', e: '⚖️' }, { t: 'Dezenas', e: '🔟' }, { t: 'Multiplicar', t6: 'Dobro e metade', e: '✖️' }, { t: 'Dividir', t6: 'Repartir', e: '➗' }, { t: 'Horas', e: '🕒' }, { t: 'Formas e frações', t6: 'Formas', e: '🔷' }, { t: 'Problemas', t6: 'Historinhas de contas', e: '🧩' }];
+/* desenhos das unidades novas: relógio, formas e frações */
+function clockSVG(h, m) { const a = (h % 12 + m / 60) * 30, b = m * 6, hand = (ang, len, w, c) => { const r = (ang - 90) * Math.PI / 180; return `<line x1="70" y1="70" x2="${(70 + len * Math.cos(r)).toFixed(1)}" y2="${(70 + len * Math.sin(r)).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
+  let n = ''; for (let i = 1; i <= 12; i++) { const r = (i * 30 - 90) * Math.PI / 180; n += `<text x="${(70 + 50 * Math.cos(r)).toFixed(1)}" y="${(76 + 50 * Math.sin(r)).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#3C3C3C">${i}</text>`; }
+  return `<svg viewBox="0 0 140 140" width="150" height="150" aria-hidden="true"><circle cx="70" cy="70" r="66" fill="#fff" stroke="#3C3C3C" stroke-width="5"/>${n}${hand(a, 26, 7, '#3D8BE8')}${hand(b, 38, 4, '#E5484D')}<circle cx="70" cy="70" r="5" fill="#3C3C3C"/></svg>`; }
+const SHAPES = [[3, 'triângulo'], [4, 'quadrado'], [5, 'pentágono'], [6, 'hexágono'], [0, 'círculo']];
+function shapeSVG(n, c = '#9B5DE5', sz = 120) { if (!n) return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="${c}" stroke="#3C3C3C" stroke-width="4"/></svg>`;
+  const pts = []; for (let i = 0; i < n; i++) { const r = (i * 360 / n - 90 + (n === 4 ? 45 : 0)) * Math.PI / 180; pts.push(`${(50 + 44 * Math.cos(r)).toFixed(1)},${(52 + 44 * Math.sin(r)).toFixed(1)}`); }
+  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true"><polygon points="${pts.join(' ')}" fill="${c}" stroke="#3C3C3C" stroke-width="4" stroke-linejoin="round"/></svg>`; }
+function fracSVG(n, k) { const w = 200 / n; let g = ''; for (let i = 0; i < n; i++) g += `<rect x="${4 + i * w}" y="4" width="${w}" height="70" fill="${i < k ? '#F28C28' : '#fff'}" stroke="#3C3C3C" stroke-width="4"/>`; return `<svg viewBox="0 0 208 78" width="230" height="86" aria-hidden="true">${g}</svg>`; }
+const NOMES = ['Lia', 'Davi', 'Nina', 'Theo', 'Malu', 'Caio'];
+const hh = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
+const COURSES = { ing: EN, mat: MA, get bib() { return BIB; } };
+const NODE = ['l', 'l', 'l', 'chest', 'l', 'l', 'test'], LK = { 0: 0, 1: 1, 2: 2, 4: 3, 5: 4 };
+const small = () => { const p = P(); return !p || p.age <= 6; };
+
+/* ---------- revisão espaçada ----------
+   p.rev guarda, por palavra ("e:red") e por tipo de conta ("m:3"): a acertos, e erros, n etapa, d dia da próxima revisão. */
+const IV = [1, 3, 7, 14];
+const dayN = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const WU = {}; EN.forEach((U, u) => U.w.forEach(w => { if (!WU[w[0]]) WU[w[0]] = { u, w }; }));
+const keysOf = (c, u) => c === 'ing' ? EN[u].w.map(w => 'e:' + w[0]) : c === 'bib' ? Object.keys(BQ) : ['m:' + u];
+function revOf(p) { if (!p.rev || typeof p.rev !== 'object') { p.rev = {};   /* perfil antigo: o que já foi feito volta aos poucos, uma unidade por dia */
+    for (const c of ['ing', 'mat']) for (let u = 0; u < COURSES[c].length && (u + 1) * 7 <= ((p.pos && p.pos[c]) || 0); u++) keysOf(c, u).forEach(k => { p.rev[k] = { a: 1, e: 0, n: 0, d: dayN() + 1 + u }; }); }
+  return p.rev; }
+function mark(keys, ok) { const p = P(); if (!p || !keys) return; const R = revOf(p), t = dayN();
+  keys.forEach(k => { const x = R[k] = R[k] || { a: 0, e: 0, n: -1, d: t };
+    if (!ok) { x.e++; x.n = 0; x.d = t + 1; } else { x.a++; if (x.d <= t) { x.n = Math.min(x.n + 1, IV.length - 1); x.d = t + IV[x.n]; } } }); save(); }
+const known = (c, k) => c === 'ing' ? k.startsWith('e:') && WU[k.slice(2)] : c === 'bib' ? BQ[k] : k.startsWith('m:') && MA[+k.slice(2)];
+function due(p, c) { const R = revOf(p), t = dayN(), bad = x => x.e / Math.max(1, x.a + x.e);
+  return Object.keys(R).filter(k => known(c, k) && R[k].d <= t).sort((a, b) => bad(R[b]) - bad(R[a]) || R[b].e - R[a].e || R[a].d - R[b].d); }
+function review() { const p = P(), c = DB.course || 'ing', d = due(p, c); if (!d.length) { toast('Nada para revisar agora! 🌱'); return; }
+  const six = p.age <= 6, n = Math.max(6, Math.min(8, d.length)), ks = Array.from({ length: n }, (_, i) => d[i % d.length]);
+  const TY = six ? ['listen', 'img'] : p.age >= 8 ? ['listen', 'word', 'type', 'pt2en'] : ['listen', 'word', 'pt2en'];
+  const q = c === 'mat' ? genMat(0, 0, false, ks.map(k => +k.slice(2))) : c === 'bib' ? ks.map(bibEx) : ks.map((k, i) => { const { u, w } = WU[k.slice(2)]; return engEx(TY[(i + Math.floor(i / d.length)) % TY.length], w, EN[u].w, six); });
+  Object.assign(L, { c, u: 0, i: -1, test: false, review: true, q, hearts: 5, ok: 0, miss: 0, t0: Date.now() }); L.total = q.length; L.idx = 0; show('scr-lesson'); next(); }
+
+/* ---------- geradores ---------- */
+const S = (t, l = 'pt') => [t, l];
+function numOpts(ans, n = 4, spread = 3) { const s = new Set([ans]); let g = 0; while (s.size < n && g++ < 60) { const v = ans + (rnd(spread * 2 + 1) - spread); if (v >= 0) s.add(v); } let k = 1; while (s.size < n) s.add(ans + spread + k++); return shuffle([...s]).map(v => ({ h: `<b style="font-size:34px">${v}</b>`, v, txt: true })); }
+function numEx(ins, say, q, ans, kp) { return kp ? { t: 'num', ins, say, q, ans, show: String(ans) } : { t: 'pick', ins, say, q, opts: numOpts(ans, small() ? 3 : 4, Math.max(2, Math.ceil(ans * .2))), ans, show: String(ans) }; }
+function genMat(u, k, test, only) { const p = P(), six = p.age <= 6, L = Math.min(3, (six ? 0 : 1) + (k >= 3 ? 1 : 0) + (test ? 1 : 0) + (p.boost || 0)), N = test ? 10 : 8, out = [], kp = () => !six && Math.random() < .4;
+  const plus = (a, b) => `<div class="qv">${blocks(a, { c: COLS[0] })}<span class="eq">+</span>${blocks(b, { c: COLS[1] })}</div>`;
+  const G = [
+    () => pickR([() => { const n = 1 + rnd([6, 10, 15, 20][L]); return numEx([S('Quantos blocos tem aqui?')], null, `<div class="qv">${blocks(n, { c: pickR(COLS) })}</div>`, n, kp()); },
+      () => { const n = rnd([9, 19, 49, 99][L]) + 1; return numEx([S(`Que número vem depois do ${n}?`)], null, `<div class="qv"><span class="big">${n} ➡️ ❓</span></div>`, n + 1, kp()); },
+      () => { const a = 1 + rnd([6, 10, 12, 15][L]); let b = 1 + rnd([6, 10, 12, 15][L]); if (b === a) b = a + 1; const opts = shuffle([a, b]).map((v, i) => ({ h: blocks(v, { c: COLS[i + 2], s: 22 }), v })); return { t: 'pick', ins: [S('Qual grupo tem mais blocos?')], opts, ans: Math.max(a, b), show: `o grupo com ${Math.max(a, b)}` }; }])(),
+    () => { const M = [5, 10, 20, 50][L], a = 1 + rnd(M - 1), b = 1 + rnd(Math.max(1, M - a)), story = Math.random() < .35;
+      const ins = story ? [S(`${pickR(['Tito', 'A Raposa Tito'])} tinha ${a} ${a === 1 ? 'diamante' : 'diamantes'} e achou mais ${b}. Quantos ele tem agora?`)] : [S(`Quanto é ${a} + ${b}?`)];
+      return numEx(ins, story ? null : [S(`Quanto é ${a} mais ${b}?`)], a + b <= 20 ? plus(a, b) : `<div class="qv"><span class="big" style="font-size:64px">${a} + ${b}</span></div>`, a + b, kp()); },
+    () => { const M = [6, 10, 20, 50][L], a = 2 + rnd(M - 1), b = 1 + rnd(a - 1), story = Math.random() < .35;
+      const ins = story ? [S(`Havia ${a} ${a === 1 ? 'bloco' : 'blocos'} na torre. ${b === 1 ? 'Caiu' : 'Caíram'} ${b}. Quantos ficaram?`)] : [S(`Quanto é ${a} − ${b}?`)];
+      return numEx(ins, story ? null : [S(`Quanto é ${a} menos ${b}?`)], a <= 20 ? `<div class="qv">${blocks(a, { c: COLS[3], cross: b })}</div>` : `<div class="qv"><span class="big" style="font-size:64px">${a} − ${b}</span></div>`, a - b, kp()); },
+    () => Math.random() < .5 ? (() => { const M = [10, 20, 50, 100][L], a = rnd(M), b = Math.random() < .2 ? a : rnd(M), ans = a > b ? '>' : a < b ? '<' : '=';
+        return { t: 'pick', ins: [S(`Compare: ${a} e ${b}`)], say: [S(`Compare ${a} e ${b}. Qual sinal usar?`)], q: `<div class="qv"><span class="big" style="font-size:64px">${a} ❓ ${b}</span></div>`, opts: shuffle([['>', 'maior'], ['<', 'menor'], ['=', 'igual']]).map(([v, t]) => ({ h: `<b style="font-size:40px">${v}</b><small>${t}</small>`, v, txt: true })), ans, show: `${a} ${ans} ${b}` }; })()
+      : (() => { const st = pickR([[1], [1, 2], [2, 5, 10], [2, 3, 5, 10]][L]), a = rnd(st * 5) + 1, seq = [0, 1, 2].map(i => a + i * st); return numEx([S('Que número completa a sequência?')], null, `<div class="qv"><span class="big" style="font-size:54px">${seq.join(', ')}, ❓</span></div>`, a + 3 * st, kp()); })(),
+    () => six ? (() => { const u = rnd(10); return numEx([S('Quantos blocos? Uma torre tem 10.')], null, `<div class="qv">${tens(1, u)}</div>`, 10 + u, false); })()
+      : pickR([() => { const t = 1 + rnd(L > 1 ? 9 : 5), u = rnd(10); return numEx([S('Que número é este? Cada torre tem 10.')], null, `<div class="qv">${tens(t, u)}</div>`, t * 10 + u, kp()); },
+        () => { const a = (1 + rnd(5)) * 10, b = (1 + rnd(4)) * 10; return numEx([S(`Quanto é ${a} + ${b}?`)], [S(`Quanto é ${a} mais ${b}?`)], `<div class="qv">${tens(a / 10, 0)}<span class="eq">+</span>${tens(b / 10, 0, '#3D8BE8')}</div>`, a + b, kp()); },
+        () => { const n = 11 + rnd(88); return numEx([S(`Quantas dezenas tem o número ${n}?`)], null, `<div class="qv"><span class="big" style="font-size:72px">${n}</span></div>`, Math.floor(n / 10), kp()); }])(),
+    () => six ? (Math.random() < .5 ? (() => { const a = 1 + rnd(5); return numEx([S(`Qual é o dobro de ${a}?`)], null, plus(a, a), a * 2, false); })()
+        : (() => { const a = 1 + rnd(5); return numEx([S(`Qual é a metade de ${a * 2}?`)], null, `<div class="qv">${blocks(a * 2, { c: COLS[4], per: a })}</div>`, a, false); })())
+      : (() => { const a = 2 + rnd(L > 1 ? 4 : 3), b = pickR(L > 1 ? [2, 3, 4, 5, 10] : [2, 3, 5]); return numEx([S(`Quanto é ${a} × ${b}?`)], [S(`Quanto é ${a} vezes ${b}?`)], `<div class="qv">${blocks(a * b, { per: b, c: COLS[rnd(5)], s: b > 5 ? 18 : 26 })}</div>`, a * b, kp()); })(),
+    // 7. dividir / repartir
+    () => { const g = six ? pickR([2, 3]) : pickR(L > 1 ? [2, 3, 4, 5] : [2, 3]), each = 1 + rnd(six ? 3 : L > 1 ? 6 : 4), tot = g * each, thing = pickR(['diamantes', 'maçãs', 'blocos', 'biscoitos']);
+      const pic = `<div class="qv">${blocks(tot, { per: each, c: COLS[rnd(5)], s: tot > 20 ? 20 : 28 })}</div>`;
+      return Math.random() < .5 || six ? numEx([S(`São ${tot} ${thing} para ${g} amigos. Cada um ganha ${thing === 'maçãs' ? 'quantas' : 'quantos'}, igualzinho?`)], null, pic, each, kp())
+        : numEx([S(`Quanto é ${tot} ÷ ${g}?`)], [S(`Quanto é ${tot} dividido por ${g}?`)], `<div class="qv"><span class="big" style="font-size:64px">${tot} ÷ ${g}</span></div>`, each, kp()); },
+    // 8. horas
+    () => { const h = 1 + rnd(12), m = six || L < 2 ? (six ? 0 : pickR([0, 30])) : pickR([0, 15, 30, 45]);
+      if (six) { const opts = new Set([h]); while (opts.size < 3) opts.add(1 + rnd(12)); return { t: 'pick', ins: [S('Que horas são? O ponteiro pequeno mostra a hora.')], q: `<div class="qv">${clockSVG(h, 0)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:30px">${v} h</b>`, v, txt: true })), ans: h, show: `${h} horas` }; }
+      const ans = hh(h, m), opts = new Set([ans]); while (opts.size < 4) opts.add(Math.random() < .5 ? hh(1 + rnd(12), m) : hh(h, pickR([0, 15, 30, 45])));
+      return { t: 'pick', ins: [S('Que horas são?')], q: `<div class="qv">${clockSVG(h, m)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:30px">${v}</b>`, v, txt: true })), ans, show: ans }; },
+    // 9. formas e frações
+    () => { if (six || Math.random() < .45) { const sh = pickR(SHAPES.slice(0, six ? 4 : 5)); if (Math.random() < .5 && sh[0]) return numEx([S(`Quantos lados tem o ${sh[1]}?`)], null, `<div class="qv">${shapeSVG(sh[0], pickR(COLS))}</div>`, sh[0], kp());
+        const opts = shuffle(SHAPES.slice(0, six ? 4 : 5)).filter(x => x !== sh).slice(0, (six ? 3 : 4) - 1).concat([sh]); return { t: 'pick', ins: [S(`Qual é o ${sh[1]}?`)], opts: shuffle(opts).map(x => ({ h: shapeSVG(x[0], COLS[rnd(5)], 70), v: x[1] })), ans: sh[1], show: sh[1] }; }
+      const n = pickR(L > 1 ? [2, 3, 4, 5, 6] : [2, 3, 4]), k = L > 1 ? 1 + rnd(n - 1) : 1, ans = `${k}/${n}`, opts = new Set([ans]); while (opts.size < 4) { const n2 = 2 + rnd(5); const k2 = 1 + rnd(n2 - 1); if (![...opts].some(o => { const [x, y] = o.split('/'); return x * n2 === k2 * y; })) opts.add(`${k2}/${n2}`); }
+      return { t: 'pick', ins: [S('Que fração da barra está pintada de laranja?')], q: `<div class="qv">${fracSVG(n, k)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:32px">${v}</b>`, v, txt: true })), ans, show: ans }; },
+    // 10. problemas
+    () => { if (six) { const a = 2 + rnd(9), b = 1 + rnd(8), add = Math.random() < .5 || b >= a;
+        return add ? numEx([S(`${pickR(NOMES)} tinha ${a} figurinhas e ganhou ${b}. Quantas tem agora?`)], null, plus(a, b), a + b, false) : numEx([S(`Tinha ${a} passarinhos na árvore. Voaram ${b}. Quantos ficaram?`)], null, `<div class="qv">${blocks(a, { c: COLS[2], cross: b })}</div>`, a - b, false); }
+      const big = `<div class="qv"><span class="big" style="font-size:54px">🧩</span></div>`;
+      return pickR([() => { const a = 2 + rnd(L > 1 ? 8 : 4), b = 2 + rnd(L > 1 ? 8 : 4), c = 1 + rnd(9); return numEx([S(`Tito tem ${a} caixas com ${b} diamantes em cada. Depois achou mais ${c}. Quantos diamantes ele tem?`)], null, big, a * b + c, kp()); },
+        () => { const a = 20 + rnd(L > 1 ? 60 : 30), b = 1 + rnd(15), c = 1 + rnd(10); return numEx([S(`${pickR(NOMES)} tinha ${a} blocos. Usou ${b} numa casa e ganhou ${c}. Com quantos ficou?`)], null, big, a - b + c, kp()); },
+        () => { const g = pickR([2, 3, 4, 5]), e = 2 + rnd(L > 1 ? 8 : 5); return numEx([S(`${g * e} figurinhas foram divididas igualmente entre ${g} crianças. Quantas cada uma ganhou?`)], null, big, e, kp()); },
+        () => { const a = 5 + rnd(L > 1 ? 40 : 15), d = 3 + rnd(L > 1 ? 30 : 10); return numEx([S(`Um trem tem ${a} vagões. Outro tem ${a + d}. Quantos vagões a mais tem o segundo?`)], null, big, d, kp()); }])(); },
+  ];
+  const mk = x => ({ ...G[x](), k: ['m:' + x] });
+  if (only) return only.map(mk);
+  if (k === 0 && !test) out.push(mathTeach(u, six));
+  while (out.length < N) out.push(mk(u));
+  if (test || k >= 3) for (let i = 0; i < 2; i++) out[N - 1 - i] = mk(rnd(u + 1));
+  return out; }
+function mathTeach(u, six) { const T = [
+    [blocks(4, { c: COLS[0] }), 'Vamos contar os blocos: 1, 2, 3, 4! São 4 blocos.'],
+    [`${blocks(2, { c: COLS[0] })}<span class="eq">+</span>${blocks(3, { c: COLS[1] })}<span class="eq">= 5</span>`, 'Somar é juntar! 2 blocos mais 3 blocos dá 5 blocos.'],
+    [blocks(5, { c: COLS[3], cross: 2 }), 'Subtrair é tirar! Tinha 5 blocos, tirei 2. Sobraram 3.'],
+    ['<span class="big" style="font-size:60px">7 &gt; 3</span>', 'O bico aberto fica virado para o número maior: 7 é maior que 3.'],
+    [tens(1, 3), 'Uma torre tem 10 blocos. 10 mais 3 soltinhos é 13!'],
+    [six ? `${blocks(3, { c: COLS[0] })}<span class="eq">+</span>${blocks(3, { c: COLS[0] })}` : blocks(6, { per: 3, c: COLS[2] }), six ? 'O dobro é juntar duas vezes o mesmo: 3 mais 3 é 6.' : 'Multiplicar é somar grupos iguais: 2 fileiras de 3 dá 6. 2 vezes 3 é 6!'],
+    [blocks(6, { per: 3, c: COLS[1] }), six ? 'Repartir é dividir igualzinho: 6 blocos para 2 amigos, cada um ganha 3!' : 'Dividir é repartir em partes iguais: 6 dividido por 2 é 3.'],
+    [clockSVG(3, six ? 0 : 30), six ? 'O ponteiro pequeno mostra a hora. Aqui ele aponta para o 3: são 3 horas!' : 'O ponteiro pequeno mostra a hora e o grande, os minutos. No 6 são 30 minutos: 3 e meia, 3:30.'],
+    [six ? shapeSVG(3) : fracSVG(4, 1), six ? 'O triângulo tem 3 lados. O quadrado tem 4!' : 'A barra tem 4 partes iguais e 1 está pintada: isso é um quarto, 1/4.'],
+    ['<span class="big" style="font-size:60px">🧩</span>', six ? 'Nas historinhas, ganhar é somar e perder é tirar!' : 'Leia com calma, descubra o que acontece primeiro e faça uma conta de cada vez.']];
+  const [q, t] = T[u]; return { t: 'teach', ins: [S('Aprenda!')], q, text: t }; }
+const typable = w => /^[a-z]{2,8}$/.test(w[0]);
+function engEx(t, w, pool, six) { const ops = shuffle([w, ...shuffle(pool.filter(x => x !== w)).slice(0, (six ? 3 : 4) - 1)]), k = ['e:' + w[0]]; if (t === 'type' && !typable(w)) t = 'word';
+  const pics = () => ops.map(x => ({ h: `<span class="em">${x[2]}</span>`, v: x[0] })), txts = () => ops.map(x => ({ h: x[0], v: x[0], en: x[0], txt: true }));
+  const say = `<div class="say"><button data-say="${esc(w[0])}" aria-label="Ouvir">🔊</button><button class="slow" data-say="${esc(w[0])}" data-slow="1" aria-label="Ouvir devagar">🐢</button></div>`;
+  if (t === 'img') return { t: 'pick', k, ins: [S('Qual destes é '), S(w[0], 'en'), S('?')], opts: pics(), ans: w[0], show: `${w[0]} = ${w[2]} ${w[1]}` };
+  if (t === 'listen') return { t: 'pick', k, listen: w[0], ins: [S('Escute e toque na figura certa')], q: `<div class="qv">${say}</div>`, opts: pics(), ans: w[0], show: `${w[0]} = ${w[2]}` };
+  if (t === 'pt2en') return { t: 'pick', k, ins: [S(`Como se diz “${w[1]}” em inglês?`)], opts: txts(), ans: w[0], show: w[0] };
+  if (t === 'type') return { t: 'type', k, listen: w[0], ins: [S('Escute e escreva a palavra em inglês')], q: `<div class="qv ty">${say}<span class="em">${w[2]}</span></div>`, ans: w[0], show: w[0] };
+  return { t: 'pick', k, ins: [S('Como se diz isto em inglês?')], q: `<div class="qv"><span class="big">${w[2]}</span></div>`, opts: txts(), ans: w[0], show: w[0] }; }
+/* completar a frase: a tradução aparece e é falada, então só uma opção serve */
+const NOPL = ['foot', 'tooth', 'hair', 'bread', 'milk', 'water', 'cheese'];
+function gapEx(U, six) { const c = []; U.s.forEach(s => U.w.forEach(w => { const m = s[0].match(new RegExp('\\b' + w[0] + '(s?)\\b', 'i')); if (m) c.push([s, w, m]); }));
+  const [s, w, m] = pickR(c), pl = m[1], form = x => x[0] + pl, pool = U.w.filter(x => x !== w && !new RegExp('\\b' + x[0] + '\\b', 'i').test(s[0]) && !(pl && NOPL.includes(x[0]))), ops = shuffle([w, ...shuffle(pool).slice(0, (six ? 3 : 4) - 1)]);
+  return { t: 'pick', k: ['e:' + w[0]], ins: [S('Complete a frase:')], say: [S('Complete a frase:'), S(s[1])], q: `<div class="qv gap"><b class="en">${esc(s[0].slice(0, m.index))}<i>&nbsp;?&nbsp;</i>${esc(s[0].slice(m.index + m[0].length))}</b><span>${esc(s[1])}</span></div>`,
+    opts: ops.map(x => ({ h: `${six ? `<span class="em">${x[2]}</span>` : ''}${form(x)}`, v: form(x), en: form(x), txt: true })), ans: form(w), show: s[0] }; }
+function genEng(u, k, test) { const p = P(), six = p.age <= 6, U = EN[u], N = test ? 10 : 8, pool = test || k >= 3 ? U.w : U.w.slice(0, Math.min(U.w.length, 4 + 2 * k)), out = [];
+  p.seen = p.seen || {};
+  if (!test) pool.filter(w => !p.seen[w[0]]).slice(0, 3).forEach(w => out.push({ t: 'teach', w, ins: [S('Nova palavra!')], text: '' }));
+  const T = {
+    ...Object.fromEntries(['img', 'word', 'listen', 'pt2en', 'type'].map(t => [t, () => { const ws = t === 'type' ? pool.filter(typable) : pool; return engEx(ws.length ? t : 'word', pickR(ws.length ? ws : pool), pool, six); }])),
+    gap: () => gapEx(U, six),
+    pairs: () => ({ t: 'pairs', ins: [S('Toque nos pares')], ws: shuffle(pool).slice(0, six ? 3 : 4) }),
+    build: () => { const s = pickR(U.s), en2pt = Math.random() < .35, src = en2pt ? s[0] : s[1], dst = (en2pt ? s[1] : s[0]).split(' '), extra = shuffle((en2pt ? EN.flatMap(x => x.s.map(y => y[1])) : EN.flatMap(x => x.s.map(y => y[0]))).join(' ').split(' ').filter(x => !dst.some(d => d.toLowerCase() === x.toLowerCase()))).slice(0, 3);
+      return { t: 'build', ins: en2pt ? [S('Traduza para o português:')] : [S('Escreva em inglês:')], src, srcL: en2pt ? 'en' : 'pt', ans: dst, bank: shuffle([...dst, ...new Set(extra)]), show: dst.join(' ') }; },
+  };
+  const order = six ? ['img', 'listen', 'pairs', 'listen', 'img', 'listen', 'img', 'pairs', 'listen', 'img'] : ['img', 'word', 'listen', 'pt2en', 'pairs', k >= 2 || test ? 'build' : 'gap', 'listen', p.age >= 8 && (k >= 1 || test) ? 'type' : 'pt2en', k >= 3 || test ? 'gap' : 'build', 'word'];
+  if (six && (k >= 1 || test)) order[4] = 'gap';
+  for (let i = 0; i < N; i++) out.push(T[order[i]]());
+  return out; }
+
+/* ---------- Bíblia: histórias e valores ----------
+   Cada pergunta: [nível, pergunta, resposta, [erradas], referência]. Nível 1: até 6 anos (com figuras); 1 e 2: 7 a 9; 2 e 3: 10 a 12. Textos próprios. */
+const BIB = [{ t: 'Histórias e valores', e: '📖' }];
+const BT = [
+  { e: '🚢🌈', a: 'Deus criou tudo: a luz, o mar, as plantas, os animais e as pessoas. Depois, Noé obedeceu a Deus e fez uma arca!', o: ['História de Noé', ['Arca', 'Chuva', 'Pomba', 'Arco-íris']], q: [
+    [1, 'Quem criou o céu e a terra?', '✨ Deus', ['👑 Um rei', '💂 Um soldado', '🦁 Um leão'], 'Gênesis 1:1'],
+    [1, 'O que Deus fez no primeiro dia?', '💡 A luz', ['🐟 Os peixes', '🌳 As árvores', '🐘 Os animais'], 'Gênesis 1:3-5'],
+    [1, 'O que Noé construiu?', '🚢 Uma arca', ['🏰 Um castelo', '🌉 Uma ponte', '🗼 Uma torre'], 'Gênesis 6:14'],
+    [1, 'Quem entrou na arca com a família de Noé?', '🦒 Os animais', ['👑 Um rei', '💂 Os soldados', '🎪 Um circo'], 'Gênesis 7:8-9'],
+    [1, 'O que caiu do céu quando a arca ficou pronta?', '🌧️ Muita chuva', ['❄️ Neve', '🍂 Folhas', '⭐ Estrelas'], 'Gênesis 7:12'],
+    [1, 'Que ave trouxe uma folha para Noé?', '🕊️ A pomba', ['🦉 A coruja', '🐔 A galinha', '🦆 O pato'], 'Gênesis 8:11'],
+    [1, 'O que Deus colocou nas nuvens como sinal da sua promessa?', '🌈 O arco-íris', ['🎈 Um balão', '🪁 Uma pipa', '🌙 A lua'], 'Gênesis 9:13'],
+    [1, 'O que Deus fez no sétimo dia, depois de criar tudo?', '😌 Descansou', ['😢 Chorou', '🏃 Correu', '🎣 Pescou'], 'Gênesis 2:2'],
+    [2, 'Quantos dias e noites choveu na história de Noé?', '40', ['7', '12', '100'], 'Gênesis 7:12'],
+    [2, 'De que árvore era a folha que a pomba trouxe?', 'Oliveira', ['Figueira', 'Palmeira', 'Macieira'], 'Gênesis 8:11'],
+    [2, 'Que ave Noé soltou antes da pomba?', 'Um corvo', ['Uma águia', 'Um pardal', 'Uma coruja'], 'Gênesis 8:7'],
+    [2, 'Quem deu nome aos animais?', 'Adão', ['Noé', 'Abraão', 'Moisés'], 'Gênesis 2:19-20'],
+    [2, 'Por que Noé construiu a arca?', 'Porque Deus mandou', ['Para passear', 'Para pescar', 'Para vender'], 'Gênesis 6:13-22'],
+    [3, 'Como se chamavam os três filhos de Noé?', 'Sem, Cam e Jafé', ['Pedro, Tiago e João', 'Abraão, Isaque e Jacó', 'Rúben, Judá e Levi'], 'Gênesis 6:10'],
+    [3, 'Em que montes a arca parou?', 'Ararate', ['Sinai', 'Carmelo', 'Oliveiras'], 'Gênesis 8:4'],
+    [3, 'Em que dia da criação Deus fez o sol, a lua e as estrelas?', 'No quarto dia', ['No primeiro dia', 'No segundo dia', 'No sexto dia'], 'Gênesis 1:14-19'],
+    [3, 'Qual era o comprimento da arca?', '300 côvados', ['50 côvados', '30 côvados', '1.000 côvados'], 'Gênesis 6:15'],
+    [3, 'O que Noé construiu depois de sair da arca?', 'Um altar', ['Uma cidade', 'Um poço', 'Uma ponte'], 'Gênesis 8:20']] },
+  { e: '🧥🌊', a: 'José perdoou os irmãos e cuidou deles. Muito tempo depois, Deus usou Moisés para tirar o povo do Egito!', o: ['História de Moisés', ['Cesto no rio', 'Arbusto em fogo', 'Mar aberto', 'Mandamentos']], q: [
+    [1, 'O que Jacó deu de presente ao seu filho José?', '🧥 Uma túnica', ['🐴 Um cavalo', '⛵ Um barco', '👑 Uma coroa'], 'Gênesis 37:3'],
+    [1, 'O que José viu no sonho, junto com o sol e a lua?', '⭐ Estrelas', ['🐟 Peixes', '🐘 Elefantes', '🎈 Balões'], 'Gênesis 37:9'],
+    [1, 'O que José guardou para o tempo da fome?', '🌾 Grãos', ['🧊 Gelo', '🧸 Brinquedos', '🪨 Pedras'], 'Gênesis 41:48-49'],
+    [1, 'Onde a mãe de Moisés escondeu o bebê?', '🧺 Em um cesto, no rio', ['🌳 Em cima da árvore', '🏰 Em um castelo', '🕳️ Em um poço'], 'Êxodo 2:3'],
+    [1, 'Quem encontrou o bebê Moisés no rio?', '👸 A filha do Faraó', ['🎣 Um pescador', '💂 Um soldado', '👑 O rei Davi'], 'Êxodo 2:5-6'],
+    [1, 'O que Moisés viu pegando fogo sem se queimar?', '🌿 Um arbusto', ['🏠 Uma casa', '⛵ Um barco', '📖 Um livro'], 'Êxodo 3:2'],
+    [1, 'O que Deus abriu para o povo passar?', '🌊 O mar', ['⛰️ Uma montanha', '🌳 Uma floresta', '🏰 Um castelo'], 'Êxodo 14:21-22'],
+    [1, 'O que Deus mandou do céu para o povo comer no deserto?', '🍞 Pão', ['🍰 Bolo', '🍌 Bananas', '🥕 Cenouras'], 'Êxodo 16:4'],
+    [2, 'O que José fez quando reencontrou os irmãos que o venderam?', 'Perdoou e cuidou deles', ['Fugiu deles', 'Vendeu todos eles', 'Tomou as terras deles'], 'Gênesis 50:19-21'],
+    [2, 'Quem era o irmão de Moisés, que falava por ele?', 'Arão', ['Josué', 'Calebe', 'Rúben'], 'Êxodo 4:14-16'],
+    [2, 'Quantos mandamentos foram escritos nas tábuas de pedra?', '10', ['7', '12', '40'], 'Êxodo 34:28'],
+    [2, 'Em que monte Moisés subiu para falar com Deus?', 'Sinai', ['Ararate', 'Carmelo', 'Oliveiras'], 'Êxodo 19:20'],
+    [2, 'Quem ficou de longe, vigiando o cesto do bebê Moisés?', 'A irmã dele', ['O avô dele', 'Um soldado', 'Uma vizinha'], 'Êxodo 2:4'],
+    [3, 'Quantos anos de fartura vieram antes da fome no Egito?', '7', ['3', '10', '40'], 'Gênesis 41:29-30'],
+    [3, 'O que os irmãos de José sentiam por ele?', 'Inveja', ['Saudade', 'Orgulho', 'Pena'], 'Gênesis 37:11'],
+    [3, 'Quem liderou o povo depois de Moisés?', 'Josué', ['Arão', 'Davi', 'Samuel'], 'Josué 1:1-2'],
+    [3, 'Em que dia da semana o povo não encontrava o maná?', 'No sétimo dia', ['No primeiro dia', 'No terceiro dia', 'No quinto dia'], 'Êxodo 16:26'],
+    [3, 'O que o Faraó fez depois que o povo saiu do Egito?', 'Foi atrás do povo', ['Foi morar com o povo', 'Deu barcos ao povo', 'Fez uma festa'], 'Êxodo 14:5-8']] },
+  { e: '🐑🦁', a: 'Davi era um pastor corajoso. Daniel orava todos os dias. E Jonas aprendeu a obedecer a Deus!', o: ['História de Jonas', ['Barco', 'Tempestade', 'Grande peixe', 'Nínive']], q: [
+    [1, 'De que animais Davi cuidava?', '🐑 Ovelhas', ['🐘 Elefantes', '🐟 Peixes', '🐔 Galinhas'], '1 Samuel 16:11'],
+    [1, 'O que Davi usou contra o gigante Golias?', '🪨 Uma pedra', ['🏹 Uma flecha', '🔨 Um martelo', '🪢 Uma corda'], '1 Samuel 17:49-50'],
+    [1, 'Como era Golias?', '🗻 Muito alto', ['🐜 Muito pequeno', '👶 Um bebê', '🐦 Um passarinho'], '1 Samuel 17:4'],
+    [1, 'Que instrumento Davi tocava para o rei?', '🎶 Harpa', ['🥁 Tambor', '🎺 Trombeta', '🎹 Piano'], '1 Samuel 16:23'],
+    [1, 'Daniel foi colocado junto de que animais?', '🦁 Leões', ['🐻 Ursos', '🐺 Lobos', '🐍 Cobras'], 'Daniel 6:16'],
+    [1, 'O que Daniel fazia três vezes por dia?', '🙏 Orava a Deus', ['🎣 Pescava', '⛵ Navegava', '😴 Dormia'], 'Daniel 6:10'],
+    [1, 'O que engoliu Jonas?', '🐟 Um grande peixe', ['🐊 Um jacaré', '🐙 Um polvo', '🦁 Um leão'], 'Jonas 1:17'],
+    [1, 'Onde Jonas entrou para fugir?', '⛵ Em um barco', ['🏰 Em um castelo', '🧺 Em um cesto', '🌳 Em uma árvore'], 'Jonas 1:3'],
+    [2, 'Quantas pedras Davi pegou no riacho?', '5', ['1', '7', '12'], '1 Samuel 17:40'],
+    [2, 'Quantos dias e noites Jonas ficou dentro do peixe?', '3', ['1', '7', '40'], 'Jonas 1:17'],
+    [2, 'Para que cidade Deus mandou Jonas ir?', 'Nínive', ['Jerusalém', 'Belém', 'Jericó'], 'Jonas 1:2'],
+    [2, 'Que filho do rei Saul era o grande amigo de Davi?', 'Jônatas', ['Golias', 'Samuel', 'Daniel'], '1 Samuel 18:1-3'],
+    [2, 'Quem Deus enviou para fechar a boca dos leões?', 'Um anjo', ['O rei', 'Um pastor', 'Um soldado'], 'Daniel 6:22'],
+    [3, 'Quem ungiu Davi, mostrando que ele seria rei?', 'Samuel', ['Saul', 'Elias', 'Moisés'], '1 Samuel 16:13'],
+    [3, 'Que rei tentou livrar Daniel dos leões e não conseguiu?', 'Dario', ['Davi', 'Salomão', 'Saul'], 'Daniel 6:9-14'],
+    [3, 'Para onde Jonas queria fugir?', 'Társis', ['Nínive', 'Egito', 'Belém'], 'Jonas 1:3'],
+    [3, 'Como Davi disse que enfrentaria Golias?', 'Em nome do Senhor', ['Com a armadura de Saul', 'Com um exército', 'Com um cavalo veloz'], '1 Samuel 17:45'],
+    [3, 'O que o povo de Nínive fez ao ouvir Jonas?', 'Arrependeu-se', ['Expulsou Jonas', 'Fugiu para o mar', 'Não deu atenção'], 'Jonas 3:5-10']] },
+  { e: '⭐🍞', a: 'Jesus nasceu em Belém. Ele ensinou, curou, ajudou as pessoas e recebeu as crianças com carinho!', o: ['A vida de Jesus', ['Manjedoura', 'Doze apóstolos', 'Cruz', 'Ressurreição']], q: [
+    [1, 'Onde Maria deitou o bebê Jesus?', '🌾 Na manjedoura', ['👑 Em um trono', '🧺 Em um cesto, no rio', '⛵ Em um barco'], 'Lucas 2:7'],
+    [1, 'A quem o anjo contou, no campo, que Jesus nasceu?', '🐑 Aos pastores', ['💂 Aos soldados', '🎣 Aos pescadores', '👑 Ao rei'], 'Lucas 2:8-11'],
+    [1, 'O que os magos seguiram para achar Jesus?', '⭐ Uma estrela', ['🌈 Um arco-íris', '🗺️ Um mapa', '🐦 Um passarinho'], 'Mateus 2:9'],
+    [1, 'Com que comida Jesus alimentou uma multidão?', '🍞 Pães e peixes', ['🍇 Uvas', '🍰 Bolo', '🥚 Ovos'], 'João 6:9-11'],
+    [1, 'Quem Jesus pediu que deixassem chegar perto dele?', '🧒 As crianças', ['👑 Só os reis', '💂 Só os soldados', '🐑 Só as ovelhas'], 'Marcos 10:14'],
+    [1, 'O que ficou calmo quando Jesus mandou?', '🌊 O vento e o mar', ['🔥 O fogo', '🦁 Os leões', '🐝 As abelhas'], 'Marcos 4:39'],
+    [1, 'Que animal se perdeu e o pastor foi procurar?', '🐑 Uma ovelha', ['🐶 Um cachorro', '🐴 Um cavalo', '🐔 Uma galinha'], 'Lucas 15:4'],
+    [1, 'Onde Zaqueu subiu para ver Jesus?', '🌳 Em uma árvore', ['🏠 Em um telhado', '🗼 Em uma torre', '🐪 Em um camelo'], 'Lucas 19:4'],
+    [2, 'Em que cidade Jesus nasceu?', 'Belém', ['Nazaré', 'Jerusalém', 'Jericó'], 'Mateus 2:1'],
+    [2, 'Que comida o menino tinha quando Jesus alimentou a multidão?', '5 pães e 2 peixes', ['2 pães e 5 peixes', '7 pães e 7 peixes', '12 pães e 1 peixe'], 'João 6:9'],
+    [2, 'Quantos apóstolos Jesus escolheu?', '12', ['7', '10', '40'], 'Lucas 6:13'],
+    [2, 'Na parábola, quem parou para ajudar o homem ferido?', 'O samaritano', ['O sacerdote', 'O levita', 'Ninguém'], 'Lucas 10:33-34'],
+    [2, 'O que o pai fez quando viu o filho voltando para casa?', 'Correu e o abraçou', ['Fechou a porta', 'Mandou-o embora', 'Fingiu que não viu'], 'Lucas 15:20'],
+    [3, 'Em que cidade Jesus foi criado?', 'Nazaré', ['Belém', 'Damasco', 'Nínive'], 'Lucas 4:16'],
+    [3, 'Qual era o trabalho de Mateus quando Jesus o chamou?', 'Cobrador de impostos', ['Pescador', 'Pastor de ovelhas', 'Soldado'], 'Mateus 9:9'],
+    [3, 'Na parábola, onde o homem sábio construiu a casa?', 'Sobre a rocha', ['Sobre a areia', 'Na beira do mar', 'No deserto'], 'Mateus 7:24'],
+    [3, 'Quais são os dois maiores mandamentos, segundo Jesus?', 'Amar a Deus e ao próximo', ['Trabalhar e descansar', 'Ler e escrever', 'Ser forte e famoso'], 'Mateus 22:37-39'],
+    [3, 'O que as mulheres viram ao entrar no túmulo de Jesus?', 'Que estava vazio', ['Que estava fechado', 'Um tesouro', 'Muitos soldados'], 'Lucas 24:1-3']] },
+  { e: '❤️🤝', a: 'A Bíblia ensina a amar, perdoar, dizer a verdade, dividir e confiar em Deus. Vamos praticar?', o: ['História de José', ['Túnica', 'Vendido pelos irmãos', 'Governador do Egito', 'Perdão']], q: [
+    [1, 'Quem Jesus nos ensinou a amar como a nós mesmos?', '🤗 O próximo', ['💰 O dinheiro', '🧸 Os brinquedos', '👑 Só os reis'], 'Marcos 12:31'],
+    [1, 'Um amigo errou com você. O que a Bíblia ensina?', '🤝 Perdoar', ['👊 Bater', '😠 Guardar raiva', '🤥 Mentir'], 'Efésios 4:32'],
+    [1, 'O que devemos dizer a Deus em todas as situações?', '🙏 Obrigado', ['👋 Tchau', '😠 Não gostei', '😴 Boa noite'], '1 Tessalonicenses 5:18'],
+    [1, 'A quem os filhos devem obedecer?', '👪 Os pais', ['📺 A televisão', '🐶 O cachorro', '🧸 O ursinho'], 'Efésios 6:1-2'],
+    [1, 'Você quebrou um copo. O que é certo fazer?', '🗣️ Contar a verdade', ['🤥 Mentir', '🙈 Esconder', '👉 Culpar o irmão'], 'Efésios 4:25'],
+    [1, 'Quem tem duas roupas pode fazer o quê por quem não tem?', '🎁 Dar uma', ['🔒 Trancar as duas', '🗑️ Jogar fora', '😂 Rir dele'], 'Lucas 3:11'],
+    [1, 'Que bichinho a Bíblia mostra como exemplo de trabalho?', '🐜 A formiga', ['🐌 O caracol', '🐱 O gato', '🐸 O sapo'], 'Provérbios 6:6-8'],
+    [1, 'O que podemos fazer quando sentimos medo?', '🙏 Confiar em Deus', ['👊 Brigar', '😠 Gritar com todos', '🤥 Mentir'], 'Salmos 56:3'],
+    [2, 'Complete: o amor é paciente e…', 'bondoso', ['invejoso', 'orgulhoso', 'egoísta'], '1 Coríntios 13:4-5'],
+    [2, 'O que uma resposta calma faz com a raiva?', 'Afasta a raiva', ['Aumenta a raiva', 'Esconde a raiva', 'Não faz nada'], 'Provérbios 15:1'],
+    [2, 'Como Jesus ensinou a tratar os outros?', 'Como queremos ser tratados', ['Como eles nos tratam', 'Bem, só se forem amigos', 'Bem, só se pedirem'], 'Mateus 7:12'],
+    [2, 'Pedro perguntou quantas vezes perdoar. O que Jesus ensinou?', 'Perdoar sempre', ['Só uma vez', 'Só três vezes', 'Nunca'], 'Mateus 18:21-22'],
+    [2, 'Quem deu duas moedinhas, tudo o que tinha?', 'Uma viúva pobre', ['Um rei', 'Zaqueu', 'Um soldado'], 'Marcos 12:42-44'],
+    [3, 'Qual destes faz parte do fruto do Espírito?', 'Paciência', ['Fama', 'Riqueza', 'Esperteza'], 'Gálatas 5:22-23'],
+    [3, 'O que Salomão pediu a Deus para governar bem?', 'Sabedoria', ['Riqueza', 'Vida longa', 'Um exército'], '1 Reis 3:9-12'],
+    [3, 'Entre a fé, a esperança e o amor, qual é o maior?', 'O amor', ['A fé', 'A esperança', 'São iguais'], '1 Coríntios 13:13'],
+    [3, 'Quem prometeu ficar com a sogra, Noemi, aonde ela fosse?', 'Rute', ['Ester', 'Sara', 'Maria'], 'Rute 1:16'],
+    [3, 'Que rainha teve coragem de pedir ao rei pela vida do seu povo?', 'Ester', ['Rute', 'Débora', 'Miriã'], 'Ester 7:3']] },
+];
+const BQ = {}; BT.forEach((T, i) => T.q.forEach((q, j) => { BQ[`b:${i}.${j}`] = q; }));
+const bibLv = () => { const p = P(), a = p ? p.age : 6; return a <= 6 ? [1] : a <= 9 ? [2, 1] : [3, 2]; };
+function bibEx(k) { const [, q, a, w, ref] = BQ[k], six = small(), o = shuffle([a, ...shuffle(w).slice(0, six ? 2 : 3)]), pic = /\p{Extended_Pictographic}/u.test(a);
+  return { t: 'pick', k: [k], ins: [S(q)], opts: o.map(x => { const i = x.indexOf(' '); return { h: pic ? `<span class="em">${x.slice(0, i)}</span>${esc(x.slice(i + 1))}` : esc(x), v: x, pt: x, txt: !pic }; }), ans: a, show: pic ? a.slice(a.indexOf(' ') + 1) : a, ref }; }
+function bibOrd(i) { const [src, a] = BT[i].o; return { t: 'build', ins: [S('Toque na ordem em que aconteceu:')], src, srcL: 'x', ans: a, bank: shuffle(a), show: a.join(' → ') }; }
+function genBib(u, k, test) { const lv = bibLv(), six = small(), N = test ? 10 : 8, T = test ? BT.map((_, i) => i) : [k], out = [];
+  const pool = l => shuffle(T.flatMap(i => BT[i].q.map((q, j) => [q[0], `b:${i}.${j}`]).filter(x => x[0] === l).map(x => x[1])));
+  if (!six) shuffle(T).slice(0, test ? 2 : 1).forEach(i => out.push(bibOrd(i)));
+  lv.flatMap(pool).slice(0, N - out.length).sort((x, y) => BQ[x][0] - BQ[y][0]).forEach(x => out.push(bibEx(x)));
+  if (!six) out.push(...out.splice(0, test ? 2 : 1));
+  if (!test) out.unshift({ t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${BT[k].e}</span>`, text: BT[k].a });
+  return out; }
+const GEN = { ing: genEng, mat: genMat, bib: genBib };
+
+/* ---------- telas ---------- */
+function show(id) { $$('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+function modal(h) { const m = $('#modal'); m.innerHTML = h; m.classList.add('on'); }
+function closeModal() { $('#modal').classList.remove('on'); $('#modal').innerHTML = ''; }
+function renderTitle() { hush(); $('#t-tito').innerHTML = tito('happy', SKINS[0][1]);
+  $('#profiles').innerHTML = DB.profiles.map(p => `<button class="pcard" data-act="pick" data-id="${p.id}"><span class="av" aria-hidden="true">${p.av}</span><b>${esc(p.name)}</b><small>${p.age} anos</small></button>`).join('')
+    + `<button class="pcard add" data-act="newP"><span class="av" aria-hidden="true">＋</span><b>Novo jogador</b></button>`; show('scr-title'); }
+function newPlayer() { let age = 0, av = AVS[0];
+  modal(`<div class="card"><h2>Novo jogador</h2><input id="np-name" maxlength="14" placeholder="Nome" autocomplete="off" aria-label="Nome">
+    <b>Quantos anos?</b><div class="pick" id="np-age">${[5, 6, 7, 8, 9, 10, 11, 12].map(a => `<button data-a="${a}">${a}</button>`).join('')}</div>
+    <b>Escolha um bichinho</b><div class="pick" id="np-av">${AVS.map((a, i) => `<button data-v="${a}" class="${i ? '' : 'on'}">${a}</button>`).join('')}</div>
+    <p id="np-err" style="color:var(--bad);margin:0;min-height:1.2em"></p><div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn go" id="np-ok">Começar</button></div></div>`);
+  $('#np-age').onclick = e => { const b = e.target.closest('button'); if (!b) return; age = +b.dataset.a; $$('#np-age button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#np-av').onclick = e => { const b = e.target.closest('button'); if (!b) return; av = b.dataset.v; $$('#np-av button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#np-ok').onclick = () => { const name = $('#np-name').value.trim(); if (!name) return $('#np-err').textContent = 'Escreva o nome.'; if (!age) return $('#np-err').textContent = 'Escolha a idade.';
+    const p = { id: 'p' + Date.now().toString(36), name, age, av, xp: 0, gems: 0, streak: 0, last: '', td: { d: '', xp: 0 }, pos: { ing: 0, mat: 0 }, skin: 0, owned: [0], seen: {} }; DB.profiles.push(p); DB.cur = p.id; DB.course = DB.course || 'ing'; save(); closeModal(); renderMap(); }; }
+const streakNow = p => (p.last === dayStr() || p.last === dayStr(-1)) ? p.streak : 0;
+const todayXP = p => p.td && p.td.d === dayStr() ? p.td.xp : 0;
+function renderMap() { const p = P(); if (!p) return renderTitle(); hush(); const c = DB.course || 'ing', U = COURSES[c], pos = p.pos[c] || 0, sn = streakNow(p), tx = todayXP(p);
+  $$('.tab').forEach(t => { t.classList.toggle('on', t.dataset.c === c); t.setAttribute('aria-selected', t.dataset.c === c); });
+  $('#s-fire').textContent = `🔥${sn}`; $('#s-fire').classList.toggle('off', p.last !== dayStr()); $('#s-fire').setAttribute('aria-label', `${sn} dias seguidos`); $('#s-gem').textContent = `💎${p.gems}`;
+  $('#g-bar').style.width = Math.min(100, tx / 30 * 100) + '%'; $('#g-txt').textContent = `${Math.min(tx, 30)}/30 XP`;
+  const OFF = ['0px', '56px', '84px', '56px', '0px', '-56px', '-84px'];
+  const dv = due(p, c), ds = new Set(dv), rb = $('#rev'); rb.hidden = !dv.length; rb.innerHTML = `🔄 Revisar <b>${dv.length > 9 ? '9+' : dv.length}</b>`; rb.setAttribute('aria-label', `Revisar, ${dv.length} ${{ ing: 'palavras', mat: 'tipos de conta', bib: 'perguntas' }[c]}`);
+  const sinal = ui => keysOf(c, ui).some(k => ds.has(k)) ? '<span class="fr">🔄 Revisar</span>' : pos >= (ui + 1) * 7 ? '<span class="fr ok">🌱 Fresca</span>' : '';
+  let h = ''; U.forEach((un, ui) => { const [b, bd] = BIO[c === 'bib' ? 9 : ui];
+    h += `<div class="unit" style="--b:${b};--bd:${bd}"><div><small class="px">UNIDADE ${ui + 1}</small><h3>${(small() && un.t6) || un.t}</h3></div>${sinal(ui)}<span class="ue" aria-hidden="true">${un.e}</span></div>`;
+    NODE.forEach((nt, j) => { const i = ui * 7 + j, done = i < pos, cur = i === pos, lock = i > pos;
+      const kind = lock ? 'stone' : nt === 'chest' ? (done ? 'stone' : 'chest') : nt === 'test' ? (done ? 'gold' : 'obs') : done ? 'gold' : 'grass';
+      const icon = nt === 'chest' ? (done ? '✔️' : '🎁') : nt === 'test' ? (done ? '🏆' : '🏰') : lock ? '🔒' : done ? '⭐' : '▶️';
+      const lab = `${nt === 'chest' ? 'Baú' : nt === 'test' ? 'Desafio do castelo' : 'Lição ' + (LK[j] + 1)}, unidade ${ui + 1}${done ? ', completa' : lock ? ', bloqueada' : ''}`;
+      h += `<button class="node${cur ? ' cur' : ''}${lock ? ' lock' : ''}" style="--o:${OFF[j]}" data-act="node" data-i="${i}" aria-label="${lab}">${cubeSVG(kind, icon, lock)}${cur ? `<span class="tip">${nt === 'chest' ? 'ABRIR!' : 'COMEÇAR!'}</span><span class="side ${j >= 4 || j === 0 ? 'r' : 'l'}">${tito()}</span>` : ''}</button>`; }); });
+  if (c === 'mat') h = `<button class="racecard" data-act="race"><span class="em">⏱️</span><span>Corrida do Tito<small>${small() ? 'Somas' : 'Tabuada'} em 60 segundos · recorde: ${p.race || 0}</small></span></button>` + h;
+  if (pos >= U.length * 7) h += `<div class="endcard">${tito('wow')}<h3>Você terminou a trilha toda! 🏆</h3></div>`;
+  $('#path').innerHTML = h; show('scr-map'); muteIcons();
+  requestAnimationFrame(() => { const n = $('.node.cur'); if (n) { const pa = $('#path'); pa.style.scrollBehavior = 'auto'; pa.scrollTop = n.offsetTop - pa.clientHeight / 2; const pt = pa.getBoundingClientRect().top, u = [...pa.querySelectorAll('.unit')].find(u => { const r = u.getBoundingClientRect(); return r.top < pt && r.bottom > pt; }); if (u) pa.scrollTop -= pt - u.getBoundingClientRect().top + 6; pa.style.scrollBehavior = ''; } }); }
+function muteIcons() { $$('[data-act="mute"]').forEach(b => { b.textContent = quiet() ? '🔇' : '🔊'; }); }
+function shop() { const p = P();
+  modal(`<div class="card"><h2>Loja do Tito</h2><p style="margin:0">Você tem 💎${p.gems}. Troque diamantes por cores novas!</p><div class="skins">${SKINS.map(([n, c, cost], i) => { const own = p.owned.includes(i);
+    return `<button data-s="${i}" class="${p.skin === i ? 'on' : ''}">${tito('happy', c)}<b>${n}</b><small>${p.skin === i ? 'Usando' : own ? 'Usar' : '💎' + cost}</small></button>`; }).join('')}</div><button class="btn go" data-act="close">Pronto</button></div>`);
+  $('.skins').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.s, cost = SKINS[i][2];
+    if (!p.owned.includes(i)) { if (p.gems < cost) { toast(`Faltam ${cost - p.gems} diamantes 💎`); return; } p.gems -= cost; p.owned.push(i); SFX.gem(); }
+    p.skin = i; save(); shop(); renderMap(); $('#modal').classList.add('on'); }; }
+
+/* ---------- lição ---------- */
+const L = {};
+function openNode(i) { const p = P(), c = DB.course || 'ing', pos = p.pos[c] || 0, u = Math.floor(i / 7), j = i % 7;
+  if (i > pos) { toast('Complete as fases anteriores primeiro! 🔒'); SFX.bad(); return; }
+  if (NODE[j] === 'chest') { if (i < pos) { toast('Você já abriu este baú!'); return; } const g = 5 + rnd(6); p.gems += g; p.pos[c] = pos + 1; save(); SFX.gem();
+    modal(`<div class="card">${tito('wow')}<h2>Baú aberto!</h2><p style="font-size:40px;margin:0">💎 +${g}</p><button class="btn go" data-act="close">Oba!</button></div>`); speak([S(`Você ganhou ${g} diamantes!`)]); renderMap(); $('#modal').classList.add('on'); return; }
+  const test = NODE[j] === 'test', k = LK[j] || 0;
+  Object.assign(L, { c, u, i, test, review: false, q: GEN[c](u, k, test), hearts: 5, ok: 0, miss: 0, t0: Date.now() });
+  L.total = L.q.length; L.idx = 0; show('scr-lesson'); next(); }
+function hdr() { $('#l-bar').style.width = (L.ok / L.total * 100) + '%'; $('#l-hearts').textContent = `❤️ ${L.hearts}`; }
+function insHTML(ins) { return ins.map(([t, l]) => l === 'en' ? `<b class="en">${esc(t)}</b>` : esc(t)).join(''); }
+function sayEx(ex) { if (ex.t === 'teach') return speak(ex.w ? [S('Nova palavra!'), S(ex.w[0], 'en'), S(`quer dizer ${ex.w[1]}`)] : [S(ex.text)]);
+  const parts = ex.say || ex.ins; speak(ex.listen ? [...parts, S(ex.listen, 'en')] : ex.t === 'build' ? [...parts, S(ex.src, ex.srcL)] : parts); }
+function next() { hdr(); const ex = L.q.shift(); if (!ex) return finish(); L.ex = ex; L.val = null;
+  const b = $('#lbody'), foot = $('#lfoot'); foot.className = 'lfoot'; foot.innerHTML = '<button class="btn go" id="chk" disabled>Verificar</button>';
+  let h = `<div class="ins"><button class="spk" data-act="sayEx" aria-label="Ouvir de novo">🔊</button><span>${insHTML(ex.ins)}</span></div>`;
+  if (ex.t === 'teach') { if (ex.w) { h = `<span class="new px">NOVA PALAVRA</span><div class="teach"><span class="em">${ex.w[2]}</span><span class="w">${esc(ex.w[0])}</span><span class="pt">${esc(ex.w[1])}</span><button class="btn blue" data-say="${esc(ex.w[0])}">🔊 Ouvir</button></div>`; P().seen[ex.w[0]] = 1; }
+      else h += `<div class="qv">${ex.q}</div><div class="mascot">${tito()}<div class="bub">${esc(ex.text)}</div></div>`;
+    b.innerHTML = h; foot.innerHTML = '<button class="btn go" id="chk">Continuar</button>'; $('#chk').onclick = () => { L.ok++; SFX.tap(); next(); }; sayEx(ex); return; }
+  if (ex.q) h += ex.q;
+  if (ex.t === 'pick') h += `<div class="opts${ex.opts.length === 3 ? ' three' : ''}">${ex.opts.map((o, i) => `<button class="opt${o.txt ? ' txt' : ''}" data-o="${i}">${o.h}</button>`).join('')}</div>`;
+  if (ex.t === 'type') h += `<div class="answer" id="ans" aria-live="polite">?</div><div class="abc">${ABC}</div>`;
+  if (ex.t === 'num') h += `<div class="answer" id="ans" aria-live="polite">?</div><div class="keypad">${KEYS}</div>`;
+  if (ex.t === 'pairs') { const L1 = shuffle(ex.ws), R1 = shuffle(ex.ws); h += `<div class="pairs"><div class="col">${L1.map(w => `<button class="opt txt" data-pl="${esc(w[0])}">${esc(w[0])}</button>`).join('')}</div><div class="col">${R1.map(w => `<button class="opt" data-pr="${esc(w[0])}"><span class="em">${w[2]}</span></button>`).join('')}</div></div>`; }
+  if (ex.t === 'build') h += `<div class="mascot">${tito()}<div class="bub">${ex.srcL === 'en' ? `<button class="spk ib" data-say="${esc(ex.src)}" aria-label="Ouvir" style="display:inline-grid;width:36px;height:36px;font-size:16px;vertical-align:middle">🔊</button> ` : ''}${esc(ex.src)}</div></div><div class="line" id="line"></div><div class="bank">${ex.bank.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div>`;
+  b.innerHTML = h; b.scrollTop = 0; $('#chk').onclick = check; bind(ex); sayEx(ex); }
+const ABC = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((l, i) => `<div>${[...l].map(x => `<button data-l="${x}">${x}</button>`).join('')}${i === 2 ? '<button data-l="del" class="del" aria-label="Apagar">⌫</button>' : ''}</div>`).join('');
+let TYPE = null;   /* teclado de verdade, quando houver */
+document.addEventListener('keydown', e => { if (!TYPE || e.metaKey || e.ctrlKey || e.altKey || !$('#scr-lesson').classList.contains('on') || $('#modal').classList.contains('on')) return; if (/^[a-z]$/i.test(e.key)) TYPE(e.key.toLowerCase()); else if (e.key === 'Backspace') TYPE('del'); else if (e.key === 'Enter' && !$('#chk').disabled) { e.preventDefault(); check(); } });
+function bind(ex) { TYPE = null; const b = $('#lbody'), chk = $('#chk');
+  if (ex.t === 'pick') b.querySelectorAll('.opt').forEach(el => el.onclick = () => { b.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); const o = ex.opts[+el.dataset.o]; L.val = o.v; chk.disabled = false; SFX.tap(); if (o.en) speak([S(o.en, 'en')]); else if (o.pt) speak([S(o.pt)]); });
+  if (ex.t === 'num') { let v = ''; b.querySelectorAll('[data-k]').forEach(el => el.onclick = () => { const k = el.dataset.k; v = k === 'del' ? v.slice(0, -1) : (v + k).slice(0, 3); $('#ans').textContent = v || '?'; L.val = v === '' ? null : +v; chk.disabled = v === ''; SFX.tap(); }); }
+  if (ex.t === 'type') { let v = ''; TYPE = k => { v = k === 'del' ? v.slice(0, -1) : (v + k).slice(0, 10); $('#ans').textContent = v || '?'; L.val = v; chk.disabled = !v; SFX.tap(); }; b.querySelectorAll('[data-l]').forEach(el => el.onclick = () => TYPE(el.dataset.l)); }
+  if (ex.t === 'pairs') { let selL = null, selR = null, left = ex.ws.length; chk.style.display = 'none';
+    const tryM = () => { if (!selL || !selR) return; if (selL.dataset.pl === selR.dataset.pr) { [selL, selR].forEach(x => { x.classList.remove('sel'); x.classList.add('right'); setTimeout(() => x.classList.add('done'), 250); }); SFX.ok(); if (--left === 0) setTimeout(() => result(true), 500); }
+      else { mark(['e:' + selL.dataset.pl], false); [selL, selR].forEach(x => { x.classList.remove('sel'); x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 450); }); SFX.bad(); } selL = selR = null; };
+    b.querySelectorAll('[data-pl]').forEach(el => el.onclick = () => { b.querySelectorAll('[data-pl]').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); selL = el; speak([S(el.dataset.pl, 'en')]); tryM(); });
+    b.querySelectorAll('[data-pr]').forEach(el => el.onclick = () => { b.querySelectorAll('[data-pr]').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); selR = el; SFX.tap(); tryM(); }); }
+  if (ex.t === 'build') { const line = $('#line'), sel = [];
+    const draw = () => { line.innerHTML = sel.map((i, n) => `<button class="tile" data-n="${n}">${esc(ex.bank[i])}</button>`).join(''); b.querySelectorAll('.bank .tile').forEach(t => t.classList.toggle('used', sel.includes(+t.dataset.t))); L.val = sel.map(i => ex.bank[i]); chk.disabled = !sel.length;
+      line.querySelectorAll('.tile').forEach(t => t.onclick = () => { sel.splice(+t.dataset.n, 1); SFX.tap(); draw(); }); };
+    b.querySelectorAll('.bank .tile').forEach(t => t.onclick = () => { const i = +t.dataset.t; if (sel.includes(i)) return; sel.push(i); SFX.tap(); if (ex.srcL === 'pt') speak([S(ex.bank[i], 'en')]); draw(); }); } }
+const norm = a => a.map(w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')).join(' ');
+function check() { const ex = L.ex; let ok;
+  if (ex.t === 'build') ok = norm(L.val) === norm(ex.ans); else ok = L.val === ex.ans;
+  if (ex.t === 'pick') { const sel = $('.opt.sel'); if (sel) sel.classList.add(ok ? 'right' : 'wrong'); }
+  result(ok); }
+const PRAISE = ['Muito bem!', 'Incrível!', 'Mandou bem!', 'Perfeito!', 'Isso aí!', 'Show de bola!'];
+function result(ok) { const ex = L.ex, foot = $('#lfoot'); const rf = ex.ref ? `<p>📖 ${esc(ex.ref)}</p>` : ''; TYPE = null; mark(ex.t === 'pairs' ? ex.ws.map(w => 'e:' + w[0]) : ex.k, ok); $$('#lbody button').forEach(b => { if (!b.dataset.say && b.dataset.act !== 'sayEx') b.disabled = true; });
+  if (ok) { L.ok++; SFX.ok(); const t = pickR(PRAISE); foot.className = 'lfoot ok'; foot.innerHTML = `<div class="fb"><div><h3>✅ ${t}</h3>${rf}</div><button class="btn go" id="cont">Continuar</button></div>`; speak([S(t)]); }
+  else { L.miss++; L.hearts--; SFX.bad(); if (!ex.re) L.q.push({ ...ex, re: true, opts: ex.opts && shuffle(ex.opts) });
+    foot.className = 'lfoot bad'; foot.innerHTML = `<div class="fb"><div><h3>❌ Quase!</h3><p>Resposta certa: <b>${esc(ex.show)}</b></p>${rf}</div><button class="btn red" id="cont">Continuar</button></div>`;
+    speak(L.c === 'ing' && /^[a-z ]+/i.test(ex.show) && ex.t !== 'build' ? [S('Quase! A resposta certa é'), S(ex.show.split(' =')[0], 'en')] : [S('Quase! A resposta certa é ' + ex.show)]); }
+  hdr(); $('#cont').onclick = () => { if (L.hearts <= 0) return outOfHearts(); next(); }; $('#cont').focus(); }
+function outOfHearts() { hush(); modal(`<div class="card">${tito('sad')}<h2>Os corações acabaram!</h2><p style="margin:0">Errar faz parte de aprender. Vamos tentar de novo?</p><div class="row"><button class="btn" data-act="quitNow">Sair</button><button class="btn go" data-act="retry">Tentar de novo</button></div></div>`); speak([S('Os corações acabaram! Errar faz parte de aprender. Vamos tentar de novo?')]); }
+function finish() { const p = P(), first = L.i === (p.pos[L.c] || 0), perfect = L.miss === 0, xp = (L.test ? 20 : 10) + (perfect ? 5 : 0), gems = first ? (L.test ? 10 : 2) + (perfect ? 3 : 0) : perfect ? 1 : 0;
+  let up = false; if (L.c === 'mat' && !L.test && !L.review) { const b0 = p.boost || 0; p.boost = perfect ? Math.min(2, b0 + 1) : L.miss >= 3 ? Math.max(0, b0 - 1) : b0; up = p.boost > b0; }
+  if (first) p.pos[L.c] = L.i + 1; p.xp += xp; p.gems += gems;
+  const today = dayStr(), newDay = p.last !== today; if (newDay) { p.streak = p.last === dayStr(-1) ? p.streak + 1 : 1; p.last = today; }
+  p.td = { d: today, xp: todayXP(p) + xp }; save(); SFX.win();
+  const acc = Math.round(L.total / (L.total + L.miss) * 100), secs = Math.round((Date.now() - L.t0) / 1000), tm = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  const title = L.review ? 'Revisão completa!' : L.test ? 'Castelo conquistado!' : perfect ? 'Lição perfeita!' : 'Lição completa!';
+  $('#scr-done').innerHTML = `${tito('wow')}<div><h2 class="px">${title}</h2>${newDay ? `<p style="font-size:22px;margin:8px 0">🔥 ${p.streak} ${p.streak === 1 ? 'dia' : 'dias seguidos'}!</p>` : ''}
+    <div class="cards"><div class="sc" style="--c:#FFC800"><small>XP</small><b>⚡ ${xp}</b></div><div class="sc" style="--c:#58CC02"><small>ACERTOS</small><b>🎯 ${acc}%</b></div><div class="sc" style="--c:#1CB0F6"><small>TEMPO</small><b>⏱️ ${tm}</b></div><div class="sc" style="--c:#9B5DE5"><small>DIAMANTES</small><b>💎 +${gems}</b></div></div>
+    <p><button class="btn go" data-act="toMap" style="min-width:220px">Continuar</button></p></div>`;
+  show('scr-done'); speak([S(`${title} Você ganhou ${xp} pontos e ${gems} diamantes!`)]); if (up) setTimeout(() => toast('⬆️ Tito deixou a Matemática mais difícil!'), 900); }
+
+/* ---------- Corrida do Tito: 60 segundos de contas ---------- */
+const KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => `<button data-k="${n}">${n}</button>`).join('') + '<button data-k="del" class="del" aria-label="Apagar">⌫</button>';
+const RC = { t: 0 };
+function race() { const six = small(); Object.assign(RC, { n: 0, miss: 0, end: Date.now() + 60000, six }); L.c = 'mat'; show('scr-lesson'); raceQ();
+  speak([S(six ? 'Corrida do Tito! Faça o máximo de somas em um minuto!' : 'Corrida do Tito! Faça o máximo de contas em um minuto!')]);
+  clearInterval(RC.t); const tick = () => { const left = Math.max(0, RC.end - Date.now()); $('#l-bar').style.width = (left / 600) + '%'; $('#l-hearts').textContent = `⏱️ ${Math.ceil(left / 1000)}s · ✅ ${RC.n}`; if (!left) raceEnd(); };
+  RC.t = setInterval(tick, 250); tick(); }
+function raceQ() { let a, b, op;
+  if (RC.six) { a = 1 + rnd(9); b = 1 + rnd(10 - a); op = '+'; }
+  else if (Math.random() < .7) { a = 2 + rnd(9); b = 2 + rnd(9); op = '×'; }
+  else { a = 10 + rnd(40); b = 1 + rnd(30); op = Math.random() < .5 ? '+' : '−'; if (op === '−' && b > a) [a, b] = [b, a]; }
+  RC.ans = op === '+' ? a + b : op === '×' ? a * b : a - b; RC.q = `${a} ${op} ${b}`;
+  $('#lbody').innerHTML = `<div class="raceq">${a} ${op} ${b} = ?</div><div class="answer" id="ans" aria-live="polite">?</div><div class="keypad">${KEYS}</div>`;
+  $('#lfoot').className = 'lfoot'; $('#lfoot').innerHTML = '<button class="btn go" id="chk" disabled>Verificar</button>';
+  let v = ''; const chk = $('#chk');
+  $$('#lbody [data-k]').forEach(el => el.onclick = () => { const k = el.dataset.k; v = k === 'del' ? v.slice(0, -1) : (v + k).slice(0, 3); $('#ans').textContent = v || '?'; chk.disabled = v === ''; SFX.tap(); });
+  chk.onclick = () => { if (+v === RC.ans) { RC.n++; SFX.ok(); raceQ(); } else { RC.miss++; SFX.bad(); v = ''; const an = $('#ans'); an.textContent = '?'; chk.disabled = true; an.classList.toggle('shake', false); void an.offsetWidth; an.classList.toggle('shake', true); } }; }
+function raceEnd() { clearInterval(RC.t); const p = P(), best = p.race || 0, rec = RC.n > best, gems = rec ? 5 : 0;
+  if (rec) p.race = RC.n; p.gems += gems; p.td = { d: dayStr(), xp: todayXP(p) + Math.min(10, RC.n) }; save(); SFX.win();
+  const title = rec ? 'Novo recorde!' : 'Tempo esgotado!';
+  $('#scr-done').innerHTML = `${tito(rec ? 'wow' : 'happy')}<div><h2 class="px">${title}</h2><div class="cards"><div class="sc" style="--c:#58CC02"><small>CONTAS CERTAS</small><b>✅ ${RC.n}</b></div><div class="sc" style="--c:#FF9600"><small>RECORDE</small><b>🏆 ${Math.max(best, RC.n)}</b></div>${gems ? `<div class="sc" style="--c:#9B5DE5"><small>DIAMANTES</small><b>💎 +${gems}</b></div>` : ''}</div>
+    <p class="row"><button class="btn" data-act="toMap">Mapa</button><button class="btn go" data-act="race">Correr de novo</button></p></div>`;
+  show('scr-done'); speak([S(`${title} Você acertou ${RC.n} contas!`)]); }
+
+/* ---------- ações ---------- */
+const ACT = {
+  pick: d => { if (DB.profiles.some(p => p.id === d.id)) { DB.cur = d.id; save(); renderMap(); } }, newP: newPlayer, close: closeModal,
+  toTitle: renderTitle, toMap: () => { closeModal(); renderMap(); }, course: d => { DB.course = d.c; save(); renderMap(); SFX.tap(); },
+  node: d => { SFX.tap(); openNode(+d.i); }, shop, mute: () => { DB.mute = !DB.mute; save(); muteIcons(); if (DB.mute) hush(); },
+  sayEx: () => sayEx(L.ex), quit: () => modal(`<div class="card">${tito('sad')}<h2>Quer mesmo sair?</h2><p style="margin:0">Você vai perder o que fez nesta lição.</p><div class="row"><button class="btn go" data-act="close">Continuar jogando</button><button class="btn red" data-act="quitNow">Sair</button></div></div>`),
+  quitNow: () => { clearInterval(RC.t); closeModal(); hush(); renderMap(); }, race: () => { SFX.tap(); closeModal(); race(); }, retry: () => { closeModal(); L.review ? review() : openNode(L.i); }, review: () => { SFX.tap(); review(); },
+};
+document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { speak([[s.dataset.say, 'en', s.dataset.slow ? .45 : .8]]); return; }
+  const a = e.target.closest('[data-act]'); if (a && ACT[a.dataset.act]) ACT[a.dataset.act](a.dataset); });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+window.__TC = { DB, P, L, genEng, genMat, genBib, BT, openNode, renderMap, next, check, result, save, COURSES };
+if (P()) renderMap(); else renderTitle();
+</script>
+</body>
+</html>
+
+<a id="hub-home" href="index.html" aria-label="Voltar para os jogos">🏠<span> Jogos</span></a>
+<style>#hub-home{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;font:800 17px 'Baloo 2',system-ui,sans-serif;background:#FFF9EE;color:#3A2A1C;text-decoration:none;padding:8px 16px;border-radius:16px;box-shadow:0 4px 0 #8E5A2B}#hub-home[hidden]{display:none}#hub-home.na-barra > * + * { margin-left: .25em; } #hub-home.na-barra {position:static;z-index:auto;flex:none;display:flex;align-items:center;justify-content:center;;box-sizing:border-box;min-width:44px;height:44px;padding:0 12px;font-size:16px;line-height:1;border-radius:13px;box-shadow:0 3px 0 #8E5A2B}#hub-home.no-alto > * + * { margin-left: .25em; } #hub-home.no-alto {bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));left:calc(max(16px,env(safe-area-inset-left,0px)) + 64px);min-height:46px;box-sizing:border-box;display:flex;align-items:center;}#hub-home.no-alto[hidden]{display:none}@media(max-width:839px){#hub-home.no-alto span{display:none}}@media(max-width:839px){#hub-home.na-barra{padding:0;font-size:20px}#hub-home.na-barra span{display:none}}</style>
+<script>{const a=document.getElementById('hub-home');a.href='index.html'+location.search;const vis=id=>{const t=document.getElementById(id);return !!(t&&t.getClientRects().length)};const barra=document.querySelector('#scr-map .topbar,#scr-map .bar');/* no mapa o botão mora na barra de cima, ao lado do voltar, para não cobrir as fases */
+const f=()=>{const m=!!barra&&vis('scr-map');if(m!==a.classList.contains('na-barra')){a.classList.toggle('na-barra',m);if(m)barra.firstElementChild.after(a);else document.body.appendChild(a)}a.classList.toggle('no-alto',!barra&&vis('scr-map'));a.hidden=!m&&(!(vis('scr-title')||(!barra&&vis('scr-map')))||vis('modal')||!!document.querySelector('.modal.on,[role=dialog].on,.overlay.on'))};f();setInterval(f,400);}</script>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="apple-touch-icon" href="icone.png">
+<script>window.__TEM=[[".art", "img", "tem-1"], ["#familia", ".on", "tem-2"], ["header", ".fm-p:nth-of-type(4)", "tem-3"]]</script>
+<script src="antigo.js"></script>
+
+<title>Arca do Saber</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+
+:root { color-scheme: light dark;
+  --bg: light-dark(#BFE6FF, #22335A); --bg2: light-dark(#EAF8FF, #34507F); --grass: light-dark(#4FA9DC, #1D4E7A);
+  --ink: #3A2A1C; --ink2: #6E5843; --card: #FFF9EE; --wood: #8E5A2B; }
+:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { min-height: 100%; }
+body { margin: 0; background: linear-gradient(var(--bg2), var(--bg) 55%, var(--grass) 55.3%); background-attachment: fixed; color: var(--ink); font: 800 16px/1.4 'Nunito', system-ui, sans-serif; overflow-x: clip;
+  padding: max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 1100px; margin: 0 auto; display: grid; gap: max(18px, min(3vw, 32px)); }
+header { text-align: center; display: grid; gap: 6px; justify-items: center; }
+h1 { margin: 0; font: 800 max(42px, min(8vw, 76px))/1 'Baloo 2', system-ui, sans-serif; color: #fff; text-shadow: 0 4px 0 var(--wood), 0 10px 20px rgba(0,0,0,.2); text-wrap: balance; }
+header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; padding: 4px 16px; font-size: 17px; color: var(--ink); }
+.games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.game { --c: #FFD54A; --c2: #E0A814; display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: var(--ink); background: var(--card); border-radius: 30px; overflow: hidden; box-shadow: 0 8px 0 var(--c2), 0 16px 26px rgba(0,0,0,.18); transition: transform .15s; }
+.game:hover { transform: translateY(-4px) rotate(-.6deg); }
+.game:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--c2); }
+.game:focus-visible { outline: 5px solid #fff; outline-offset: 4px; }
+.art { background: radial-gradient(circle at 50% 35%, #fff8, transparent 60%), var(--c); min-height: 170px; display: grid; place-items: center; max-width: 100%; }
+.art svg { width: 78%; height: 88%; overflow: visible; }
+.art svg .bob { animation: bob 2.4s ease-in-out infinite; transform-origin: center; }
+.info { padding: 14px 18px 18px; display: grid; gap: 4px; align-content: start; }
+.info h2 { margin: 0; font: 800 28px/1.05 'Baloo 2', system-ui, sans-serif; text-wrap: balance; }
+.info span { color: var(--ink2); font-size: 16px; }.prog > * { margin: calc(4px / 2) calc(4px / 2); } .prog { display: flex; flex-wrap: wrap; ; margin-top: 6px; }
+.prog i { font-style: normal; font-weight: 800; font-size: 14px; background: #FFF3C4; border-radius: 99px; padding: 1px 8px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.play { justify-self: start; margin-top: 8px; background: var(--c2); color: #fff; border-radius: 14px; padding: 6px 16px; font: 800 18px 'Baloo 2', system-ui, sans-serif; }
+.piu { --c: #FFE07A; --c2: #E09A12; } .eng { --c: #9FD8FF; --c2: #2F7FC1; } .car { --c: #FFB8D9; --c2: #C9407F; } .bib { --c: #C9F0B0; --c2: #4F9A3A; } .tri { --c: #FFD9A8; --c2: #D9761E; } .via { --c: #BFE3C0; --c2: #2E7D5B; } .jbx { --c: #BFE6F5; --c2: #6A4BC4; } .art img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; min-width: 0; min-height: 0; } .art.tem-1 { position: relative; overflow: hidden; } .art.tem-1 img { position: absolute; top: 0; right: 0; bottom: 0; left: 0; } .blo { --c: #D8CCFF; --c2: #6B4FC8; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@media (max-width: 760px) { .games { grid-template-columns: minmax(0, 1fr); } .game { grid-template-columns: 42% 1fr; grid-template-rows: none; } .art {  min-height: 150px; } .info h2 { font-size: 24px; } }
+@media (max-height: 520px) and (min-width: 600px) { .games { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; } body { padding-top: max(10px, env(safe-area-inset-top, 0px)); } main { gap: 10px; } h1 { font-size: 38px; } header p { font-size: 14px; }
+  .art {  height: 120px; } .info { padding: 8px 12px 12px; } .info h2 { font-size: 20px; } .info span { display: none; } .play { margin-top: 4px; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }#familia > * { margin: calc(8px / 2) calc(8px / 2); } #familia { display: flex; flex-wrap: wrap; ; justify-content: center; align-items: center; background: rgba(255,255,255,.85); border-radius: 24px; padding: 6px 14px; }
+#familia .fm-t { font-size: 17px; }#familia .fm-p > * + * { margin-left: 6px; } #familia .fm-p { font: 800 17px 'Baloo 2', system-ui, sans-serif; color: var(--ink); background: #fff; border: 3px solid #D9C3A0; border-radius: 99px; min-height: 46px; padding: 2px 16px 2px 10px; display: inline-flex; ; align-items: center; cursor: pointer; }
+#familia .fm-p i { font-style: normal; font-size: 24px; } #familia .fm-p.on { background: #FFE7C7; border-color: #D9761E; } #familia .fm-p.add { padding: 2px 14px; } #familia .fm-p:focus-visible, #pais:focus-visible { outline: 4px solid #1F6B9C; outline-offset: 2px; }
+#familia.fm-pisca { animation: fmp .5s 2; } @keyframes fmp { 50% { transform: scale(1.06); background: #FFF3C4; } }#verso > * + * { margin-left: 10px; } #verso { display: flex; ; align-items: center; text-align: left; max-width: 560px; background: #FFF9EE; border: 3px solid #E0C48F; border-radius: 18px; padding: 6px 14px 6px 8px; line-height: 1.25; }
+#verso button { flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #1F6B9C; color: #fff; font-size: 21px; cursor: pointer; } #verso button:focus-visible { outline: 4px solid #1F6B9C; outline-offset: 2px; } #verso button.on { background: #D9761E; }
+#verso b { display: block; font-size: 16px; } #verso small { color: var(--ink2); font-size: 13px; }
+#pais { justify-self: center; font-size: 16px; color: var(--ink); background: rgba(255,255,255,.85); border-radius: 99px; padding: 10px 20px; text-decoration: none; }
+@media (max-height: 520px) and (min-width: 600px) { header { gap: 4px; } header p { display: none; } #familia { padding: 3px 12px; } #pais { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); font-size: 14px; padding: 12px 14px; } }
+@media (max-width: 599px) { header p { display: none; } #verso b { font-size: 15px; } }
+@media (max-height: 520px) and (min-width: 600px) { header { grid-template-columns: 216px minmax(0, 1fr) 138px; align-items: center; } h1 { grid-area: 1 / 2; } #familia { grid-area: 2 / 2; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: safe center; } #familia > * { flex: none; } #familia.tem-2 .fm-t { display: none; }
+  #verso { grid-area: 1 / 1 / 3 / 2; width: 100%; gap: 7px; padding: 4px 8px 4px 5px; border-width: 2px; border-radius: 14px; line-height: 1.15; } #verso button { width: 44px; height: 44px; } #verso b { font-size: 13px; } #verso small { font-size: 11px; } }
+
+.games { background: repeating-linear-gradient(#A86C36 0 34px, #8E5A2B 34px 37px); border: 5px solid #6E4420; border-radius: 34px 34px 64px 64px; padding: 18px 18px 30px; box-shadow: inset 0 6px 0 #C68A4E, 0 14px 0 -4px #0002; }
+#ceu { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+#ceu svg { position: absolute; left: 50%; top: 4px; width: max(100%, 760px); height: 56%; transform: translateX(-50%); }
+#ceu::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; opacity: .35; background: radial-gradient(circle at 24px -8px, transparent 22px, #fff 23px 25px, transparent 26px) 0 0 / 48px 42px; }
+@media (max-width: 760px) { .games { padding: 12px 12px 26px; border-radius: 28px 28px 54px 54px; } }
+@media (max-height: 520px) and (min-width: 600px) { .games { padding: 8px 10px 16px; gap: 9px; border-radius: 22px 22px 40px 40px; } .game { grid-template-columns: none; grid-template-rows: auto 1fr; } .art { height: 104px; min-height: 0; } .info { padding: 7px 10px 10px; } .info h2 { font-size: 18px; } }
+@media (max-height: 520px) and (min-width: 600px) and (max-width: 780px) { .games { gap: 6px; padding: 6px 6px 12px; } .art { height: 78px; } .info { padding: 6px 5px 8px; } .info h2 { font-size: 14px; } .info p { font-size: 12px; } }
+
+.info { display: flex; flex-direction: column; align-items: flex-start; } .info .prog { margin-bottom: 4px; max-width: 100%; } .info .play { margin-top: auto; white-space: nowrap; } #pais { min-height: 44px; }
+
+@media (min-width: 600px) and (orientation: landscape) {
+  body { display: grid; min-height: 100vh; min-height: 100dvh; } main { width: 100%; min-height: 0; grid-template-rows: auto 1fr; }
+  .games { grid-auto-rows: 1fr; } .game { grid-template-rows: minmax(0, 1fr) auto; } .art { position: relative;  height: auto; min-height: 88px; } .art svg { position: absolute; top: 6%; right: 6%; bottom: 6%; left: 6%; width: 88%; height: 88%; }
+  .info { min-height: 0; } }
+@media (min-width: 761px) and (min-height: 521px) and (orientation: landscape) {
+  body { padding-top: max(14px, env(safe-area-inset-top, 0px)); padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); } main { gap: 14px; }
+  header { grid-template-columns: 1fr auto auto 1fr; column-gap: 12px; } header h1, header p { grid-column: 1 / -1; } h1 { font-size: max(42px, min(5.6vw, 72px)); } #verso { grid-column: 2; max-width: 420px; } #familia { grid-column: 3; }
+  #pais { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); padding: 12px 18px; }
+  .games { padding: 14px 16px 24px; gap: 14px; } .info { padding: 10px 16px 14px; } .info h2 { font-size: max(22px, min(2.1vw, 28px)); } .info span { font-size: 15px; line-height: 1.25; } }
+@media (min-width: 761px) and (min-height: 521px) and (orientation: landscape) { header.tem-3 #verso, header.tem-3 #familia { grid-column: 1 / -1; } }
+
+@supports (grid-template-rows: subgrid) { @media (min-width: 600px) and (orientation: landscape) { .game { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; } }
+  @media (min-width: 761px) and (min-height: 521px) and (orientation: landscape) { .games { grid-auto-rows: auto; grid-template-rows: repeat(2, minmax(88px, 1fr) auto); } }
+  @media (max-height: 520px) and (min-width: 600px) and (orientation: landscape) { .games { grid-auto-rows: auto; grid-template-rows: minmax(64px, 1fr) auto; } .game { grid-template-rows: subgrid; } } }
+@media (max-height: 520px) and (min-width: 600px) { body { padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); } .art { min-height: 64px; } .info { gap: 3px; } .prog { margin-top: 2px; } .prog i { font-size: 12px; padding: 1px 6px; letter-spacing: -.2px; } .play { padding-inline: 13px; } }
+
+@media (min-width: 761px) and (min-height: 521px) { .games { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-height: 520px) and (min-width: 600px) { .games { gap: 7px; } .info { padding: 6px 7px 9px; } .info h2 { font-size: 15.5px; } .play { padding-inline: 10px; font-size: 15px; } }
+@media (max-height: 520px) and (min-width: 600px) and (max-width: 780px) { .games { gap: 5px; } .info { padding: 5px 4px 7px; } .info h2 { font-size: 12.5px; } .prog i { font-size: 10.5px; padding: 1px 4px; letter-spacing: -.3px; } .play { padding-inline: 7px; font-size: 13px; } }
+@media (max-height: 520px) and (min-width: 600px) { .games { gap: 6px; padding-inline: 8px; } .info { padding: 6px 6px 9px; } .info h2 { font-size: max(11.5px, min(1.62vw, 16px)); overflow-wrap: normal; } .play { padding-inline: 8px; font-size: max(12.5px, min(1.6vw, 15px)); } .prog i { font-size: 11px; padding: 1px 5px; letter-spacing: -.3px; } }
+.jbx .art img { object-position: 50% 22%; }
+@media (min-width: 761px) and (min-height: 521px) and (orientation: landscape) { .games { grid-template-rows: repeat(2, minmax(72px, 1fr) auto); } .info { padding: 8px 14px 12px; } .play { margin-top: 6px; } }
+.games { grid-template-columns: 1fr 1fr !important; grid-template-rows: none !important; max-width: 760px; width: 100%; margin: 0 auto; box-sizing: border-box; } .art { min-height: 230px !important; }
+</style>
+</head>
+<body>
+<div id="ceu" aria-hidden="true"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMin slice"><g fill="none" stroke-width="13" opacity=".75"><path d="M60 330a340 300 0 0 1 680 0" stroke="#F2646A"/><path d="M73 330a327 287 0 0 1 654 0" stroke="#F9A544"/><path d="M86 330a314 274 0 0 1 628 0" stroke="#FFE066"/><path d="M99 330a301 261 0 0 1 602 0" stroke="#7BD158"/><path d="M112 330a288 248 0 0 1 576 0" stroke="#5B9BFF"/><path d="M125 330a275 235 0 0 1 550 0" stroke="#A66BE0"/></g></svg></div>
+<main>
+  <header>
+    <h1>Arca do Saber</h1>
+    <p>Escolha um jogo para brincar!</p>
+    <section id="verso" aria-label="Versículo do dia"><button id="v-ouvir" aria-label="Ouvir o versículo">🔊</button><div><b id="v-t"></b><small id="v-r"></small></div></section>
+    <div id="familia" role="group" aria-label="Quem vai brincar?"></div>
+  </header>
+  <nav class="games" aria-label="Jogos">
+    <a class="game bib" data-href="biblia.html" href="biblia.html">
+      <div class="art"><svg viewBox="0 0 200 150" aria-hidden="true">
+        <g stroke="#FFD23F" stroke-width="6" stroke-linecap="round"><path d="M100 50V20M78 56L62 30M122 56l16-26"/></g>
+        <path d="M24 92q38-16 76 4v40q-38-18-76-4z" fill="#fff" stroke="#3A2A1C" stroke-width="4" stroke-linejoin="round"/><path d="M176 92q-38-16-76 4v40q38-18 76-4z" fill="#fff" stroke="#3A2A1C" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M38 104q26-8 52 3M38 116q26-8 52 3M162 104q-26-8-52 3M162 116q-26-8-52 3" stroke="#C9B8A0" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="bob"><path d="M76 74q12-18 24-5q12-13 24 5q-11-5-24 7q-13-12-24-7z" fill="#fff" stroke="#3A2A1C" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="60" r="8" fill="#fff" stroke="#3A2A1C" stroke-width="3.5"/><path d="M107 60l8 3-8 3z" fill="#F5893D"/><circle cx="102" cy="58" r="1.8" fill="#3A2A1C"/></g>
+      </svg></div>
+      <div class="info"><h2>Gibi da Bíblia</h2><span>Histórias da Bíblia para ver, tocar e aprender.</span><b class="play">Jogar ▶</b></div>
+    </a>
+    <a class="game tri" data-href="trilha.html" href="trilha.html">
+      <div class="art"><svg viewBox="0 0 200 150" aria-hidden="true" shape-rendering="crispEdges">
+        <g><polygon points="60,70 92,86 60,102 28,86" fill="#7BD158"/><polygon points="28,86 60,102 60,134 28,118" fill="#8B5A2B"/><polygon points="92,86 60,102 60,134 92,118" fill="#6E4420"/></g>
+        <g><polygon points="140,40 172,56 140,72 108,56" fill="#FFE066"/><polygon points="108,56 140,72 140,104 108,88" fill="#E0A812"/><polygon points="172,56 140,72 140,104 172,88" fill="#C08A0A"/></g>
+        <g class="bob"><rect x="84" y="20" width="10" height="10" fill="#F28C28"/><rect x="110" y="20" width="10" height="10" fill="#F28C28"/><rect x="80" y="28" width="44" height="32" fill="#F28C28"/><rect x="90" y="42" width="24" height="18" fill="#FFF6E8"/><rect x="88" y="36" width="6" height="6" fill="#222"/><rect x="110" y="36" width="6" height="6" fill="#222"/><rect x="99" y="44" width="7" height="4" fill="#222"/></g>
+      </svg></div>
+      <div class="info"><h2>Trilha dos Cubos</h2><span>Lições de Inglês, Matemática e Bíblia no mundo dos blocos.</span><b class="play">Jogar ▶</b></div>
+    </a>
+  </nav>
+  
+</main>
+<script src="familia.js"></script>
+<script>
+{ // leva junto ?mute=1 nos testes locais
+  if (location.search) for (const a of document.querySelectorAll('.game')) a.href = a.dataset.href + location.search;
+}
+{ // versículo do dia: muda à meia-noite do aparelho, funciona sem internet; textos em paráfrase própria
+  const V = [
+    ["O Senhor cuida de mim como um pastor. Nada vai me faltar.", "Salmos 23:1"],
+    ["Sejam bondosos e perdoem uns aos outros, como Deus perdoou vocês.", "Efésios 4:32"],
+    ["No começo, Deus criou o céu e a terra.", "Gênesis 1:1"],
+    ["Quando eu tiver medo, vou confiar em Deus.", "Salmos 56:3"],
+    ["Trate os outros como você quer ser tratado.", "Mateus 7:12"],
+    ["A tua palavra ilumina o meu caminho, como uma lâmpada.", "Salmos 119:105"],
+    ["Fiquem sempre alegres.", "1 Tessalonicenses 5:16"],
+    ["O amor é paciente e bondoso.", "1 Coríntios 13:4"],
+    ["Seja forte e corajoso! Deus está com você aonde você for.", "Josué 1:9"],
+    ["Este é o dia que o Senhor fez. Vamos nos alegrar!", "Salmos 118:24"],
+    ["Uma resposta calma afasta a raiva.", "Provérbios 15:1"],
+    ["Jesus disse: deixem as crianças virem a mim.", "Marcos 10:14"],
+    ["Entreguem a Deus as suas preocupações, porque ele cuida de vocês.", "1 Pedro 5:7"],
+    ["O amigo ama em todos os momentos.", "Provérbios 17:17"],
+    ["Os céus mostram a glória de Deus.", "Salmos 19:1"],
+    ["Filhos, obedeçam aos seus pais, porque isso é certo.", "Efésios 6:1"],
+    ["Nós amamos porque Deus nos amou primeiro.", "1 João 4:19"],
+    ["Confie no Senhor de todo o coração.", "Provérbios 3:5"],
+    ["Agradeçam a Deus em todas as situações.", "1 Tessalonicenses 5:18"],
+    ["Vocês são a luz do mundo.", "Mateus 5:14"],
+    ["Deus é o nosso abrigo e a nossa força.", "Salmos 46:1"],
+    ["Tudo o que vocês fizerem, façam com amor.", "1 Coríntios 16:14"],
+    ["Ame a Deus de todo o coração.", "Mateus 22:37"],
+    ["Ame o seu próximo como a você mesmo.", "Mateus 22:39"],
+    ["Obrigado, Deus, porque me fizeste de um jeito maravilhoso.", "Salmos 139:14"],
+    ["Observe a formiga e aprenda a ser trabalhador.", "Provérbios 6:6"],
+    ["Há mais alegria em dar do que em receber.", "Atos 20:35"],
+    ["Cantem ao Senhor com alegria, todos os povos da terra!", "Salmos 100:1"],
+    ["Não se canse de fazer o bem.", "Gálatas 6:9"],
+    ["Para Deus, nada é impossível.", "Lucas 1:37"],
+    ["O Senhor é bom, e o seu amor dura para sempre.", "Salmos 100:5"],
+    ["Cada um deve falar a verdade.", "Efésios 4:25"],
+    ["Não tenha medo, porque eu estou com você.", "Isaías 41:10"],
+    ["Felizes os que trabalham pela paz.", "Mateus 5:9"],
+    ["A alegria do Senhor dá força a vocês.", "Neemias 8:10"],
+    ["Um coração alegre faz bem, como um remédio.", "Provérbios 17:22"],
+    ["Peçam, e vocês vão receber. Procurem, e vão achar.", "Mateus 7:7"],
+    ["Vou me deitar e dormir em paz, porque Deus me protege.", "Salmos 4:8"],
+    ["Ajudem uns aos outros nas dificuldades.", "Gálatas 6:2"],
+    ["Deus amou tanto o mundo que deu o seu único Filho.", "João 3:16"],
+    ["Que tudo o que respira louve ao Senhor!", "Salmos 150:6"],
+    ["Deus está perto de quem está com o coração triste.", "Salmos 34:18"],
+    ["Quem anda com os sábios aprende a ser sábio.", "Provérbios 13:20"],
+    ["Jesus disse: eu estarei com vocês todos os dias.", "Mateus 28:20"],
+    ["O Senhor é a minha luz. De quem vou ter medo?", "Salmos 27:1"],
+    ["Se alguém não tem sabedoria, peça a Deus, e ele dará.", "Tiago 1:5"],
+    ["Não deixe o mal vencer você: vença o mal com o bem.", "Romanos 12:21"],
+    ["Alegrem-se com quem está alegre e chorem com quem chora.", "Romanos 12:15"],
+    ["Jesus crescia em sabedoria, em tamanho e na graça de Deus.", "Lucas 2:52"],
+    ["Todos devem ser prontos para ouvir e sem pressa de se irritar.", "Tiago 1:19"],
+    ["O meu socorro vem do Senhor, que fez o céu e a terra.", "Salmos 121:2"],
+    ["Vamos amar de verdade, com ações, e não só com palavras.", "1 João 3:18"],
+    ["Deus dá força para quem está cansado.", "Isaías 40:29"],
+    ["Quem é fiel nas coisas pequenas também é fiel nas grandes.", "Lucas 16:10"],
+    ["Olhem os passarinhos: Deus cuida deles. Ele cuida de vocês também.", "Mateus 6:26"],
+    ["Eu posso enfrentar tudo com a força que Cristo me dá.", "Filipenses 4:13"],
+    ["Palavras gentis são doces como o mel.", "Provérbios 16:24"],
+    ["Vou louvar ao Senhor em todo o tempo.", "Salmos 34:1"],
+    ["Não faça só pensando em você: pense também nos outros.", "Filipenses 2:4"],
+    ["O fruto do Espírito é amor, alegria, paz e paciência.", "Gálatas 5:22"],
+    ["Deus fez tudo bonito, cada coisa no seu tempo.", "Eclesiastes 3:11"],
+    ["A fé, a esperança e o amor: o maior é o amor.", "1 Coríntios 13:13"],
+    ["Não se preocupem com nada. Orem e contem tudo a Deus.", "Filipenses 4:6"],
+    ["É melhor serem dois do que um: se um cair, o outro ajuda.", "Eclesiastes 4:9-10"],
+    ["Jesus disse: eu sou o bom pastor.", "João 10:11"],
+    ["Tudo o que você fizer, faça de todo o coração, como para o Senhor.", "Colossenses 3:23"],
+  ];
+  const q = i => document.getElementById(i), bt = q('v-ouvir'), tts = 'speechSynthesis' in window, mudo = /[?&]mute=1\b/.test(location.search); let hoje;
+  const ref = r => r.replace(/^Salmos /, 'Salmo ');
+  const mostra = () => { const d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); hoje = V[n % V.length]; q('v-t').textContent = hoje[0]; q('v-r').textContent = ref(hoje[1]) + ', com nossas palavras'; };
+  const para = () => { if (tts) speechSynthesis.cancel(); bt.classList.remove('on'); };
+  bt.hidden = !tts; mostra();
+  bt.onclick = () => { if (bt.classList.contains('on')) return para(); if (mudo) return; speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(hoje[0] + ' ' + ref(hoje[1]).replace(/^1 /, 'Primeira ').replace(':', ', versículo ').replace('-', ' a ')), vs = speechSynthesis.getVoices(); u.lang = 'pt-BR'; const vz = vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)); if (vz) u.voice = vz;
+    u.onend = u.onerror = () => bt.classList.remove('on'); bt.classList.add('on'); speechSynthesis.speak(u); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) para(); else { const a = hoje; mostra(); if (a !== hoje) para(); } }); addEventListener('pagehide', para);
+}
+{ // progresso de cada jogador em cada jogo (lido do que os jogos já guardam neste aparelho)
+  const read = k => { try { const d = JSON.parse(localStorage.getItem(k) || 'null'); return d && Array.isArray(d.profiles) ? d.profiles : []; } catch (e) { return []; } };
+  const sum = o => Object.values(o || {}).reduce((t, r) => t + (typeof r === 'number' ? r : r && typeof r.stars === 'number' ? r.stars : r && Array.isArray(r.stars) ? r.stars.filter(Boolean).length : 0), 0);
+  const G = {
+    'piupiu.html': () => read('piupiu.v1').map(q => [q.name, sum(q.prog), '⭐']),
+    'engenhoca.html': () => read('engenhoca.v1').map(q => [q.name, sum(q.prog), '⭐']),
+    'caravana.html': () => read('caravana.v1').map(q => [q.name, sum(q.stars), '⭐']),
+    'biblia.html': () => read('biblia.v1').map(q => [q.name, sum(q.prog), '⭐']),
+    'blocos.html': () => Familia.profs('blocos.v1').map(q => [q.name, sum(q.prog), '⭐']),
+    'jesusblox.html': () => read('jesusblox.v1').map(q => [q.name, sum(q.prog), '⭐']),
+    'trilha.html': () => read('trilha.v1').map(q => [q.name, ((q.pos && q.pos.ing) || 0) + ((q.pos && q.pos.mat) || 0) + ((q.pos && q.pos.bib) || 0), '🧱']),
+    'blockly/index.html': () => { let n = 0; for (const g of ['puzzle', 'maze', 'bird', 'turtle', 'movie', 'music']) for (let i = 1; i <= (g === 'puzzle' ? 1 : 10); i++) if (localStorage.getItem(g + i)) n++; return [['Fases', n, '🧩']]; } };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  for (const a of document.querySelectorAll('.game')) { let rows = [];
+    try { rows = G[a.dataset.href]().filter(r => r[1] > 0).sort((x, y) => y[1] - x[1]).slice(0, 2); } catch (e) { }
+    if (!rows.length) continue;
+    const box = document.createElement('div'); box.className = 'prog';
+    box.innerHTML = rows.map(([n, v, ic]) => `<i>${esc(String(n || '').slice(0, 10))} ${ic}${v}</i>`).join('');
+    a.querySelector('.play').before(box); }
+}
+</script>
+</body>
+</html>

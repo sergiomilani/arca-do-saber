@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="apple-touch-icon" href="icone.png">
+<script>window.__TEM=[]</script>
+<script src="antigo.js"></script>
+
+<script src="familia.js"></script>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gibi da Bíblia</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+
+:root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; color: var(--ink); font: 800 16px/1.35 'Nunito', system-ui, sans-serif;
+  background: radial-gradient(#0000000f 1.3px, transparent 1.4px) 0 0 / 14px 14px, linear-gradient(#FFF1D0, #FFDDA6); -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.scr { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: none; flex-direction: column; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
+.scr.on { display: flex; }
+h1, h2, h3 { font-family: 'Baloo 2', system-ui, sans-serif; margin: 0; line-height: 1.05; }
+.btn { font: 800 19px 'Baloo 2', system-ui, sans-serif; border: 3px solid var(--ink); border-radius: 14px; padding: 6px 18px; min-height: 50px; background: #fff; box-shadow: 0 4px 0 var(--ink); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.btn.go { background: var(--go); }
+.btn.ghost { background: #fff; }
+.ib { width: 46px; height: 46px; flex: none; border-radius: 13px; border: 3px solid var(--ink); background: #fff; font-size: 21px; box-shadow: 0 3px 0 var(--ink); display: grid; place-items: center; padding: 0; }
+.ib:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }.bar > * + * { margin-left: 8px; } .bar { display: flex; align-items: center; ; padding: 8px 12px; }
+.bar h2 { font-size: 24px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+
+#scr-title { align-items: center; justify-content: center; overflow-y: auto; }
+.tw { display: grid; justify-items: center; gap: 12px; padding: 20px; max-width: 760px; width: 100%; text-align: center; }
+.tw svg { width: min(260px, 60vw); height: auto; }
+.tw h1 { font-size: max(44px, min(9vw, 74px)); color: #fff; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 0 5px 0 var(--ink); }
+.tw h1 span { color: var(--yel); }
+.tag { margin: 0; background: #fff; border: 3px solid var(--ink); border-radius: 99px; padding: 4px 16px; }.profiles > * { margin: calc(12px / 2) calc(12px / 2); } .profiles { display: flex; flex-wrap: wrap; ; justify-content: center; margin-top: 6px; }
+.pcard { width: 128px; display: grid; justify-items: center; gap: 2px; padding: 10px 8px 12px; background: #fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 var(--ink); }
+.pcard .av { font-size: 44px; line-height: 1.1; }
+.pcard b { font: 800 20px 'Baloo 2', sans-serif; }
+.pcard small { color: #6b5a48; }
+.pcard.add { background: var(--yel); }
+.pcard.add .av { font-size: 38px; }.sty > * + * { margin-left: 8px; } .sty { display: flex; justify-content: center; ; margin: 2px 0 10px; }
+.sty button { font: 900 17px Nunito, sans-serif; padding: 7px 14px; background: #fff; border: 3px solid var(--ink); border-radius: 99px; box-shadow: 0 3px 0 var(--ink); }
+.sty button.on { background: var(--yel); }
+.blk #scene, .blk .cv svg { shape-rendering: crispEdges; }
+#scr-map .shelf { flex: 1; overflow-y: auto; padding: 6px 14px max(18px, env(safe-area-inset-bottom, 0px)); }.chip > * + * { margin-left: 6px; } .chip { display: flex; align-items: center; ; background: #fff; border: 3px solid var(--ink); border-radius: 99px; padding: 2px 12px 2px 6px; font-weight: 900; max-width: 46vw; }
+.chip .av { font-size: 26px; }
+.chip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.count { background: var(--yel); border: 3px solid var(--ink); border-radius: 99px; padding: 4px 12px; white-space: nowrap; }
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+.book { display: grid; grid-template-rows: auto auto auto; text-align: left; padding: 0; background: #fff; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
+.book .cv { min-height: 118px; border-bottom: 3px solid var(--ink); display: grid; place-items: center; background: #E8E1D3; }
+.book .cv svg { width: 100%; height: 100%; display: block; }
+.book b { font: 800 19px/1.1 'Baloo 2', sans-serif; padding: 8px 10px 0; }
+.book .st { padding: 0 10px 10px; color: #E0A814; font-size: 20px; letter-spacing: 2px; }
+.book .st i { color: #0002; font-style: normal; }
+.book.lock { opacity: .62; box-shadow: 3px 3px 0 #0005; cursor: default; }
+.book.lock .cv { font-size: 46px; filter: grayscale(1); }
+.book.lock .st { color: #6b5a48; font-size: 15px; letter-spacing: 0; }
+.book.new { animation: ready 1.4s ease-in-out infinite; }
+
+
+#scr-story .page { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "cap" "stage" "foot"; align-content: center; gap: 12px; padding: 4px 12px max(12px, env(safe-area-inset-bottom, 0px)); }
+.cap { grid-area: cap; background: var(--yel); border: 3px solid var(--ink); border-radius: 10px; padding: 8px 12px; font: 800 max(17px, min(2.4vw, 22px))/1.32 'Nunito', sans-serif; box-shadow: 4px 4px 0 var(--ink); }
+#stagewrap { grid-area: stage; display: grid; place-items: center; }
+#stagebox { position: relative; border: 4px solid var(--ink); border-radius: 12px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; background: #fff; width: 320px; height: 200px; --fs: 16px; }
+#stagebox.turn { animation: turn .45s ease-out; }
+#scene { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }.foot > * + * { margin-left: 10px; } .foot { grid-area: foot; display: flex; align-items: center; ; }
+#hint { flex: 1; margin: 0; font-size: 17px; }
+#hint.flash { animation: flash .5s 2; }.nav > * + * { margin-left: 8px; } .nav { display: flex; ; }
+.nav .btn { white-space: nowrap; }
+#b-prev { flex: none !important; width: 56px; padding: 0; }
+#b-next.wait { opacity: .5; }
+#b-next.ready { animation: ready 1.2s ease-in-out infinite; }.dots > * { margin: calc(5px / 2) calc(5px / 2); } .dots { display: flex; ; flex-wrap: wrap; justify-content: flex-end; max-width: 46%; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
+.dots i.on { background: #FFD23F; }
+.dots i.cur { background: var(--pink); transform: scale(1.3); }
+#bubs { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
+.bub { position: absolute; max-width: 44%; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: .3em .7em; font: 900 var(--fs)/1.2 'Nunito', sans-serif; transform: translate(-50%, calc(-100% - 16px)); animation: bpop .45s cubic-bezier(.3, 1.6, .5, 1) both; width: max-content; }
+.bub::after { content: ''; position: absolute; bottom: -16px; left: calc(50% - 9px); border: 9px solid transparent; border-top: 14px solid var(--ink); border-bottom: 0; }
+.bub::before { content: ''; position: absolute; bottom: -10px; left: calc(50% - 6px); border: 6px solid transparent; border-top: 9px solid #fff; border-bottom: 0; z-index: 1; }
+.bub::after, .bub::before { margin-left: var(--tx, 0px); }
+.bub.l { transform: translate(-14%, calc(-100% - 16px)); } .bub.l::after { left: 10%; } .bub.l::before { left: calc(10% + 3px); }
+.bub.r { transform: translate(-86%, calc(-100% - 16px)); } .bub.r::after { left: auto; right: 10%; } .bub.r::before { left: auto; right: calc(10% + 3px); }
+.bub.v { transform: translate(-50%, -50%); background: #FFF6C8; border-color: #E0A814; box-shadow: 0 0 0 6px #fff8, 0 0 34px #FFE48A; font-size: calc(var(--fs) * 1.5); font-family: 'Baloo 2', sans-serif; }
+.bub.v::after, .bub.v::before { display: none; }
+#hand { position: absolute; font-size: 46px; pointer-events: none; margin: -4px 0 0 -14px; animation: tap 1s ease-in-out infinite; filter: drop-shadow(0 3px 0 #0005); z-index: 5; }
+#hand[hidden] { display: none; }
+@media (orientation: landscape) and (max-height: 600px) {
+  .bar { padding-block: 5px; }
+  #scr-story .page { grid-template-columns: minmax(0, 1fr) minmax(230px, 34%); grid-template-rows: 1fr auto; grid-template-areas: "stage cap" "stage foot"; align-content: stretch; gap: 10px; }
+  .cap { align-self: start; font-size: 16px; max-height: 100%; overflow-y: auto; }
+  .foot { flex-direction: column; align-items: stretch; }
+  #hint { font-size: 15px; }
+  .nav .btn { flex: 1; }
+  .tw { gap: 6px; padding: 8px; } .tw svg { width: 120px; } .tw h1 { font-size: 40px; }
+  .qcard { gap: 6px; padding: 10px 16px; } #q-text { order: 0; } #q-fb { order: 1; font-size: 17px; margin: 0; } #q-opts { order: 2; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); } #q-opts .opt { min-height: 96px; }
+}
+@media (max-width: 520px) { .bub { max-width: 62%; } #st-title { display: none; } .dots { max-width: none; flex: 1; justify-content: center; } }
+
+
+.center { flex: 1; overflow-y: auto; display: grid; place-items: center; padding: 12px 14px max(18px, env(safe-area-inset-bottom, 0px)); }
+.card { background: #fff; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); padding: 18px; width: min(640px, 100%); display: grid; gap: 12px; }
+.card h2 { font-size: 30px; }
+.card p { margin: 0; font-size: 19px; }
+blockquote { margin: 0; background: var(--yel); border: 3px solid var(--ink); border-radius: 12px; padding: 10px 14px; font-size: 19px; }
+blockquote cite { display: block; font-style: normal; font-size: 15px; margin-top: 4px; color: #6b5a48; }
+.talk { background: #E7F5FF; border: 3px dashed #2F7FC1; border-radius: 12px; padding: 10px 14px; }
+.talk p { font-size: 18px; margin-top: 4px; }.row > * { margin: calc(10px / 2) calc(10px / 2); } .row { display: flex; ; flex-wrap: wrap; justify-content: flex-end; }
+.qcard { width: min(820px, 100%); }
+#q-text { font-size: 22px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.opt { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 110px; padding: 10px; background: #FFFDF6; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); }
+.opt .em { font-size: 46px; line-height: 1; }
+.opt b { font-size: 18px; line-height: 1.2; }
+.opt.right { background: var(--go); }
+.opt.wrong { background: #FFC9C9; opacity: .6; }
+.opt.on { background: #CDEBFF; }
+.opt .num { position: absolute; top: -12px; left: -12px; width: 34px; height: 34px; border-radius: 50%; background: var(--pink); border: 3px solid var(--ink); font: 900 18px/28px 'Nunito'; font-style: normal; display: none; }
+.opt.on .num { display: block; }
+.opt .hear { position: absolute; top: -12px; right: -12px; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); display: grid; place-items: center; font-size: 18px; box-shadow: 0 2px 0 var(--ink); }
+#q-fb { min-height: 1.4em; font-size: 19px; text-align: center; }
+.shake { animation: shake .4s; }
+
+
+#modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #0007; display: none; place-items: center; padding: 16px; z-index: 50; overflow-y: auto; }
+#modal.on { display: grid; }
+#modal .card { animation: bpop .35s ease-out; }
+label { display: grid; gap: 4px; font-size: 17px; }
+input { font: 800 22px 'Nunito', sans-serif; padding: 8px 12px; border: 3px solid var(--ink); border-radius: 12px; }
+.lbl { font-size: 17px; }.pick > * { margin: calc(8px / 2) calc(8px / 2); } .pick { display: flex; flex-wrap: wrap; ; }
+.pick button { min-width: 54px; height: 54px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; font-size: 24px; font-weight: 900; }
+.pick button.on { background: var(--yel); box-shadow: 0 0 0 4px var(--pink); }
+@media (orientation: landscape) and (max-height: 600px) { #modal { padding: 8px; } .card { padding: 10px 18px; gap: 6px; width: min(760px, 100%); } .card h2 { font-size: 22px; } .pick { flex-wrap: nowrap; } .pick button { height: 44px; min-width: 46px; font-size: 21px; } label input { padding-top: 6px; padding-bottom: 6px; } }
+.res { text-align: center; justify-items: center; }
+.bigstars { font-size: 56px; color: #FFC21A; -webkit-text-stroke: 2px var(--ink); letter-spacing: 4px; }
+.bigstars span { color: #fff; }
+.sticker { width: min(260px, 70vw); border: 4px solid var(--ink); border-radius: 16px; overflow: hidden; transform: rotate(-3deg); box-shadow: 5px 5px 0 var(--ink); animation: bpop .6s .3s cubic-bezier(.3, 1.6, .5, 1) both; }
+.sticker svg { display: block; width: 100%; height: auto; }
+
+
+.hot { cursor: pointer; }
+.bob { animation: bob 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.sway { animation: sway 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.float { animation: floatY 4s ease-in-out infinite; }
+.blink { animation: blink 4.2s infinite; transform-box: fill-box; transform-origin: center; }
+.pop { animation: pop .55s cubic-bezier(.3, 1.6, .5, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.spin { animation: spin 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+.twinkle { animation: tw 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.glow { animation: glow 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.burst { animation: burst 1.4s ease-out both; transform-box: fill-box; transform-origin: center; }
+.ring { animation: ring .9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.jump { animation: jump 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.fly { animation: fly 2.2s ease-in-out infinite; }
+.flap { animation: flap .35s ease-in-out infinite; transform-box: fill-box; transform-origin: 100% 100%; }
+.rise { animation: rise 2.4s ease-out infinite; }
+.once { animation: rise 1.1s ease-out forwards; }
+.drop { animation: drop .7s linear infinite; }
+.trip { animation: trip 3s ease-in-out forwards; }
+.rock { animation: rock 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 80%; }
+@keyframes rock { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.lift { filter: drop-shadow(0 8px 6px #0006); }
+.pa.sel .in { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 8px #FFD23F); }
+.pa.sel .in > g { animation: none; }
+g.shake, .in.shake { animation: shake .4s; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes sway { 50% { transform: rotate(2.5deg); } }
+@keyframes floatY { 50% { transform: translateY(-7px); } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes tw { 50% { transform: scale(.72) rotate(18deg); opacity: .75; } }
+@keyframes glow { 50% { transform: scale(1.8); opacity: .35; } }
+@keyframes burst { from { transform: scale(0); opacity: 0; } 30% { opacity: 1; } }
+@keyframes ring { to { transform: scale(5); opacity: 0; } }
+@keyframes jump { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-34px) rotate(-14deg); } }
+@keyframes fly { 50% { transform: translate(16px, -10px); } }
+@keyframes flap { 50% { transform: scaleY(-.5); } }
+@keyframes rise { from { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-80px); opacity: 0; } }
+@keyframes drop { from { transform: translateY(-10px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(70px); opacity: 0; } }
+@keyframes trip { 0% { transform: translate(0, 0); } 40%, 58% { transform: translate(440px, -190px) scale(.35); opacity: .15; } 100% { transform: translate(0, 0); opacity: 1; } }
+@keyframes shake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+@keyframes bpop { from { transform: scale(0); } }
+@keyframes turn { from { opacity: 0; transform: translateX(30px) rotate(1.5deg); } }
+@keyframes ready { 50% { transform: scale(1.06); } }
+@keyframes tap { 50% { transform: translateY(12px) scale(.9); } }
+@keyframes flash { 50% { color: #C9407F; } }
+
+.opt .hear { width: 44px; height: 44px; } .ib { min-width: 44px; } .sty button { min-height: 44px; }
+#modal { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 700px) { #q-opts { grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); } }
+@media (orientation: landscape) and (max-height: 600px) {
+  .res .bigstars { font-size: 40px; line-height: 1; } .res .sticker { width: 168px; } #modal .card.res { gap: 5px; } .card .btn { min-height: 44px; } .card p, blockquote, .talk p { font-size: 16px; line-height: 1.3; } blockquote, .talk { padding: 6px 12px; } blockquote cite { font-size: 13px; margin-top: 2px; } .talk p { margin-top: 2px; }
+  .center { padding-top: 4px; padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); } #modal .card { gap: 5px; } #modal label { font-size: 16px; gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<section id="scr-title" class="scr on" aria-label="Início">
+  <div class="tw">
+    <svg viewBox="0 0 260 170" aria-hidden="true">
+      <g stroke="#FFD23F" stroke-width="7" stroke-linecap="round" opacity=".9"><path d="M130 70V18M100 76L74 30M160 76l26-46M80 92L36 70M180 92l44-22"/></g>
+      <path d="M20 112q55-22 110 4v46q-55-24-110-4z" fill="#fff" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M240 112q-55-22-110 4v46q55-24 110-4z" fill="#fff" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M40 124q36-10 72 4M40 138q36-10 72 4M220 124q-36-10-72 4M220 138q-36-10-72 4" stroke="#C9B8A0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g transform="translate(128 78)"><path d="M-30 4q14-22 30-6q16-16 30 6q-14-6-30 8q-16-14-30-8z" fill="#fff" stroke="#222" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="-12" r="9" fill="#fff" stroke="#222" stroke-width="4"/><path d="M8 -12l9 3-9 3z" fill="#F5893D"/><circle cx="2" cy="-14" r="2" fill="#222"/></g>
+    </svg>
+    <h1>Gibi da <span>Bíblia</span></h1>
+    <p class="tag">Histórias da Bíblia para ver, tocar e aprender</p>
+    <div class="profiles" id="profiles"></div>
+  </div>
+</section>
+
+<section id="scr-map" class="scr" aria-label="Escolha uma história">
+  <div class="bar">
+    <button class="ib" data-act="toTitle" aria-label="Trocar de jogador">◀</button>
+    <div class="chip" id="m-chip"></div>
+    <h2></h2>
+    <span class="count" id="m-count"></span>
+    <button class="ib" data-act="mute" aria-label="Som ligado ou desligado">🔊</button>
+  </div>
+  <div class="shelf"><div class="sty" id="sty" role="group" aria-label="Estilo do desenho"></div><div class="books" id="books"></div></div>
+</section>
+
+<section id="scr-story" class="scr" aria-label="História">
+  <div class="bar">
+    <button class="ib" data-act="toMap" aria-label="Voltar para as histórias">◀</button>
+    <h2 id="st-title"></h2>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button class="ib" id="b-say" data-act="sayAgain" aria-label="Ouvir de novo">💬</button>
+    <button class="ib" data-act="mute" aria-label="Som ligado ou desligado">🔊</button>
+  </div>
+  <div class="page">
+    <p class="cap" id="cap" aria-live="polite"></p>
+    <div id="stagewrap"><div id="stagebox">
+      <svg id="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Quadro da história"></svg>
+      <div id="bubs" aria-live="polite"></div>
+      <div id="hand" hidden aria-hidden="true">👆</div>
+    </div></div>
+    <div class="foot">
+      <p id="hint"></p>
+      <div class="nav">
+        <button class="btn" id="b-prev" data-act="prev" aria-label="Quadro anterior">◀</button>
+        <button class="btn go" id="b-next" data-act="next">Continuar ▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scr-lesson" class="scr" aria-label="O que Deus nos ensina">
+  <div class="bar"><button class="ib" data-act="toMap" aria-label="Voltar para as histórias">◀</button><h2 id="ls-title"></h2><button class="ib" data-act="sayLesson" aria-label="Ouvir de novo">💬</button></div>
+  <div class="center"><div class="card">
+    <h2>O que Deus nos ensina? 💛</h2>
+    <p id="ls-t"></p>
+    <blockquote id="ls-v"></blockquote>
+    <div class="talk"><b>💬 Para conversar em família</b><p id="ls-q"></p></div>
+    <div class="row"><button class="btn ghost" data-act="reread">📖 Ler de novo</button><button class="btn go" data-act="quiz">Desafio ⭐</button></div>
+  </div></div>
+</section>
+
+<section id="scr-quiz" class="scr" aria-label="Desafio">
+  <div class="bar"><button class="ib" data-act="toMap" aria-label="Voltar para as histórias">◀</button><h2>Desafio ⭐ <span id="q-n"></span></h2><button class="ib" data-act="sayQ" aria-label="Ouvir a pergunta">💬</button></div>
+  <div class="center"><div class="card qcard">
+    <p id="q-text"></p>
+    <div class="opts" id="q-opts"></div>
+    <p id="q-fb" aria-live="polite"></p>
+  </div></div>
+</section>
+
+<div id="modal" role="dialog" aria-modal="true"></div>
+
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const MUTE_Q = /[?&]mute=1\b/.test(location.search);
+const KEY = 'biblia.v1';
+let DB = { profiles: [], cur: null, mute: false };
+try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && Array.isArray(d.profiles)) DB = Object.assign(DB, d); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} };
+const P = () => DB.profiles.find(p => p.id === DB.cur) || null;
+const small = () => { const p = P(); return !p || p.age <= 6; };
+const quiet = () => MUTE_Q || DB.mute;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- sons ---------- */
+const SFX = (() => {
+  let ac = null;
+  const A = () => { if (quiet()) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === 'suspended') ac.resume(); return ac; };
+  const t = (f, d = .15, type = 'sine', v = .16, f2 = null, delay = 0) => { const a = A(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), s = a.currentTime + delay;
+    o.type = type; o.frequency.setValueAtTime(f, s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, s + d);
+    g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(.001, s + d); o.connect(g).connect(a.destination); o.start(s); o.stop(s + d + .02); };
+  return {
+    pop: () => t(520, .12, 'triangle', .15, 880),
+    ok: () => { t(660, .14, 'triangle', .14); t(880, .22, 'triangle', .14, null, .12); },
+    no: () => t(230, .22, 'sine', .12, 160),
+    page: () => t(300, .18, 'sine', .05, 620),
+    knock: () => { t(150, .07, 'square', .07, 90); t(120, .07, 'square', .06, 80, .09); },
+    chime: () => { t(1046, .5, 'sine', .09); t(1568, .6, 'sine', .05, null, .1); },
+    note: i => t([523, 587, 659, 698, 784, 880][i] || 600, .35, 'triangle', .13),
+    win: () => [523, 659, 784, 1046].forEach((f, i) => t(f, .3, 'triangle', .13, null, i * .13)),
+  };
+})();
+
+/* ---------- voz (narração) ---------- */
+let VOICE = null;
+const hasTTS = 'speechSynthesis' in window;
+function pickVoice() { if (!hasTTS) return; const vs = speechSynthesis.getVoices(); VOICE = vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null; }
+if (hasTTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const clean = t => String(t).replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/[“”"]/g, '').replace(/\s+/g, ' ').trim();
+function hush() { if (hasTTS) speechSynthesis.cancel(); }
+function speak(list, keep) {
+  if (!hasTTS) return; if (!keep) speechSynthesis.cancel(); if (quiet()) return;
+  for (const t of list) { const s = clean(t || '').replace(/^Eu amo você, .+!$/, 'Eu amo você!'); if (!s) continue; // o nome aparece no balão; a fala é a gravada
+    const u = new SpeechSynthesisUtterance(s); u.lang = 'pt-BR'; if (VOICE) u.voice = VOICE; u.rate = .95; u.pitch = 1.08; speechSynthesis.speak(u); }
+}
+
+/* ---------- desenhos ---------- */
+const G_ = (x, y, s, inner, cls = '', at = '') => `<g transform="translate(${x} ${y}) scale(${s})"${at}><g class="${cls}">${inner}</g></g>`;
+const gradV = (id, cs) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${cs.map((c, i) => `<stop offset="${i / (cs.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+let bg = (...cs) => `<defs>${gradV('sky', cs)}</defs><rect width="800" height="500" fill="url(#sky)"/>`;
+let cloud = (x, y, s = 1, c = '#fff', cls = 'float') => G_(x, y, s, `<g fill="${c}"><ellipse cx="0" cy="6" rx="52" ry="20"/><circle cx="-24" cy="-4" r="22"/><circle cx="8" cy="-14" r="28"/><circle cx="34" cy="0" r="19"/></g>`, cls);
+function sunF(x, y, r = 40, cls = '') {
+  let rays = ''; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, c = Math.cos(a), s = Math.sin(a); rays += `<line x1="${(c * (r + 9)).toFixed(1)}" y1="${(s * (r + 9)).toFixed(1)}" x2="${(c * (r + 24)).toFixed(1)}" y2="${(s * (r + 24)).toFixed(1)}"/>`; }
+  return `<g transform="translate(${x} ${y})"><g class="${cls}"><circle r="${r * 1.9}" fill="#FFE680" opacity=".28"/><g class="spin"><g stroke="#FFB627" stroke-width="7" stroke-linecap="round">${rays}</g></g><circle r="${r}" fill="#FFD23F" stroke="#F2A81D" stroke-width="5"/>
+  <circle cx="${-r * .32}" cy="${-r * .12}" r="${r * .09}" fill="#9A5B10"/><circle cx="${r * .32}" cy="${-r * .12}" r="${r * .09}" fill="#9A5B10"/><path d="M${-r * .3} ${r * .22}Q0 ${r * .5} ${r * .3} ${r * .22}" stroke="#9A5B10" stroke-width="${r * .09}" fill="none" stroke-linecap="round"/></g></g>`;
+}
+let moonS = (x, y, r = 30) => `<g transform="translate(${x} ${y})"><path d="M0 ${-r}A${r} ${r} 0 1 0 0 ${r}A${r * .7} ${r} 0 1 1 0 ${-r}Z" fill="#FFF0A8" stroke="#E9C94A" stroke-width="4"/></g>`;
+function starP(r) { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr).toFixed(1); } return d + 'Z'; }
+let star = (x, y, r = 14, c = '#FFE680', cls = 'twinkle') => G_(x, y, 1, `<path d="${starP(r)}" fill="${c}" stroke="#E9B93A" stroke-width="2" stroke-linejoin="round"/>`, cls, ` style="animation-delay:${(x % 7) / 5}s"`);
+let tree = (x, y, s = 1, cls = 'sway') => G_(x, y, s, `<rect x="-10" y="-74" width="20" height="74" rx="7" fill="#8A5A2B"/><rect x="2" y="-74" width="8" height="74" rx="4" fill="#0002"/><ellipse cx="0" cy="-2" rx="34" ry="6" fill="#0002"/><g fill="#4FAE4A"><circle cx="0" cy="-104" r="42"/><circle cx="-34" cy="-82" r="29"/><circle cx="34" cy="-82" r="29"/></g><circle cx="-14" cy="-114" r="13" fill="#72CC66"/><g fill="#E5484D"><circle cx="-22" cy="-84" r="7"/><circle cx="18" cy="-100" r="7"/><circle cx="28" cy="-72" r="7"/></g>`, cls);
+function flower(x, y, c = '#FF8FB1', s = 1, cls = 'sway') {
+  let p = ''; for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; p += `<circle cx="${(Math.cos(a) * 10).toFixed(1)}" cy="${(-42 + Math.sin(a) * 10).toFixed(1)}" r="9" fill="${c}"/>`; }
+  return G_(x, y, s, `<path d="M0 0V-34" stroke="#3E9B47" stroke-width="5"/><ellipse cx="8" cy="-16" rx="10" ry="4" fill="#5DBB4F"/>${p}<circle cy="-42" r="7" fill="#FFD23F"/>`, cls);
+}
+let bush = (x, y, s = 1) => G_(x, y, s, `<g fill="#3E9B47"><circle cx="-36" cy="-24" r="28"/><circle cx="0" cy="-36" r="36"/><circle cx="36" cy="-24" r="28"/><rect x="-62" y="-26" width="124" height="26" rx="12"/></g><circle cx="-10" cy="-46" r="11" fill="#5DBB4F"/><circle cx="26" cy="-34" r="7" fill="#5DBB4F"/>`);
+let hills = (y, c) => `<path d="M0 ${y}Q200 ${y - 60} 400 ${y}T800 ${y}V500H0Z" fill="${c}"/>`;
+function waves(y, c) { let d = `M0 ${y}`; for (let x = 0; x < 800; x += 80) d += ' q20 -12 40 0t40 0'; return `<path d="${d}V500H0Z" fill="${c}"/>`; }
+let heart = 'M0 6C-12 -4 -8 -16 0 -9C8 -16 12 -4 0 6Z';
+const hearts = (x, y) => `<g transform="translate(${x} ${y})">${[[-34, 10, 0], [0, -10, .5], [34, 10, 1]].map(([dx, dy, dl]) => `<g class="rise" style="animation-delay:${dl}s"><path transform="translate(${dx} ${dy}) scale(2.2)" d="${heart}" fill="#FF5C8A" stroke="#C9407F" stroke-width="1"/></g>`).join('')}</g>`;
+const zzz = (x, y, c = '#fff') => `<g transform="translate(${x} ${y})" aria-hidden="true">${[0, .8, 1.6].map((d, i) => `<g class="rise" style="animation-delay:${d}s"><text x="${i * 8}" y="0" font-size="${22 + i * 4}" font-weight="900" font-family="Nunito,sans-serif" fill="${c}" stroke="#1B2350" stroke-width="1.5" paint-order="stroke">z</text></g>`).join('')}</g>`;
+const ring = (x, y, c = '#FFD23F') => `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="${c}" stroke-width="7" class="ring"/>`;
+
+function person(o) {
+  const { x = 0, y = 0, s = 1, skin = '#E8B48A', hair = '#5A3A22', robe = '#7FA6D9', beard = null, long = false, arms = 'down', cls = 'bob' } = o;
+  const arm = (k, m) => {
+    if (m === 'up') return `<path d="M${18 * k} -78Q${36 * k} -98 ${40 * k} -118" stroke="${robe}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="${40 * k}" cy="-122" r="7" fill="${skin}"/>`;
+    if (m === 'pray') return `<path d="M${18 * k} -78Q${22 * k} -60 ${5 * k} -64" stroke="${robe}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="${3 * k}" cy="-68" r="6.5" fill="${skin}"/>`;
+    return `<path d="M${18 * k} -78Q${30 * k} -58 ${28 * k} -40" stroke="${robe}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="${28 * k}" cy="-36" r="7" fill="${skin}"/>`;
+  };
+  const la = arms === 'wave' ? 'down' : arms, ra = arms === 'wave' ? 'up' : arms;
+  return G_(x, y, s, `<ellipse cx="0" cy="2" rx="30" ry="6" fill="#0002"/><ellipse cx="-11" cy="-2" rx="10" ry="5" fill="#6B4426"/><ellipse cx="11" cy="-2" rx="10" ry="5" fill="#6B4426"/>
+  ${long ? `<rect x="-29" y="-132" width="58" height="56" rx="22" fill="${hair}"/>` : ''}
+  <path d="M-28 -2L-20 -82Q0 -92 20 -82L28 -2Z" fill="${robe}" stroke="#0003" stroke-width="3"/><path d="M6 -86Q14 -40 16 -2H28L20 -82Z" fill="#0002"/><path d="M-13 -80Q-17 -40 -19 -8" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-22" y="-48" width="44" height="7" rx="3" fill="#C98B3A"/>
+  ${arm(-1, la)}${arm(1, ra)}<circle cx="0" cy="-110" r="25" fill="${skin}" stroke="#0002" stroke-width="2.5"/>
+  <path d="M-26 -112Q-26 -140 0 -140Q26 -140 26 -112Q12 -126 0 -124Q-12 -126 -26 -112Z" fill="${hair}"/>
+  ${beard ? `<path d="M-21 -106Q-22 -72 0 -68Q22 -72 21 -106Q12 -94 0 -96Q-12 -94 -21 -106Z" fill="${beard}"/>` : ''}
+  <g class="blink"><circle cx="-9" cy="-112" r="3.6" fill="#2B2B2B"/><circle cx="9" cy="-112" r="3.6" fill="#2B2B2B"/><circle cx="-7.8" cy="-113.4" r="1.3" fill="#fff"/><circle cx="10.2" cy="-113.4" r="1.3" fill="#fff"/></g>
+  <circle cx="-15" cy="-101" r="4" fill="#FF8FA8" opacity=".5"/><circle cx="15" cy="-101" r="4" fill="#FF8FA8" opacity=".5"/>
+  <path d="M-7 -100Q0 -94 7 -100" stroke="#7A3B2B" stroke-width="2.6" fill="none" stroke-linecap="round"/>`, cls);
+}
+
+const AN = {
+  leao: `<path d="M-36 -36Q-54 -42 -52 -60" stroke="#D9962E" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-52" cy="-62" r="6" fill="#B8641E"/>
+  <g fill="#D9962E"><rect x="-30" y="-26" width="11" height="26" rx="4"/><rect x="-12" y="-26" width="11" height="26" rx="4"/><rect x="10" y="-26" width="11" height="26" rx="4"/><rect x="24" y="-26" width="11" height="26" rx="4"/></g>
+  <ellipse cx="-2" cy="-34" rx="38" ry="20" fill="#E9A93B"/><circle cx="32" cy="-54" r="25" fill="#B8641E"/><circle cx="32" cy="-54" r="17" fill="#F2BD55"/>
+  <g class="blink"><circle cx="26" cy="-57" r="2.8" fill="#2B2B2B"/><circle cx="38" cy="-57" r="2.8" fill="#2B2B2B"/></g><path d="M29 -50h6l-3 4z" fill="#5A2A14"/><path d="M28 -44q4 3 8 0" stroke="#5A2A14" stroke-width="2" fill="none"/>`,
+  elefante: `<g fill="#8E9AAB"><rect x="-34" y="-30" width="15" height="30" rx="5"/><rect x="-14" y="-30" width="15" height="30" rx="5"/><rect x="8" y="-30" width="15" height="30" rx="5"/><rect x="24" y="-30" width="15" height="30" rx="5"/></g>
+  <ellipse cx="-4" cy="-44" rx="44" ry="30" fill="#A7B2C2"/><path d="M-46 -50q-10 6 -8 18" stroke="#8E9AAB" stroke-width="4" fill="none"/><circle cx="36" cy="-58" r="23" fill="#A7B2C2"/>
+  <path d="M52 -54Q66 -36 58 -16" stroke="#A7B2C2" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="-58" rx="14" ry="19" fill="#C5CEDA" stroke="#8E9AAB" stroke-width="3"/><circle class="blink" cx="42" cy="-64" r="3" fill="#2B2B2B"/>`,
+  girafa: `<g fill="#E0A93A"><rect x="-26" y="-46" width="8" height="46" rx="3"/><rect x="-12" y="-46" width="8" height="46" rx="3"/><rect x="10" y="-46" width="8" height="46" rx="3"/><rect x="22" y="-46" width="8" height="46" rx="3"/></g>
+  <ellipse cx="0" cy="-54" rx="34" ry="17" fill="#F2C14E"/><path d="M12 -62L30 -124L44 -120L30 -52Z" fill="#F2C14E"/><ellipse cx="44" cy="-126" rx="16" ry="10" fill="#F2C14E"/>
+  <path d="M36 -134l-2 -12M46 -134l2 -12" stroke="#B8641E" stroke-width="4" stroke-linecap="round"/><g fill="#C9852B"><circle cx="-14" cy="-56" r="6"/><circle cx="4" cy="-50" r="5"/><circle cx="18" cy="-60" r="5"/><circle cx="30" cy="-86" r="4"/><circle cx="35" cy="-106" r="4"/></g><circle class="blink" cx="48" cy="-129" r="2.8" fill="#2B2B2B"/>`,
+  ovelha: `<g fill="#3D3D45"><rect x="-22" y="-22" width="8" height="22" rx="3"/><rect x="-6" y="-22" width="8" height="22" rx="3"/><rect x="10" y="-22" width="8" height="22" rx="3"/></g>
+  <g fill="#fff" stroke="#D6D6DE" stroke-width="2"><circle cx="-20" cy="-34" r="15"/><circle cx="0" cy="-42" r="17"/><circle cx="18" cy="-34" r="15"/><circle cx="-2" cy="-26" r="16"/></g>
+  <ellipse cx="32" cy="-40" rx="11" ry="13" fill="#3D3D45"/><ellipse cx="24" cy="-49" rx="8" ry="4" fill="#3D3D45" transform="rotate(-25 24 -49)"/><circle class="blink" cx="35" cy="-43" r="2.6" fill="#fff"/>`,
+  coelho: `<ellipse cx="14" cy="-58" rx="5" ry="16" fill="#D8D2CC" transform="rotate(-10 14 -58)"/><ellipse cx="24" cy="-58" rx="5" ry="16" fill="#D8D2CC" transform="rotate(12 24 -58)"/><ellipse cx="14" cy="-58" rx="2.5" ry="11" fill="#F4B6C2" transform="rotate(-10 14 -58)"/>
+  <ellipse cx="0" cy="-18" rx="22" ry="17" fill="#D8D2CC"/><circle cx="-22" cy="-20" r="7" fill="#fff"/><circle cx="20" cy="-34" r="13" fill="#D8D2CC"/>
+  <circle class="blink" cx="24" cy="-37" r="2.6" fill="#2B2B2B"/><circle cx="32" cy="-32" r="2.6" fill="#F07A9A"/><ellipse cx="-8" cy="-2" rx="9" ry="4" fill="#C6BEB6"/><ellipse cx="12" cy="-2" rx="9" ry="4" fill="#C6BEB6"/>`,
+  tartaruga: `<g fill="#8BC58A"><ellipse cx="-20" cy="-4" rx="9" ry="6"/><ellipse cx="18" cy="-4" rx="9" ry="6"/></g><circle cx="34" cy="-16" r="10" fill="#8BC58A"/><circle class="blink" cx="38" cy="-19" r="2.4" fill="#2B2B2B"/>
+  <path d="M-30 -6Q-28 -44 0 -44Q28 -44 30 -6Z" fill="#4FA35A" stroke="#2E7A3A" stroke-width="3"/><path d="M-14 -8L-10 -30L10 -30L14 -8M-10 -30L0 -42L10 -30" stroke="#2E7A3A" stroke-width="2.5" fill="none"/>`,
+};
+let birdS = (c, w) => `<g stroke="#0003" stroke-width="1.5"><ellipse cx="0" cy="-14" rx="15" ry="10" fill="${c}"/><circle cx="13" cy="-24" r="8" fill="${c}"/><path d="M-14 -14l-12 -4l2 8z" fill="${c}"/></g><path d="M20 -25l9 2l-9 3z" fill="#F5893D"/><circle cx="15" cy="-26" r="2" fill="#2B2B2B"/><path class="flap" d="M-4 -18q-8 -18 -20 -14q8 8 20 14z" fill="${w}" stroke="#0003" stroke-width="1.5"/>`;
+let fishS = c => `<ellipse cx="0" cy="0" rx="22" ry="12" fill="${c}" stroke="#0003" stroke-width="1.5"/><path d="M-18 0l-16 -12v24z" fill="${c}"/><circle cx="10" cy="-3" r="3.4" fill="#fff"/><circle cx="11" cy="-3" r="1.8" fill="#222"/>`;
+function A(k, x, y, s = 1, o = {}) {
+  const sh = k === 'passaro' ? birdS(o.c || '#5B9BFF', o.w || '#2F6FD6') : k === 'pomba' ? birdS('#fff', '#DCE3EC') : k === 'peixe' ? fishS(o.c || '#FF8A3D') : AN[k];
+  return G_(x, y, `${o.flip ? -s : s} ${s}`, sh, o.cls == null ? 'bob' : o.cls);
+}
+function ark(x, y, s = 1, o = {}) {
+  const door = o.door === 'closed' ? '#7A4A22' : '#2A1A0C';
+  return G_(x, y, s, `<path d="M-210 -40L210 -40L175 32L-175 32Z" fill="#9B6234" stroke="#5E3A1A" stroke-width="5" stroke-linejoin="round"/><path d="M-200 -16H200M-188 8H188" stroke="#5E3A1A" stroke-width="3" opacity=".6"/>
+  <rect x="-120" y="-118" width="240" height="78" fill="#C08447" stroke="#5E3A1A" stroke-width="5"/><path d="M-140 -114L0 -160L140 -114Z" fill="#7A4A22" stroke="#5E3A1A" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#3A2412">${[-95, -45, 15, 65].map(wx => `<rect x="${wx}" y="-102" width="30" height="24" rx="3"/>`).join('')}</g>
+  <rect id="door" x="-22" y="-78" width="44" height="38" fill="${door}" stroke="#5E3A1A" stroke-width="4" style="transition:fill .5s"/>`, o.cls || '');
+}
+let house = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-70" y="-90" width="140" height="90" fill="#E9C99A" stroke="#8E5A2B" stroke-width="4"/><path d="M-84 -86L0 -140L84 -86Z" fill="#C0533A" stroke="#8E5A2B" stroke-width="4" stroke-linejoin="round"/><rect x="-16" y="-50" width="32" height="50" fill="#8E5A2B"/><rect x="28" y="-70" width="26" height="22" fill="#7EC8F0" stroke="#8E5A2B" stroke-width="3"/></g>`;
+
+const NOE = { skin: '#D9A47A', hair: '#EDEDED', beard: '#F7F7F7', robe: '#8A6BB8' };
+const FAM = [NOE, { skin: '#E3AE84', hair: '#A8A8A8', robe: '#D96A8A', long: true }, { skin: '#C98E62', hair: '#3B2616', robe: '#5B9BFF', beard: '#3B2616' }, { skin: '#E3AE84', hair: '#7A4A22', robe: '#F28C6B', long: true },
+  { skin: '#B87A50', hair: '#2B1A10', robe: '#E9A93B', beard: '#2B1A10' }, { skin: '#D9A47A', hair: '#B5651D', robe: '#B07BD9', long: true }, { skin: '#E8B48A', hair: '#5A3A22', robe: '#4FA35A' }, { skin: '#C98E62', hair: '#1E1E1E', robe: '#3BB3B3', long: true }];
+const ADAO = { skin: '#C98E62', hair: '#3B2616', robe: '#6BAF5B' }, EVA = { skin: '#E3AE84', hair: '#7A4A22', robe: '#9CCB5B', long: true };
+const RB = ['#E5484D', '#F5893D', '#FFD23F', '#5CC25B', '#3D8BE8', '#8A5BD6'];
+const bub = (x, y, t, tail = '') => ({ x, y, t, tail });
+
+
+/* ---------- desenhos das novas histórias ---------- */
+AN.camelo = `<g fill="#C9965A"><rect x="-30" y="-42" width="8" height="42" rx="3"/><rect x="-14" y="-42" width="8" height="42" rx="3"/><rect x="10" y="-42" width="8" height="42" rx="3"/><rect x="24" y="-42" width="8" height="42" rx="3"/></g>
+  <ellipse cx="0" cy="-54" rx="38" ry="18" fill="#D9A86A"/><ellipse cx="-6" cy="-72" rx="17" ry="15" fill="#D9A86A"/><path d="M30 -60Q44 -72 44 -94" stroke="#D9A86A" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <ellipse cx="52" cy="-96" rx="13" ry="8" fill="#D9A86A"/><circle class="blink" cx="54" cy="-99" r="2.4" fill="#2B2B2B"/><rect x="-26" y="-68" width="32" height="10" rx="3" fill="#C0533A"/>`;
+const COAT = `<defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">${RB.map((c, i) => `<stop offset="${(i / 6).toFixed(3)}" stop-color="${c}"/><stop offset="${((i + 1) / 6).toFixed(3)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
+const TUN = 'M-70 -96L-28 -100Q0 -86 28 -100L70 -96L118 -46L86 -20L62 -46L70 90L-70 90L-62 -46L-86 -20L-118 -46Z';
+let pyr = (x, y, s = 1) => `<path d="M${x - 120 * s} ${y}L${x} ${y - 110 * s}L${x + 120 * s} ${y}Z" fill="#E9C27A" stroke="#C9952A" stroke-width="3"/><path d="M${x} ${y - 110 * s}L${x + 120 * s} ${y}L${x + 30 * s} ${y}Z" fill="#D9A85A"/>`;
+let tent = (x, y) => `<path d="M${x - 90} ${y}L${x} ${y - 120}L${x + 90} ${y}Z" fill="#C0533A" stroke="#8E3A2A" stroke-width="4" stroke-linejoin="round"/><path d="M${x - 16} ${y}L${x} ${y - 62}L${x + 16} ${y}Z" fill="#5E2A1A"/>`;
+let sheafS = `<g stroke="#C9952A" stroke-width="4" stroke-linecap="round"><path d="M0 0L-16 -50M0 0L0 -58M0 0L16 -50"/></g><g fill="#F2C14E" stroke="#C9952A" stroke-width="2"><ellipse cx="-17" cy="-58" rx="7" ry="13"/><ellipse cx="0" cy="-66" rx="7" ry="13"/><ellipse cx="17" cy="-58" rx="7" ry="13"/></g><rect x="-11" y="-26" width="22" height="7" rx="3" fill="#8E5A2B"/>`;
+let sackS = `<path d="M-22 0Q-30 -30 -14 -42L14 -42Q30 -30 22 0Z" fill="#D9B98A" stroke="#8E6A3A" stroke-width="3"/><path d="M-14 -42Q0 -52 14 -42" stroke="#8E6A3A" stroke-width="4" fill="none"/><g fill="#F2C14E"><circle cx="-6" cy="-46" r="3"/><circle cx="3" cy="-48" r="3"/><circle cx="9" cy="-45" r="3"/></g>`;
+let barn = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-90" y="-120" width="180" height="120" fill="#C0533A" stroke="#7A2E1E" stroke-width="5"/><path d="M-104 -116L0 -180L104 -116Z" fill="#8E3A2A" stroke="#7A2E1E" stroke-width="5" stroke-linejoin="round"/><rect x="-34" y="-80" width="68" height="80" fill="#5E2A1A"/><path d="M-34 -80L34 0M34 -80L-34 0" stroke="#C0533A" stroke-width="5"/></g>`;
+let crown = (x, y, s = 1) => G_(x, y, s, '<path d="M-22 0L-26 -26L-12 -12L0 -30L12 -12L26 -26L22 0Z" fill="#FFD23F" stroke="#C9952A" stroke-width="3" stroke-linejoin="round"/>');
+let helmet = (x, y, s) => G_(x, y, s, '<path d="M-28 -116Q-28 -146 0 -146Q28 -146 28 -116Z" fill="#9AA3AE" stroke="#5E6670" stroke-width="4"/><rect x="-4" y="-156" width="8" height="14" rx="2" fill="#C0533A"/>');
+const columns = xs => xs.map(x => `<rect x="${x - 24}" y="80" width="48" height="340" fill="#E9C27A" stroke="#C9952A" stroke-width="4"/>`).join('') + '<rect y="60" width="800" height="30" fill="#C9952A"/>';
+function pharaoh(x, y, s) { return person({ skin: '#C98E62', hair: '#222', robe: '#FFF6E0', x, y, s }) + G_(x, y, s, '<path d="M-30 -108Q-32 -148 0 -150Q32 -148 30 -108L38 -76L24 -76L22 -106Q0 -122 -22 -106L-24 -76L-38 -76Z" fill="#F2C14E" stroke="#3D8BE8" stroke-width="4" stroke-linejoin="round"/>'); }
+const staffL = (x, y, s) => `<line x1="${x + 34 * s}" y1="${y - 4 * s}" x2="${x + 38 * s}" y2="${y - 175 * s}" stroke="#8A5A2B" stroke-width="${8 * s}" stroke-linecap="round"/>`;
+function optCard(x, y, em, label, ok) { const w = Math.max(230, label.length * 13 + 40);
+  return `<g class="c" data-ok="${ok ? 1 : ''}" transform="translate(${x} ${y})"><g class="in"><rect x="${-w / 2}" y="-56" width="${w}" height="112" rx="18" fill="#fff" stroke="#222" stroke-width="5" style="transition:fill .3s"/><text y="-4" text-anchor="middle" font-size="44">${em}</text><text y="38" text-anchor="middle" font-size="26" font-weight="900" font-family="Nunito,sans-serif" fill="#222">${label}</text></g></g>`; }
+let sleeper = (x, y, o) => G_(x, y, 1, `<ellipse cx="-92" cy="4" rx="34" ry="14" fill="#F4F1EA"/><ellipse cx="10" cy="0" rx="86" ry="24" fill="${o.robe}" stroke="#0003" stroke-width="3"/><circle cx="-88" cy="-10" r="24" fill="${o.skin}"/><path d="M-110 -14Q-112 -36 -88 -36Q-70 -36 -66 -22Q-80 -28 -92 -26Q-104 -24 -110 -14Z" fill="${o.hair}"/><path d="M-98 -10q4 3 8 0M-84 -10q4 3 8 0" stroke="#333" stroke-width="2.4" fill="none"/>`);
+let bigFish = () => `<path d="M-140 0L-215 -62L-200 0L-215 62Z" fill="#4F8FC9" stroke="#2F5F94" stroke-width="5" stroke-linejoin="round"/><ellipse rx="150" ry="72" fill="#4F8FC9" stroke="#2F5F94" stroke-width="5"/><path d="M-110 24Q0 78 140 18Q60 62 -110 24Z" fill="#A9D3F2"/><path d="M-20 -66Q10 -108 44 -64Z" fill="#3E7AB2"/><circle cx="92" cy="-20" r="13" fill="#fff" stroke="#2F5F94" stroke-width="3"/><circle cx="96" cy="-20" r="6" fill="#222"/><path d="M110 14Q128 26 146 8" stroke="#2F5F94" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+let boatS = `<line x1="0" y1="-30" x2="0" y2="-170" stroke="#5E3A1A" stroke-width="7"/><path d="M6 -165L92 -60L6 -60Z" fill="#fff" stroke="#BBB" stroke-width="3"/><path d="M-110 -30L110 -30L80 20L-80 20Z" fill="#9B6234" stroke="#5E3A1A" stroke-width="5" stroke-linejoin="round"/>`;
+const cityN = (x, y, s = 1) => G_(x, y, s, [[-150, 110, '#E9C27A'], [-90, 160, '#D9A85A'], [-30, 120, '#F2D49A'], [30, 190, '#C9952A'], [90, 130, '#E9C27A'], [150, 100, '#D9A85A']].map(([bx, h, c]) => `<rect x="${bx - 30}" y="${-h}" width="60" height="${h}" fill="${c}" stroke="#8E6A3A" stroke-width="3"/><rect x="${bx - 10}" y="${-h + 20}" width="20" height="18" fill="#5E3A1A"/><rect x="${bx - 10}" y="${-h + 54}" width="20" height="18" fill="#5E3A1A"/>`).join(''));
+const bricks = (x, y) => `<g transform="translate(${x} ${y})" fill="#B5522D" stroke="#7A2E1E" stroke-width="3">${[[-58, -20], [0, -20], [-29, -40], [29, -40], [0, -60]].map(([bx, by]) => `<rect x="${bx - 28}" y="${by}" width="56" height="20"/>`).join('')}</g>`;
+let angel = (x, y) => `<g transform="translate(${x} ${y})"><circle r="92" fill="#FFF6C8" opacity=".35" class="glow"/><ellipse cx="-34" cy="-6" rx="32" ry="14" fill="#fff" transform="rotate(-25 -34 -6)"/><ellipse cx="34" cy="-6" rx="32" ry="14" fill="#fff" transform="rotate(25 34 -6)"/><path d="M-20 44L0 -12L20 44Z" fill="#fff" stroke="#E0D8B0" stroke-width="2"/><circle cy="-26" r="15" fill="#FFE9C8"/><ellipse cy="-48" rx="16" ry="5" fill="none" stroke="#FFD23F" stroke-width="4"/></g>`;
+const note = (x, y, i) => `<g transform="translate(${x} ${y})"><g class="once"><text font-size="46" font-weight="900" fill="${RB[i % 6]}" stroke="#222" stroke-width="1.5" paint-order="stroke">♪</text></g></g>`;
+const bang = (x, y, t) => `<g transform="translate(${x} ${y})"><g class="pop"><text text-anchor="middle" font-size="48" font-weight="900" font-family="'Baloo 2',sans-serif" fill="#FFD23F" stroke="#222" stroke-width="3" paint-order="stroke">${t}</text></g></g>`;
+const confetti = (x, y) => `<g transform="translate(${x} ${y})">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<g class="rise" style="animation-delay:${i * .09}s"><rect x="${-40 + i * 11}" y="${(i % 3) * 10}" width="8" height="14" fill="${RB[i % 6]}" transform="rotate(${i * 25} ${-36 + i * 11} ${(i % 3) * 10 + 7})"/></g>`).join('')}</g>`;
+let smooth = `<ellipse rx="22" ry="15" fill="#B9C2CC" stroke="#6E7A86" stroke-width="3"/><ellipse cx="-6" cy="-5" rx="7" ry="4" fill="#fff" opacity=".6"/>`;
+const wallLines = (x0, w, y0, y1) => { let s = ''; for (let y = y0 + 30; y < y1; y += 50) { let d = `M${x0 + 10} ${y}`; for (let x = 0; x < w - 40; x += 40) d += ' q10 -10 20 0t20 0'; s += `<path d="${d}" stroke="#5B9BE0" stroke-width="5" fill="none" stroke-linecap="round"/>`; } return s; };
+const mv = (el, x, y, extra = '') => { el.style.transform = `translate(${x}px,${y}px)${extra}`; };
+const at = (x, y, t = '') => `style="transform:translate(${x}px,${y}px);${t}"`;
+const JACO = { skin: '#D9A47A', hair: '#EDEDED', beard: '#F7F7F7', robe: '#6B5BA8' }, JOSE = { skin: '#C98E62', hair: '#2B1A10', robe: '#D9C9A8' }, JOSE_C = { ...JOSE, robe: 'url(#coat)' }, JOSE2 = { ...JOSE, robe: '#FFF6E0' };
+const IRM = [{ skin: '#C98E62', hair: '#3B2616', beard: '#3B2616', robe: '#8E6A3A' }, { skin: '#B87A50', hair: '#2B1A10', beard: '#2B1A10', robe: '#6E8E4A' }, { skin: '#D9A47A', hair: '#5A3A22', beard: '#5A3A22', robe: '#A0522D' }];
+const MOI = { skin: '#C98E62', hair: '#D8D8D8', beard: '#EDEDED', robe: '#C0533A' };
+const moises = (x, y, s, arms = 'down') => person({ ...MOI, x, y, s, arms }) + staffL(x, y, s);
+const PV = [{ skin: '#C98E62', hair: '#3B2616', robe: '#5B9BFF' }, { skin: '#E3AE84', hair: '#7A4A22', robe: '#E9A93B', long: true }, { skin: '#B87A50', hair: '#2B1A10', robe: '#4FA35A', beard: '#2B1A10' }, { skin: '#D9A47A', hair: '#5A3A22', robe: '#B07BD9', long: true }, { skin: '#8A5A3B', hair: '#1E1E1E', robe: '#3BB3B3' }, { skin: '#E8B48A', hair: '#B5651D', robe: '#F28C6B', long: true }];
+const DAVI = { skin: '#E3AE84', hair: '#B5651D', robe: '#5CC25B' };
+const soldier = (x, y, s, i = 0, arms = 'down') => person({ ...IRM[i % 3], robe: ['#8E6A3A', '#7A6A5A', '#6E7E5A'][i % 3], x, y, s, arms }) + helmet(x, y, s);
+const giant = (x, y, s) => person({ skin: '#D9A47A', hair: '#3B2616', beard: '#3B2616', robe: '#7A7A86', x, y, s, cls: '' }) + helmet(x, y, s) + `<line x1="${x + 30 * s}" y1="${y - 20 * s}" x2="${x + 36 * s}" y2="${y - 200 * s}" stroke="#6B4426" stroke-width="${6 * s}" stroke-linecap="round"/><path d="M${x + 36 * s} ${y - 222 * s}l${-8 * s} ${22 * s}h${16 * s}z" fill="#9AA3AE"/>`;
+const DAN = { skin: '#B87A50', hair: '#1E1E1E', beard: '#1E1E1E', robe: '#3D8BE8' }, REI = { skin: '#D9A47A', hair: '#6B4426', beard: '#6B4426', robe: '#8A5BD6' };
+const rei = (x, y, s, arms = 'down') => person({ ...REI, x, y, s, arms }) + crown(x, y - 134 * s, s * 1.1);
+const JON = { skin: '#D9A47A', hair: '#6B4426', beard: '#6B4426', robe: '#3BB3B3' };
+const JES = { skin: '#C98E62', hair: '#4A2E18', beard: '#4A2E18', robe: '#F4F1EA' };
+const KIDS = [{ skin: '#E3AE84', hair: '#B5651D', robe: '#FF8FB1', long: true }, { skin: '#8A5A3B', hair: '#1E1E1E', robe: '#5B9BFF' }, { skin: '#F0C8A0', hair: '#E9C94A', robe: '#FFD23F', long: true }, { skin: '#C98E62', hair: '#3B2616', robe: '#5CC25B' }];
+const desert = () => `${bg('#FFD9A0', '#FFF1D0')}`;
+const meadow = (sun = true) => `${bg('#8FD3FF', '#E3F5FF')}${sun ? sunF(700, 80, 34) : ''}${cloud(180, 80, .8)}<rect y="340" width="800" height="160" fill="#9AD371"/>${hills(350, '#8CCB64')}`;
+
+
+/* ---------- estilo: Desenho (clássico) ou Blocos ---------- */
+const hex6 = c => /^#[0-9a-f]{3}$/i.test(c) ? '#' + [...c.slice(1)].map(h => h + h).join('') : c;
+const rgb = c => { const n = parseInt(hex6(c).slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+const toHex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const shade = (c, f) => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? toHex(rgb(c).map(v => f < 0 ? v * (1 + f) : v + (255 - v) * f)) : c;
+const mixC = (a, b, t) => { const A_ = rgb(a), B_ = rgb(b); return toHex(A_.map((v, i) => v + (B_[i] - v) * t)); };
+const R = (x, y, w, h, c, op) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${op ? ` opacity="${op}"` : ''}/>`;
+const cube = (x, y, w, h, c) => { const t = Math.min(6, h * .2), k = Math.min(8, w * .25);
+  return R(x, y, w, h, c) + R(x, y, w, t, shade(c, .3)) + R(x + w - k, y, k, h, shade(c, -.22)) + `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" fill="none" stroke="#0004" stroke-width="2"/>`; };
+
+const BK = {};
+BK.bg = (...cs) => { let s = `<defs>${gradV('sky', cs)}</defs>`; for (let i = 0; i < 10; i++) { const t = (i + .5) / 10, seg = t * (cs.length - 1), j = Math.min(cs.length - 2, Math.floor(seg)); s += R(0, i * 50, 800, 51, mixC(cs[j], cs[j + 1], seg - j)); } return s; };
+BK.cloud = (x, y, s = 1, c = '#fff', cls = 'float') => G_(x, y, s, R(-56, -6, 112, 24, c) + R(-32, -28, 60, 24, c) + R(-4, -40, 30, 14, c) + R(-56, 12, 112, 6, '#0001'), cls);
+BK.sunF = (x, y, r = 40, cls = '') => { let rays = ''; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = r + 16; rays += R((Math.cos(a) * d - 6).toFixed(0), (Math.sin(a) * d - 6).toFixed(0), 12, 12, '#FFB627'); }
+  return `<g transform="translate(${x} ${y})"><g class="${cls}"><g class="spin">${rays}</g>${R(-r, -r, 2 * r, 2 * r, '#FFD23F')}${R(-r, -r, 2 * r, r * .3, '#FFE680')}${R(r * .6, -r, r * .4, 2 * r, '#F2A81D')}${R(-r * .45, -r * .25, r * .2, r * .2, '#9A5B10')}${R(r * .25, -r * .25, r * .2, r * .2, '#9A5B10')}${R(-r * .3, r * .25, r * .6, r * .12, '#9A5B10')}</g></g>`; };
+BK.moonS = (x, y, r = 30) => `<g transform="translate(${x} ${y})">${R(-r, -r, 2 * r, 2 * r, '#FFF0A8')}${R(r * .2, -r, r * .8, 2 * r, '#E9DA8A')}${R(-r * .6, -r * .4, r * .35, r * .35, '#E9C94A')}${R(-r * .1, r * .3, r * .3, r * .3, '#E9C94A')}</g>`;
+BK.star = (x, y, r = 14, c = '#FFE680', cls = 'twinkle') => G_(x, y, 1, R(-r * .3, -r, r * .6, 2 * r, c) + R(-r, -r * .3, 2 * r, r * .6, c) + R(-r * .3, -r * .3, r * .6, r * .6, '#fff'), cls, ` style="animation-delay:${(x % 7) / 5}s"`);
+BK.tree = (x, y, s = 1, cls = 'sway') => { const g = ['#4FAE4A', '#43A040', '#5DBB4F', '#3E9B47']; let L = '';
+  for (let r = 0; r < 3; r++) for (let q = 0; q < 4; q++) L += R(-48 + q * 24, -146 + r * 24, 24, 24, g[(r * 3 + q * 2 + (x | 0)) % 4]);
+  return G_(x, y, s, cube(-12, -76, 24, 76, '#8A5A2B') + R(-12, -60, 24, 4, '#6B4426') + R(-12, -34, 24, 4, '#6B4426') + L + `<rect x="-48" y="-146" width="96" height="72" fill="none" stroke="#0004" stroke-width="2"/>` + R(-30, -110, 10, 10, '#E5484D') + R(18, -128, 10, 10, '#E5484D') + R(22, -94, 10, 10, '#E5484D'), cls); };
+BK.flower = (x, y, c = '#FF8FB1', s = 1, cls = 'sway') => G_(x, y, s, R(-3, -36, 6, 36, '#3E9B47') + R(3, -20, 12, 6, '#5DBB4F') + R(-6, -58, 12, 10, c) + R(-16, -48, 12, 12, c) + R(4, -48, 12, 12, c) + R(-6, -36, 12, 6, c) + R(-5, -48, 10, 10, '#FFD23F'), cls);
+BK.bush = (x, y, s = 1) => G_(x, y, s, cube(-62, -40, 124, 40, '#3E9B47') + cube(-36, -62, 72, 24, '#4FAE4A') + R(-40, -30, 14, 14, '#5DBB4F') + R(20, -24, 14, 14, '#2E7A3A'));
+BK.hills = (y, c) => { let s = ''; for (let x = 0; x < 800; x += 40) { const xm = x + 20, off = xm < 400 ? -30 * Math.sin(Math.PI * xm / 400) : 30 * Math.sin(Math.PI * (xm - 400) / 400), top = y + Math.round(off / 12) * 12; s += R(x, top, 40, 500 - top, c) + R(x, top, 40, 8, shade(c, .22)) + R(x, top + 8, 40, 4, shade(c, -.15)); } return s; };
+BK.waves = (y, c) => { let d = `M0 ${y}`; for (let x = 0; x < 800; x += 80) d += `H${x + 40}V${y - 12}H${x + 80}V${y}`; return `<path d="${d}V500H0Z" fill="${c}"/>`; };
+BK.heart = 'M-12 -14H-4V-12H4V-14H12V-6H8V-2H4V2H2V6H-2V2H-4V-2H-8V-6H-12Z';
+BK.person = o => {
+  const { x = 0, y = 0, s = 1, skin = '#E8B48A', hair = '#5A3A22', robe = '#7FA6D9', beard = null, long = false, arms = 'down', cls = 'bob' } = o;
+  const arm = (k, m) => { const X = k < 0 ? -40 : 26;
+    if (m === 'up') return cube(X, -132, 14, 50, robe) + R(X, -144, 14, 12, skin);
+    if (m === 'pray') return R(k < 0 ? -34 : 4, -80, 30, 14, robe) + R(k < 0 ? -8 : 0, -88, 8, 14, skin);
+    return cube(X, -84, 14, 44, robe) + R(X, -42, 14, 12, skin); };
+  const la = arms === 'wave' ? 'down' : arms, ra = arms === 'wave' ? 'up' : arms;
+  return G_(x, y, s, R(-30, -3, 60, 6, '#0002') + R(-18, -24, 14, 24, shade(skin, -.15)) + R(4, -24, 14, 24, shade(skin, -.15)) + R(-20, -8, 18, 8, '#6B4426') + R(2, -8, 18, 8, '#6B4426')
+    + (long ? R(-29, -138, 58, 70, hair) : '') + cube(-26, -86, 52, 66, robe) + R(-26, -54, 52, 7, '#C98B3A') + arm(-1, la) + arm(1, ra)
+    + cube(-25, -136, 50, 50, skin) + R(-21, -105, 6, 5, '#FF8FA8', .7) + R(15, -105, 6, 5, '#FF8FA8', .7)
+    + R(-27, -141, 54, 15, hair) + R(-27, -126, 8, 14, hair) + R(19, -126, 8, 14, hair)
+    + (beard ? R(-25, -104, 50, 20, beard) + R(-25, -112, 8, 8, beard) + R(17, -112, 8, 8, beard) : '')
+    + `<g class="blink">${R(-17, -118, 12, 8, '#fff')}${R(5, -118, 12, 8, '#fff')}${R(-11, -118, 6, 8, '#2B2B2B')}${R(5, -118, 6, 8, '#2B2B2B')}</g>`
+    + R(-7, -98, 14, 4, beard ? shade(beard, -.45) : '#7A3B2B'), cls);
+};
+const legs = (xs, w, h, c) => xs.map(x => R(x, -h, w, h, c)).join('');
+BK.AN = {
+  leao: legs([-30, -14, 6, 20], 10, 24, '#D9962E') + R(-48, -60, 8, 22, '#D9962E') + R(-52, -68, 14, 10, '#B8641E') + cube(-40, -52, 66, 30, '#E9A93B') + cube(8, -84, 48, 48, '#B8641E') + cube(16, -76, 32, 32, '#F2BD55') + `<g class="blink">${R(21, -68, 6, 7, '#2B2B2B')}${R(37, -68, 6, 7, '#2B2B2B')}</g>` + R(28, -58, 8, 6, '#5A2A14') + R(26, -50, 12, 3, '#5A2A14'),
+  elefante: legs([-36, -18, 6, 22], 14, 30, '#8E9AAB') + cube(-46, -76, 86, 48, '#A7B2C2') + cube(22, -92, 38, 40, '#A7B2C2') + R(48, -56, 12, 26, '#A7B2C2') + R(52, -34, 12, 12, '#8E9AAB') + cube(12, -88, 18, 32, '#C5CEDA') + `<rect class="blink" x="40" y="-80" width="6" height="7" fill="#2B2B2B"/>`,
+  girafa: legs([-28, -14, 8, 22], 8, 46, '#E0A93A') + cube(-34, -70, 66, 26, '#F2C14E') + cube(18, -130, 14, 64, '#F2C14E') + cube(18, -144, 34, 18, '#F2C14E') + R(22, -154, 5, 10, '#B8641E') + R(32, -154, 5, 10, '#B8641E') + R(-20, -64, 9, 9, '#C9852B') + R(2, -60, 9, 9, '#C9852B') + R(20, -102, 7, 7, '#C9852B') + R(20, -120, 7, 7, '#C9852B') + `<rect class="blink" x="40" y="-139" width="5" height="6" fill="#2B2B2B"/>`,
+  ovelha: legs([-24, -8, 8], 8, 22, '#3D3D45') + cube(-36, -56, 62, 36, '#FFFFFF') + R(-30, -62, 50, 8, '#F4F4F8') + cube(20, -58, 22, 26, '#3D3D45') + R(14, -58, 8, 6, '#3D3D45') + `<rect class="blink" x="32" y="-50" width="5" height="5" fill="#fff"/>`,
+  coelho: R(-14, -6, 12, 6, '#C6BEB6') + R(6, -6, 12, 6, '#C6BEB6') + cube(-22, -34, 40, 30, '#D8D2CC') + R(-30, -28, 9, 9, '#fff') + cube(8, -54, 26, 22, '#D8D2CC') + R(12, -78, 6, 24, '#D8D2CC') + R(22, -78, 6, 24, '#D8D2CC') + R(13, -74, 4, 16, '#F4B6C2') + `<rect class="blink" x="24" y="-48" width="4" height="5" fill="#2B2B2B"/>` + R(31, -42, 4, 4, '#F07A9A'),
+  tartaruga: R(-26, -8, 12, 8, '#8BC58A') + R(14, -8, 12, 8, '#8BC58A') + cube(26, -26, 18, 16, '#8BC58A') + `<rect class="blink" x="36" y="-22" width="4" height="4" fill="#2B2B2B"/>` + cube(-30, -40, 58, 32, '#4FA35A') + R(-18, -32, 12, 10, '#2E7A3A') + R(4, -32, 12, 10, '#2E7A3A'),
+  camelo: legs([-30, -14, 10, 24], 8, 42, '#C9965A') + cube(-38, -72, 74, 32, '#D9A86A') + cube(-20, -92, 30, 22, '#D9A86A') + cube(32, -102, 12, 42, '#D9A86A') + cube(36, -110, 28, 16, '#D9A86A') + `<rect class="blink" x="54" y="-106" width="4" height="4" fill="#2B2B2B"/>` + R(-26, -76, 32, 10, '#C0533A'),
+};
+BK.birdS = (c, w) => R(-24, -22, 10, 8, c) + cube(-15, -26, 28, 18, c) + cube(8, -34, 14, 14, c) + R(22, -29, 8, 5, '#F5893D') + R(14, -30, 4, 4, '#2B2B2B') + `<rect class="flap" x="-8" y="-32" width="16" height="12" fill="${w}"/>`;
+BK.fishS = c => R(-34, -12, 12, 24, c) + cube(-22, -10, 40, 20, c) + R(6, -6, 7, 7, '#fff') + R(9, -4, 4, 4, '#222');
+BK.ark = (x, y, s = 1, o = {}) => { const door = o.door === 'closed' ? '#7A4A22' : '#2A1A0C';
+  return G_(x, y, s, cube(-210, -40, 420, 40, '#9B6234') + cube(-176, 0, 352, 32, '#8A5530') + R(-210, -20, 420, 3, '#5E3A1A') + cube(-120, -118, 240, 78, '#C08447') + R(-140, -134, 280, 18, '#7A4A22') + R(-100, -150, 200, 16, '#7A4A22') + R(-50, -164, 100, 14, '#7A4A22')
+    + [-95, -45, 15, 65].map(wx => R(wx, -102, 30, 24, '#3A2412')).join('') + `<rect id="door" x="-22" y="-78" width="44" height="38" fill="${door}" style="transition:fill .5s"/>`, o.cls || ''); };
+BK.house = (x, y) => `<g transform="translate(${x} ${y})">${cube(-70, -90, 140, 90, '#E9C99A')}${R(-84, -104, 168, 16, '#C0533A')}${R(-62, -120, 124, 16, '#C0533A')}${R(-36, -136, 72, 16, '#C0533A')}${R(-16, -50, 32, 50, '#8E5A2B')}${R(28, -70, 26, 22, '#7EC8F0')}</g>`;
+BK.pyr = (x, y, s = 1) => { let o = ''; for (let i = 0; i < 6; i++) { const w = 240 * s * (1 - i / 6), h = 110 * s / 6; o += R(x - w / 2, y - (i + 1) * h, w, h + 1, i % 2 ? '#E9C27A' : '#DDB46A') + R(x + w / 2 - w * .3, y - (i + 1) * h, w * .3, h + 1, '#C9952A', .5); } return o; };
+BK.tent = (x, y) => { let o = ''; for (let i = 0; i < 6; i++) { const w = 180 * (1 - i / 6); o += R(x - w / 2, y - (i + 1) * 20, w, 21, i % 2 ? '#C0533A' : '#B04A32'); } return o + R(x - 14, y - 60, 28, 60, '#5E2A1A'); };
+BK.sheafS = R(-3, -40, 6, 40, '#C9952A') + R(-16, -48, 6, 30, '#C9952A') + R(10, -48, 6, 30, '#C9952A') + R(-22, -72, 12, 24, '#F2C14E') + R(-6, -80, 12, 28, '#F2C14E') + R(10, -72, 12, 24, '#F2C14E') + R(-12, -26, 24, 7, '#8E5A2B');
+BK.sackS = cube(-24, -40, 48, 40, '#D9B98A') + R(-14, -48, 28, 8, '#8E6A3A') + R(-8, -54, 6, 6, '#F2C14E') + R(2, -56, 6, 6, '#F2C14E');
+BK.barn = (x, y) => `<g transform="translate(${x} ${y})">${cube(-90, -120, 180, 120, '#C0533A')}${R(-104, -136, 208, 18, '#8E3A2A')}${R(-76, -154, 152, 18, '#8E3A2A')}${R(-44, -172, 88, 18, '#8E3A2A')}${R(-34, -80, 68, 80, '#5E2A1A')}${R(-34, -44, 68, 6, '#C0533A')}</g>`;
+BK.crown = (x, y, s = 1) => G_(x, y, s, R(-24, -14, 48, 14, '#FFD23F') + R(-24, -26, 10, 12, '#FFD23F') + R(-5, -30, 10, 16, '#FFD23F') + R(14, -26, 10, 12, '#FFD23F') + R(-3, -10, 6, 6, '#E5484D'));
+BK.helmet = (x, y, s) => G_(x, y, s, cube(-29, -146, 58, 30, '#9AA3AE') + R(-4, -158, 8, 14, '#C0533A'));
+BK.sleeper = (x, y, o) => G_(x, y, 1, R(-128, -10, 70, 26, '#F4F1EA') + cube(-70, -22, 164, 44, o.robe) + cube(-112, -36, 44, 44, o.skin) + R(-114, -40, 48, 12, o.hair) + R(-104, -14, 10, 3, '#333') + R(-86, -14, 10, 3, '#333'));
+BK.bigFish = () => R(-210, -60, 30, 40, '#4F8FC9') + R(-210, 20, 30, 40, '#4F8FC9') + R(-186, -24, 40, 48, '#4F8FC9') + cube(-150, -72, 300, 144, '#4F8FC9') + R(-110, 24, 250, 40, '#A9D3F2') + R(-20, -96, 60, 26, '#3E7AB2') + R(80, -34, 26, 26, '#fff') + R(90, -28, 12, 14, '#222') + R(110, 10, 36, 8, '#2F5F94');
+BK.boatS = R(-4, -170, 8, 140, '#5E3A1A') + R(6, -160, 30, 100, '#fff') + R(36, -130, 30, 70, '#fff') + R(66, -96, 24, 36, '#fff') + cube(-110, -30, 220, 24, '#9B6234') + cube(-84, -6, 168, 26, '#8A5530');
+BK.angel = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-90" y="-90" width="180" height="180" fill="#FFF6C8" opacity=".35" class="glow"/>${R(-66, -24, 46, 22, '#fff')}${R(20, -24, 46, 22, '#fff')}${R(-56, -40, 30, 16, '#fff')}${R(26, -40, 30, 16, '#fff')}${cube(-20, -12, 40, 56, '#FFFFFF')}${cube(-14, -40, 28, 28, '#FFE9C8')}<rect x="-16" y="-56" width="32" height="7" fill="none" stroke="#FFD23F" stroke-width="4"/></g>`;
+BK.smooth = cube(-22, -14, 44, 28, '#B9C2CC') + R(-14, -8, 10, 5, '#fff', .6);
+
+/* ---------- desenhos das histórias de Ester, Natal, samaritano e Páscoa ---------- */
+AN.jumento = `<g fill="#7E7468"><rect x="-32" y="-34" width="10" height="34" rx="4"/><rect x="-16" y="-34" width="10" height="34" rx="4"/><rect x="10" y="-34" width="10" height="34" rx="4"/><rect x="24" y="-34" width="10" height="34" rx="4"/></g><path d="M-38 -52q-12 8 -8 26" stroke="#7E7468" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-2" cy="-46" rx="40" ry="20" fill="#9C9184"/><path d="M20 -54L34 -88L52 -80L36 -44Z" fill="#9C9184"/><ellipse cx="34" cy="-106" rx="6" ry="19" fill="#9C9184" transform="rotate(-14 34 -106)"/><ellipse cx="47" cy="-106" rx="6" ry="19" fill="#8A7F72" transform="rotate(10 47 -106)"/><ellipse cx="52" cy="-82" rx="22" ry="13" fill="#9C9184" transform="rotate(18 52 -82)"/><ellipse cx="66" cy="-76" rx="10" ry="9" fill="#E4DACB"/><circle class="blink" cx="48" cy="-88" r="3" fill="#2B2B2B"/><path d="M-24 -66Q-2 -76 18 -66L16 -44Q-2 -36 -22 -44Z" fill="#C0533A"/>`;
+BK.AN.jumento = legs([-32, -16, 10, 24], 10, 36, '#7E7468') + R(-48, -60, 8, 28, '#7E7468') + cube(-40, -66, 78, 32, '#9C9184') + cube(24, -92, 20, 40, '#9C9184') + cube(26, -100, 42, 22, '#9C9184') + R(60, -94, 12, 16, '#E4DACB') + R(28, -124, 7, 26, '#9C9184') + R(40, -124, 7, 26, '#8A7F72') + '<rect class="blink" x="48" y="-94" width="5" height="6" fill="#2B2B2B"/>' + R(-24, -70, 40, 26, '#C0533A');
+const baby = (x, y, s = 1) => G_(x, y, s, BLK()
+  ? cube(-34, -22, 50, 26, '#F4F1EA') + R(-22, -22, 5, 26, '#D8D2C4') + R(-6, -22, 5, 26, '#D8D2C4') + cube(12, -28, 32, 32, '#D9A47A') + R(12, -32, 32, 8, '#4A2E18') + R(18, -14, 7, 3, '#333') + R(31, -14, 7, 3, '#333')
+  : `<ellipse cx="-10" cy="-10" rx="32" ry="15" fill="#F4F1EA" stroke="#D0C8B8" stroke-width="2.5"/><path d="M-26 -22L-16 3M-10 -25L0 4" stroke="#D0C8B8" stroke-width="3"/><circle cx="26" cy="-14" r="16" fill="#D9A47A" stroke="#0002" stroke-width="2"/><path d="M12 -20Q18 -34 32 -29Q42 -24 41 -16Q30 -25 12 -20Z" fill="#4A2E18"/><path d="M18 -12q4 3 7 0M29 -12q4 3 7 0" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M23 -5q4 3 8 0" stroke="#7A3B2B" stroke-width="2" fill="none"/>`, '');
+const mangerS = (x, y, s = 1) => G_(x, y, s, BLK()
+  ? R(-44, -26, 12, 26, '#6B4426') + R(32, -26, 12, 26, '#6B4426') + cube(-60, -48, 120, 26, '#9B6234') + R(-56, -60, 112, 12, '#F2C14E') + R(-40, -66, 20, 6, '#E9B93A') + R(14, -66, 20, 6, '#E9B93A')
+  : `<path d="M-40 -28L-52 0M40 -28L52 0" stroke="#6B4426" stroke-width="9" stroke-linecap="round"/><path d="M-58 -54Q-30 -72 0 -62Q34 -72 58 -54L48 -46H-48Z" fill="#F2C14E" stroke="#C9952A" stroke-width="2"/><path d="M-62 -52H62L46 -20H-46Z" fill="#9B6234" stroke="#5E3A1A" stroke-width="4" stroke-linejoin="round"/>`, '');
+const stable = () => `${bg('#22306B', '#4A5AA8')}${star(90, 60, 10)}${star(230, 40, 8)}${star(700, 70, 10)}<rect y="400" width="800" height="100" fill="#B08D5B"/><rect x="170" y="150" width="460" height="252" fill="#6B4A2E"/><path d="M130 165L400 60L670 165Z" fill="#8A5A2B" stroke="#5E3A1A" stroke-width="5" stroke-linejoin="round"/><rect x="170" y="150" width="20" height="260" fill="#8A5A2B"/><rect x="610" y="150" width="20" height="260" fill="#8A5A2B"/>`;
+const hall = (a = '#F3D9F0', b = '#FFF3E0', xs = [60, 740]) => `${bg(a, b)}${columns(xs)}<rect y="420" width="800" height="80" fill="#C9A88A"/>`;
+const palm = `<path d="M0 34Q4 0 0 -40" stroke="#6E8E3A" stroke-width="5" fill="none" stroke-linecap="round"/><g stroke="#4FAE4A" stroke-width="8" stroke-linecap="round">${[-34, -20, -6, 8].map(y => `<path d="M0 ${y}L-22 ${y + 12}M0 ${y}L22 ${y + 12}"/>`).join('')}</g>`;
+const gift = (i) => [`<rect x="-24" y="-18" width="48" height="36" rx="4" fill="#C9952A" stroke="#7A5512" stroke-width="3"/><rect x="-24" y="-24" width="48" height="12" fill="#FFD23F" stroke="#7A5512" stroke-width="3"/><rect x="-5" y="-14" width="10" height="12" fill="#7A5512"/>`, `<rect x="-16" y="-14" width="32" height="34" rx="8" fill="#B07BD9" stroke="#5E3A8A" stroke-width="3"/><rect x="-10" y="-28" width="20" height="14" fill="#D9B8F0" stroke="#5E3A8A" stroke-width="3"/>`, `<rect x="-20" y="-10" width="40" height="28" rx="6" fill="#3BB3B3" stroke="#1E6E6E" stroke-width="3"/><path d="M-20 -10L0 -30L20 -10Z" fill="#8FE0E0" stroke="#1E6E6E" stroke-width="3"/>`][i];
+const tombS = open => `<path d="M400 440V250Q420 130 570 130Q730 130 760 250V440Z" fill="#9A938A" stroke="#6B645C" stroke-width="6"/><path d="M500 440V320Q500 240 575 240Q650 240 650 320V440Z" fill="${open ? '#FFF6C8' : '#2A2622'}" stroke="#6B645C" stroke-width="5"/>`;
+const stoneS = BLKs => `<circle r="88" fill="#C2BBB0" stroke="#6B645C" stroke-width="6"/><circle cx="-26" cy="-28" r="13" fill="#D8D2C8"/><circle cx="30" cy="22" r="16" fill="#AEA69A"/>`;
+const crossS = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-7" y="-130" width="14" height="130" fill="#5E3A1A"/><rect x="-40" y="-100" width="80" height="14" fill="#5E3A1A"/></g>`;
+const road = '<path d="M0 455Q400 415 800 455" stroke="#D9C9A0" stroke-width="62" fill="none"/>';
+const hit = (x, y, s = 1) => `<rect x="${x - 50 * s}" y="${y - 150 * s}" width="${100 * s}" height="${160 * s}" fill="transparent"/>`;
+const ESTER = { skin: '#E3AE84', hair: '#3B2616', robe: '#D96A8A', long: true }, MORD = { skin: '#C98E62', hair: '#8A8A8A', beard: '#A8A8A8', robe: '#3D7A8A' }, HAMA = { skin: '#D9A47A', hair: '#1E1E1E', beard: '#1E1E1E', robe: '#5A3A6B' };
+const ester = (x, y, s, arms = 'down') => person({ ...ESTER, x, y, s, arms }) + crown(x, y - 134 * s, s);
+const MARIA = { skin: '#D9A47A', hair: '#4F8FD0', robe: '#6FB1EC', long: true }, JOSEN = { skin: '#C98E62', hair: '#3B2616', beard: '#3B2616', robe: '#A0703A' };
+const SAM = { skin: '#B87A50', hair: '#2B1A10', beard: '#2B1A10', robe: '#3FA66B' }, VIA = { skin: '#E3AE84', hair: '#6B4426', robe: '#5B8FD9' };
+const MAG = [{ skin: '#8A5A3B', hair: '#1E1E1E', beard: '#1E1E1E', robe: '#8A5BD6' }, { skin: '#D9A47A', hair: '#EDEDED', beard: '#F7F7F7', robe: '#C0533A' }, { skin: '#B87A50', hair: '#3B2616', beard: '#3B2616', robe: '#2F8F6B' }];
+const turban = (x, y, s, c) => BLK() ? G_(x, y, s, cube(-29, -150, 58, 22, c) + R(-5, -146, 10, 10, '#FFD23F'), '') : G_(x, y, s, `<path d="M-28 -118Q-34 -148 0 -150Q34 -148 28 -118Q0 -132 -28 -118Z" fill="${c}" stroke="#0003" stroke-width="3"/><circle cy="-136" r="6" fill="#FFD23F"/>`, '');
+const sad = h => h.replace('Q0 -94 7 -100', 'Q0 -107 7 -100');
+
+const CL = { bg, cloud, sunF, moonS, star, tree, flower, bush, hills, waves, heart, person, AN: { ...AN }, birdS, fishS, ark, house, pyr, tent, sheafS, sackS, barn, crown, helmet, sleeper, bigFish, boatS, angel, smooth };
+const BLK = () => DB.style === 'blocos';
+function applyStyle() {
+  const S = BLK() ? BK : CL;
+  ({ bg, cloud, sunF, moonS, star, tree, flower, bush, hills, waves, heart, person, birdS, fishS, ark, house, pyr, tent, sheafS, sackS, barn, crown, helmet, sleeper, bigFish, boatS, angel, smooth } = S);
+  Object.assign(AN, S.AN); document.body.classList.toggle('blk', BLK());
+}
+const DECO_DEFS = () => `<defs><radialGradient id="lite" cx="50%" cy="0%" r="95%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></radialGradient>
+  <pattern id="gtex" width="${BLK() ? 40 : 64}" height="${BLK() ? 40 : 44}" patternUnits="userSpaceOnUse">${BLK()
+    ? '<rect x="1" y="1" width="38" height="38" fill="none" stroke="#0002" stroke-width="2"/><rect x="8" y="10" width="6" height="6" fill="#0001"/><rect x="24" y="24" width="6" height="6" fill="#fff" opacity=".15"/>'
+    : '<path d="M10 24l3-9 3 9M44 38l3-8 3 8" stroke="#0002" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="12" r="2.2" fill="#0001"/><circle cx="56" cy="22" r="1.8" fill="#fff" opacity=".3"/>'}</pattern></defs>`;
+function deco(s) {
+  s = s.replace(/<rect y="(\d+)" width="800" height="(\d+)" fill="(#[0-9A-Fa-f]{6})"\/>/g, (m, y, h) => +y < 150 ? m : `${m}<rect y="${y}" width="800" height="${h}" fill="url(#gtex)"/><rect y="${y}" width="800" height="${BLK() ? 8 : 5}" fill="#fff" opacity=".22"/>`);
+  return DECO_DEFS() + s + '<rect width="800" height="500" fill="url(#lite)" pointer-events="none"/>';
+}
+const uid = (s, k) => s.replace(/(id="|url\(#)([A-Za-z]+)/g, `$1$2_${k}`);
+applyStyle();
+
+/* ---------- histórias ---------- */
+const STORIES = [
+{ id: 'criacao', title: 'A Criação', ref: 'Gênesis 1 e 2',
+  lesson: 'Deus fez tudo com muito amor: a luz, o céu, as plantas, os bichos... e você! Tudo o que Ele fez é bom, e Ele nos pediu para cuidar da criação.',
+  verse: { t: 'Deus viu tudo o que tinha feito, e era muito bom.', r: 'Gênesis 1:31' },
+  talk: 'Do que você mais gosta na criação de Deus? O que a nossa família pode fazer para cuidar da natureza?',
+  cover: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(660, 110, 54)}${cloud(220, 110, 1.2)}${hills(390, '#7CC860')}${tree(170, 420, 1.3, '')}${A('leao', 420, 440, 1.5, { cls: '' })}${A('ovelha', 600, 450, 1.4, { cls: '' })}${A('passaro', 430, 170, 1.6, { cls: '' })}${flower(300, 470, '#FF8FB1', 1.3, '')}`,
+  q6: [
+    { q: 'O que Deus fez primeiro?', o: [['💡', 'A luz'], ['🐘', 'O elefante'], ['🌳', 'As árvores']] },
+    { q: 'Quem Deus fez para cuidar da criação?', o: [['👫', 'As pessoas'], ['🦁', 'O leão'], ['🐟', 'O peixe']] },
+    { q: 'O que Deus fez no sétimo dia?', o: [['😴', 'Descansou'], ['🔨', 'Construiu uma casa'], ['🌊', 'Fez o mar']] }],
+  q8: [
+    { q: 'Toque na ordem em que Deus criou:', order: [['💡', 'A luz'], ['🌳', 'As plantas'], ['🐟', 'Os peixes'], ['👫', 'As pessoas']] },
+    { q: 'Complete: “Deus viu tudo o que tinha feito, e era muito ___.” (Gênesis 1:31)', o: [['👍', 'bom'], ['🤏', 'pequeno'], ['🌑', 'escuro']] },
+    { q: 'Por que devemos cuidar da natureza?', o: [['💚', 'Porque foi Deus quem fez e pediu para cuidarmos'], ['🤷', 'Porque ela não é de ninguém'], ['🙈', 'Porque ela é feia']] }],
+  panels: [
+  { cap: 'No começo, não havia nada. Tudo era escuro e silencioso. Então Deus falou: “Haja luz!”',
+    hint: '👆 Toque no escuro para a luz aparecer',
+    draw: () => `<rect width="800" height="500" fill="#0B0E1A"/><g opacity=".2" stroke="#7F8BB8" stroke-width="3" fill="none"><path d="M120 120q80 -40 160 0t160 0"/><path d="M380 380q80 -40 160 0t160 0"/><path d="M60 300q60 -30 120 0"/></g><circle cx="400" cy="250" r="9" fill="#FFF6C8" class="glow"/><rect class="t" width="800" height="500" fill="transparent"/>`,
+    act: c => c.count('.t', () => { SFX.chime(); let r = ''; for (let i = 0; i < 16; i++) r += `<path d="M0 0L${(Math.cos(i * Math.PI / 8 - .08) * 700).toFixed(0)} ${(Math.sin(i * Math.PI / 8 - .08) * 700).toFixed(0)}L${(Math.cos(i * Math.PI / 8 + .08) * 700).toFixed(0)} ${(Math.sin(i * Math.PI / 8 + .08) * 700).toFixed(0)}Z"/>`;
+      c.add(`<defs><radialGradient id="lg"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".45" stop-color="#FFE48A"/><stop offset="1" stop-color="#FFB84D"/></radialGradient></defs><circle cx="400" cy="250" r="520" fill="url(#lg)" class="burst"/><g transform="translate(400 250)"><g class="spin" fill="#fff" opacity=".35">${r}</g></g>`); }),
+    end: [bub(50, 28, 'Haja luz!', 'v')] },
+  { cap: 'No segundo dia, Deus separou as águas e fez o céu, lá no alto.',
+    hint: '👆 Toque nas 3 nuvens para formar o céu',
+    draw: () => `<defs>${gradV('sky', ['#7CC6FF', '#CDEBFF'])}</defs><rect width="800" height="500" fill="#2D63A8"/><rect id="skyl" width="800" height="290" fill="url(#sky)" opacity="0" style="transition:opacity .8s"/>${waves(290, '#3C7BC8')}${waves(350, '#2F6DB5')}${waves(420, '#2A5E9E')}
+      ${[[170, 120], [400, 80], [630, 130]].map(([x, y]) => `<g class="t" transform="translate(${x} ${y})"><circle r="72" fill="transparent"/><g fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 9" opacity=".85"><ellipse cx="0" cy="6" rx="52" ry="20"/><circle cx="8" cy="-14" r="28"/></g></g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { el.innerHTML = `<circle r="72" fill="transparent"/>${cloud(0, 0, 1.1, '#fff', 'pop')}`; $('#skyl', c.svg).setAttribute('opacity', k / 3); }) },
+  { cap: 'No terceiro dia, Deus juntou as águas nos mares e apareceu a terra seca. Na terra nasceram plantas, flores e árvores cheias de frutas!',
+    hint: '👆 Toque nas sementinhas para as plantas crescerem',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${cloud(150, 80, .8)}${cloud(640, 70, .7)}<rect x="470" y="300" width="330" height="200" fill="#3C7BC8"/>${'<g>' + waves(300, '#3C7BC8').replace('M0', 'M470') + '</g>'}<path d="M0 270Q220 220 440 280Q540 320 580 500H0Z" fill="#7CC860"/>
+      ${[[80, 330], [200, 300], [330, 322], [140, 430], [290, 440], [440, 390]].map(([x, y], i) => `<g class="t" data-i="${i}" transform="translate(${x} ${y})"><circle cy="-20" r="46" fill="transparent"/><ellipse rx="17" ry="6" fill="#6B4426"/><path d="M0 -2q-9 -12 -2 -21q9 6 2 21" fill="#5DBB4F"/></g>`).join('')}`,
+    act: c => c.count('.t', el => { const i = +el.dataset.i; el.insertAdjacentHTML('beforeend', i % 2 ? flower(0, 0, ['#FF8FB1', '#B07BD9', '#FFD23F'][i % 3], 1.4, 'pop') : tree(0, 0, .8, 'pop')); }) },
+  { cap: 'No quarto dia, Deus fez o sol para brilhar de dia, e a lua e as estrelas para brilhar de noite.',
+    hint: '✋ Arraste o sol para o dia, e a lua e as estrelas para a noite',
+    draw: sm => { const st = sm ? [[650, 90]] : [[650, 90], [730, 190], [600, 210]];
+      return `<rect width="400" height="500" fill="#9ED8FF"/><rect x="400" width="400" height="500" fill="#1D2B5C"/><path d="M0 360Q200 320 400 360V500H0Z" fill="#7CC860"/><path d="M400 360Q600 320 800 360V500H400Z" fill="#2F5B3A"/>
+      <g fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 8" opacity=".85"><circle cx="200" cy="140" r="58"/><circle cx="520" cy="130" r="44"/>${st.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="26"/>`).join('')}</g>
+      <rect x="150" y="400" width="500" height="88" rx="22" fill="#ffffff66" stroke="#fff" stroke-width="3"/>
+      <g class="d" data-to="sun" data-x="240" data-y="444"><circle r="48" fill="transparent"/>${sunF(0, 0, 30)}</g>
+      <g class="d" data-to="moon" data-x="360" data-y="444"><circle r="42" fill="transparent"/>${moonS(0, 0, 30)}</g>
+      ${st.map((s, i) => `<g class="d" data-to="star" data-x="${460 + i * 62}" data-y="444"><circle r="34" fill="transparent"/>${star(0, 0, 22)}</g>`).join('')}`; },
+    act: c => c.drag({ sun: [[200, 140]], moon: [[520, 130]], star: c.sm ? [[650, 90]] : [[650, 90], [730, 190], [600, 210]] }, el => { if (el.dataset.to === 'sun') c.add(ring(200, 140)); SFX.chime(); }) },
+  { cap: 'No quinto dia, Deus encheu os mares de peixes e o céu de passarinhos.',
+    hint: '👆 Toque nas bolhas da água e nos brilhos do céu',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(710, 80, 34)}${cloud(250, 70, .7)}<rect y="270" width="800" height="230" fill="#3C7BC8"/>${waves(270, '#4A8AD4')}
+      ${[[140, 390], [400, 440], [650, 375]].map(([x, y]) => `<g class="t" data-w="1" transform="translate(${x} ${y})"><circle r="46" fill="transparent"/><circle r="11" fill="none" stroke="#fff" stroke-width="3"/><circle cx="14" cy="-16" r="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="-8" cy="-26" r="5" fill="none" stroke="#fff" stroke-width="3"/></g>`).join('')}
+      ${[[150, 140], [390, 110], [570, 170]].map(([x, y]) => `<g class="t" transform="translate(${x} ${y})"><circle r="46" fill="transparent"/>${star(0, 0, 16, '#fff')}</g>`).join('')}`,
+    act: c => { let f = 0, b = 0; c.count('.t', el => { const w = el.dataset.w; el.innerHTML = w ? `<g class="jump">${A('peixe', 0, 0, 1.7, { c: ['#FF8A3D', '#FFD23F', '#FF5C8A'][f++ % 3], cls: 'pop' })}</g>` : `<g class="fly">${A('passaro', 0, 10, 1.8, { c: ['#5B9BFF', '#E5484D', '#5CC25B'][b % 3], w: ['#2F6FD6', '#A9262B', '#3E9B47'][b++ % 3], cls: 'pop' })}</g>`; }); } },
+  { cap: 'No sexto dia, Deus fez os animais da terra: grandes e pequenos, rápidos e bem devagarinho!',
+    hint: '👆 Toque nas moitas para ver quem aparece',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(700, 80, 36)}${cloud(260, 80, .8)}<rect y="320" width="800" height="180" fill="#9AD371"/>${hills(330, '#8CCB64')}
+      ${[100, 250, 400, 550, 700].map((x, i) => `<g class="t" data-i="${i}" transform="translate(${x} 410)">${bush(0, 0, 1)}</g>`).join('')}`,
+    act: c => c.count('.t', el => { const k = ['leao', 'elefante', 'girafa', 'coelho', 'tartaruga'][+el.dataset.i]; el.insertAdjacentHTML('afterbegin', `<g class="pop">${A(k, 0, k === 'coelho' || k === 'tartaruga' ? -40 : -8, 1.05)}</g>`); }),
+    end: [bub(71, 56, 'Oba! Que mundo lindo!', 'l')] },
+  { cap: 'E Deus fez o homem e a mulher, Adão e Eva, parecidos com Ele, para cuidar de toda a criação com amor.',
+    hint: '👆 Toque em Adão e em Eva para dizer oi',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(690, 80, 34)}<rect y="330" width="800" height="170" fill="#9AD371"/>${hills(340, '#8CCB64')}<path d="M620 500Q660 420 800 400V500Z" fill="#5BA7E8"/>${tree(110, 400, 1.1)}${tree(700, 380, .9)}${flower(200, 450, '#FF8FB1', 1.2)}${flower(560, 470, '#B07BD9', 1.2)}${flower(250, 480, '#FFD23F', 1.1)}
+      <g class="t" data-p="a">${person({ ...ADAO, x: 330, y: 440, s: 1.15 })}</g><g class="t" data-p="e">${person({ ...EVA, x: 470, y: 440, s: 1.15 })}</g>`,
+    act: c => c.count('.t', el => { el.innerHTML = el.dataset.p === 'a' ? person({ ...ADAO, x: 330, y: 440, s: 1.15, arms: 'wave' }) : person({ ...EVA, x: 470, y: 440, s: 1.15, arms: 'wave' }); c.add(hearts(el.dataset.p === 'a' ? 330 : 470, 250)); }),
+    end: [bub(40, 52, 'Vamos cuidar de tudo!', 'r'), bub(60, 52, 'Que jardim lindo!', 'l')] },
+  { cap: 'Deus olhou para tudo o que tinha feito e viu que era muito bom! (Gênesis 1:31)',
+    hint: '👆 Toque nos 4 brilhos',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(100, 90, 40)}${cloud(620, 70, .8)}${A('passaro', 470, 120, 1.4, { cls: 'fly' })}<rect y="330" width="800" height="170" fill="#9AD371"/>${hills(350, '#8CCB64')}${tree(690, 420, 1)}
+      ${A('leao', 180, 450, .9)}${A('ovelha', 300, 460, .9)}${person({ ...ADAO, x: 470, y: 460, s: .75 })}${person({ ...EVA, x: 540, y: 460, s: .75 })}${flower(380, 480, '#FF8FB1')}${A('coelho', 620, 470, .9)}
+      ${[[200, 250], [400, 200], [610, 250], [420, 370]].map(([x, y]) => `<g class="t" transform="translate(${x} ${y})"><circle r="46" fill="transparent"/>${star(0, 0, 24, '#FFF6C8')}</g>`).join('')}`,
+    act: c => c.count('.t', el => { const m = /translate\((\d+) (\d+)\)/.exec(el.getAttribute('transform')); c.add(ring(+m[1], +m[2])); SFX.chime(); el.style.opacity = .35; }),
+    end: [bub(50, 24, 'Muito bom!', 'v')] },
+  { cap: 'No sétimo dia, Deus descansou de tudo o que fez. Descansar também é bom e faz parte do plano de Deus.',
+    hint: '✋ Arraste o sol até o morro para a noite chegar',
+    draw: () => `${bg('#FFB36B', '#FFE3B0')}<g id="sts" opacity="0" style="transition:opacity 1.2s">${[[90, 70], [230, 120], [380, 60], [520, 140], [700, 60]].map(([x, y]) => star(x, y, 10)).join('')}${moonS(160, 140, 26)}</g>
+      <path d="M0 340Q200 290 400 330T800 320V500H0Z" fill="#5E9F4A"/>${tree(80, 400, .9, '')}${A('ovelha', 260, 430, 1)}${A('leao', 450, 440, 1, { flip: true })}${A('coelho', 600, 450, 1)}
+      <rect id="nite" width="800" height="500" fill="#1B2350" opacity="0" pointer-events="none" style="transition:opacity 1.2s"/>
+      <circle cx="610" cy="318" r="42" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 8"/>
+      <g class="d" data-to="h" data-x="640" data-y="120"><circle r="56" fill="transparent"/>${sunF(0, 0, 36)}</g>`,
+    act: c => c.drag({ h: [[610, 318]] }, () => { $('#nite', c.svg).setAttribute('opacity', .5); $('#sts', c.svg).setAttribute('opacity', 1); c.add(zzz(270, 370) + zzz(450, 380) + zzz(610, 410)); SFX.chime(); }) },
+  ] },
+
+{ id: 'noe', title: 'Noé e a Arca', ref: 'Gênesis 6 a 9',
+  lesson: 'Noé confiou em Deus e obedeceu, mesmo quando ainda nem chovia. Deus cuidou dele e de todos na arca, e cumpriu a sua promessa. Deus sempre cumpre o que promete!',
+  verse: { t: 'Coloquei o meu arco-íris nas nuvens, como sinal da minha promessa.', r: 'Gênesis 9:13' },
+  talk: 'Você já precisou esperar alguma coisa com paciência? Quando você vir um arco-íris, do que vai se lembrar?',
+  cover: () => `${bg('#8FD3FF', '#E3F5FF')}${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${400 - (330 - i * 30)} 420A${330 - i * 30} ${330 - i * 30} 0 0 1 ${400 + 330 - i * 30} 420" stroke="${RB[i]}" stroke-width="30" fill="none"/>`).join('')}${ark(400, 370, 1.2)}${waves(400, '#3C7BC8')}${waves(440, '#2F6DB5')}`,
+  q6: [
+    { q: 'O que Noé construiu?', o: [['⛵', 'Uma arca'], ['🏠', 'Uma casa'], ['🗼', 'Uma torre']] },
+    { q: 'Como os animais entraram na arca?', o: [['✌️', 'De dois em dois'], ['☝️', 'Um sozinho'], ['🔟', 'De dez em dez']] },
+    { q: 'O que apareceu no céu no final?', o: [['🌈', 'Um arco-íris'], ['🌙', 'A lua'], ['⚡', 'Um raio']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🔨', 'Noé constrói a arca'], ['🦒', 'Os animais entram'], ['🌧️', 'Chove muito'], ['🕊️', 'A pomba volta'], ['🌈', 'O arco-íris']] },
+    { q: 'O que a pomba trouxe no bico?', o: [['🌿', 'Uma folhinha de oliveira'], ['🐟', 'Um peixinho'], ['🍎', 'Uma maçã']] },
+    { q: 'Por que Noé construiu a arca antes de começar a chover?', o: [['🙏', 'Porque confiava em Deus'], ['🪵', 'Porque gostava de madeira'], ['😨', 'Porque estava com medo']] },
+    { q: 'Complete: “Coloquei o meu arco-íris nas ___, como sinal da minha promessa.” (Gênesis 9:13)', o: [['☁️', 'nuvens'], ['🌊', 'águas'], ['⛰️', 'montanhas']] }],
+  panels: [
+  { cap: 'Muito tempo depois, muitas pessoas esqueceram de Deus e não faziam o bem. Mas Noé amava a Deus e tratava todos com bondade.',
+    hint: '👆 Toque em Noé',
+    draw: () => `${bg('#9ED8FF', '#E8F7FF')}${cloud(160, 90, .8)}${cloud(620, 70, .9)}${hills(380, '#8CCB64')}${house(580, 410)}${tree(150, 420, .9)}<g class="t">${person({ ...NOE, x: 360, y: 440, s: 1.1, arms: 'pray' })}</g>`,
+    act: c => c.count('.t', () => c.add(hearts(360, 270))),
+    end: [bub(48, 55, 'Eu amo a Deus e quero fazer o bem!', 'l')] },
+  { cap: 'Deus avisou Noé: “Vai chover muito. Construa uma arca bem grande, para você, sua família e os animais.” E Noé obedeceu.',
+    hint: '👆 Toque na arca para pregar as tábuas',
+    draw: () => { const rows = [[205, -40], [193, -16], [181, 8]]; let pl = '';
+      [2, 1, 0].forEach((r, n) => { const [w, y] = rows[r]; pl += `<rect class="pl" data-n="${n * 2}" x="${-w}" y="${y}" width="${w}" height="24" fill="none" stroke="#8E5A2B" stroke-width="3" stroke-dasharray="8 6"/><rect class="pl" data-n="${n * 2 + 1}" x="0" y="${y}" width="${w}" height="24" fill="none" stroke="#8E5A2B" stroke-width="3" stroke-dasharray="8 6"/>`; });
+      return `${bg('#9ED8FF', '#E8F7FF')}${cloud(130, 80, .7)}<rect y="400" width="800" height="100" fill="#9AD371"/>${tree(740, 430, .8)}
+      <g transform="translate(440 380) scale(1.3)"><g id="top"></g><g stroke="#8E5A2B" stroke-width="5" opacity=".5">${[-150, -90, -30, 30, 90, 150].map(x => `<line x1="${x}" y1="-40" x2="${x * .85}" y2="32"/>`).join('')}</g>${pl}<rect class="hit" x="-215" y="-60" width="430" height="100" fill="transparent"/></g>
+      ${person({ ...NOE, x: 110, y: 460, s: .9, arms: 'up' })}`; },
+    act: c => c.taps('.hit', 6, (k, e) => { const r = $(`.pl[data-n="${k - 1}"]`, c.svg); r.setAttribute('fill', '#9B6234'); r.setAttribute('stroke', '#5E3A1A'); r.removeAttribute('stroke-dasharray'); r.classList.add('pop'); SFX.knock();
+      const p = c.pt(e); c.add(`<g transform="translate(${p.x.toFixed(0)} ${p.y.toFixed(0)})"><g class="once"><text text-anchor="middle" font-size="30" font-weight="900" font-family="Nunito,sans-serif" fill="#5E3A1A" stroke="#fff" stroke-width="4" paint-order="stroke">toc!</text></g></g>`);
+      if (k === 6) $('#top', c.svg).innerHTML = `<g class="pop"><rect x="-120" y="-118" width="240" height="78" fill="#C08447" stroke="#5E3A1A" stroke-width="5"/><path d="M-140 -114L0 -160L140 -114Z" fill="#7A4A22" stroke="#5E3A1A" stroke-width="5" stroke-linejoin="round"/><g fill="#3A2412">${[-95, -45, 15, 65].map(wx => `<rect x="${wx}" y="-102" width="30" height="24" rx="3"/>`).join('')}</g><rect x="-22" y="-78" width="44" height="38" fill="#2A1A0C"/></g>`; }),
+    end: [bub(16, 64, 'Pronto! A arca está pronta!', 'l')] },
+  { cap: 'Os animais chegaram de dois em dois: um macho e uma fêmea de cada tipo.',
+    hint: '👆 Toque em dois bichos iguais para eles entrarem na arca',
+    draw: sm => { const kinds = sm ? ['leao', 'elefante', 'ovelha', 'coelho'] : ['leao', 'elefante', 'girafa', 'ovelha', 'coelho', 'tartaruga'];
+      const list = shuffle([...kinds, ...kinds]), xs = [70, 180, 290, 400], ys = sm ? [360, 470] : [300, 390, 478];
+      return `${bg('#9ED8FF', '#E8F7FF')}${cloud(200, 70, .8)}<rect y="250" width="800" height="250" fill="#9AD371"/>${ark(640, 300, .62)}<path d="M640 278L560 350" stroke="#8E5A2B" stroke-width="12" stroke-linecap="round"/>${person({ ...NOE, x: 530, y: 470, s: .72, arms: 'up' })}
+      ${list.map((k, i) => `<g class="pa" data-k="${k}" style="transform:translate(${xs[i % 4]}px,${ys[Math.floor(i / 4)]}px)"><circle cy="-28" r="44" fill="transparent"/><g class="in">${A(k, 0, 0, .62, { flip: Math.random() < .3 })}</g></g>`).join('')}`; },
+    act: c => { let sel = null; const all = $$('.pa', c.svg); let left = all.length / 2;
+      all.forEach(el => { el.classList.add('hot'); c.on(el, () => { if (el._used) return; c.poke();
+        if (!sel) { sel = el; el.classList.add('sel'); SFX.pop(); return; }
+        if (sel === el) { el.classList.remove('sel'); sel = null; return; }
+        if (sel.dataset.k === el.dataset.k) { const a = sel; sel = null;
+          [a, el].forEach((e, j) => { e._used = true; e.classList.remove('sel', 'hot'); e.style.transition = `transform 1s ease-in ${j * .15}s, opacity .3s linear ${.85 + j * .15}s`; e.style.transform = 'translate(640px,285px) scale(.25)'; e.style.opacity = '0'; });
+          SFX.ok(); if (--left === 0) c.later(c.done, 1000); }
+        else { const a = sel; sel = null; a.classList.remove('sel'); c.shake($('.in', a)); c.shake($('.in', el)); c.no('Esses dois são diferentes. Procure o par igual!'); } }); });
+      c.targets = () => { const r = all.filter(e => !e._used); return sel ? r.filter(e => e !== sel && e.dataset.k === sel.dataset.k) : r; }; },
+    end: [bub(66, 76, 'Todos a bordo!', 'l')] },
+  { cap: 'Noé, sua esposa, seus três filhos e as esposas deles entraram na arca. E Deus fechou a porta.',
+    hint: '👆 Toque na porta da arca',
+    draw: () => `${bg('#8FA9C9', '#D5E2EE')}${cloud(150, 80, .9, '#C9D3DE')}${cloud(620, 70, 1, '#C9D3DE')}<rect y="380" width="800" height="120" fill="#7FB65F"/>${ark(540, 360, .9)}<path d="M540 326L410 430" stroke="#8E5A2B" stroke-width="12" stroke-linecap="round"/>
+      ${FAM.map((f, i) => `<g class="fam" style="transform:translate(${370 - i * 40}px,446px)">${person({ ...f, s: .5 })}</g>`).join('')}<circle class="t" cx="540" cy="307" r="50" fill="transparent"/>`,
+    say: [bub(46, 72, 'Venham, família! Vamos entrar!', 'r')],
+    act: c => c.count('.t', () => { $('#bubs').innerHTML = ''; $$('.fam', c.svg).forEach((e, i) => { e.style.transition = `transform 1.4s ease-in ${i * .18}s, opacity .3s linear ${1.15 + i * .18}s`; e.style.transform = 'translate(540px,328px) scale(.6)'; e.style.opacity = '0'; });
+      c.later(() => { $('#door', c.svg).setAttribute('fill', '#7A4A22'); SFX.knock(); c.done(); }, 2700); return 'wait'; }) },
+  { cap: 'Então começou a chover. Choveu 40 dias e 40 noites, e a água cobriu toda a terra.',
+    hint: '👆 Toque nas nuvens para a chuva cair',
+    draw: () => `${bg('#4A5878', '#8090A8')}<path d="M0 470L120 380L240 470ZM560 470L700 360L800 440V470Z" fill="#6E6E6E"/><rect y="460" width="800" height="40" fill="#6F9F55"/><g id="rain"></g>
+      <g id="ak" style="transform:translate(400px,445px);transition:transform 1s ease-out"><g class="bob">${ark(0, 0, .55)}</g></g>
+      <g id="wat" style="transform:translateY(470px);transition:transform 1s ease-out"><rect y="4" width="800" height="500" fill="#2E6FB8" opacity=".93"/>${waves(4, '#3C7BC8')}</g>
+      ${[90, 250, 400, 550, 710].map((x, i) => `<g class="t" data-x="${x}" transform="translate(${x} ${70 + (i % 2) * 22})"><circle r="62" fill="transparent"/>${cloud(0, 0, 1, '#5E6A80', '')}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { const x = +el.dataset.x, y0 = /\s(\d+)\)/.exec(el.getAttribute('transform'))[1] * 1 + 28; let d = '';
+      for (let j = 0; j < 7; j++) d += `<line class="drop" x1="${x - 42 + j * 14}" y1="${y0 + (j % 3) * 22}" x2="${x - 46 + j * 14}" y2="${y0 + 16 + (j % 3) * 22}" stroke="#BFE3FF" stroke-width="4" stroke-linecap="round" style="animation-delay:${(j % 4) * .17}s"/>`;
+      $('#rain', c.svg).insertAdjacentHTML('beforeend', d); const wy = 470 - 55 * k; $('#wat', c.svg).style.transform = `translateY(${wy}px)`; if (wy + 10 < 445) $('#ak', c.svg).style.transform = `translate(400px,${wy + 10}px)`; }) },
+  { cap: 'A arca boiava segura nas águas. Deus cuidava de Noé, da família e de todos os animais.',
+    hint: '👆 Toque nas janelas para dar boa noite aos bichos',
+    draw: () => `${bg('#1D2B5C', '#3B4F8A')}${moonS(690, 90, 34)}${[[100, 80], [220, 150], [520, 60], [760, 190], [380, 40], [620, 170]].map(([x, y]) => star(x, y, 8)).join('')}${ark(400, 380, 1.25)}${waves(400, '#2E5E9E')}${waves(440, '#24508A')}
+      ${[300, 362, 438, 500].map((x, i) => `<g class="t" data-i="${i}" transform="translate(${x} 270)"><circle r="31" fill="transparent"/></g>`).join('')}`,
+    act: c => c.count('.t', el => { const i = +el.dataset.i, col = ['#E9A93B', '#fff', '#A7B2C2', '#D8D2CC'][i];
+      el.innerHTML = `<rect x="-19" y="-15" width="37" height="30" fill="#FFD77A"/>${i === 0 ? '<circle cy="5" r="15" fill="#B8641E"/>' : ''}<circle cy="5" r="11" fill="${col}" stroke="#0003"/><path d="M-7 4q2.5 3 5 0M2 4q2.5 3 5 0" stroke="#333" stroke-width="1.8" fill="none"/>${zzz(12, -22)}`; }),
+    end: [bub(50, 44, 'Boa noite, bichinhos! Deus cuida de nós.', 'd')] },
+  { cap: 'Um dia a chuva parou. Noé abriu a janela e soltou uma pomba. Ela voltou trazendo uma folhinha de oliveira no bico!',
+    hint: '👆 Toque na pomba para ela voar',
+    draw: () => `${bg('#9ED8FF', '#E3F5FF')}${sunF(690, 90, 36)}${cloud(140, 90, .8)}<g class="bob">${ark(380, 360, 1)}${person({ ...NOE, x: 225, y: 322, s: .7, arms: 'up', cls: '' })}</g>${waves(380, '#3C7BC8')}${waves(420, '#2F6DB5')}
+      <g transform="translate(380 196)"><g id="dv"><g class="t"><circle cy="-22" r="46" fill="transparent"/>${A('pomba', 0, 0, 1.6, { cls: '' })}</g><path id="leaf" d="M38 -42q16 -12 26 2q-14 10 -26 -2z" fill="#4FAE4A" stroke="#2E7A3A" stroke-width="2" opacity="0"/></g></g>`,
+    act: c => c.count('.t', () => { $('#dv', c.svg).classList.add('trip'); c.later(() => $('#leaf', c.svg).setAttribute('opacity', 1), 1500); c.later(() => { SFX.chime(); c.done(); }, 3100); return 'wait'; }),
+    end: [bub(28, 44, 'Uma folhinha! A terra está secando!', 'r')] },
+  { cap: 'A água foi baixando, baixando... até que a arca parou em cima de um monte.',
+    hint: '✋ Arraste a arca até o topo do monte',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(110, 80, 34)}${cloud(400, 70, .7)}<path d="M-40 500L150 330L340 500Z" fill="#9C8C7A"/><path d="M380 500L560 250L740 500Z" fill="#8A7B6B"/><path d="M530 292L560 250L590 292Q575 300 560 290Q545 300 530 292Z" fill="#fff"/>
+      <g id="wat" style="transition:transform 1.6s ease-out">${waves(380, '#3C7BC8')}${waves(420, '#2F6DB5')}</g>
+      <circle cx="560" cy="246" r="44" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 8"/>
+      <g class="d" data-to="m" data-x="210" data-y="372"><rect x="-100" y="-80" width="200" height="100" fill="transparent"/><g class="bob">${ark(0, 0, .45)}</g></g>`,
+    act: c => c.drag({ m: [[560, 252]] }, () => { $('#wat', c.svg).style.transform = 'translateY(70px)'; SFX.chime(); }, 110) },
+  { cap: 'Deus disse: “Podem sair da arca!” Todos saíram felizes, e Noé agradeceu a Deus.',
+    hint: '👆 Toque na porta para abrir',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(110, 90, 40)}${cloud(620, 80, .9)}<path d="M100 500L400 300L700 500Z" fill="#8A7B6B"/><path d="M0 440Q200 410 400 450T800 430V500H0Z" fill="#7CC860"/>${ark(400, 300, .9, { door: 'closed' })}<g id="out"></g><circle class="t" cx="400" cy="247" r="48" fill="transparent"/>`,
+    act: c => c.count('.t', () => { $('#door', c.svg).setAttribute('fill', '#2A1A0C'); SFX.knock();
+      const an = [['leao', 70], ['leao', 140], ['elefante', 215], ['elefante', 290], ['girafa', 520], ['girafa', 590], ['ovelha', 660], ['ovelha', 735]];
+      let h = `<path class="pop" d="M400 266L470 440" stroke="#8E5A2B" stroke-width="12" stroke-linecap="round"/>`;
+      an.forEach(([k, x], i) => { h += `<g class="pop" style="animation-delay:${.3 + i * .18}s">${A(k, x, 490, .55, { flip: x > 400 })}</g>`; });
+      FAM.forEach((f, i) => { h += `<g class="pop" style="animation-delay:${1.6 + i * .12}s">${person({ ...f, x: 330 + i * 24 - (i > 3 ? 0 : 0), y: 492 - (i % 2) * 6, s: .4 })}</g>`; });
+      $('#out', c.svg).innerHTML = h; c.later(c.done, 2400); return 'wait'; }),
+    end: [bub(41, 84, 'Obrigado, Deus, por cuidar de nós!', 'r')] },
+  { cap: 'Deus colocou um arco-íris no céu. É a promessa de que nunca mais a terra seria coberta por um dilúvio.',
+    hint: sm => sm ? '👆 Toque nas faixas para pintar o arco-íris' : '👆 Pinte o arco-íris de fora para dentro: comece pelo vermelho',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(700, 80, 34)}${cloud(120, 80, .7)}<path d="M0 430Q200 380 400 420T800 410V500H0Z" fill="#7CC860"/>${ark(690, 400, .3)}
+      ${[0, 1, 2, 3, 4, 5].map(i => { const r = 300 - i * 26; return `<path class="band" data-i="${i}" d="M${400 - r} 420A${r} ${r} 0 0 1 ${400 + r} 420" stroke="#fff" stroke-width="24" fill="none" opacity=".55" style="transition:stroke .4s,opacity .4s"/><circle class="mk" data-i="${i}" cx="400" cy="${420 - r}" r="2" fill="transparent"/>`; }).join('')}
+      ${person({ ...NOE, x: 300, y: 485, s: .55, arms: 'up' })}${person({ ...FAM[1], x: 250, y: 488, s: .52 })}${A('ovelha', 520, 485, .7)}${A('coelho', 590, 488, .7)}
+      <path class="rb-hit" d="M86 420A314 314 0 0 1 714 420L557 420A157 157 0 0 0 243 420Z" fill="transparent"/>`,
+    act: c => { let next = 0; const done = new Set(), hit = $('.rb-hit', c.svg); hit.classList.add('hot');
+      c.on(hit, e => { const p = c.pt(e); const r = Math.hypot(p.x - 400, p.y - 420); const i = Math.max(0, Math.min(5, Math.round((300 - r) / 26))); if (done.has(i) || c.isDone()) return; c.poke();
+        if (!c.sm && i !== next) { c.no('Comece por fora: vermelho, laranja, amarelo, verde, azul e roxo!'); return; }
+        done.add(i); while (done.has(next)) next++; const b = $(`.band[data-i="${i}"]`, c.svg); b.style.stroke = RB[i]; b.style.opacity = 1; SFX.note(i); if (done.size === 6) c.done(); });
+      c.targets = () => { const i = c.sm ? [0, 1, 2, 3, 4, 5].find(j => !done.has(j)) : next; return i == null || i > 5 ? [] : [$(`.mk[data-i="${i}"]`, c.svg)]; }; },
+    end: [bub(37, 78, 'Obrigado, Deus! Você cumpre suas promessas!', 'r')] },
+  ] },
+
+{ id: 'jose', title: 'José e seus irmãos', ref: 'Gênesis 37 a 45',
+  lesson: 'José foi tratado com maldade pelos irmãos, mas não guardou raiva no coração. Deus estava com ele o tempo todo e transformou o mal em bem. No fim, José escolheu perdoar. Perdoar faz bem para o coração!',
+  verse: { t: 'Vocês planejaram o mal contra mim, mas Deus transformou tudo em bem.', r: 'Gênesis 50:20' },
+  talk: 'Alguém já fez algo que deixou você triste? Como é perdoar alguém? Tem alguém que você quer perdoar hoje?',
+  cover: () => `${COAT}${desert()}${sunF(110, 90, 40)}${pyr(640, 400, 1.4)}${pyr(480, 400, .9)}<rect y="400" width="800" height="100" fill="#E9C27A"/>${person({ ...JOSE_C, x: 300, y: 480, s: 2, arms: 'wave', cls: '' })}`,
+  q6: [
+    { q: 'Que presente José ganhou do pai?', o: [['🧥', 'Uma túnica colorida'], ['⚽', 'Uma bola'], ['🚲', 'Uma bicicleta']] },
+    { q: 'Para onde a caravana levou José?', o: [['🏜️', 'Para o Egito'], ['🏔️', 'Para a neve'], ['🏝️', 'Para uma ilha']] },
+    { q: 'O que José fez com os irmãos no final?', o: [['🤗', 'Perdoou e abraçou'], ['😠', 'Brigou com eles'], ['🙈', 'Se escondeu']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🧥', 'José ganha a túnica'], ['🐪', 'A caravana leva José'], ['🌾', 'José guarda comida'], ['🤗', 'José perdoa os irmãos']] },
+    { q: 'Por que José guardou comida nos celeiros?', o: [['🌾', 'Porque viriam anos de fome'], ['💰', 'Para vender caro'], ['🐭', 'Para os ratinhos']] },
+    { q: 'Complete: “Vocês planejaram o mal, mas Deus transformou tudo em ___.” (Gênesis 50:20)', o: [['💛', 'bem'], ['🪨', 'pedra'], ['💤', 'sono']] }],
+  panels: [
+  { cap: 'Jacó tinha doze filhos. Ele deu ao filho José uma túnica colorida, muito bonita!',
+    hint: '👆 Toque nas faixas para colorir a túnica',
+    draw: () => `${COAT}${desert()}<rect y="390" width="800" height="110" fill="#E9C27A"/>${tent(100, 400)}${person({ ...JACO, x: 180, y: 460, s: 1, arms: 'wave' })}<g id="jo">${person({ ...JOSE, x: 650, y: 460, s: 1 })}</g>
+      <defs><clipPath id="tun"><path d="${TUN}"/></clipPath></defs><g transform="translate(410 225)"><g clip-path="url(#tun)">${[0, 1, 2, 3, 4].map(i => `<rect class="t" data-i="${i}" x="-120" y="${-100 + i * 38}" width="240" height="38" fill="#EEE"/>`).join('')}</g><path d="${TUN}" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/></g>`,
+    act: c => c.count('.t', (el, k) => { el.setAttribute('fill', RB[+el.dataset.i]); SFX.note(+el.dataset.i); if (k === 5) $('#jo', c.svg).innerHTML = `<g class="pop">${person({ ...JOSE_C, x: 650, y: 460, s: 1, arms: 'wave' })}</g>`; }),
+    end: [bub(80, 62, 'Obrigado, papai!', 'r')] },
+  { cap: 'José teve sonhos especiais: o sol, a lua e onze estrelas se curvavam diante dele. Seus irmãos ficaram com inveja.',
+    hint: '👆 Toque em José para ver o sonho',
+    draw: () => `${COAT}${bg('#1D2B5C', '#3B4F8A')}${[[90, 60], [720, 70], [330, 40]].map(([x, y]) => star(x, y, 7)).join('')}<rect y="380" width="800" height="120" fill="#3A4A3A"/><g class="t">${sleeper(300, 400, JOSE_C)}<rect x="170" y="350" width="240" height="80" fill="transparent"/></g>`,
+    act: c => c.count('.t', () => { let st = ''; for (let i = 0; i < 11; i++) st += star(420 + i * 27, 240, 9); c.add(`<circle cx="230" cy="350" r="8" fill="#fff" opacity=".7"/><circle cx="262" cy="315" r="12" fill="#fff" opacity=".7"/><g class="pop"><ellipse cx="560" cy="175" rx="210" ry="105" fill="#ffffff22" stroke="#fff" stroke-width="4" stroke-dasharray="12 8"/>${sunF(500, 150, 30)}${moonS(630, 150, 26)}${st}</g>${zzz(220, 330)}`); SFX.chime(); }) },
+  { cap: 'Os irmãos, com inveja, venderam José para uns mercadores. A caravana levou José para o Egito, bem longe de casa.',
+    hint: '👆 Toque na caravana para ela seguir viagem',
+    draw: () => `${desert()}${sunF(110, 80, 36)}${pyr(700, 380, 1)}${pyr(600, 380, .6)}<rect y="380" width="800" height="120" fill="#E9C27A"/>
+      <g id="car" style="transition:transform 1.2s ease-in-out">${A('camelo', 110, 455, .9)}${person({ skin: '#B87A50', hair: '#1E1E1E', beard: '#1E1E1E', robe: '#3BB3B3', x: 195, y: 462, s: .75 })}${person({ ...JOSE, x: 250, y: 462, s: .75 })}${A('camelo', 330, 455, .9)}<rect x="40" y="320" width="350" height="150" fill="transparent"/></g>`,
+    act: c => c.taps('#car', 3, k => { $('#car', c.svg).style.transform = `translateX(${k * 100}px)`; SFX.pop(); }) },
+  { cap: 'No Egito, Deus estava com José. Ele explicou os sonhos do faraó: viriam 7 anos de muita comida e depois 7 anos de fome. Então José guardou comida nos celeiros.',
+    hint: '👆 Toque nas 7 espigas para guardá-las no celeiro',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(400, 70, 32)}<rect y="300" width="800" height="200" fill="#C9D86A"/>${barn(670, 440)}${person({ ...JOSE2, x: 540, y: 470, s: .9, arms: 'up' })}
+      ${[[70, 360], [160, 330], [250, 365], [100, 455], [200, 445], [300, 465], [380, 395]].map(([x, y]) => `<g class="t" ${at(x, y, 'transition:transform .8s ease-in,opacity .3s .6s')}><circle cy="-30" r="42" fill="transparent"/>${sheafS}</g>`).join('')}`,
+    act: c => c.count('.t', el => { mv(el, 670, 400, ' scale(.3)'); el.style.opacity = 0; }),
+    end: [bub(68, 66, 'Agora teremos comida para todos!', 'r')] },
+  { cap: 'O faraó viu que Deus estava com José e o fez governador de todo o Egito!',
+    hint: '👆 Toque em José para receber o colar de ouro',
+    draw: () => `<rect width="800" height="500" fill="#F4E3C0"/>${columns([80, 240, 560, 720])}<rect y="420" width="800" height="80" fill="#D9B068"/>${pharaoh(560, 455, 1.1)}<g class="t">${person({ ...JOSE2, x: 330, y: 455, s: 1.1 })}</g>`,
+    act: c => c.count('.t', () => { c.add(`<g class="pop"><path d="M307 361Q330 389 353 361" stroke="#FFD23F" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="330" cy="377" r="8" fill="#FFD23F" stroke="#C9952A" stroke-width="2"/></g>${ring(330, 377)}`); SFX.chime(); }),
+    end: [bub(70, 58, 'Você vai cuidar de todo o Egito!', 'r')] },
+  { cap: 'Veio a fome em toda a terra. Os irmãos de José foram ao Egito comprar comida, mas não reconheceram o irmão.',
+    hint: '✋ Arraste os sacos de comida até os irmãos',
+    draw: () => `<rect width="800" height="500" fill="#F4E3C0"/>${columns([420, 760])}<rect y="420" width="800" height="80" fill="#D9B068"/>${IRM.map((o, i) => person({ ...o, x: 110 + i * 95, y: 455, s: .9 })).join('')}${person({ ...JOSE2, x: 720, y: 455, s: .95 })}
+      <g fill="none" stroke="#8E5A2B" stroke-width="4" stroke-dasharray="9 8">${[0, 1, 2].map(i => `<circle cx="${110 + i * 95}" cy="472" r="30"/>`).join('')}</g>
+      ${[0, 1, 2].map(i => `<g class="d" data-to="b" data-x="${500 + i * 65}" data-y="480"><circle cy="-22" r="36" fill="transparent"/>${sackS}</g>`).join('')}`,
+    act: c => c.drag({ b: [[110, 488], [205, 488], [300, 488]] }, null, 70),
+    end: [bub(15, 64, 'Muito obrigado, senhor!', 'l')] },
+  { cap: 'Então José contou: “Eu sou José, o irmão de vocês!” Os irmãos ficaram com medo. O que José fez?',
+    hint: '👆 Escolha o que José fez',
+    draw: () => `${bg('#FFE9C0', '#FFF6E0')}<rect y="400" width="800" height="100" fill="#D9B068"/>${IRM.map((o, i) => person({ ...o, x: 140 + i * 90, y: 470, s: .85 })).join('')}${person({ ...JOSE2, x: 610, y: 470, s: 1, arms: 'wave' })}${optCard(220, 105, '🤗', 'Perdoar', 1)}${optCard(580, 105, '😠', 'Ficar bravo', 0)}`,
+    act: c => c.choose(() => { c.add(hearts(230, 330) + hearts(610, 300)); SFX.chime(); }, 'José tinha um coração bom. Tente de novo!'),
+    end: [bub(76, 64, 'Eu perdoo vocês! Deus transformou tudo em bem.', 'r')] },
+  ] },
+
+{ id: 'moises', title: 'Moisés e o mar', ref: 'Êxodo 12 a 15',
+  lesson: 'Quando o povo estava com medo, Deus abriu um caminho onde parecia não ter saída. Podemos confiar em Deus mesmo quando sentimos medo: Ele está sempre com a gente.',
+  verse: { t: 'O Senhor lutará por vocês; fiquem tranquilos.', r: 'Êxodo 14:14' },
+  talk: 'O que deixa você com medo? Como podemos pedir ajuda a Deus quando sentimos medo?',
+  cover: () => `${bg('#6FA8DC', '#BFDDF5')}<rect y="150" width="800" height="350" fill="#E9C27A"/><path d="M170 500L330 150H470L630 500Z" fill="#D9B068"/><rect y="150" width="230" height="350" fill="#2E6FB8"/><rect x="570" y="150" width="230" height="350" fill="#2E6FB8"/>${wallLines(0, 230, 150, 500)}${wallLines(570, 230, 150, 500)}${moises(400, 470, 1.5, 'up')}`,
+  q6: [
+    { q: 'O que Deus abriu no meio do mar?', o: [['🛤️', 'Um caminho'], ['🚪', 'Uma porta'], ['🕳️', 'Um buraco']] },
+    { q: 'Quem guiou o povo?', o: [['👴', 'Moisés'], ['🦁', 'Um leão'], ['👑', 'O faraó']] },
+    { q: 'Como o povo atravessou o mar?', o: [['👣', 'A pé, no chão seco'], ['🏊', 'Nadando'], ['⛵', 'De barco']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🧱', 'Trabalho pesado no Egito'], ['🚶', 'O povo sai do Egito'], ['🌊', 'O mar se abre'], ['🥁', 'A festa de Miriã']] },
+    { q: 'O que podemos fazer quando temos medo?', o: [['🙏', 'Confiar em Deus e pedir ajuda'], ['😱', 'Gritar sem parar'], ['🙈', 'Fingir que nada aconteceu']] },
+    { q: 'Complete: “O Senhor ___ por vocês; fiquem tranquilos.” (Êxodo 14:14)', o: [['💪', 'lutará'], ['😴', 'dormirá'], ['🏃', 'correrá']] }],
+  panels: [
+  { cap: 'O povo de Deus vivia no Egito e trabalhava muito, carregando tijolos pesados. Eles pediram ajuda a Deus.',
+    hint: '👆 Toque nas pessoas para elas orarem a Deus',
+    draw: () => `${desert()}${sunF(700, 80, 34)}${pyr(610, 380, 1.2)}${pyr(460, 380, .7)}<rect y="380" width="800" height="120" fill="#E9C27A"/>${bricks(90, 480)}${[210, 360, 510].map((x, i) => `<g class="t" data-i="${i}">${person({ ...PV[i], x, y: 470, s: .95, arms: 'up' })}<rect x="${x - 34}" y="${470 - 162}" width="68" height="22" rx="3" fill="#B5522D" stroke="#7A2E1E" stroke-width="3"/></g>`).join('')}`,
+    act: c => c.count('.t', el => { const i = +el.dataset.i, x = [210, 360, 510][i]; el.innerHTML = person({ ...PV[i], x, y: 470, s: .95, arms: 'pray' }); c.add(hearts(x, 300)); }) },
+  { cap: 'Deus escolheu Moisés para guiar o povo para fora do Egito, rumo a uma terra nova e boa.',
+    hint: '👆 Toque no cajado de Moisés',
+    draw: () => `${desert()}<rect y="380" width="800" height="120" fill="#E9C27A"/>${pyr(680, 380, .9)}${moises(370, 465, 1.2)}<circle class="t" cx="416" cy="255" r="52" fill="transparent"/>`,
+    act: c => c.count('.t', () => { c.add(`<circle cx="416" cy="255" r="26" fill="#FFF6C8" class="glow"/>${ring(416, 255)}`); SFX.chime(); }),
+    end: [bub(47, 60, 'Vamos! Deus está com a gente!', 'r')] },
+  { cap: 'O povo saiu do Egito: famílias, crianças e até os animais! Moisés ia na frente.',
+    hint: '👆 Toque nas famílias para elas entrarem na fila',
+    draw: () => `${desert()}${sunF(700, 70, 30)}<rect y="360" width="800" height="140" fill="#E9C27A"/>${house(110, 360)}${house(290, 350)}${moises(735, 470, .85)}${A('ovelha', 640, 480, .7)}
+      ${[[70, 455], [190, 480], [300, 455], [380, 490]].map(([x, y], i) => `<g class="t" data-i="${i}" ${at(x, y, 'transition:transform 1s ease-in-out')}><circle cy="-50" r="45" fill="transparent"/>${person({ ...PV[i + 1], s: .7 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => mv(el, 600 - k * 55, 470 + (k % 2) * 10)) },
+  { cap: 'Eles chegaram ao Mar Vermelho. Mas os soldados do faraó vinham atrás deles! O povo ficou com medo.',
+    hint: '👆 O que Moisés disse para o povo fazer?',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}<rect y="250" width="800" height="250" fill="#E9C27A"/><rect x="500" y="250" width="300" height="250" fill="#2E6FB8"/>${waves(250, '#3C7BC8').replace('M0 250', 'M500 250').replace('H0Z', 'H500Z')}${cloud(70, 300, .9, '#C9B48A')}
+      ${[0, 1, 2, 3].map(i => person({ ...PV[i], x: 170 + i * 65, y: 480, s: .65 })).join('')}${moises(440, 470, .85)}${optCard(220, 105, '🙏', 'Confiar em Deus', 1)}${optCard(580, 105, '🏃', 'Fugir correndo', 0)}`,
+    act: c => c.choose(null, 'O povo estava com medo, mas Moisés confiava em Deus!'),
+    end: [bub(55, 68, 'Não tenham medo! Deus vai nos ajudar!', 'r')] },
+  { cap: 'Moisés estendeu a mão sobre o mar, e Deus mandou um vento forte que abriu um caminho no meio da água!',
+    hint: '✋ Arraste a luz de cima para baixo, pelo meio do mar',
+    draw: () => `${bg('#6FA8DC', '#BFDDF5')}<rect y="170" width="800" height="330" fill="#E9C27A"/><path d="M330 500L380 170H420L470 500Z" fill="#D9B068"/>
+      <g id="wl" style="transition:transform 1.6s ease-in-out"><rect y="170" width="402" height="330" fill="#2E6FB8"/>${wallLines(0, 402, 170, 500)}</g><g id="wr" style="transition:transform 1.6s ease-in-out"><rect x="398" y="170" width="402" height="330" fill="#2E6FB8"/>${wallLines(398, 402, 170, 500)}</g>
+      <path d="M0 175L0 120Q70 100 170 130L180 175Z" fill="#B89A6A"/>${moises(85, 140, .6, 'up')}<path d="M400 230V400" stroke="#fff" stroke-width="4" stroke-dasharray="10 10"/><circle cx="400" cy="440" r="40" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 8"/>
+      <g class="d" data-to="s" data-x="400" data-y="195"><circle r="46" fill="transparent"/><circle r="24" fill="#FFF6C8" stroke="#FFD23F" stroke-width="5"/>${star(0, 0, 14, '#FFD23F')}</g>`,
+    act: c => c.drag({ s: [[400, 440]] }, () => { $('#wl', c.svg).style.transform = 'translateX(-250px)'; $('#wr', c.svg).style.transform = 'translateX(250px)'; SFX.chime(); }, 80) },
+  { cap: 'O povo atravessou o mar andando no chão seco, com paredes de água dos dois lados!',
+    hint: '👆 Toque no povo para eles andarem até o outro lado',
+    draw: () => `${bg('#6FA8DC', '#BFDDF5')}<rect y="150" width="800" height="350" fill="#E9C27A"/><path d="M170 500L330 150H470L630 500Z" fill="#D9B068"/><rect y="150" width="230" height="350" fill="#2E6FB8"/><rect x="570" y="150" width="230" height="350" fill="#2E6FB8"/>${wallLines(0, 230, 150, 500)}${wallLines(570, 230, 150, 500)}<rect y="120" width="800" height="34" fill="#C9D86A"/>
+      <g id="pv" style="transform-box:fill-box;transform-origin:50% 100%;transition:transform 1s ease-in-out">${moises(400, 430, .7)}${[[330, 455], [470, 455], [360, 490], [440, 490]].map(([x, y], i) => person({ ...PV[i], x, y, s: .6 })).join('')}${A('ovelha', 520, 492, .55)}<rect x="290" y="300" width="250" height="200" fill="transparent"/></g>`,
+    act: c => c.taps('#pv', 5, k => { $('#pv', c.svg).style.transform = `translateY(${-k * 52}px) scale(${(1 - k * .1).toFixed(2)})`; SFX.pop(); }),
+    end: [bub(50, 24, 'Chegamos! Obrigado, Deus!', 'd')] },
+  { cap: 'Quando todos chegaram do outro lado, a água voltou ao lugar. O povo estava salvo! Miriã, irmã de Moisés, tocou o tamborim, e todos cantaram para Deus.',
+    hint: '👆 Toque no tamborim 4 vezes',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}<rect y="170" width="800" height="110" fill="#2E6FB8"/>${waves(170, '#3C7BC8').replace('V500H0Z', 'V280H0Z')}<rect y="280" width="800" height="220" fill="#E9C27A"/>
+      ${[[110, 0], [210, 3], [620, 4], [720, 5]].map(([x, i]) => person({ ...PV[i], x, y: 470, s: .8, arms: 'up' })).join('')}${moises(320, 470, .85, 'up')}${person({ skin: '#C98E62', hair: '#3B2616', robe: '#FF8FB1', long: true, x: 450, y: 470, s: 1.05, arms: 'up' })}
+      <g class="t"><circle cx="492" cy="342" r="52" fill="transparent"/><circle cx="492" cy="342" r="28" fill="#F2C14E" stroke="#8E5A2B" stroke-width="5"/><g fill="#C9C9C9">${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${(492 + Math.cos(i) * 28).toFixed(0)}" cy="${(342 + Math.sin(i) * 28).toFixed(0)}" r="5"/>`).join('')}</g></g>`,
+    act: c => c.taps('.t', 4, k => { c.add(note(k % 2 ? 540 : 410, 320 - k * 14, k)); SFX.note(k + 1); }),
+    end: [bub(55, 58, 'Cantem ao Senhor! Ele nos salvou!', 'l')] },
+  ] },
+
+{ id: 'davi', title: 'Davi e Golias', ref: '1 Samuel 17',
+  lesson: 'Davi era pequeno, mas confiou em Deus, que é maior do que qualquer gigante. Quando temos um problema grande, Deus nos dá coragem para enfrentá-lo.',
+  verse: { t: 'Você vem com espada e lança, mas eu venho em nome do Senhor.', r: '1 Samuel 17:45' },
+  talk: 'Qual é um “gigante” (um medo ou um problema) que você tem? Como Deus pode te ajudar com ele?',
+  cover: () => `${meadow(false)}${giant(560, 490, 2)}${person({ ...DAVI, x: 230, y: 480, s: 1.3, arms: 'up', cls: '' })}`,
+  q6: [
+    { q: 'O que Davi fazia antes da luta?', o: [['🐑', 'Cuidava das ovelhas'], ['🚀', 'Pilotava foguetes'], ['🍳', 'Era cozinheiro']] },
+    { q: 'Quantas pedrinhas Davi pegou?', o: [['5️⃣', 'Cinco'], ['2️⃣', 'Duas'], ['🔟', 'Dez']] },
+    { q: 'Quem ajudou Davi a vencer?', o: [['🙏', 'Deus'], ['🛡️', 'A armadura'], ['🦁', 'Um leão']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🐑', 'Davi cuida das ovelhas'], ['😨', 'O exército fica com medo'], ['🪨', 'Davi escolhe as pedrinhas'], ['🎉', 'A vitória']] },
+    { q: 'Por que Davi não teve medo do gigante?', o: [['🙏', 'Porque confiava em Deus'], ['💪', 'Porque era mais forte'], ['🛡️', 'Porque tinha armadura']] },
+    { q: 'Complete: “Você vem com espada e lança, mas eu venho em nome do ___.” (1 Samuel 17:45)', o: [['✨', 'Senhor'], ['👑', 'rei'], ['🐑', 'rebanho']] }],
+  panels: [
+  { cap: 'Davi era um menino pastor. Ele cuidava das ovelhas com carinho e cantava louvores a Deus.',
+    hint: '👆 Toque nas ovelhas para Davi cantar para elas',
+    draw: () => `${meadow()}${tree(720, 380, .9)}${person({ ...DAVI, x: 380, y: 455, s: 1 })}${[[120, 440], [230, 478], [550, 470], [650, 445]].map(([x, y], i) => `<g class="t" data-x="${x}" data-y="${y}"><circle cx="${x}" cy="${y - 30}" r="44" fill="transparent"/>${A('ovelha', x, y, .95, { flip: i > 1 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { c.add(note(+el.dataset.x - 10, +el.dataset.y - 80, k)); SFX.note(k); }),
+    end: [bub(48, 60, 'O Senhor é o meu pastor!', 'l')] },
+  { cap: 'Um dia, o exército de Israel ficou com muito medo de Golias, um gigante enorme que desafiava todos.',
+    hint: '👆 Toque no gigante',
+    draw: () => `${meadow(false)}${[100, 175, 250].map((x, i) => `<g class="sold">${soldier(x, 470, .75, i)}</g>`).join('')}<g class="t">${giant(600, 485, 2)}<rect x="520" y="170" width="170" height="320" fill="transparent"/></g>`,
+    act: c => c.count('.t', () => { c.add(bang(600, 150, 'BUM! BUM!')); $$('.sold', c.svg).forEach(c.shake); SFX.knock(); }),
+    end: [bub(14, 70, 'Que medo!', 'l')] },
+  { cap: 'Davi disse ao rei: “Eu vou! Deus me protegeu do leão e do urso quando eu cuidava das ovelhas, e vai me proteger agora.”',
+    hint: '👆 O que Davi levou para a luta?',
+    draw: () => `${bg('#FFE9C0', '#FFF6E0')}<rect y="400" width="800" height="100" fill="#C9B48A"/>${tent(110, 410)}${rei(620, 470, .95)}${person({ ...DAVI, x: 340, y: 470, s: 1 })}${optCard(215, 105, '🛡️', 'Armadura pesada', 0)}${optCard(585, 105, '🪨', 'Funda e pedrinhas', 1)}`,
+    act: c => c.choose(() => c.add(ring(340, 360)), 'A armadura era grande e pesada demais para Davi!'),
+    end: [bub(43, 64, 'Deus vai me ajudar!', 'l')] },
+  { cap: 'Davi foi até o riacho e escolheu cinco pedrinhas bem lisas.',
+    hint: '👆 Toque só nas 5 pedrinhas lisas',
+    draw: () => `${meadow(false)}<path d="M0 290Q400 260 800 300V420Q400 390 0 430Z" fill="#5BA7E8"/>${person({ ...DAVI, x: 700, y: 485, s: .85 })}<circle cx="672" cy="440" r="14" fill="#8E5A2B"/>
+      ${[[110, 360], [250, 395], [400, 345], [520, 390], [640, 350]].map(([x, y]) => `<g class="t" ${at(x, y, 'transition:transform .8s ease-in,opacity .3s .6s')}><circle r="38" fill="transparent"/>${smooth}</g>`).join('')}
+      ${[[180, 335], [460, 398], [320, 405]].map(([x, y]) => `<g class="bad" transform="translate(${x} ${y})"><g class="in"><circle r="36" fill="transparent"/><path d="M-22 8L-16 -12L-4 -20L6 -10L20 -18L24 4L12 14L-8 12Z" fill="#8A8A8A" stroke="#555" stroke-width="3" stroke-linejoin="round"/></g></g>`).join('')}`,
+    act: c => { c.count('.t', el => { mv(el, 672, 440, ' scale(.4)'); el.style.opacity = 0; }); $$('.bad', c.svg).forEach(el => c.on(el, () => { if (G.pDone) return; c.shake($('.in', el)); c.no('Essa é pontuda! Procure as pedrinhas lisinhas.'); })); },
+    end: [bub(86, 66, 'Cinco pedrinhas! Pronto!', 'r')] },
+  { cap: 'Golias riu de Davi: “Um menino?” Mas Davi respondeu: “Você vem com espada e lança, mas eu venho em nome do Senhor!”',
+    hint: '👆 Toque em Davi',
+    draw: () => `${meadow(false)}${giant(600, 485, 2)}<g class="t">${person({ ...DAVI, x: 220, y: 470, s: 1 })}<rect x="170" y="320" width="100" height="160" fill="transparent"/></g>`,
+    say: [bub(72, 40, 'Hahaha! Um menino?', 'r')],
+    act: c => c.count('.t', () => { $('#bubs').innerHTML = ''; c.add(hearts(220, 300) + ring(220, 380)); }),
+    end: [bub(29, 64, 'Eu venho em nome do Senhor!', 'l')] },
+  { cap: 'Davi girou a funda e lançou uma pedrinha. Ela acertou a testa do gigante, e Golias caiu no chão!',
+    hint: '✋ Arraste a pedrinha até a testa do gigante',
+    draw: () => `${meadow(false)}<g id="gol" style="transform-box:fill-box;transform-origin:30% 100%;transition:transform 1.2s ease-in">${giant(600, 485, 2)}</g>${person({ ...DAVI, x: 200, y: 470, s: 1, arms: 'up' })}
+      <circle cx="600" cy="250" r="34" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 7"/><g class="d" data-to="g" data-x="250" data-y="330"><circle r="40" fill="transparent"/>${smooth}</g>`,
+    act: c => c.drag({ g: [[600, 250]] }, el => { el.style.opacity = 0; $('#gol', c.svg).style.transform = 'rotate(76deg)'; c.later(() => { c.add(bang(640, 420, 'BUM!')); SFX.knock(); }, 1000); }, 90),
+    end: [bub(26, 62, 'Obrigado, Deus!', 'l')] },
+  { cap: 'O povo comemorou a vitória! Davi sabia que quem venceu o gigante foi Deus.',
+    hint: '👆 Toque nos soldados para eles comemorarem',
+    draw: () => `${meadow()}${person({ ...DAVI, x: 400, y: 460, s: 1.05, arms: 'up' })}${[110, 220, 580, 690].map((x, i) => `<g class="t" data-i="${i}" data-x="${x}"><rect x="${x - 40}" y="340" width="80" height="140" fill="transparent"/>${soldier(x, 470, .8, i)}</g>`).join('')}`,
+    act: c => c.count('.t', el => { const x = +el.dataset.x, i = +el.dataset.i; el.innerHTML = `<g class="jump">${soldier(x, 470, .8, i, 'up')}</g>`; c.add(confetti(x, 330)); }),
+    end: [bub(50, 56, 'A vitória vem de Deus!', 'd')] },
+  ] },
+
+{ id: 'daniel', title: 'Daniel e os leões', ref: 'Daniel 6',
+  lesson: 'Daniel conversava com Deus todos os dias, mesmo quando ficou difícil. Deus cuidou dele no meio dos leões. Podemos falar com Deus a qualquer hora, e Ele cuida de nós.',
+  verse: { t: 'O meu Deus enviou o seu anjo e fechou a boca dos leões.', r: 'Daniel 6:22' },
+  talk: 'Em que hora do dia você gosta de conversar com Deus? Pelo que a nossa família pode orar hoje?',
+  cover: () => `${bg('#3A2E2A', '#6B5646')}${angel(400, 140)}<rect y="400" width="800" height="100" fill="#6B5646"/>${A('leao', 160, 460, 1.4)}${A('leao', 640, 460, 1.4, { flip: true })}${person({ ...DAN, x: 400, y: 470, s: 1.2, arms: 'pray', cls: '' })}`,
+  q6: [
+    { q: 'O que Daniel fazia três vezes por dia?', o: [['🙏', 'Orava a Deus'], ['🍰', 'Comia bolo'], ['📺', 'Via televisão']] },
+    { q: 'Onde Daniel foi colocado?', o: [['🦁', 'Na cova dos leões'], ['🌊', 'No mar'], ['🏰', 'Num castelo']] },
+    { q: 'Quem fechou a boca dos leões?', o: [['👼', 'Um anjo de Deus'], ['👑', 'O rei'], ['🐱', 'Um gatinho']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['📜', 'A lei do rei'], ['🙏', 'Daniel continua orando'], ['🦁', 'A cova dos leões'], ['👑', 'O rei fica feliz']] },
+    { q: 'Por que Daniel continuou orando, mesmo com a lei?', o: [['💛', 'Porque amava e confiava em Deus'], ['😜', 'Porque gostava de desobedecer'], ['🦁', 'Porque queria ver leões']] },
+    { q: 'Complete: “O meu Deus enviou o seu anjo e fechou a boca dos ___.” (Daniel 6:22)', o: [['🦁', 'leões'], ['💂', 'soldados'], ['🐟', 'peixes']] }],
+  panels: [
+  { cap: 'Daniel morava na Babilônia. Ele amava a Deus e orava três vezes por dia, perto da janela aberta.',
+    hint: '👆 Toque na janela 3 vezes: manhã, meio-dia e tarde',
+    draw: () => `<rect width="800" height="500" fill="#E9D3B0"/><rect y="410" width="800" height="90" fill="#B98A5A"/><defs><clipPath id="wc"><rect x="420" y="70" width="300" height="250"/></clipPath></defs>
+      <g id="jan"><rect x="420" y="70" width="300" height="250" fill="#2B3A6B" id="jsky" style="transition:fill .7s"/><g clip-path="url(#wc)"><g id="jsun" style="transition:transform .9s ease-in-out;transform:translate(470px,380px)">${sunF(0, 0, 26)}</g></g><rect x="420" y="70" width="300" height="250" fill="none" stroke="#8E5A2B" stroke-width="12"/><path d="M570 70V320M420 195H720" stroke="#8E5A2B" stroke-width="8"/></g>${person({ ...DAN, x: 280, y: 465, s: 1.15, arms: 'pray' })}`,
+    act: c => c.taps('#jan', 3, k => { $('#jsky', c.svg).setAttribute('fill', ['#FFE2B0', '#8FD3FF', '#FF9F6B'][k - 1]); $('#jsun', c.svg).style.transform = ['translate(480px,250px)', 'translate(570px,130px)', 'translate(670px,260px)'][k - 1]; c.add(hearts(280, 280)); SFX.chime(); }),
+    end: [bub(36, 60, 'Obrigado, Deus, por mais um dia!', 'l')] },
+  { cap: 'Uns homens invejosos convenceram o rei a fazer uma lei: durante trinta dias, ninguém podia orar a Deus, só ao rei.',
+    hint: '👆 Toque no pergaminho para ler a lei',
+    draw: () => `<rect width="800" height="500" fill="#F0DDB8"/>${columns([70, 730])}<rect y="420" width="800" height="80" fill="#C9A26A"/><rect x="330" y="270" width="140" height="170" rx="12" fill="#C9952A" stroke="#8E5A2B" stroke-width="5"/>${rei(400, 450, 1)}${person({ skin: '#D9A47A', hair: '#2B1A10', beard: '#2B1A10', robe: '#6E8E4A', x: 180, y: 465, s: .9 })}${person({ skin: '#B87A50', hair: '#5A3A22', beard: '#5A3A22', robe: '#8E6A3A', x: 620, y: 465, s: .9 })}
+      <g class="t"><circle cx="400" cy="135" r="62" fill="transparent"/><rect x="330" y="118" width="140" height="34" rx="16" fill="#F4E3C0" stroke="#8E6A3A" stroke-width="4"/></g>`,
+    act: c => c.count('.t', el => { el.innerHTML = `<g class="pop"><rect x="260" y="55" width="280" height="160" rx="10" fill="#F4E3C0" stroke="#8E6A3A" stroke-width="4"/><text x="400" y="105" text-anchor="middle" font-size="28" font-weight="900" font-family="Nunito,sans-serif" fill="#5E3A1A">LEI DO REI</text><text x="400" y="148" text-anchor="middle" font-size="22" font-weight="800" font-family="Nunito,sans-serif" fill="#5E3A1A">Ninguém pode orar,</text><text x="400" y="180" text-anchor="middle" font-size="22" font-weight="800" font-family="Nunito,sans-serif" fill="#5E3A1A">só ao rei!</text></g>`; }) },
+  { cap: 'Daniel soube da lei. Mesmo assim, foi para casa, abriu a janela e... o que ele fez?',
+    hint: '👆 Escolha o que Daniel fez',
+    draw: () => `<rect width="800" height="500" fill="#E9D3B0"/><rect y="410" width="800" height="90" fill="#B98A5A"/><rect x="500" y="190" width="220" height="190" fill="#8FD3FF" stroke="#8E5A2B" stroke-width="12"/>${person({ ...DAN, x: 300, y: 465, s: 1.05 })}${optCard(215, 105, '🙏', 'Continuou orando', 1)}${optCard(585, 105, '🙈', 'Parou de orar', 0)}`,
+    act: c => c.choose(() => c.add(hearts(300, 300)), 'Daniel amava a Deus de todo o coração. Tente de novo!'),
+    end: [bub(39, 64, 'Eu vou continuar falando com Deus.', 'l')] },
+  { cap: 'Por isso, Daniel foi colocado numa cova cheia de leões. Mas Deus mandou um anjo, que fechou a boca dos leões!',
+    hint: '👆 Toque nos leões para eles dormirem',
+    draw: () => `${bg('#3A2E2A', '#5A4636')}<rect y="400" width="800" height="100" fill="#6B5646"/>${angel(400, 130)}${person({ ...DAN, x: 400, y: 460, s: 1, arms: 'pray' })}
+      ${[[110, 440], [235, 478], [565, 478], [690, 440]].map(([x, y], i) => `<g class="t" data-x="${x}" data-y="${y}"><circle cx="${x}" cy="${y - 35}" r="48" fill="transparent"/>${A('leao', x, y, 1.05, { flip: i > 1 })}</g>`).join('')}`,
+    act: c => c.count('.t', el => { $$('.blink', el).forEach(b => { b.style.animation = 'none'; b.style.transform = 'scaleY(.15)'; }); c.add(zzz(+el.dataset.x + 10, +el.dataset.y - 90)); }),
+    end: [bub(50, 54, 'Obrigado, Deus! Estou seguro.', 'd')] },
+  { cap: 'De manhã bem cedo, o rei correu até a cova e chamou: “Daniel! O seu Deus conseguiu te salvar?”',
+    hint: '✋ Arraste a pedra para abrir a cova',
+    draw: () => `${bg('#FFD9A0', '#FFF1D0')}${sunF(700, 80, 32)}<path d="M200 500Q220 230 420 220Q620 230 640 500Z" fill="#9C8C7A"/><path d="M330 500Q330 330 420 330Q510 330 510 500Z" fill="#2A2018"/>${person({ ...DAN, x: 420, y: 480, s: .8, arms: 'wave' })}<rect y="470" width="800" height="30" fill="#C9B48A"/>${rei(130, 475, 1, 'up')}
+      <circle cx="690" cy="430" r="60" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 8"/><g class="d" data-to="z" data-x="420" data-y="410"><circle r="96" fill="#8A8A8A" stroke="#555" stroke-width="5"/><path d="M-40 -30Q-10 -50 30 -26M-50 20Q0 4 40 30" stroke="#6E6E6E" stroke-width="5" fill="none"/></g>`,
+    say: [bub(19, 60, 'Daniel! Você está bem?', 'l')],
+    act: c => c.drag({ z: [[690, 430]] }, () => { $('#bubs').innerHTML = ''; SFX.chime(); }, 130),
+    end: [bub(52, 72, 'Sim! Deus mandou um anjo, e os leões não me machucaram!', 'd')] },
+  { cap: 'O rei ficou muito feliz! Daniel saiu da cova sem nenhum arranhão, porque confiou em Deus.',
+    hint: '👆 Toque no rei',
+    draw: () => `<rect width="800" height="500" fill="#F0DDB8"/>${columns([70, 730])}<rect y="420" width="800" height="80" fill="#C9A26A"/>${person({ ...DAN, x: 240, y: 465, s: 1 })}${person({ ...PV[1], x: 560, y: 470, s: .85 })}${person({ ...PV[4], x: 640, y: 470, s: .85 })}<g class="t" id="rk">${rei(400, 460, 1.1)}<rect x="350" y="280" width="100" height="190" fill="transparent"/></g>`,
+    act: c => c.count('.t', el => { el.innerHTML = rei(400, 460, 1.1, 'up'); c.add(hearts(400, 270) + ring(400, 285)); SFX.chime(); }),
+    end: [bub(55, 56, 'O Deus de Daniel é o Deus vivo!', 'l')] },
+  ] },
+
+{ id: 'ester', title: 'A coragem de Ester', ref: 'Ester 2 a 9',
+  lesson: 'Ester teve medo, mas usou o lugar onde estava para ajudar o seu povo. Deus cuida de nós e pode nos usar para fazer o bem, mesmo quando é difícil.',
+  verse: { t: 'Quem sabe se não foi para um momento como este que você se tornou rainha?', r: 'Ester 4:14' },
+  talk: 'Quando foi que você precisou de coragem para defender ou ajudar alguém?',
+  cover: () => `${hall()}${person({ ...ESTER, x: 400, y: 480, s: 2, cls: '' })}${crown(400, 212, 2)}${star(200, 200, 22)}${star(600, 200, 22)}`,
+  q6: [
+    { q: 'O que Ester se tornou?', o: [['👑', 'Rainha'], ['👩‍🍳', 'Cozinheira'], ['🐑', 'Pastora']] },
+    { q: 'Quem cuidou de Ester quando ela era menina?', o: [['🧔', 'Mordecai'], ['👑', 'O rei'], ['🐟', 'Um peixe']] },
+    { q: 'O que Ester fez para ajudar o seu povo?', o: [['🗣️', 'Falou com o rei'], ['🏃‍♀️', 'Fugiu'], ['😴', 'Foi dormir']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['👑', 'Ester vira rainha'], ['📜', 'Hamã faz uma lei má'], ['🗣️', 'Ester fala com o rei'], ['🎉', 'O povo faz festa']] },
+    { q: 'Por que era perigoso ir falar com o rei?', o: [['🚪', 'Ninguém podia ir sem ser chamado'], ['🦁', 'Havia leões na porta'], ['🌊', 'O palácio ficava no mar']] },
+    { q: 'Complete: “Quem sabe se não foi para um momento como ___ que você se tornou rainha?” (Ester 4:14)', o: [['⏰', 'este'], ['🌙', 'ontem'], ['🎂', 'aquele']] }],
+  panels: [
+  { cap: 'Ester era uma moça judia. Ela perdeu os pais, e seu primo Mordecai cuidou dela como filha.',
+    hint: '👆 Toque em Mordecai',
+    draw: () => `${meadow()}${house(150, 400)}${person({ ...ESTER, x: 500, y: 470, s: 1 })}<g class="t">${person({ ...MORD, x: 360, y: 470, s: 1.15 })}${hit(360, 470, 1.1)}</g>`,
+    act: c => c.count('.t', () => c.add(hearts(430, 300))),
+    end: [bub(43, 58, 'Eu cuido de você, Ester!', 'r')] },
+  { cap: 'O rei Assuero escolheu Ester para ser rainha. Mordecai pediu que ela não contasse a ninguém que era judia.',
+    hint: '✋ Arraste a coroa até Ester',
+    draw: () => `${hall()}${rei(620, 470, 1.1)}${person({ ...ESTER, x: 340, y: 470, s: 1.2 })}<circle cx="340" cy="298" r="40" fill="none" stroke="#C9952A" stroke-width="4" stroke-dasharray="8 7"/><g class="d" data-to="h" data-x="160" data-y="220"><circle cy="-14" r="46" fill="transparent"/>${crown(0, 0, 1.5)}</g>`,
+    act: c => c.drag({ h: [[340, 310]] }, () => { c.add(confetti(340, 240)); SFX.chime(); }),
+    end: [bub(76, 60, 'Esta é a rainha Ester!', 'r')] },
+  { cap: 'Hamã, um homem poderoso, ficou com raiva de Mordecai. Ele convenceu o rei a aceitar uma lei contra todo o povo judeu.',
+    hint: '👆 Toque na lei que Hamã escreveu',
+    draw: () => `${hall('#D8C4E8', '#F0E0D8')}${person({ ...HAMA, x: 540, y: 470, s: 1.2 })}${sad(person({ ...MORD, x: 180, y: 475, s: 1 }))}<g class="t"><rect x="290" y="190" width="150" height="150" fill="transparent"/><rect x="310" y="210" width="110" height="120" rx="4" fill="#FFF3D0" stroke="#8E6A3A" stroke-width="4"/><rect x="298" y="200" width="134" height="16" rx="8" fill="#C9952A"/><rect x="298" y="324" width="134" height="16" rx="8" fill="#C9952A"/><path d="M328 240H402M328 260H402M328 280H380" stroke="#8E6A3A" stroke-width="5"/><circle cx="392" cy="300" r="12" fill="#E5484D"/></g>`,
+    act: c => c.count('.t', el => { c.shake(el); SFX.knock(); }),
+    end: [bub(25, 63, 'Ah, não! O nosso povo!', 'l')] },
+  { cap: 'Mordecai pediu ajuda a Ester. Mas quem fosse até o rei sem ser chamado corria um grande perigo! O que Ester fez?',
+    hint: '👆 Escolha o que Ester decidiu',
+    draw: () => `${hall()}${person({ ...MORD, x: 250, y: 475, s: 1 })}${ester(520, 475, 1.05)}${optCard(215, 130, '💪', 'Falar com o rei', 1)}${optCard(585, 130, '🙈', 'Ficar escondida', 0)}`,
+    act: c => c.choose(() => c.add(hearts(520, 320)), 'Ester teve medo, mas não abandonou o seu povo!'),
+    end: [bub(67, 62, 'Vou falar com o rei!', 'l')] },
+  { cap: 'Antes, Ester pediu que todo o povo jejuasse por três dias. Jejuar é ficar sem comer para pensar em Deus e pedir ajuda.',
+    hint: '👆 Toque nos 3 sóis para os dias passarem',
+    draw: () => `${bg('#FFD9A0', '#FFF1D0')}<rect y="400" width="800" height="100" fill="#C9B48A"/>${[200, 400, 600].map(x => `<g class="t"><circle cx="${x}" cy="110" r="72" fill="transparent"/>${sunF(x, 110, 38)}</g>`).join('')}${ester(400, 470, 1.15, 'pray')}${[[120, 0], [220, 1], [580, 2], [680, 3]].map(([x, i]) => person({ ...PV[i], x, y: 480, s: .9, arms: 'pray' })).join('')}`,
+    act: c => c.count('.t', (el, k) => { const x = k * 200; el.style.opacity = .3; const t = 'Dia ' + ($$('.t', c.svg).indexOf(el) + 1); c.add(`<g transform="translate(${$$('.t', c.svg).indexOf(el) * 200 + 200} 122)"><g class="pop"><text text-anchor="middle" font-size="36" font-weight="900" font-family="'Baloo 2',sans-serif" fill="#fff" stroke="#222" stroke-width="6" paint-order="stroke">${t}</text></g></g>`); }) },
+  { cap: 'Então Ester foi até o rei. Ele ficou contente ao vê-la e estendeu o cetro de ouro. Ela podia entrar!',
+    hint: '👆 Toque no rei',
+    draw: () => `${hall()}${ester(230, 475, 1.1)}<g class="t">${rei(580, 470, 1.25)}${hit(580, 470, 1.2)}</g>`,
+    act: c => c.count('.t', () => { c.add(`<g class="pop"><line x1="540" y1="425" x2="410" y2="375" stroke="#E9B93A" stroke-width="12" stroke-linecap="round"/><circle cx="404" cy="372" r="16" fill="#FFD23F" stroke="#C9952A" stroke-width="4"/></g>${ring(404, 372)}`); SFX.chime(); }),
+    end: [bub(71, 55, 'O que você deseja, rainha?', 'r')] },
+  { cap: 'Em um banquete, Ester contou a verdade ao rei: “Eu e o meu povo estamos em perigo. Por favor, salve a nossa vida!”',
+    hint: '👆 Toque em Ester para ela falar',
+    draw: () => `${hall('#FFE0B8', '#FFF3E0')}<g class="t">${ester(220, 440, 1.1)}${hit(220, 440, 1.1)}</g>${rei(420, 440, 1.1)}${person({ ...HAMA, x: 640, y: 440, s: 1.05 })}<rect x="110" y="400" width="600" height="26" rx="6" fill="#8A5A2B" stroke="#5E3A1A" stroke-width="4"/><rect x="140" y="426" width="20" height="64" fill="#6B4426"/><rect x="660" y="426" width="20" height="64" fill="#6B4426"/>${['🍇', '🍞', '🍎', '🧀'].map((e, i) => `<text x="${290 + i * 80}" y="402" font-size="36" text-anchor="middle">${e}</text>`).join('')}`,
+    act: c => c.count('.t', () => { c.add(ring(220, 320)); }),
+    end: [bub(29, 53, 'Foi Hamã quem planejou isso!', 'l')] },
+  { cap: 'O rei tirou Hamã do poder, e o povo judeu pôde se defender. Todos foram salvos e fizeram uma grande festa, chamada Purim!',
+    hint: '👆 Toque nas pessoas para elas festejarem',
+    draw: () => `${meadow()}${ester(400, 455, 1.2, 'up')}${[[110, 0], [230, 1], [570, 3], [690, 4]].map(([x, i]) => `<g class="t" data-i="${i}" data-x="${x}">${hit(x, 475, .9)}${person({ ...PV[i], x, y: 475, s: .9 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { const x = +el.dataset.x; el.innerHTML = `<g class="jump">${person({ ...PV[+el.dataset.i], x, y: 475, s: .9, arms: 'up' })}</g>`; c.add(confetti(x, 320)); SFX.note(k); }),
+    end: [bub(50, 53, 'Deus cuidou de nós!', 'd')] },
+  ] },
+
+{ id: 'jonas', title: 'Jonas e o grande peixe', ref: 'Jonas 1 a 4',
+  lesson: 'Jonas tentou fugir, mas Deus continuou cuidando dele e deu uma nova chance. Deus ama todas as pessoas e gosta de perdoar. Obedecer a Deus é sempre o melhor caminho.',
+  verse: { t: 'Tu és um Deus bondoso, cheio de amor e que gosta de perdoar.', r: 'Jonas 4:2' },
+  talk: 'Já foi difícil obedecer alguma vez? Quem a gente pode perdoar ou dar uma nova chance?',
+  cover: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(680, 80, 36)}<rect y="230" width="800" height="270" fill="#2E6FB8"/>${waves(230, '#3C7BC8')}${G_(400, 360, 1.3, bigFish())}`,
+  q6: [
+    { q: 'Quem engoliu Jonas?', o: [['🐟', 'Um grande peixe'], ['🦁', 'Um leão'], ['🐦', 'Um passarinho']] },
+    { q: 'Para onde Deus mandou Jonas?', o: [['🏙️', 'Para Nínive'], ['🌙', 'Para a lua'], ['🏝️', 'Para uma ilha']] },
+    { q: 'O que Jonas fez dentro do peixe?', o: [['🙏', 'Orou a Deus'], ['🍕', 'Comeu pizza'], ['⚽', 'Jogou bola']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🏃', 'Jonas foge'], ['⛈️', 'A tempestade'], ['🐟', 'O peixe engole Jonas'], ['🏙️', 'Jonas vai a Nínive']] },
+    { q: 'Quantos dias Jonas ficou dentro do peixe?', o: [['3️⃣', 'Três dias'], ['7️⃣', 'Sete dias'], ['1️⃣', 'Um dia']] },
+    { q: 'Complete: “Tu és um Deus bondoso, cheio de amor e que gosta de ___.” (Jonas 4:2)', o: [['💛', 'perdoar'], ['😠', 'brigar'], ['😴', 'dormir']] }],
+  panels: [
+  { cap: 'Deus pediu a Jonas: “Vá até a grande cidade de Nínive e diga ao povo para parar de fazer o mal.”',
+    hint: '👆 Toque em Jonas',
+    draw: () => `${meadow()}${cityN(640, 370, .6)}<g class="t">${person({ ...JON, x: 300, y: 455, s: 1.1 })}<rect x="250" y="290" width="100" height="170" fill="transparent"/></g>`,
+    act: c => c.count('.t', el => { el.innerHTML = `<g transform="translate(600 0) scale(-1 1)">${person({ ...JON, x: 300, y: 455, s: 1.1, arms: 'up' })}</g>`; }),
+    end: [bub(41, 58, 'Ah, não... eu não quero ir para lá!', 'l')] },
+  { cap: 'Jonas fugiu! Ele entrou num barco que ia para o lado contrário de Nínive.',
+    hint: '👆 Toque no barco para ele navegar',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(700, 80, 32)}${cloud(300, 80, .8)}<rect y="340" width="800" height="160" fill="#2E6FB8"/><rect y="330" width="120" height="40" fill="#8E5A2B"/>
+      <g id="bt" style="transition:transform 1.2s ease-in-out"><g transform="translate(230 355)"><g class="bob">${person({ ...JON, x: -40, y: -30, s: .6, cls: '' })}${boatS}</g></g><rect x="110" y="170" width="240" height="210" fill="transparent"/></g>${waves(360, '#3C7BC8')}`,
+    act: c => c.taps('#bt', 3, k => { $('#bt', c.svg).style.transform = `translateX(${k * 120}px)`; SFX.pop(); }) },
+  { cap: 'Veio uma grande tempestade, e o barco balançava muito! Jonas disse aos marinheiros: “A culpa é minha. Me joguem no mar, e ele vai se acalmar.”',
+    hint: '👆 Toque nas ondas grandes',
+    draw: () => `${bg('#2B3448', '#56627A')}${cloud(150, 70, 1, '#4A5468', '')}${cloud(600, 60, 1.2, '#4A5468', '')}<path d="M420 40L390 120H420L395 190" stroke="#FFE680" stroke-width="7" fill="none" stroke-linejoin="round"/>
+      <g transform="translate(400 330)"><g class="rock">${person({ ...JON, x: -40, y: -30, s: .6, cls: '' })}${boatS}</g></g><rect y="330" width="800" height="170" fill="#24508A"/>${waves(340, '#2E5E9E')}
+      ${[[110, 360], [290, 405], [520, 395], [700, 360]].map(([x, y]) => `<g class="t" data-x="${x}" data-y="${y}"><circle cx="${x}" cy="${y}" r="48" fill="transparent"/><path d="M${x - 40} ${y + 10}Q${x - 10} ${y - 50} ${x + 30} ${y - 20}Q${x + 6} ${y - 22} ${x + 4} ${y + 10}Z" fill="#fff" opacity=".9"/></g>`).join('')}`,
+    act: c => c.count('.t', el => { c.add(ring(+el.dataset.x, +el.dataset.y, '#fff')); }) },
+  { cap: 'Jonas caiu no mar, e a tempestade parou. Então Deus mandou um grande peixe, que engoliu Jonas!',
+    hint: '✋ Arraste o grande peixe até Jonas',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(110, 80, 32)}<rect y="230" width="800" height="270" fill="#2E6FB8"/><g id="jn" style="transition:opacity .4s .3s">${person({ ...JON, x: 600, y: 282, s: .7, arms: 'up' })}</g>${waves(240, '#3C7BC8')}
+      <circle cx="590" cy="300" r="70" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 8"/><g class="d" data-to="j" data-x="190" data-y="400"><g transform="scale(.6)">${bigFish()}</g></g>`,
+    act: c => c.drag({ j: [[540, 300]] }, () => { $('#jn', c.svg).style.opacity = 0; SFX.pop(); }, 140) },
+  { cap: 'Dentro do peixe, Jonas orou e pediu perdão a Deus. Ele ficou lá três dias e três noites.',
+    hint: '👆 Toque 3 vezes para contar os dias',
+    draw: () => `<defs><radialGradient id="in"><stop offset="0" stop-color="#C96A7A"/><stop offset="1" stop-color="#5A2A34"/></radialGradient></defs><rect width="800" height="500" fill="url(#in)"/><g stroke="#E9A0AA" stroke-width="10" fill="none" opacity=".5">${[150, 300, 500, 650].map(x => `<path d="M${x} 40Q${x + 40} 250 ${x} 460"/>`).join('')}</g><ellipse cx="400" cy="470" rx="320" ry="40" fill="#7A3A44"/>
+      ${person({ ...JON, x: 400, y: 460, s: 1.05, arms: 'pray' })}<g fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 7">${[300, 400, 500].map(x => `<circle cx="${x}" cy="90" r="34"/>`).join('')}</g><rect class="hit" width="800" height="500" fill="transparent"/>`,
+    act: c => c.taps('.hit', 3, k => { c.add(`<g class="pop">${sunF(200 + k * 100, 90, 20)}</g>`); SFX.note(k); if (k === 3) c.add(hearts(400, 280)); }),
+    end: [bub(55, 58, 'Desculpa, Deus. Eu vou obedecer!', 'l')] },
+  { cap: 'Então Deus mandou o peixe deixar Jonas na praia. Que alegria!',
+    hint: '👆 Toque no peixe',
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(700, 80, 32)}<path d="M420 260Q560 240 800 250V500H360Z" fill="#E9C27A"/><path d="M0 260H460Q380 380 400 500H0Z" fill="#2E6FB8"/><g class="t">${G_(220, 360, .6, bigFish())}</g><g id="jo"></g>`,
+    act: c => c.count('.t', () => { $('#jo', c.svg).innerHTML = `<g class="pop">${person({ ...JON, x: 580, y: 450, s: 1, arms: 'up' })}</g>`; c.add(bang(430, 280, 'PUF!')); }),
+    end: [bub(70, 60, 'Obrigado, Deus! Agora eu vou!', 'r')] },
+  { cap: 'Jonas foi a Nínive e falou com o povo. Todos se arrependeram, e Deus, que é muito bondoso, perdoou a cidade.',
+    hint: '👆 Toque nas pessoas da cidade',
+    draw: () => `${desert()}${cityN(400, 400, 1.3)}<rect y="400" width="800" height="100" fill="#D9B068"/>${person({ ...JON, x: 100, y: 465, s: .95, arms: 'up' })}${[300, 420, 540, 660].map((x, i) => `<g class="t" data-i="${i}" data-x="${x}"><rect x="${x - 36}" y="340" width="72" height="135" fill="transparent"/>${person({ ...PV[i], x, y: 470, s: .85 })}</g>`).join('')}`,
+    act: c => c.count('.t', el => { const x = +el.dataset.x, i = +el.dataset.i; el.innerHTML = person({ ...PV[i], x, y: 470, s: .85, arms: 'up' }); c.add(hearts(x, 320)); }),
+    end: [bub(52, 68, 'Deus nos perdoou!', 'd')] },
+  ] },
+
+{ id: 'natal', title: 'Jesus nasceu!', ref: 'Lucas 1 e 2; Mateus 2',
+  lesson: 'Jesus é o maior presente de Deus para nós. Ele nasceu em um lugar simples, e a boa notícia é para todo mundo: pastores, sábios, crianças e você!',
+  verse: { t: 'Hoje, na cidade de Davi, nasceu o Salvador de vocês, que é Cristo, o Senhor.', r: 'Lucas 2:11' },
+  talk: 'O que a nossa família mais gosta de lembrar no Natal? Que presente de amor podemos dar a alguém?',
+  cover: () => `${stable()}${star(400, 60, 34)}${person({ ...MARIA, x: 280, y: 450, s: 1.35, arms: 'pray', cls: '' })}${person({ ...JOSEN, x: 530, y: 450, s: 1.4, arms: 'pray', cls: '' })}${mangerS(405, 470, 1.4)}${baby(405, 392, 1.5)}`,
+  q6: [
+    { q: 'Quem nasceu em Belém?', o: [['👶', 'Jesus'], ['🧔', 'Moisés'], ['👦', 'Davi']] },
+    { q: 'Onde Maria deitou o bebê Jesus?', o: [['🌾', 'Em uma manjedoura'], ['🛏️', 'Em uma cama de ouro'], ['🚤', 'Em um barco']] },
+    { q: 'Quem contou a notícia aos pastores?', o: [['👼', 'Um anjo'], ['🐑', 'Uma ovelha'], ['👑', 'Um rei']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['👼', 'O anjo fala com Maria'], ['🚶', 'Maria e José vão a Belém'], ['👶', 'Jesus nasce'], ['🎁', 'Os sábios trazem presentes']] },
+    { q: 'Quais presentes os sábios levaram?', o: [['🎁', 'Ouro, incenso e mirra'], ['🍞', 'Pão, peixe e mel'], ['🧸', 'Brinquedos e doces']] },
+    { q: 'Complete: “Hoje, na cidade de Davi, nasceu o ___ de vocês, que é Cristo, o Senhor.” (Lucas 2:11)', o: [['✨', 'Salvador'], ['🐑', 'pastor'], ['🏠', 'vizinho']] }],
+  panels: [
+  { cap: 'Deus enviou o anjo Gabriel para falar com uma moça chamada Maria, que morava em Nazaré.',
+    hint: '👆 Toque no anjo para ouvir a notícia',
+    draw: () => `${bg('#8A7CC8', '#E8C4D8')}<rect y="410" width="800" height="90" fill="#C9B48A"/><rect x="60" y="110" width="120" height="110" fill="#9AD9FF" stroke="#8E6A3A" stroke-width="8"/>${person({ ...MARIA, x: 160, y: 470, s: 1.2 })}<g class="t"><circle cx="620" cy="270" r="110" fill="transparent"/>${angel(620, 270)}</g>`,
+    act: c => c.count('.t', () => { c.add(ring(620, 250)); SFX.chime(); }),
+    end: [bub(74, 37, 'Você vai ter um filho, e o nome dele será Jesus!', 'r'), bub(22, 59, 'Que seja como Deus quer!', 'l')] },
+  { cap: 'Maria se casou com José. Perto de o bebê nascer, os dois fizeram uma longa viagem até a cidade de Belém.',
+    hint: '👆 Toque em Maria e José 3 vezes para eles andarem',
+    draw: () => `${desert()}${cityN(660, 400, .8)}<rect y="395" width="800" height="105" fill="#E3BE7E"/>${road}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="50" y="310" width="190" height="180" fill="transparent"/>${person({ ...JOSEN, x: 180, y: 475, s: 1 })}${person({ ...MARIA, x: 105, y: 475, s: .95 })}</g>`,
+    act: c => c.taps('.t', 3, (k) => { mv($('.t', c.svg), k * 115, 0); SFX.pop(); }),
+    end: [bub(67, 60, 'Chegamos a Belém!', 'l')] },
+  { cap: 'A cidade estava cheia, e não havia lugar para eles na hospedaria.',
+    hint: '👆 Toque nas portas para procurar um lugar',
+    draw: () => `${bg('#4A4A8A', '#E08A6A')}${star(120, 60, 9)}${star(640, 50, 9)}<rect y="380" width="800" height="120" fill="#B08D5B"/>${[140, 400, 660].map(x => `<g class="t" data-x="${x}">${house(x, 385)}<rect x="${x - 90}" y="250" width="180" height="140" fill="transparent"/></g>`).join('')}${person({ ...JOSEN, x: 300, y: 490, s: .85 })}${person({ ...MARIA, x: 235, y: 490, s: .8 })}`,
+    act: c => c.count('.t', el => { c.add(`<g transform="translate(${el.dataset.x} 240)"><g class="pop"><rect x="-68" y="-30" width="136" height="42" rx="10" fill="#fff" stroke="#222" stroke-width="4"/><text y="0" text-anchor="middle" font-size="24" font-weight="900" font-family="Nunito,sans-serif" fill="#222">Lotado!</text></g></g>`); SFX.knock(); }) },
+  { cap: 'Jesus nasceu! Maria enrolou o bebê em panos e o deitou em uma manjedoura, o lugar onde os animais comem.',
+    hint: '✋ Leve o bebê Jesus até a manjedoura',
+    draw: () => `${stable()}${person({ ...JOSEN, x: 540, y: 460, s: 1.1 })}${person({ ...MARIA, x: 260, y: 460, s: 1.1 })}${mangerS(405, 470, 1.25)}<ellipse cx="405" cy="398" rx="56" ry="24" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 7"/><g class="d" data-to="m" data-x="260" data-y="385"><circle r="50" cy="-8" fill="transparent"/>${baby(0, 0, 1.2)}</g>`,
+    act: c => c.drag({ m: [[405, 402]] }, () => { c.add(hearts(405, 330) + star(400, 90, 30)); SFX.chime(); }),
+    end: [bub(34, 55, 'Bem-vindo, Jesus!', 'l')] },
+  { cap: 'Perto dali, pastores cuidavam das ovelhas à noite. De repente, um anjo apareceu, e tudo ficou cheio de luz!',
+    hint: '👆 Toque nas estrelas para o céu brilhar',
+    draw: () => `${bg('#1B2A5E', '#3E5AA8')}<rect y="390" width="800" height="110" fill="#3E7A4A"/>${angel(400, 170)}${[[120, 90], [270, 60], [540, 60], [690, 100]].map(([x, y]) => `<g class="t" data-x="${x}" data-y="${y}"><circle cx="${x}" cy="${y}" r="50" fill="transparent"/>${star(x, y, 18)}</g>`).join('')}${person({ ...IRM[0], x: 170, y: 475, s: 1 })}${staffL(170, 475, 1)}${person({ ...PV[4], x: 610, y: 475, s: .9 })}${A('ovelha', 300, 478, .9)}${A('ovelha', 480, 482, .9, { flip: 1 })}${A('ovelha', 720, 478, .8, { flip: 1 })}`,
+    act: c => c.count('.t', (el, k) => { c.add(`<g class="pop">${star(+el.dataset.x, +el.dataset.y, 34, '#fff')}</g>`); SFX.note(k); }),
+    end: [bub(57, 27, 'Boa notícia! Hoje nasceu o Salvador!', 'l')] },
+  { cap: 'Os pastores foram depressa até Belém e encontraram Maria, José e o bebê na manjedoura. Eles louvaram a Deus!',
+    hint: '👆 Toque nos pastores e na ovelha para eles chegarem',
+    draw: () => `${stable()}${person({ ...JOSEN, x: 550, y: 450, s: 1.05 })}${person({ ...MARIA, x: 340, y: 450, s: 1.05, arms: 'pray' })}${mangerS(448, 470, 1.15)}${baby(448, 407, 1.1)}
+      ${[person({ ...IRM[0], s: .95 }), person({ ...PV[4], s: .85 })].map((h, i) => `<g class="t" ${at([60, 740][i], 485, 'transition:transform 1s ease-in-out')} data-to="${[150, 650][i]}">${hit(0, 0, .95)}${h}</g>`).join('')}<g class="t" ${at(140, 494, 'transition:transform 1s ease-in-out')} data-to="250"><circle cy="-34" r="44" fill="transparent"/>${A('ovelha', 0, 0, .8)}</g>`,
+    act: c => c.count('.t', (el, k) => { mv(el, +el.dataset.to, 488); SFX.note(k); }),
+    end: [bub(20, 66, 'Glória a Deus!', 'l')] },
+  { cap: 'Mais tarde, sábios do Oriente seguiram uma estrela até a casa onde Jesus estava. Eles levaram ouro, incenso e mirra.',
+    hint: '✋ Arraste os 3 presentes até Jesus',
+    draw: () => `${bg('#22306B', '#6A5AA8')}${star(610, 60, 32)}<rect y="400" width="800" height="100" fill="#C9A86A"/><rect x="470" y="150" width="290" height="255" fill="#E9C99A" stroke="#8E5A2B" stroke-width="5"/><rect x="455" y="136" width="320" height="22" fill="#C0533A"/><rect x="500" y="200" width="230" height="205" fill="#8A5A3B"/>${person({ ...MARIA, x: 615, y: 450, s: 1.15 })}${baby(615, 390, 1.1)}${MAG.map((m, i) => person({ ...m, x: 80 + i * 105, y: 455, s: 1.05 }) + (i === 1 ? crown(185, 455 - 140, 1.05) : turban(80 + i * 105, 455, 1.05, m.robe))).join('')}
+      ${[540, 615, 690].map(x => `<circle cx="${x}" cy="468" r="28" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 7"/>`).join('')}${[0, 1, 2].map(i => `<g class="d" data-to="j" data-x="${80 + i * 105}" data-y="462"><circle r="44" fill="transparent"/>${gift(i)}</g>`).join('')}`,
+    act: c => c.drag({ j: [[540, 468], [615, 468], [690, 468]] }, (el, z) => { c.add(ring(z.x, z.y)); }),
+    end: [bub(45, 60, 'Viemos adorar o Rei Jesus!', 'r')] },
+  ] },
+
+{ id: 'jesus', title: 'Jesus e as crianças', ref: 'Marcos 10:13-16',
+  lesson: 'Jesus ama as crianças e sempre tem tempo para elas. Você é muito importante para Jesus, e pode conversar com Ele a qualquer hora!',
+  verse: { t: 'Deixem as crianças virem a mim; não as impeçam.', r: 'Marcos 10:14' },
+  talk: 'Como você se sente sabendo que Jesus te ama? Como podemos mostrar amor às outras crianças?',
+  cover: () => `${meadow()}${person({ ...JES, x: 400, y: 450, s: 1.5, arms: 'up', cls: '' })}${KIDS.map((k, i) => person({ ...k, x: [240, 310, 490, 560][i], y: 480, s: .8, cls: '' })).join('')}${hearts(400, 170)}`,
+  q6: [
+    { q: 'Quem Jesus chamou para perto dele?', o: [['🧒', 'As crianças'], ['🐪', 'Os camelos'], ['💂', 'Os soldados']] },
+    { q: 'O que Jesus fez com as crianças?', o: [['🤗', 'Abraçou e abençoou'], ['😠', 'Mandou embora'], ['📚', 'Deu lição de casa']] },
+    { q: 'Jesus ama você?', o: [['💛', 'Sim, muito!'], ['🤔', 'Só às vezes'], ['❌', 'Não']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🚶', 'As famílias trazem as crianças'], ['✋', 'Os discípulos não deixam'], ['🗣️', 'Jesus chama as crianças'], ['🤗', 'Jesus abençoa']] },
+    { q: 'Por que os discípulos mandaram as crianças embora?', o: [['🤔', 'Acharam que Jesus estava ocupado'], ['🍪', 'Queriam os biscoitos delas'], ['🌧️', 'Porque ia chover']] },
+    { q: 'Complete: “Deixem as crianças virem a mim; não as ___.” (Marcos 10:14)', o: [['✋', 'impeçam'], ['📣', 'chamem'], ['🎁', 'presenteiem']] }],
+  panels: [
+  { cap: 'Jesus andava pelas cidades ensinando sobre o amor de Deus. Muitas pessoas vinham ouvir.',
+    hint: '👆 Toque nas pessoas que vieram ouvir Jesus',
+    draw: () => `${meadow()}${tree(80, 380, .8)}${person({ ...JES, x: 400, y: 420, s: 1.1, arms: 'wave' })}${[[[150, 0], [215, 3]], [[585, 4], [650, 5]], [[300, 2], [500, 1]]].map((g, i) => `<g class="t" data-x="${(g[0][0] + g[1][0]) / 2}">${g.map(([x, j]) => person({ ...PV[j], x, y: 480, s: .75 })).join('')}<rect x="${g[0][0] - 35}" y="370" width="${g[1][0] - g[0][0] + 70}" height="115" fill="transparent"/></g>`).join('')}`,
+    act: c => c.count('.t', el => c.add(hearts(+el.dataset.x, 340))),
+    end: [bub(52, 52, 'Deus ama muito vocês!', 'l')] },
+  { cap: 'Algumas famílias trouxeram seus filhos para que Jesus os abençoasse.',
+    hint: '👆 Toque nas crianças para elas irem até Jesus',
+    draw: () => `${meadow()}<path d="M0 450Q400 420 800 450" stroke="#D9C9A0" stroke-width="40" fill="none"/>${person({ ...JES, x: 690, y: 440, s: 1 })}${person({ ...PV[1], x: 90, y: 460, s: .95 })}${person({ ...PV[2], x: 160, y: 460, s: .95 })}
+      ${[[240, 478], [310, 488], [150, 495], [375, 474]].map(([x, y], i) => `<g class="t" ${at(x, y, 'transition:transform 1s ease-in-out')}><circle cy="-40" r="40" fill="transparent"/>${person({ ...KIDS[i], s: .6 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => mv(el, 420 + k * 42, 470 + (k % 2) * 12)) },
+  { cap: 'Mas os discípulos acharam que Jesus estava ocupado demais e disseram: “Agora não! Levem as crianças embora.” O que Jesus disse?',
+    hint: '👆 Escolha o que Jesus disse',
+    draw: () => `${meadow(false)}${person({ ...JES, x: 700, y: 460, s: 1 })}${person({ ...IRM[0], x: 470, y: 470, s: .95, arms: 'up' })}${person({ ...IRM[1], x: 545, y: 470, s: .95, arms: 'up' })}${KIDS.map((k, i) => person({ ...k, x: 120 + i * 60, y: 485, s: .6 })).join('')}${optCard(215, 105, '💛', 'Deixem as crianças virem!', 1)}${optCard(585, 105, '✋', 'Agora não, estou ocupado', 0)}`,
+    say: [bub(59, 67, 'Agora não!', 'l')],
+    act: c => c.choose(() => { $('#bubs').innerHTML = ''; c.add(hearts(700, 290)); }, 'Jesus ama as crianças! Tente de novo.'),
+    end: [bub(86, 62, 'Deixem as crianças virem a mim!', 'r')] },
+  { cap: 'Jesus disse: “Deixem as crianças virem a mim! O Reino de Deus é de quem é como elas.”',
+    hint: '👆 Toque nas crianças para elas correrem até Jesus',
+    draw: () => `${meadow()}${person({ ...JES, x: 430, y: 440, s: 1.1, arms: 'up' })}${[[70, 485], [160, 475], [700, 485], [770, 475]].map(([x, y], i) => `<g class="t" ${at(x, y, 'transition:transform 1s ease-in-out')}><circle cy="-40" r="40" fill="transparent"/>${person({ ...KIDS[i], s: .62 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { const p = [[330, 472], [375, 490], [490, 490], [535, 472]][k - 1]; mv(el, p[0], p[1]); }),
+    end: [bub(57, 50, 'Venham! Eu amo vocês!', 'l')] },
+  { cap: 'Jesus pegou as crianças no colo, abraçou e abençoou cada uma delas.',
+    hint: '👆 Toque em cada criança para ela receber uma bênção',
+    draw: () => `${meadow()}${person({ ...JES, x: 400, y: 440, s: 1.1, arms: 'up' })}${[[300, 472], [345, 490], [455, 490], [500, 472]].map(([x, y], i) => `<g class="t" data-x="${x}" data-y="${y}"><circle cx="${x}" cy="${y - 40}" r="34" fill="transparent"/>${person({ ...KIDS[i], x, y, s: .62 })}</g>`).join('')}`,
+    act: c => c.count('.t', el => { const x = +el.dataset.x, y = +el.dataset.y; c.add(`<g class="pop">${star(x, y - 112, 13, '#FFD23F')}</g>${ring(x, y - 60)}`); SFX.chime(); }),
+    end: [bub(52, 50, 'Deus abençoe vocês!', 'l')] },
+  { cap: 'Jesus ama você também! Para Ele, cada criança é muito especial.',
+    hint: '👆 Toque no coração',
+    draw: () => `${meadow()}${person({ ...JES, x: 330, y: 445, s: 1.1, arms: 'up' })}<g class="t"><circle cx="560" cy="380" r="80" fill="transparent"/><path transform="translate(560 390) scale(7)" d="${heart}" fill="#FFE0EA" stroke="#FF5C8A" stroke-width=".5" stroke-dasharray="1.4 1"/></g>`,
+    act: c => c.count('.t', el => { const p = P(), nm = esc(p ? p.name : 'Você'), w = Math.max(90, nm.length * 15 + 30); el.innerHTML = '';
+      c.add(`<g class="pop">${person({ ...KIDS[(p ? p.age : 0) % 4], x: 560, y: 480, s: .72 })}</g><g class="pop" style="animation-delay:.3s"><rect x="${560 - w / 2}" y="330" width="${w}" height="34" rx="12" fill="#fff" stroke="#222" stroke-width="3"/><text x="560" y="354" text-anchor="middle" font-size="22" font-weight="900" font-family="Nunito,sans-serif" fill="#222">${nm}</text><text x="560" y="315" text-anchor="middle" font-size="40">${p ? p.av : '⭐'}</text></g>${hearts(450, 280)}`); SFX.chime(); }),
+    end: () => [bub(43, 54, `Eu amo você, ${P() ? P().name : 'amiguinho'}!`, 'l')] },
+  ] },
+{ id: 'samaritano', title: 'O bom samaritano', ref: 'Lucas 10:25-37',
+  lesson: 'Jesus ensinou que o nosso próximo é qualquer pessoa que precisa de ajuda, mesmo que seja diferente de nós. Amar é parar, cuidar e ajudar.',
+  verse: { t: 'Ame o seu próximo como a você mesmo.', r: 'Lucas 10:27' },
+  talk: 'Quem perto de nós está precisando de ajuda? O que podemos fazer por essa pessoa nesta semana?',
+  cover: () => `${meadow()}${road}${person({ ...SAM, x: 330, y: 470, s: 1.7, arms: 'wave', cls: '' })}${A('jumento', 560, 480, 1.7, { cls: '' })}${hearts(330, 190)}`,
+  q6: [
+    { q: 'Quem parou para ajudar o homem machucado?', o: [['💚', 'O samaritano'], ['🚶', 'O sacerdote'], ['🐪', 'Um camelo']] },
+    { q: 'O que o samaritano fez?', o: [['🩹', 'Cuidou dos machucados'], ['😆', 'Deu risada'], ['🏃', 'Foi embora correndo']] },
+    { q: 'Quem contou essa história?', o: [['✨', 'Jesus'], ['👑', 'O rei Davi'], ['🧔', 'Noé']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🤕', 'O viajante é atacado'], ['🚶', 'Dois homens passam direto'], ['🩹', 'O samaritano cuida dele'], ['🏠', 'Os dois chegam à hospedaria']] },
+    { q: 'Por que foi uma surpresa o samaritano ajudar?', o: [['💔', 'Judeus e samaritanos não se davam bem'], ['👶', 'Ele era um bebê'], ['🌙', 'Ele estava dormindo']] },
+    { q: 'Complete: “Ame o seu ___ como a você mesmo.” (Lucas 10:27)', o: [['🤝', 'próximo'], ['🏠', 'telhado'], ['💰', 'dinheiro']] }],
+  panels: [
+  { cap: 'Um homem perguntou a Jesus: “Quem é o meu próximo, a pessoa que eu devo amar?” Jesus respondeu com uma história.',
+    hint: '👆 Toque em Jesus para ouvir a história',
+    draw: () => `${meadow()}${tree(90, 390, .9)}${person({ ...IRM[1], x: 250, y: 470, s: 1.05 })}${person({ ...PV[1], x: 660, y: 480, s: .9 })}${person({ ...PV[4], x: 735, y: 480, s: .85 })}<g class="t">${person({ ...JES, x: 470, y: 465, s: 1.2, arms: 'wave' })}${hit(470, 465, 1.2)}</g>`,
+    say: [bub(29, 61, 'Quem é o meu próximo?', 'r')],
+    act: c => c.count('.t', () => { $('#bubs').innerHTML = ''; c.add(ring(470, 330)); }),
+    end: [bub(61, 57, 'Um homem viajava de Jerusalém para Jericó…', 'r')] },
+  { cap: 'No caminho, ladrões atacaram o viajante. Levaram tudo o que ele tinha e o deixaram caído e machucado.',
+    hint: '👆 Toque no viajante',
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${road}${bush(110, 380, 1)}${bush(690, 380, 1.1)}<g class="t"><rect x="270" y="370" width="260" height="110" fill="transparent"/>${sleeper(400, 445, VIA)}</g><g transform="translate(590 470) rotate(70)">${sackS}</g>`,
+    act: c => c.count('.t', el => { c.shake(el); SFX.pop(); }),
+    end: [bub(33, 80, 'Ai… alguém me ajude!', 'l')] },
+  { cap: 'Um sacerdote viu o homem e passou para o outro lado. Depois veio um levita, que trabalhava no templo, e fez a mesma coisa.',
+    hint: '👆 Toque nos dois homens para ver o que eles fizeram',
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${road}
+      ${[person({ skin: '#D9A47A', hair: '#F4F1EA', beard: '#BDBDBD', robe: '#F4F1EA', s: 1 }), person({ skin: '#C98E62', hair: '#3B2616', beard: '#3B2616', robe: '#7A9BD9', s: 1 })].map((h, i) => `<g class="t" data-i="${i}" ${at([200, 90][i], 395, 'transition:transform 1.6s ease-in-out')}>${hit(0, 0, 1)}${h}</g>`).join('')}${sleeper(400, 480, VIA)}`,
+    act: c => c.count('.t', el => { mv(el, [720, 620][+el.dataset.i], 385); }),
+    end: [bub(33, 86, 'Eles foram embora…', 'l')] },
+  { cap: 'Então chegou um samaritano. Os judeus e os samaritanos não se davam bem. O que você acha que ele fez?',
+    hint: '👆 Escolha o que o samaritano fez',
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${road}${sleeper(250, 475, VIA)}${person({ ...SAM, x: 520, y: 465, s: 1.1 })}${A('jumento', 670, 472, 1.1, { flip: 1 })}${optCard(215, 95, '💚', 'Parou para ajudar', 1)}${optCard(585, 95, '🚶', 'Passou direto', 0)}`,
+    act: c => c.choose(() => c.add(hearts(520, 310)), 'Ele sentiu compaixão! Tente de novo.'),
+    end: [bub(64, 61, 'Calma, amigo. Eu vou cuidar de você!', 'r')] },
+  { cap: 'Ele limpou os machucados do homem com vinho e azeite e colocou faixas bem limpinhas.',
+    hint: '✋ Arraste os 3 cuidados até o viajante',
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${road}${person({ ...SAM, x: 230, y: 450, s: 1.1, arms: 'wave' })}${sleeper(420, 465, VIA)}${[370, 430, 490].map(x => `<circle cx="${x}" cy="455" r="22" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>`).join('')}
+      ${[['🍇', 'vinho'], ['🫒', 'azeite'], ['🩹', 'faixas']].map(([e, t], i) => `<g class="d" data-to="v" data-x="${400 + i * 130}" data-y="180"><circle r="52" fill="#fff" stroke="#222" stroke-width="4"/><text y="8" font-size="38" text-anchor="middle">${e}</text><text y="34" font-size="20" font-weight="900" font-family="Nunito,sans-serif" text-anchor="middle" fill="#222">${t}</text></g>`).join('')}`,
+    act: c => c.drag({ v: [[370, 455], [430, 455], [490, 455]] }, (el, z) => { el.innerHTML = ''; c.add(`<g class="pop"><rect x="${z.x - 20}" y="${z.y - 9}" width="40" height="18" rx="7" fill="#fff" stroke="#C9B8A8" stroke-width="3"/><path transform="translate(${z.x} ${z.y + 3}) scale(.7)" d="${heart}" fill="#E5484D"/></g>`); }, 110),
+    end: [bub(37, 84, 'Muito obrigado!', 'l')] },
+  { cap: 'O samaritano colocou o homem no seu animal e o levou até uma hospedaria, para descansar.',
+    hint: '👆 Toque no jumento 4 vezes para ele andar',
+    draw: () => `${meadow()}${road}${house(690, 420)}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="40" y="250" width="240" height="240" fill="transparent"/>${person({ ...VIA, x: 128, y: 432, s: .8, cls: '' })}${A('jumento', 135, 480, 1.35, { cls: '' })}${person({ ...SAM, x: 255, y: 482, s: 1 })}</g>`,
+    act: c => c.taps('.t', 4, k => { mv($('.t', c.svg), k * 82, 0); SFX.pop(); }),
+    end: [bub(73, 63, 'Chegamos! Aqui você vai ficar bem.', 'r')] },
+  { cap: 'No outro dia, ele deu duas moedas ao dono da hospedaria e disse: “Cuide dele. Se gastar mais, eu pago quando voltar.”',
+    hint: '✋ Arraste as 2 moedas até o dono da hospedaria',
+    draw: () => `${bg('#FFE9C0', '#FFF6E0')}<rect y="410" width="800" height="90" fill="#B08D5B"/>${sleeper(640, 400, VIA)}<rect x="530" y="418" width="220" height="24" fill="#8A5A2B"/>${person({ ...SAM, x: 180, y: 475, s: 1.2 })}${person({ ...IRM[2], x: 430, y: 475, s: 1.15 })}${[395, 465].map(x => `<circle cx="${x}" cy="400" r="24" fill="none" stroke="#7A5512" stroke-width="4" stroke-dasharray="7 6"/>`).join('')}${[180, 250].map(x => `<g class="d" data-to="d" data-x="${x}" data-y="250"><circle r="44" fill="transparent"/><circle r="24" fill="#D8DDE4" stroke="#7E8894" stroke-width="4"/><circle r="14" fill="none" stroke="#7E8894" stroke-width="3"/></g>`).join('')}`,
+    act: c => c.drag({ d: [[395, 400], [465, 400]] }, () => SFX.chime()),
+    end: [bub(56, 58, 'Pode deixar, eu cuido dele!', 'l')] },
+  { cap: 'Jesus perguntou: “Quem foi o próximo daquele homem?” Foi quem teve compaixão! E Jesus disse: “Vá e faça o mesmo.”',
+    hint: '👆 Toque nas crianças para elas ajudarem alguém',
+    draw: () => `${meadow()}${person({ ...JES, x: 400, y: 450, s: 1.2, arms: 'up' })}${[[120, 0], [230, 1], [570, 2], [680, 3]].map(([x, i]) => `<g class="t" data-x="${x}" data-e="${['🍎', '🤝', '💧', '🎁'][i]}">${hit(x, 480, .8)}${person({ ...KIDS[i], x, y: 480, s: .8 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { c.add(`<g transform="translate(${el.dataset.x} 345)"><g class="pop"><text text-anchor="middle" font-size="46">${el.dataset.e}</text></g></g>`); SFX.note(k); }),
+    end: [bub(52, 53, 'Vá e faça o mesmo!', 'l')] },
+  ] },
+
+{ id: 'pascoa', title: 'Jesus está vivo!', ref: 'Mateus 21 a 28',
+  lesson: 'Jesus morreu na cruz por amor a nós e, no terceiro dia, voltou a viver! Por isso temos esperança: Ele está vivo e fica sempre com a gente.',
+  verse: { t: 'Eu estou com vocês todos os dias, até o fim dos tempos.', r: 'Mateus 28:20' },
+  talk: 'O que você sente ao saber que Jesus está vivo e com você todos os dias? Para quem podemos contar essa boa notícia?',
+  cover: () => `${bg('#FFB97A', '#FFF1C8')}${sunF(400, 210, 90)}<rect y="390" width="800" height="110" fill="#8CCB64"/>${person({ ...JES, x: 400, y: 470, s: 1.8, arms: 'up', cls: '' })}${flower(170, 470, '#FF8FB1', 1.5)}${flower(640, 470, '#B07BD9', 1.5)}`,
+  q6: [
+    { q: 'O que as pessoas balançaram para receber Jesus?', o: [['🌿', 'Ramos'], ['☂️', 'Guarda-chuvas'], ['🎈', 'Balões']] },
+    { q: 'O que aconteceu no terceiro dia?', o: [['🌅', 'Jesus voltou a viver'], ['🌧️', 'Choveu muito'], ['🚤', 'Jesus foi pescar']] },
+    { q: 'Quem estava no túmulo e falou com as mulheres?', o: [['👼', 'Um anjo'], ['🦁', 'Um leão'], ['👑', 'Um rei']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🌿', 'Jesus entra em Jerusalém'], ['🍞', 'A última ceia'], ['✝️', 'Jesus morre na cruz'], ['🌅', 'Jesus está vivo']] },
+    { q: 'O que as mulheres encontraram no domingo?', o: [['🪨', 'O túmulo vazio'], ['🔒', 'O túmulo fechado'], ['🏠', 'Uma casa nova']] },
+    { q: 'Complete: “Eu estou com vocês ___, até o fim dos tempos.” (Mateus 28:20)', o: [['📅', 'todos os dias'], ['🎂', 'só no aniversário'], ['🌙', 'de vez em quando']] }],
+  panels: [
+  { cap: 'Jesus entrou em Jerusalém montado em um jumento. O povo ficou feliz e colocou ramos pelo caminho.',
+    hint: '👆 Toque nas pessoas para elas balançarem ramos',
+    draw: () => `${desert()}${cityN(620, 330, .9)}<rect y="325" width="800" height="175" fill="#E3BE7E"/>${road}${person({ ...JES, x: 385, y: 408, s: .95, cls: '' })}${A('jumento', 400, 465, 1.5, { cls: '' })}${[[90, 0], [200, 1], [590, 2], [700, 3]].map(([x, i]) => `<g class="t" data-x="${x}" data-i="${i}">${hit(x, 485, .95)}${person({ ...PV[i], x, y: 485, s: .95 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { const x = +el.dataset.x; el.innerHTML = person({ ...PV[+el.dataset.i], x, y: 485, s: .95, arms: 'up' }) + `<g transform="translate(${x + 38} 340)"><g class="rock">${palm}</g></g>`; SFX.note(k); }),
+    end: [bub(14, 60, 'Hosana! Bendito o que vem em nome do Senhor!', 'l')] },
+  { cap: 'Na última ceia com os amigos, Jesus repartiu o pão e o cálice. Ele pediu que se lembrassem sempre do seu amor.',
+    hint: '✋ Arraste os pães para os amigos de Jesus',
+    draw: () => `${bg('#5A4A6B', '#C98E62')}<rect y="430" width="800" height="70" fill="#6B4A2E"/>${[[130, 0], [235, 1], [565, 2], [670, 0]].map(([x, i], k) => person({ ...IRM[i], robe: ['#5B9BFF', '#6E8E4A', '#E9A93B', '#8A5BD6'][k], x, y: 440, s: 1.05 })).join('')}${person({ ...JES, x: 400, y: 435, s: 1.2 })}<rect x="50" y="385" width="700" height="30" rx="6" fill="#8A5A2B" stroke="#5E3A1A" stroke-width="4"/><rect x="90" y="415" width="22" height="75" fill="#5E3A1A"/><rect x="688" y="415" width="22" height="75" fill="#5E3A1A"/><text x="400" y="386" font-size="42" text-anchor="middle">🍷</text>
+      ${[130, 235, 565, 670].map(x => `<circle cx="${x}" cy="396" r="24" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>`).join('')}${[250, 350, 450, 550].map(x => `<g class="d" data-to="p" data-x="${x}" data-y="150"><circle r="44" fill="transparent"/><ellipse rx="32" ry="20" fill="#D9A05B" stroke="#8E5A2B" stroke-width="4"/><path d="M-14 -8l6 12M0 -10l6 12M14 -8l5 10" stroke="#8E5A2B" stroke-width="3" stroke-linecap="round"/></g>`).join('')}`,
+    act: c => c.drag({ p: [130, 235, 565, 670].map(x => [x, 396]) }, null),
+    end: [bub(52, 53, 'Lembrem sempre de mim.', 'l')] },
+  { cap: 'Jesus nunca fez nada de errado, mas foi preso e morreu em uma cruz. Ele fez isso por amor a todos nós. Foi um dia muito triste.',
+    hint: '👆 Toque no coração',
+    draw: () => `${bg('#4A4A6B', '#A88A9A')}${cloud(180, 90, 1, '#7A7A92')}${cloud(620, 80, 1.1, '#7A7A92')}<path d="M0 420Q400 230 800 420V500H0Z" fill="#5E6E4A"/>${crossS(400, 330, 1.25)}${sad(person({ ...MARIA, x: 200, y: 480, s: .85, arms: 'pray' }))}${sad(person({ ...IRM[0], x: 280, y: 485, s: .85, arms: 'pray' }))}<g class="t"><circle cx="560" cy="420" r="66" fill="transparent"/><path transform="translate(560 430) scale(5)" d="${heart}" fill="#FFE0EA" stroke="#FF5C8A" stroke-width=".6" stroke-dasharray="1.4 1"/></g>`,
+    act: c => c.count('.t', el => { $$('path', el).forEach(p => { p.setAttribute('fill', '#E5484D'); p.removeAttribute('stroke-dasharray'); }); c.add(ring(560, 420)); }),
+    end: [bub(27, 70, 'Jesus nos ama muito.', 'l')] },
+  { cap: 'O corpo de Jesus foi colocado em um túmulo novo, dentro de uma rocha. Uma pedra enorme fechou a entrada.',
+    hint: '✋ Arraste a pedra até a porta do túmulo',
+    draw: () => `${bg('#E08A6A', '#FFD9A0')}<rect y="430" width="800" height="70" fill="#8A9A5B"/>${tombS(false)}<g class="d" data-to="t" data-x="230" data-y="360">${stoneS()}</g>`,
+    act: c => c.drag({ t: [[575, 350]] }, () => { c.add(bang(575, 200, 'BUM!')); SFX.knock(); }, 110) },
+  { cap: 'No domingo bem cedo, algumas mulheres foram ao túmulo. A pedra tinha sido rolada, e um anjo estava ali!',
+    hint: '👆 Toque no anjo',
+    draw: () => `${bg('#FFB97A', '#FFF1C8')}${sunF(110, 250, 44)}<rect y="430" width="800" height="70" fill="#8CCB64"/>${tombS(true)}<g transform="translate(715 365) scale(.85)">${stoneS()}</g>${person({ ...PV[1], x: 220, y: 475, s: 1.05 })}${person({ ...PV[3], x: 310, y: 480, s: 1 })}<g class="t"><circle cx="575" cy="350" r="100" fill="transparent"/>${angel(575, 350)}</g>`,
+    act: c => c.count('.t', () => { c.add(ring(575, 330)); SFX.chime(); }),
+    end: [bub(68, 52, 'Não tenham medo! Ele não está aqui: Ele voltou a viver!', 'r')] },
+  { cap: 'As mulheres saíram correndo, cheias de alegria. No caminho, encontraram o próprio Jesus! Ele estava vivo!',
+    hint: '👆 Toque nas mulheres para elas correrem até Jesus',
+    draw: () => `${meadow()}${flower(60, 400, '#FF8FB1')}${flower(740, 410, '#B07BD9')}<circle cx="600" cy="350" r="150" fill="#FFF6C8" opacity=".6" class="glow"/>${person({ ...JES, x: 600, y: 465, s: 1.25, arms: 'up' })}${[[1, 110], [3, 220]].map(([i, x]) => `<g class="t" data-to="${x + 230}" ${at(x, 478, 'transition:transform 1s ease-in-out')}>${hit(0, 0, 1)}${person({ ...PV[i], s: 1 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { mv(el, +el.dataset.to, 478); c.add(hearts(+el.dataset.to, 330)); SFX.note(k); }),
+    end: [bub(73, 56, 'Alegrem-se! Não tenham medo!', 'r')] },
+  { cap: 'Jesus mandou os amigos contarem a boa notícia ao mundo inteiro e fez uma promessa linda.',
+    hint: '👆 Toque nos amigos para eles espalharem a notícia',
+    draw: () => `${meadow()}${person({ ...JES, x: 400, y: 440, s: 1.25, arms: 'up' })}${[[100, 0], [215, 1], [585, 2], [700, 5]].map(([x, i]) => `<g class="t" data-x="${x}" data-i="${i}">${hit(x, 480, .95)}${person({ ...(i < 3 ? IRM[i] : PV[5]), x, y: 480, s: .95 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { const x = +el.dataset.x, i = +el.dataset.i; el.innerHTML = `<g class="jump">${person({ ...(i < 3 ? IRM[i] : PV[5]), x, y: 480, s: .95, arms: 'up' })}</g>`; c.add(hearts(x, 320)); SFX.note(k); }),
+    end: [bub(52, 50, 'Eu estou com vocês todos os dias!', 'l')] },
+  ] },
+];
+const SOON = [];
+const AVS = ['🐑', '🦁', '🕊️', '🐘', '🦒', '🐰'];
+
+/* ---------- motor ---------- */
+const G = { story: null, p: 0, tok: 0, pDone: false, ctx: null, handT: 0 };
+function show(id) { $$('.scr').forEach(s => s.classList.toggle('on', s.id === id)); if (id !== 'scr-story') { clearTimeout(G.handT); G.tok++; } if (id === 'scr-story') requestAnimationFrame(fit); }
+function setHint(t) { const h = $('#hint'); h.textContent = t; h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash'); }
+const panel = () => G.story.panels[G.p];
+const endOf = Pn => typeof Pn.end === 'function' ? Pn.end() : Pn.end;
+const hintOf = Pn => typeof Pn.hint === 'function' ? Pn.hint(small()) : (Pn.hint || '');
+function bubble(b) { const d = document.createElement('div'); d.className = 'bub ' + (b.tail || ''); d.style.left = b.x + '%'; d.style.top = b.y + '%'; d.textContent = b.t; const B = $('#bubs'); B.appendChild(d);
+  if (b.tail === 'v') return; /* mantém o balão dentro do quadro; a pontinha continua no personagem */
+  const w = d.offsetWidth, l = d.offsetLeft - w * ({ l: .14, r: .86 }[b.tail] || .5), t = d.offsetTop - d.offsetHeight - 16, dx = l < 4 ? 4 - l : Math.min(0, B.clientWidth - 4 - l - w);
+  if (dx) { d.style.marginLeft = dx + 'px'; d.style.setProperty('--tx', -dx + 'px'); } if (t < 3) d.style.marginTop = 3 - t + 'px'; }
+function hideHand() { $('#hand').hidden = true; }
+function armHand(ms = 3800) { clearTimeout(G.handT); hideHand(); const tok = G.tok; G.handT = setTimeout(() => { if (tok !== G.tok || G.pDone || !G.ctx) return; const t = G.ctx.targets()[0]; if (!t) return;
+  const r = t.getBoundingClientRect(), b = $('#stagebox').getBoundingClientRect(), h = $('#hand'); h.style.left = (r.left + r.width / 2 - b.left) + 'px'; h.style.top = (r.top + r.height / 2 - b.top) + 'px'; h.hidden = false; }, ms); }
+
+function mkCtx() {
+  const svg = $('#scene'), tok = G.tok;
+  const c = { svg, sm: small(), targets: () => [] };
+  c.add = h => svg.insertAdjacentHTML('beforeend', h);
+  c.later = (fn, ms) => setTimeout(() => { if (tok === G.tok) fn(); }, ms);
+  c.isDone = () => G.pDone;
+  c.pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  c.on = (el, fn) => el.addEventListener('pointerdown', e => { if (tok !== G.tok) return; e.preventDefault(); fn(e); });
+  c.poke = () => { hideHand(); armHand(); };
+  c.shake = el => { if (!el) return; el.classList.remove('shake'); void el.getBoundingClientRect(); el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 450); };
+  c.no = msg => { SFX.no(); if (msg) { setHint(msg); speak([msg]); } c.later(() => { if (!G.pDone) $('#hint').textContent = hintOf(panel()); }, 3500); };
+  c.done = () => { if (tok !== G.tok || G.pDone) return; G.pDone = true; clearTimeout(G.handT); hideHand(); SFX.ok(); setHint('✅ Muito bem! Toque em ' + (G.p === G.story.panels.length - 1 ? 'Terminar' : 'Continuar'));
+    const nb = $('#b-next'); nb.classList.remove('wait'); nb.classList.add('ready'); const Pn = panel(); G.seen.add(G.p); dots();
+    const E = endOf(Pn); if (E) c.later(() => { E.forEach(bubble); speak(E.map(b => b.t), true); }, 450); };
+  c.choose = (fn, msg) => { const els = $$('.c', svg); speak(els.map(e => $$('text', e)[1].textContent), true); els.forEach(el => { el.classList.add('hot'); c.on(el, () => { if (G.pDone) return; c.poke(); if (el.dataset.ok) { $('rect', el).setAttribute('fill', '#7EE07A'); els.forEach(o => { if (o !== el) o.style.opacity = .3; }); SFX.pop(); fn && fn(el); c.done(); } else { c.shake($('.in', el)); el.style.opacity = .55; c.no(msg || 'Pense de novo!'); } }); }); c.targets = () => els; };
+  c.count = (sel, fn, need) => { const els = $$(sel, svg); need = need == null ? els.length : need; let k = 0;
+    els.forEach(el => { el.classList.add('hot'); c.on(el, e => { if (el._used || k >= need) return; el._used = true; el.classList.remove('hot'); k++; SFX.pop(); const r = fn && fn(el, k, e); c.poke(); if (k >= need && r !== 'wait') c.done(); }); });
+    c.targets = () => k >= need ? [] : els.filter(e => !e._used); };
+  c.taps = (sel, n, fn) => { const el = $(sel, svg); let k = 0; el.classList.add('hot'); c.on(el, e => { if (k >= n) return; k++; fn(k, e); c.poke(); if (k >= n) { el.classList.remove('hot'); c.done(); } }); c.targets = () => k < n ? [el] : []; };
+  c.drag = (zones, fn, rad = 90) => { const free = {}; for (const z in zones) free[z] = zones[z].map(p => ({ x: p[0], y: p[1], used: false }));
+    const items = $$('.d', svg); let left = items.length;
+    items.forEach(el => { let x = +el.dataset.x, y = +el.dataset.y; const hx = x, hy = y; el.classList.add('hot');
+      const put = (px, py, an) => { el.style.transition = an ? 'transform .35s ease-out' : 'none'; el.style.transform = `translate(${px}px,${py}px)`; };
+      put(x, y, false);
+      el.addEventListener('pointerdown', e => { if (el._used || tok !== G.tok) return; e.preventDefault(); hideHand(); clearTimeout(G.handT); svg.appendChild(el); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        const p0 = c.pt(e), sx = x, sy = y; el.classList.add('lift');
+        const mv = ev => { const p = c.pt(ev); x = sx + p.x - p0.x; y = sy + p.y - p0.y; put(x, y, false); };
+        const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.classList.remove('lift');
+          let best = null, bd = 1e9; for (const z of free[el.dataset.to] || []) if (!z.used) { const d = Math.hypot(z.x - x, z.y - y); if (d < bd) { bd = d; best = z; } }
+          if (best && bd <= rad) { best.used = true; el._used = true; el.classList.remove('hot'); x = best.x; y = best.y; put(x, y, true); SFX.pop(); fn && fn(el, best); if (--left === 0) c.done(); }
+          else { const moved = Math.hypot(x - hx, y - hy) > 25; x = hx; y = hy; put(x, y, true); if (moved) c.no('Quase! Leve até o lugar pontilhado.'); }
+          c.poke(); };
+        el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); });
+    });
+    c.targets = () => items.filter(e => !e._used); };
+  return c;
+}
+
+function dots() { const n = G.story.panels.length; $('#dots').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i === G.p ? 'cur' : G.seen.has(i) ? 'on' : ''}"></i>`).join(''); }
+function showPanel(i) {
+  const st = G.story; G.p = i; G.tok++; G.pDone = false; clearTimeout(G.handT); hideHand(); hush();
+  const Pn = st.panels[i], sm = small();
+  $('#scene').innerHTML = deco(Pn.draw(sm)); $('#cap').textContent = Pn.cap; $('#bubs').innerHTML = ''; $('#hint').textContent = hintOf(Pn);
+  const nb = $('#b-next'); nb.classList.add('wait'); nb.classList.remove('ready'); nb.textContent = i === st.panels.length - 1 ? 'Terminar ✔' : 'Continuar ▶';
+  $('#b-prev').disabled = i === 0; $('#b-prev').style.visibility = i === 0 ? 'hidden' : ''; fit();
+  dots(); (Pn.say || []).forEach(bubble);
+  const c = mkCtx(); G.ctx = c; if (Pn.act) Pn.act(c); else c.done();
+  armHand(); const box = $('#stagebox'); box.classList.remove('turn'); void box.offsetWidth; box.classList.add('turn'); SFX.page();
+  speak([Pn.cap, ...(Pn.say || []).map(b => b.t), hintOf(Pn)]);
+}
+function startStory(id) { const st = STORIES.find(s => s.id === id); if (!st || !P()) return; G.story = st; G.seen = new Set(); $('#st-title').textContent = st.title; closeModal(); show('scr-story'); fit(); showPanel(0); }
+
+const LAND = matchMedia('(orientation: landscape) and (max-height: 600px)');
+function fit() {
+  const pg = $('#scr-story .page'); if (!pg || !pg.offsetParent) return; const cs = getComputedStyle(pg);
+  const pw = pg.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ph = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  let W, H; if (LAND.matches) { W = pw - $('.cap').offsetWidth - 16; H = ph - 6; } else { W = pw - 6; H = ph - $('.cap').offsetHeight - $('.foot').offsetHeight - 30; }
+  const box = $('#stagebox'), por = () => {
+  const bw = Math.max(220, Math.floor(Math.min(W, H * 1.6)));
+  box.style.width = bw + 'px'; box.style.height = Math.floor(bw / 1.6) + 'px'; box.style.setProperty('--fs', Math.max(15, Math.min(24, bw * .032)).toFixed(1) + 'px');
+  }; por();
+  const sobra = pg.scrollHeight > pg.clientHeight || LAND.matches ? 0 : Math.ceil($('.foot').getBoundingClientRect().bottom + 5 - (pg.getBoundingClientRect().bottom - parseFloat(cs.paddingBottom)));
+  const passa = Math.max(sobra * 2, LAND.matches ? 0 : pg.scrollHeight - pg.clientHeight); if (passa > 0) { H -= passa; por(); }
+  if (!LAND.matches) for (let k = 0; k < 4; k++) { const r = getComputedStyle(pg), alt = r.gridTemplateRows.split(' ').reduce((t, x) => t + (parseFloat(x) || 0), 0) + 2 * (parseFloat(r.rowGap) || 0) + 6 - ph; if (alt <= 0) break; H -= alt; por(); }
+}
+addEventListener('resize', () => requestAnimationFrame(fit));
+
+/* ---------- lição e desafio ---------- */
+function showLesson() { const st = G.story; hush(); $('#ls-title').textContent = st.title; $('#ls-t').textContent = st.lesson; $('#ls-v').innerHTML = `“${esc(st.verse.t)}”<cite>${esc(st.verse.r)}</cite>`; $('#ls-q').textContent = st.talk; show('scr-lesson'); sayLesson(); }
+function sayLesson() { const st = G.story; speak(['O que Deus nos ensina?', st.lesson, st.verse.t, st.verse.r, 'Para conversar em família:', st.talk]); }
+function startQuiz() { const st = G.story; G.qs = small() ? st.q6 : st.q8; G.qi = 0; G.qerr = 0; G.qlock = false; show('scr-quiz'); showQ(); }
+function showQ() { const q = G.qs[G.qi]; $('#q-n').textContent = `${G.qi + 1}/${G.qs.length}`; $('#q-text').textContent = q.q; $('#q-fb').textContent = ''; G.ord = [];
+  const items = shuffle((q.order || q.o).map((o, i) => ({ o, i })));
+  $('#q-opts').innerHTML = items.map(({ o, i }) => `<button class="opt" data-i="${i}"><span class="em" aria-hidden="true">${o[0]}</span><b>${esc(o[1])}</b><i class="num"></i><span class="hear" data-hear="${i}" role="button" aria-label="Ouvir: ${esc(o[1])}">🔊</span></button>`).join('');
+  G.qorder = items; sayQ(); }
+function sayQ() { const q = G.qs[G.qi]; speak([q.q.replace('___', 'tantã'), ...G.qorder.map(x => x.o[1])]); }
+function qPick(bt) { if (G.qlock) return; const q = G.qs[G.qi], i = +bt.dataset.i;
+  if (q.order) { if (bt.classList.contains('on')) return; if (i === G.ord.length) { G.ord.push(i); bt.classList.add('on'); $('.num', bt).textContent = G.ord.length; SFX.pop(); if (G.ord.length === q.order.length) qRight(); }
+    else { G.qerr++; SFX.no(); bt.classList.add('shake'); setTimeout(() => bt.classList.remove('shake'), 450); const m = 'Hmm, o que aconteceu antes? Pense na história.'; $('#q-fb').textContent = m; speak([m]); } return; }
+  if (i === 0) { bt.classList.add('right'); qRight(); } else { G.qerr++; SFX.no(); bt.classList.add('wrong'); bt.disabled = true; $('#q-fb').textContent = 'Quase! Tente outra.'; speak(['Quase! Tente outra.']); } }
+function qRight() { G.qlock = true; SFX.ok(); $('#q-fb').textContent = 'Isso mesmo! 🎉'; speak(['Isso mesmo!']); setTimeout(() => { G.qlock = false; G.qi++; if (G.qi < G.qs.length) showQ(); else finishQuiz(); }, 1300); }
+function finishQuiz() { const p = P(), st = G.story, stars = G.qerr === 0 ? 3 : G.qerr <= 2 ? 2 : 1; p.prog = p.prog || {}; const old = p.prog[st.id]; p.prog[st.id] = { stars: Math.max(stars, (old && old.stars) || 0), sticker: true }; save(); SFX.win();
+  const t = ['', 'Muito bem!', 'Muito bom!', 'Perfeito!'][stars];
+  modal(`<div class="card res"><h2>${t}</h2><div class="bigstars" aria-label="${stars} de 3 estrelas">${'★'.repeat(stars)}<span>${'★'.repeat(3 - stars)}</span></div>${old ? '' : '<p>Você ganhou uma figurinha nova para o seu álbum!</p>'}<div class="sticker"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${st.cover()}</svg></div><div class="row"><button class="btn ghost" data-act="reread">📖 Ler de novo</button><button class="btn go" data-act="toMap">Outra história ▶</button></div></div>`);
+  speak([t, old ? '' : 'Você ganhou uma figurinha nova!']); }
+
+/* ---------- telas ---------- */
+function modal(h) { const m = $('#modal'); m.innerHTML = h; m.classList.add('on'); }
+function closeModal() { $('#modal').classList.remove('on'); $('#modal').innerHTML = ''; }
+function renderTitle() {
+  $('#profiles').innerHTML = DB.profiles.map(p => `<button class="pcard" data-act="pick" data-id="${p.id}"><span class="av" aria-hidden="true">${p.av}</span><b>${esc(p.name)}</b><small>${p.age} anos</small></button>`).join('')
+    + `<button class="pcard add" data-act="newP" aria-label="Criar novo jogador"><span class="av" aria-hidden="true">＋</span><b>Novo jogador</b></button>`;
+  show('scr-title');
+}
+function renderMap() { const p = P(); if (!p) return renderTitle(); p.prog = p.prog || {}; hush();
+  $('#m-chip').innerHTML = `<span class="av" aria-hidden="true">${p.av}</span><span>${esc(p.name)}</span>`;
+  const got = STORIES.filter(s => p.prog[s.id]).length; $('#m-count').textContent = `🏅 ${got}/${STORIES.length + SOON.length}`; $('#m-count').setAttribute('aria-label', `${got} figurinhas`);
+  const firstNew = STORIES.find(s => !p.prog[s.id]);
+  $('#sty').innerHTML = [['classico', '🎨 Desenho'], ['blocos', '🧱 Blocos']].map(([v, t]) => `<button class="${(DB.style || 'classico') === v ? 'on' : ''}" data-act="style" data-v="${v}" aria-pressed="${(DB.style || 'classico') === v}">${t}</button>`).join('');
+  $('#books').innerHTML = STORIES.map(s => { const pr = p.prog[s.id]; return `<button class="book${s === firstNew ? ' new' : ''}" data-act="story" data-id="${s.id}"><div class="cv"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${uid(deco(s.cover()), s.id)}</svg></div><b>${s.title}</b><span class="st" aria-label="${pr ? pr.stars + ' estrelas' : 'Nova'}">${pr ? '★'.repeat(pr.stars) + `<i>${'★'.repeat(3 - pr.stars)}</i>` : '<i>★★★</i>'}</span></button>`; }).join('')
+    + SOON.map(([t, e]) => `<div class="book lock" aria-label="${t}, em breve"><div class="cv"><span aria-hidden="true">${e}</span></div><b>${t}</b><span class="st">🔒 Em breve</span></div>`).join('');
+  show('scr-map'); muteIcons(); }
+function newPlayer() { let age = 0, av = AVS[0];
+  modal(`<div class="card"><h2>Novo jogador</h2><label>Nome<input id="np-name" maxlength="14" autocomplete="off" enterkeyhint="done"></label>
+    <p class="lbl">Quantos anos?</p><div class="pick" id="np-age">${[5, 6, 7, 8, 9, 10, 11, 12].map(a => `<button data-a="${a}" aria-label="${a} anos">${a}</button>`).join('')}</div>
+    <p class="lbl">Escolha um bichinho</p><div class="pick" id="np-av">${AVS.map((a, i) => `<button data-v="${a}" class="${i ? '' : 'on'}">${a}</button>`).join('')}</div>
+    <p id="np-err" style="color:#C9407F;min-height:1.2em;margin:0"></p><div class="row"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn go" id="np-ok">Começar ▶</button></div></div>`);
+  $('#np-age').onclick = e => { const b = e.target.closest('button'); if (!b) return; age = +b.dataset.a; $$('#np-age button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#np-av').onclick = e => { const b = e.target.closest('button'); if (!b) return; av = b.dataset.v; $$('#np-av button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#np-ok').onclick = () => { const name = $('#np-name').value.trim(); if (!name) { $('#np-err').textContent = 'Escreva o nome.'; return; } if (!age) { $('#np-err').textContent = 'Escolha a idade.'; return; }
+    const p = { id: 'p' + Date.now().toString(36), name, age, av, prog: {} }; DB.profiles.push(p); DB.cur = p.id; save(); closeModal(); renderMap(); };
+  if (matchMedia('(hover: hover)').matches) setTimeout(() => $('#np-name') && $('#np-name').focus(), 50); }
+function muteIcons() { $$('[data-act="mute"]').forEach(b => { b.textContent = quiet() ? '🔇' : '🔊'; b.setAttribute('aria-label', quiet() ? 'Ligar o som' : 'Desligar o som'); }); }
+
+const ACT = {
+  pick: d => { if (DB.profiles.some(p => p.id === d.id)) { DB.cur = d.id; save(); renderMap(); } },
+  style: d => { DB.style = d.v; save(); applyStyle(); renderMap(); },
+  newP: newPlayer, close: closeModal, toTitle: () => { hush(); renderTitle(); }, toMap: () => { closeModal(); hush(); renderMap(); },
+  story: d => startStory(d.id), reread: () => startStory(G.story.id), quiz: startQuiz, sayLesson, sayQ,
+  sayAgain: () => { const Pn = panel(); speak([Pn.cap, ...(Pn.say || []).map(b => b.t), ...(G.pDone && endOf(Pn) ? endOf(Pn).map(b => b.t) : [hintOf(Pn)])]); },
+  mute: () => { DB.mute = !DB.mute; save(); if (quiet()) hush(); muteIcons(); },
+  prev: () => { if (G.p > 0) showPanel(G.p - 1); },
+  next: () => { if (!G.pDone) { SFX.no(); setHint(hintOf(panel())); armHand(0); return; } if (G.p < G.story.panels.length - 1) showPanel(G.p + 1); else showLesson(); },
+};
+document.addEventListener('click', e => { const hr = e.target.closest('[data-hear]'); if (hr && $('#scr-quiz').classList.contains('on')) { const q = G.qs[G.qi], x = (q.order || q.o)[+hr.dataset.hear]; if (x) speak([x[1]]); SFX.pop(); return; }
+  const o = e.target.closest('.opt'); if (o && $('#scr-quiz').classList.contains('on')) return qPick(o);
+  const b = e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b.dataset); });
+document.addEventListener('keydown', e => { if (!$('#scr-story').classList.contains('on') || $('#modal').classList.contains('on')) return; if (e.key === 'ArrowRight') ACT.next(); if (e.key === 'ArrowLeft') ACT.prev(); });
+
+window.__BB = { get G() { return G; }, DB, STORIES, startStory, showPanel, done: () => G.ctx && G.ctx.done(), save };
+if (P()) renderMap(); else renderTitle();
+muteIcons();
+</script>
+</body>
+</html>
+
+<a id="hub-home" href="index.html" aria-label="Voltar para os jogos">🏠<span> Jogos</span></a>
+<style>#hub-home{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;font:800 17px 'Baloo 2',system-ui,sans-serif;background:#FFF9EE;color:#3A2A1C;text-decoration:none;padding:8px 16px;border-radius:16px;box-shadow:0 4px 0 #8E5A2B}#hub-home[hidden]{display:none}#hub-home.na-barra > * + * { margin-left: .25em; } #hub-home.na-barra {position:static;z-index:auto;flex:none;display:flex;align-items:center;justify-content:center;;box-sizing:border-box;min-width:44px;height:44px;padding:0 12px;font-size:16px;line-height:1;border-radius:13px;box-shadow:0 3px 0 #8E5A2B}#hub-home.no-alto > * + * { margin-left: .25em; } #hub-home.no-alto {bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));left:calc(max(16px,env(safe-area-inset-left,0px)) + 64px);min-height:46px;box-sizing:border-box;display:flex;align-items:center;}#hub-home.no-alto[hidden]{display:none}@media(max-width:839px){#hub-home.no-alto span{display:none}}@media(max-width:839px){#hub-home.na-barra{padding:0;font-size:20px}#hub-home.na-barra span{display:none}}</style>
+<script>{const a=document.getElementById('hub-home');a.href='index.html'+location.search;const vis=id=>{const t=document.getElementById(id);return !!(t&&t.getClientRects().length)};const barra=document.querySelector('#scr-map .topbar,#scr-map .bar');/* no mapa o botão mora na barra de cima, ao lado do voltar, para não cobrir as fases */
+const f=()=>{const m=!!barra&&vis('scr-map');if(m!==a.classList.contains('na-barra')){a.classList.toggle('na-barra',m);if(m)barra.firstElementChild.after(a);else document.body.appendChild(a)}a.classList.toggle('no-alto',!barra&&vis('scr-map'));a.hidden=!m&&(!(vis('scr-title')||(!barra&&vis('scr-map')))||vis('modal')||!!document.querySelector('.modal.on,[role=dialog].on,.overlay.on'))};f();setInterval(f,400);}</script>

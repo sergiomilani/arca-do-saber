@@ -1,0 +1,19 @@
+(function () {
+  /* toque -> pointer events (o Safari do iOS 12 não tem) */
+  if (!window.PointerEvent || /[?&]toque=1\b/.test(location.search)) {
+    var manda = function (tipo, t, alvo) { var e = new MouseEvent(tipo, { bubbles: true, cancelable: true, clientX: t.clientX, clientY: t.clientY, screenX: t.screenX, screenY: t.screenY, button: 0, buttons: tipo === 'pointerup' ? 0 : 1 });
+      Object.defineProperty(e, 'pointerId', { value: t.identifier + 2 }); Object.defineProperty(e, 'pointerType', { value: 'touch' }); Object.defineProperty(e, 'isPrimary', { value: true }); return !alvo.dispatchEvent(e); };
+    [['touchstart', 'pointerdown'], ['touchmove', 'pointermove'], ['touchend', 'pointerup'], ['touchcancel', 'pointercancel']].forEach(function (p) {
+      document.addEventListener(p[0], function (e) { for (var i = 0; i < e.changedTouches.length; i++) { var t = e.changedTouches[i]; if (manda(p[1], t, t.target) && p[0] === 'touchmove') e.preventDefault(); if (p[0] === 'touchmove' && t.target.closest && t.target.closest('svg')) e.preventDefault(); } }, { capture: true, passive: false }); });
+  }
+  if (!Element.prototype.setPointerCapture) Element.prototype.setPointerCapture = function () {};
+  if (!Object.fromEntries) Object.fromEntries = function (l) { var o = {}; Array.from(l).forEach(function (x) { o[x[0]] = x[1]; }); return o; };
+  /* no iOS 12 o som só começa dentro de um toque */
+  var A = window.AudioContext || window.webkitAudioContext, L = [];
+  if (A) { var W = function () { var c = new A(); L.push(c); return c; }; W.prototype = A.prototype; window.AudioContext = window.webkitAudioContext = W; }
+  var acorda = function () { L.forEach(function (c) { if (c.state !== 'running' && c.state !== 'closed') try { c.resume(); } catch (e) {} }); };
+  ['touchend', 'click'].forEach(function (n) { addEventListener(n, acorda, true); });
+  /* :has() vira classe */
+  var TEM = window.__TEM || [], roda = 0, ve = function () { roda = 0; TEM.forEach(function (x) { [].forEach.call(document.querySelectorAll(x[0]), function (e) { var s = x[1].charAt(0) === '+' ? !!(e.nextElementSibling && e.nextElementSibling.matches(x[1].slice(1).trim())) : !!e.querySelector(x[1]); if (e.classList.contains(x[2]) !== s) e.classList.toggle(x[2], s); }); }); };
+  document.addEventListener('DOMContentLoaded', function () { ve(); new MutationObserver(function () { if (!roda) { roda = 1; Promise.resolve().then(ve); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] }); });
+})();
