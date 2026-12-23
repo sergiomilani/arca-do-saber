@@ -424,7 +424,8 @@ const bub = (x, y, t, tail = '') => ({ x, y, t, tail });
 AN.camelo = `<g fill="#C9965A"><rect x="-30" y="-42" width="8" height="42" rx="3"/><rect x="-14" y="-42" width="8" height="42" rx="3"/><rect x="10" y="-42" width="8" height="42" rx="3"/><rect x="24" y="-42" width="8" height="42" rx="3"/></g>
   <ellipse cx="0" cy="-54" rx="38" ry="18" fill="#D9A86A"/><ellipse cx="-6" cy="-72" rx="17" ry="15" fill="#D9A86A"/><path d="M30 -60Q44 -72 44 -94" stroke="#D9A86A" stroke-width="12" fill="none" stroke-linecap="round"/>
   <ellipse cx="52" cy="-96" rx="13" ry="8" fill="#D9A86A"/><circle class="blink" cx="54" cy="-99" r="2.4" fill="#2B2B2B"/><rect x="-26" y="-68" width="32" height="10" rx="3" fill="#C0533A"/>`;
-const COAT = `<defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">${RB.map((c, i) => `<stop offset="${(i / 6).toFixed(3)}" stop-color="${c}"/><stop offset="${((i + 1) / 6).toFixed(3)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
+const TU = ['#8E2F45', '#E2B04A', '#2F5D8C', '#F6E7C8', '#C4623A', '#2B3F66']; // túnica de José: vinho, dourado, azul, creme, terracota (não usar as cores do arco-íris)
+const COAT = `<defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">${TU.map((c, i) => `<stop offset="${(i / 6).toFixed(3)}" stop-color="${c}"/><stop offset="${((i + 1) / 6).toFixed(3)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
 const TUN = 'M-70 -96L-28 -100Q0 -86 28 -100L70 -96L118 -46L86 -20L62 -46L70 90L-70 90L-62 -46L-86 -20L-118 -46Z';
 let pyr = (x, y, s = 1) => `<path d="M${x - 120 * s} ${y}L${x} ${y - 110 * s}L${x + 120 * s} ${y}Z" fill="#E9C27A" stroke="#C9952A" stroke-width="3"/><path d="M${x} ${y - 110 * s}L${x + 120 * s} ${y}L${x + 30 * s} ${y}Z" fill="#D9A85A"/>`;
 let tent = (x, y) => `<path d="M${x - 90} ${y}L${x} ${y - 120}L${x + 90} ${y}Z" fill="#C0533A" stroke="#8E3A2A" stroke-width="4" stroke-linejoin="round"/><path d="M${x - 16} ${y}L${x} ${y - 62}L${x + 16} ${y}Z" fill="#5E2A1A"/>`;
@@ -783,7 +784,7 @@ const STORIES = [
     hint: '👆 Toque nas faixas para colorir a túnica',
     draw: () => `${COAT}${desert()}<rect y="390" width="800" height="110" fill="#E9C27A"/>${tent(100, 400)}${person({ ...JACO, x: 180, y: 460, s: 1, arms: 'wave' })}<g id="jo">${person({ ...JOSE, x: 650, y: 460, s: 1 })}</g>
       <defs><clipPath id="tun"><path d="${TUN}"/></clipPath></defs><g transform="translate(410 225)"><g clip-path="url(#tun)">${[0, 1, 2, 3, 4].map(i => `<rect class="t" data-i="${i}" x="-120" y="${-100 + i * 38}" width="240" height="38" fill="#EEE"/>`).join('')}</g><path d="${TUN}" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/></g>`,
-    act: c => c.count('.t', (el, k) => { el.setAttribute('fill', RB[+el.dataset.i]); SFX.note(+el.dataset.i); if (k === 5) $('#jo', c.svg).innerHTML = `<g class="pop">${person({ ...JOSE_C, x: 650, y: 460, s: 1, arms: 'wave' })}</g>`; }),
+    act: c => c.count('.t', (el, k) => { el.setAttribute('fill', TU[+el.dataset.i]); SFX.note(+el.dataset.i); if (k === 5) $('#jo', c.svg).innerHTML = `<g class="pop">${person({ ...JOSE_C, x: 650, y: 460, s: 1, arms: 'wave' })}</g>`; }),
     end: [bub(80, 62, 'Obrigado, papai!', 'r')] },
   { cap: 'José teve sonhos especiais: o sol, a lua e onze estrelas se curvavam diante dele. Seus irmãos ficaram com inveja.',
     hint: '👆 Toque em José para ver o sonho',
