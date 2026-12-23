@@ -120,8 +120,9 @@ h1, h2 { font-family: var(--display); line-height: 1.05; text-wrap: balance; mar
 #btn-hint.pulse { animation: pulse 1.2s infinite; background: var(--gold); }
 @keyframes pulse { 50% { transform: scale(1.08); } }#cam-ctl > * + * { margin-left: 6px; } #cam-ctl { display: flex; ; }#floatbar > * + * { margin-left: 6px; } #floatbar { position: absolute; display: flex; ; background: var(--ink); padding: 6px; border-radius: 18px; z-index: 4; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
 #floatbar button { width: 52px; height: 52px; border-radius: 14px; border: 0; background: var(--paper); display: grid; place-items: center; }
-#floatbar svg { width: 28px; height: 28px; fill: var(--ink); } #floatbar .del { background: #FFCCBC; }#bubble > * + * { margin-left: 10px; } #bubble { position: absolute; left: 12px; bottom: 12px; max-width: min(520px, 80%); display: flex; ; align-items: flex-end; z-index: 5; pointer-events: none; }
-#bubble .bot { font-size: 44px; } #bubble-text { background: #fff; border-radius: 18px 18px 18px 4px; padding: 12px 16px; font: 800 18px var(--body); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+#floatbar svg { width: 28px; height: 28px; fill: var(--ink); } #floatbar .del { background: #FFCCBC; }
+.hud { position: relative; }#bubble > * + * { margin-left: 8px; } #bubble { position: absolute; top: 4px; display: flex; ; align-items: center; z-index: 5; pointer-events: none; } #bubble[hidden] { display: none; } .hud.fala .titles { visibility: hidden; }
+#bubble .bot { font-size: 34px; line-height: 1; } #bubble-text { flex: 1; min-width: 0; box-sizing: border-box; display: flex; align-items: center; background: #fff; color: #3E2723; border: 3px solid #FFB300; border-radius: 16px 16px 16px 4px; padding: 3px 12px; font: 800 18px/1.15 var(--body); }
 #tip { position: absolute; right: 12px; top: 12px; max-width: 320px; background: rgba(59,42,31,.92); color: #fff; padding: 10px 14px; border-radius: 14px; font-size: 15px; z-index: 3; pointer-events: none; }
 
 
@@ -226,7 +227,7 @@ html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout
 #app.lowh #special-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #app.lowh #special-row .special { margin: 0; padding: 4px 10px; } #app.lowh #special-row .special canvas { width: 48px; height: 48px; } #app.lowh #special-row .special b { font-size: 15px; } #app.lowh #special-row .special small { font-size: 10px; } #app.lowh #special-row .special .st i { font-size: 14px; }
 #app.lowh #level-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; } #app.lowh .lvl { min-height: 86px; padding: 8px; border-radius: 16px; } #app.lowh .lvl .num { font-size: 24px; } #app.lowh .lvl .nm { font-size: 13px; } #app.lowh .lvl .st { font-size: 18px; }
 #app.lowh .actions { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; } #app.lowh .actions .btn { min-height: 44px; font-size: 16px; padding: 6px 10px; }
-#app.lowh #toast { bottom: 12px; font-size: 15px; padding: 8px 14px; } #app.lowh #bubble .bot { font-size: 30px; } #app.lowh #bubble-text { font-size: 15px; padding: 8px 12px; } #app.lowh #tip { font-size: 13px; max-width: 240px; }
+#app.lowh #toast { bottom: 12px; font-size: 15px; padding: 8px 14px; } #app.lowh #bubble { top: 2px; } #app.lowh #bubble .bot { font-size: 28px; } #app.lowh #tip { font-size: 13px; max-width: 240px; }
 
 @media (max-width: 520px) { .mapbody { gap: 12px; padding-top: 12px; } .wtab { width: 132px; min-height: 80px; } #world-head h2 { font-size: 30px; } #world-head p { font-size: 15px; } #level-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .lvl { min-height: 104px; }
   #special-row .special b { font-size: 17px; } #special-row .special canvas { width: 56px; height: 56px; } .actions { grid-template-columns: 1fr 1fr; } .actions .btn { font-size: 16px; padding: 8px; }
@@ -323,6 +324,7 @@ body { background: var(--ceu); } .btn { background: var(--carta); } .btn.go { ba
       <div class="titles"><h1 id="hud-title"></h1><p id="hud-goal"></p></div>
       <button class="iconbtn" data-act="speak" aria-label="Ouvir objetivo">🔊</button>
       <div class="chips-wrap"><div id="hud-chips"></div></div>
+      <div id="bubble" hidden><span class="bot">🤖</span><span id="bubble-text"></span></div>
     </header>
     <div id="stage">
       <canvas id="cv"></canvas><canvas id="ov"></canvas>
@@ -332,7 +334,6 @@ body { background: var(--ceu); } .btn { background: var(--carta); } .btn.go { ba
         <button id="fb-flip" data-act="flip" aria-label="Espelhar"><svg viewBox="0 0 24 24"><path d="M11 2h2v20h-2zM9 6v12L3 18zM15 6l6 12h-6z"/></svg></button>
         <button class="del" data-act="del" aria-label="Devolver para a gaveta"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7zM9 3h6l1 2h4v2H4V5h4z"/></svg></button>
       </div>
-      <div id="bubble" hidden><span class="bot">🤖</span><span id="bubble-text"></span></div>
       <div id="tip" hidden></div>
     </div>
     <aside id="drawer" aria-label="Gaveta de peças"></aside>
@@ -1593,6 +1594,7 @@ body { background: var(--ceu); } .btn { background: var(--carta); } .btn.go { ba
 (function (G) {
   const CESTO = 'A bola ainda não caiu no cesto. Mude uma peça de lugar!', BLOCO = 'O bloco não entrou no cesto. Tente de outro jeito!', FALTA = 'Faltou bola no cesto. Veja qual delas caiu fora!',
     VERDE = 'A bola ainda não chegou à área verde. Mude uma peça de lugar!', SINO = 'O sino não tocou. A bola precisa chegar até ele!', OVO = 'O ovo não chegou ao ninho. Faça uma descida bem suave!',
+    GALINHA = 'O ovo não chegou ao ninho. Primeiro assuste a galinha, depois faça uma descida bem suave!',
     VELA = 'Ainda tem vela acesa. O vento precisa passar por todas!', LUZ = 'A lâmpada não acendeu. A bola precisa apertar o botão!', CAIXA = 'Faltou bloco na caixa grande. Veja onde eles pararam!',
     AGUA = 'A panela ainda não encheu. Veja por onde a água escapou!', LASER = 'O alvo não foi acertado. O laser precisa ligar o foguete!';
   const T = {
@@ -1605,17 +1607,17 @@ body { background: var(--ceu); } .btn { background: var(--carta); } .btn.go { ba
     7: ['Para mover um peso grande, é preciso um empurrão grande. A bola de boliche conseguiu!', 'O peso de ferro ainda não caiu no cesto. Falta força!'],
     8: ['As tábuas levaram as bolas até o funil, e o funil juntou todas no mesmo lugar.', FALTA],
     9: ['A bola ganhou velocidade na descida. O trampolim devolveu essa força e jogou a bola para cima.', SINO],
-    10: ['Eram duas máquinas: os dominós levaram o empurrão até o sino, e a gangorra lançou o bloco.', 'Os dominós não tocaram o sino. Veja onde a máquina parou!', BLOCO],
+    10: ['Eram duas máquinas: a bola pesada desceu e fez o sino tocar, e a gangorra lançou o bloco.', 'Os dominós não tocaram o sino. Veja onde a máquina parou!', BLOCO],
     11: ['O balde ficou mais pesado que o ferro. Ele desceu e, pela polia, puxou o ferro para cima.', 'O peso não chegou à faixa verde. O balde precisa pesar mais!'],
     12: ['O ratinho correu e fez energia. A energia ligou a esteira, e a esteira levou a bola!', CESTO],
-    13: ['O Bolota sentiu o cheiro do osso, correu até ele e empurrou a caixa que estava no caminho.', 'A caixa não caiu no cesto. Para onde o cachorro foi?'],
+    13: ['O Bolota sentiu o cheiro do osso, correu até ele e empurrou a caixa que estava no caminho.', 'A caixa ainda não caiu no cesto. Mude uma peça de lugar!'],
     14: ['A bolinha bateu na tesoura, a tesoura cortou a corda, e a gravidade puxou a bola para o cesto.', CESTO],
     15: ['O balão sobe porque é mais leve que o ar. As tábuas viraram um teto inclinado e guiaram o balão.', 'O balão não tocou o sino. Mude o caminho dele!'],
     16: ['O barulho assustou a galinha, e ela botou o ovo. A rampa levou o ovo devagar até o ninho.', OVO],
     17: ['As bolinhas deixaram um balde mais pesado. Ele desceu e, pela polia, puxou o outro até o sino.', 'O balde não tocou o sino. O outro lado precisa pesar mais!'],
     18: ['O alfinete estourou o balão. O barulho acordou a gata, e ela derrubou a caixa.', 'A gata ainda está dormindo. Ela precisa de um barulhão!', 'A caixa ainda não caiu no cesto. Mude uma peça de lugar!'],
     19: ['O peso caiu no lado curto da catapulta. O lado comprido girou muito rápido e lançou a bola.', CESTO],
-    20: ['O ratinho, o cachorro e a galinha: cada um começou a parte do outro, em cadeia, até o ovo chegar ao ninho.', OVO],
+    20: ['O ratinho, o cachorro e a galinha: cada um começou a parte do outro, em cadeia, até o ovo chegar ao ninho.', GALINHA],
     21: ['A bola de praia é grande e leve, por isso o vento a empurrou com facilidade.', VERDE],
     22: ['A bola caiu em cima do fole. O ar de dentro saiu com força pelo bico e apagou as velas.', VELA],
     23: ['A torrada pulou, bateu na tábua inclinada e mudou de direção até o prato.', 'A torrada não caiu no prato. Mude a tábua de lugar!'],
@@ -1648,22 +1650,22 @@ body { background: var(--ceu); } .btn { background: var(--carta); } .btn.go { ba
     50: ['O espelho mandou o laser até o sensor. O sensor ligou o foguete, e ele voou até o alvo.', LASER],
     51: ['Bem no alto, o carrinho guardou energia. Na descida ela virou velocidade, e ele passou pela lombada!', 'O carrinho não passou pela lombada. Ele precisa de mais velocidade!'],
     52: ['A roda empurrou as bolas para cima, e o trampolim ajudou no último pulo.', FALTA],
-    53: ['A mola lançou a bola, e a tábua inclinada desviou o caminho dela até o outro alvo.', 'Ainda falta um alvo. Veja para onde a bola foi!'],
+    53: ['A mola apertou e devolveu a força num empurrão. Foi assim que a bola alcançou os dois alvos!', 'Ainda falta um alvo. Veja para onde a bola foi!'],
     54: ['A bola apertou o botão, e o flíper bateu nela bem na hora certa.', 'A bola não acertou o alvo. O flíper precisa bater na hora certa!'],
     55: ['O ímã puxou os peixinhos de metal. A bota de borracha não sente o ímã e ficou para trás.', 'Faltou peixinho no balde. Veja onde eles pararam!'],
     56: ['O algodão-doce é muito leve. Um ventilador soprou a nuvem, e o outro continuou o caminho.', 'A nuvem ainda não chegou à área verde. Mude o vento!'],
     57: ['Dois espelhos fizeram cada raio contornar o muro, em zigue-zague.', 'Ainda tem lâmpada apagada. Cada laser precisa chegar ao seu sensor!'],
     58: ['O robô entrou em um túnel e saiu no outro, lá no andar de cima.', 'O robô não chegou ao andar de cima. Mude os túneis!'],
-    59: ['A bola desceu a escada de rampas e apertou os três botões, um depois do outro.', 'Ainda tem canhão parado. A bola precisa passar pelos 3 botões!'],
+    59: ['A bola desceu a escada de rampas e disparou os três canhões, um depois do outro.', 'Ainda tem canhão parado. A bola precisa passar pelos 3 botões!'],
     60: ['Foi uma reação em cadeia: dominós, gata e laser. Cada um fez a sua parte!', 'Faltou uma parte da máquina. Veja onde ela parou!'],
-    61: ['O primeiro trampolim jogou a bola por cima do muro, e o segundo a fez pular de novo até o cesto.', CESTO],
-    62: ['O balão estourou e assustou a galinha. A rampa levou o ovo devagar, e ele chegou inteiro!', OVO],
+    61: ['Um trampolim jogou a bola por cima do primeiro muro, e o outro a fez passar por cima do segundo!', CESTO],
+    62: ['O balão estourou e assustou a galinha. A rampa levou o ovo devagar, e ele chegou inteiro!', GALINHA],
     63: ['As tábuas levaram a água até a panela, e o vento do ventilador apagou as velas.', AGUA, VELA],
     64: ['O robô apertou o botão, e ele ligou de uma vez as duas lâmpadas da mesma cor.', 'Ainda tem lâmpada apagada. Alguém precisa apertar o botão!'],
     65: ['Dois espelhos fizeram o raio dar meia-volta até o sensor. O sensor lançou o foguete!', LASER],
     66: ['A descida deu velocidade ao carrinho, e a mola o lançou até o alvo.', 'O alvo não foi acertado. O carrinho precisa de velocidade e de um empurrão!'],
     67: ['A mola devolveu a força e jogou o Tatu por cima do muro. Rolando rápido, ele derrubou tudo!', 'Ainda tem robô de pé. Ajude o Tatu a chegar até eles!', 'O Tatu não passou pelo Portal do Raio. Ajude-o a chegar lá!', 'A máquina do vilão continua inteira. O Super Tatu precisa chegar até ela!'],
-    68: ['A mola e o trampolim jogaram o Nino para cima, e a gravidade do planetinha o puxou até o disco.', 'O Nino não alcançou a Estrela-Guia. Ele precisa subir mais!', 'Ainda tem Breuzinho no planetinha. O Nino precisa chegar lá brilhando!', 'O Nino não chegou ao disco da princesa. Mude o caminho dele!']
+    68: ['O Nino pulou bem alto até a estrela, e a gravidade do planetinha o puxou até o disco.', 'O Nino não alcançou a Estrela-Guia. Ele precisa subir mais!', 'Ainda tem Breuzinho no planetinha. O Nino precisa chegar lá brilhando!', 'O Nino não chegou ao disco da princesa. Mude o caminho dele!']
   };
   const IMA = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 63, 65, 66, 67, 68];
   for (const L of G.LEVELS) { const t = T[L.id]; if (t) { L.porque = L.porque || t[0]; L.falhas = L.falhas || t.slice(1); } if (IMA.includes(L.id)) L.ima = true; }
@@ -1675,6 +1677,7 @@ body { background: var(--ceu); } .btn { background: var(--carta); } .btn.go { ba
 (function (G) {
   const CESTO = 'A bola ainda não caiu no cesto. Mude uma peça de lugar!', BLOCO = 'O bloco não entrou no cesto. Tente de outro jeito!', FALTA = 'Faltou bola no cesto. Veja qual delas caiu fora!',
     VERDE = 'A bola ainda não chegou à área verde. Mude uma peça de lugar!', SINO = 'O sino não tocou. A bola precisa chegar até ele!', OVO = 'O ovo não chegou ao ninho. Faça uma descida bem suave!',
+    GALINHA = 'O ovo não chegou ao ninho. Primeiro assuste a galinha, depois faça uma descida bem suave!',
     VELA = 'Ainda tem vela acesa. O vento precisa passar por todas!', LUZ = 'A lâmpada não acendeu. A bola precisa apertar o botão!', CAIXA = 'Faltou bloco na caixa grande. Veja onde eles pararam!',
     AGUA = 'A panela ainda não encheu. Veja por onde a água escapou!', LASER = 'O alvo não foi acertado. O laser precisa ligar o foguete!';
   const T = {
@@ -1687,17 +1690,17 @@ body { background: var(--ceu); } .btn { background: var(--carta); } .btn.go { ba
     7: ['Para mover um peso grande, é preciso um empurrão grande. A bola de boliche conseguiu!', 'O peso de ferro ainda não caiu no cesto. Falta força!'],
     8: ['As tábuas levaram as bolas até o funil, e o funil juntou todas no mesmo lugar.', FALTA],
     9: ['A bola ganhou velocidade na descida. O trampolim devolveu essa força e jogou a bola para cima.', SINO],
-    10: ['Eram duas máquinas: os dominós levaram o empurrão até o sino, e a gangorra lançou o bloco.', 'Os dominós não tocaram o sino. Veja onde a máquina parou!', BLOCO],
+    10: ['Eram duas máquinas: a bola pesada desceu e fez o sino tocar, e a gangorra lançou o bloco.', 'Os dominós não tocaram o sino. Veja onde a máquina parou!', BLOCO],
     11: ['O balde ficou mais pesado que o ferro. Ele desceu e, pela polia, puxou o ferro para cima.', 'O peso não chegou à faixa verde. O balde precisa pesar mais!'],
     12: ['O ratinho correu e fez energia. A energia ligou a esteira, e a esteira levou a bola!', CESTO],
-    13: ['O Bolota sentiu o cheiro do osso, correu até ele e empurrou a caixa que estava no caminho.', 'A caixa não caiu no cesto. Para onde o cachorro foi?'],
+    13: ['O Bolota sentiu o cheiro do osso, correu até ele e empurrou a caixa que estava no caminho.', 'A caixa ainda não caiu no cesto. Mude uma peça de lugar!'],
     14: ['A bolinha bateu na tesoura, a tesoura cortou a corda, e a gravidade puxou a bola para o cesto.', CESTO],
     15: ['O balão sobe porque é mais leve que o ar. As tábuas viraram um teto inclinado e guiaram o balão.', 'O balão não tocou o sino. Mude o caminho dele!'],
     16: ['O barulho assustou a galinha, e ela botou o ovo. A rampa levou o ovo devagar até o ninho.', OVO],
     17: ['As bolinhas deixaram um balde mais pesado. Ele desceu e, pela polia, puxou o outro até o sino.', 'O balde não tocou o sino. O outro lado precisa pesar mais!'],
     18: ['O alfinete estourou o balão. O barulho acordou a gata, e ela derrubou a caixa.', 'A gata ainda está dormindo. Ela precisa de um barulhão!', 'A caixa ainda não caiu no cesto. Mude uma peça de lugar!'],
     19: ['O peso caiu no lado curto da catapulta. O lado comprido girou muito rápido e lançou a bola.', CESTO],
-    20: ['O ratinho, o cachorro e a galinha: cada um começou a parte do outro, em cadeia, até o ovo chegar ao ninho.', OVO],
+    20: ['O ratinho, o cachorro e a galinha: cada um começou a parte do outro, em cadeia, até o ovo chegar ao ninho.', GALINHA],
     21: ['A bola de praia é grande e leve, por isso o vento a empurrou com facilidade.', VERDE],
     22: ['A bola caiu em cima do fole. O ar de dentro saiu com força pelo bico e apagou as velas.', VELA],
     23: ['A torrada pulou, bateu na tábua inclinada e mudou de direção até o prato.', 'A torrada não caiu no prato. Mude a tábua de lugar!'],
@@ -1730,22 +1733,22 @@ body { background: var(--ceu); } .btn { background: var(--carta); } .btn.go { ba
     50: ['O espelho mandou o laser até o sensor. O sensor ligou o foguete, e ele voou até o alvo.', LASER],
     51: ['Bem no alto, o carrinho guardou energia. Na descida ela virou velocidade, e ele passou pela lombada!', 'O carrinho não passou pela lombada. Ele precisa de mais velocidade!'],
     52: ['A roda empurrou as bolas para cima, e o trampolim ajudou no último pulo.', FALTA],
-    53: ['A mola lançou a bola, e a tábua inclinada desviou o caminho dela até o outro alvo.', 'Ainda falta um alvo. Veja para onde a bola foi!'],
+    53: ['A mola apertou e devolveu a força num empurrão. Foi assim que a bola alcançou os dois alvos!', 'Ainda falta um alvo. Veja para onde a bola foi!'],
     54: ['A bola apertou o botão, e o flíper bateu nela bem na hora certa.', 'A bola não acertou o alvo. O flíper precisa bater na hora certa!'],
     55: ['O ímã puxou os peixinhos de metal. A bota de borracha não sente o ímã e ficou para trás.', 'Faltou peixinho no balde. Veja onde eles pararam!'],
     56: ['O algodão-doce é muito leve. Um ventilador soprou a nuvem, e o outro continuou o caminho.', 'A nuvem ainda não chegou à área verde. Mude o vento!'],
     57: ['Dois espelhos fizeram cada raio contornar o muro, em zigue-zague.', 'Ainda tem lâmpada apagada. Cada laser precisa chegar ao seu sensor!'],
     58: ['O robô entrou em um túnel e saiu no outro, lá no andar de cima.', 'O robô não chegou ao andar de cima. Mude os túneis!'],
-    59: ['A bola desceu a escada de rampas e apertou os três botões, um depois do outro.', 'Ainda tem canhão parado. A bola precisa passar pelos 3 botões!'],
+    59: ['A bola desceu a escada de rampas e disparou os três canhões, um depois do outro.', 'Ainda tem canhão parado. A bola precisa passar pelos 3 botões!'],
     60: ['Foi uma reação em cadeia: dominós, gata e laser. Cada um fez a sua parte!', 'Faltou uma parte da máquina. Veja onde ela parou!'],
-    61: ['O primeiro trampolim jogou a bola por cima do muro, e o segundo a fez pular de novo até o cesto.', CESTO],
-    62: ['O balão estourou e assustou a galinha. A rampa levou o ovo devagar, e ele chegou inteiro!', OVO],
+    61: ['Um trampolim jogou a bola por cima do primeiro muro, e o outro a fez passar por cima do segundo!', CESTO],
+    62: ['O balão estourou e assustou a galinha. A rampa levou o ovo devagar, e ele chegou inteiro!', GALINHA],
     63: ['As tábuas levaram a água até a panela, e o vento do ventilador apagou as velas.', AGUA, VELA],
     64: ['O robô apertou o botão, e ele ligou de uma vez as duas lâmpadas da mesma cor.', 'Ainda tem lâmpada apagada. Alguém precisa apertar o botão!'],
     65: ['Dois espelhos fizeram o raio dar meia-volta até o sensor. O sensor lançou o foguete!', LASER],
     66: ['A descida deu velocidade ao carrinho, e a mola o lançou até o alvo.', 'O alvo não foi acertado. O carrinho precisa de velocidade e de um empurrão!'],
     67: ['A mola devolveu a força e jogou o Tatu por cima do muro. Rolando rápido, ele derrubou tudo!', 'Ainda tem robô de pé. Ajude o Tatu a chegar até eles!', 'O Tatu não passou pelo Portal do Raio. Ajude-o a chegar lá!', 'A máquina do vilão continua inteira. O Super Tatu precisa chegar até ela!'],
-    68: ['A mola e o trampolim jogaram o Nino para cima, e a gravidade do planetinha o puxou até o disco.', 'O Nino não alcançou a Estrela-Guia. Ele precisa subir mais!', 'Ainda tem Breuzinho no planetinha. O Nino precisa chegar lá brilhando!', 'O Nino não chegou ao disco da princesa. Mude o caminho dele!']
+    68: ['O Nino pulou bem alto até a estrela, e a gravidade do planetinha o puxou até o disco.', 'O Nino não alcançou a Estrela-Guia. Ele precisa subir mais!', 'Ainda tem Breuzinho no planetinha. O Nino precisa chegar lá brilhando!', 'O Nino não chegou ao disco da princesa. Mude o caminho dele!']
   };
   const IMA = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 63, 65, 66, 67, 68];
   for (const L of G.LEVELS) { const t = T[L.id]; if (t) { L.porque = L.porque || t[0]; L.falhas = L.falhas || t.slice(1); } if (IMA.includes(L.id)) L.ima = true; }
@@ -2952,7 +2955,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   const goFullscreen = () => { try { const d = document, el = d.documentElement; if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (e) { toast('Tela cheia não funciona aqui.'); } };
   function show(id) { if (id !== 'scr-game') wake(false); $$('.screen').forEach(s => s.hidden = s.id !== id); if (id !== 'scr-game') { stopLoop(); } layout(); if (id === 'scr-game' && cv) resize(); }
   function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms || 2200); }
-  function modal(html, cls) { const m = $('#modal'); $('#modal-card').className = 'card ' + (cls || ''); $$('.confs').forEach(e => e.remove()); $('#modal-card').innerHTML = html; m.hidden = false; return $('#modal-card'); }
+  function modal(html, cls) { const m = $('#modal'); $('#modal-card').className = 'card ' + (cls || ''); $$('.confs').forEach(e => e.remove()); $('#modal-card').innerHTML = html; m.hidden = false; $('#modal-card').scrollTop = 0; return $('#modal-card'); }
   function closeModal() { $('#modal').hidden = true; $$('.confs').forEach(e => e.remove()); }
   function festa() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; let h = ''; for (let i = 0; i < 46; i++) h += `<i class="conf ${['', 'bola', 'fita'][i % 3]}" style="left:${Math.random() * 100}%;background:${['#FF5D8F', '#FFC233', '#4FC3F7', '#5BD27A', '#B388FF'][i % 5]};animation-delay:${(Math.random() * 1.1).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s"></i>`; $('#modal').insertAdjacentHTML('beforeend', `<div class="confs" aria-hidden="true">${h}</div>`); }
   // o cenário do mundo também veste o mapa e a volta do palco (pequeno e ampliado: fica desfocado de propósito)
@@ -3045,7 +3048,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   function rebuildDesign() { GS.design = EM.build(GS.L, GS.placed.map(s => Object.assign({}, s)), { design: true }); applySkins(GS.design); if (R3D.ok) R3D.invalidate(); }
   function applySkins(sim) { const p = P(); if (!p) return; const sk = p.eq.ball; for (const q of sim.pieces) { if (q.tags.includes('ball') && sk !== 'none') q.skin = { c1: { planet: '#7E57C2', melon: '#66BB6A', soccer: '#FAFAFA', smile: '#FFD54F' }[sk], deco: sk }; if (q.type === 'balloon' && p.eq.balloon !== 'red') q.skinBalloon = { blue: '#42A5F5', green: '#66BB6A', gold: '#FFCA28' }[p.eq.balloon]; } }
 
-  function startLevel(id, opts) {
+  function startLevel(id, opts) { bubble(null);
     opts = opts || {}; const L = opts.custom || LV(id); if (!L) return; GS.L = L; GS.custom = opts.custom || null; GS.daily = !!opts.daily; GS.free = !!opts.free;
     GS.placed = []; GS.hist = []; GS.fut = []; GS.mode = 'build'; GS.sel = null; GS.pending = null; GS.tries = 0; GS.hint = 0; GS.t0 = Date.now(); GS.won = false; GS.firstTry = true; GS.hideMode = false; GS.hidden = new Set(); GS.offered = false; GS.bfx = new R2D.FX(); ZV.z = 1; ZV.cx = W / 2; ZV.cy = H / 2; wake(true);
     GS.view = DB.set.view === '3d' ? '3d' : '2d';
@@ -3190,7 +3193,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
       let dust = 0; for (const e of GS.sim.sfx) { SND.play(e.k, e); if (e.k === 'tok' && e.v > 7 && dust < 2 && GS.fx) { dust++; GS.fx.spawn({ k: 'dust', x: e.x, y: e.y, v: e.v }); if (e.v > 13 && (e.m || 0) > 0.5) { GS.shake = Math.min(10, e.v * 0.5); buzz(10); } } } GS.sim.sfx.length = 0;
       if (GS.sim.won && !GS.won && GS.sim.frame - GS.sim.won > (GS.L.finale || 50) && !GS.free) win();
       if (GS.L.finale && GS.sim.won && !GS.won) { const k = GS.sim.frame - GS.sim.won, F = R2D.FINAIS[GS.L.id]; let i = 0; while (i < 3 && k >= F.t[i + 1]) i++; if (i !== GS.cena) { GS.cena = i; if (!i) { bubble(null); SND.duck(12); } else SND.play(i === 3 ? 'win' : i === 1 ? 'whoosh' : 'star'); SND.say(F.falas[i], 'vovo'); } }
-      if (!GS.sim.won && !GS.stallShown && GS.sim.frame > 240 && (GS.sim.idle > 150 || (GS.L.falhas && parou(GS.sim)) || GS.sim.frame > limite())) { GS.stallShown = true; SND.play('fail'); bubble(GS.L.falhas && !GS.custom && !GS.free ? GS.L.falhas[GS.L.goals.findIndex((g, i) => !GS.sim.goalsDone[i])] : ['Quase! Tente mudar uma peça de lugar.', 'Hmm, a máquina parou. Que tal girar alguma peça?', 'Ops! Aperte Voltar e tente outra ideia.'][GS.tries % 3]); }
+      if (!GS.sim.won && !GS.stallShown && GS.sim.frame > 240 && (GS.sim.idle > 150 || (GS.L.falhas && parou(GS.sim)) || GS.sim.frame > limite())) { GS.stallShown = true; SND.play('fail'); bubble(GS.L.falhas && !GS.custom && !GS.free ? !GS.placed.length ? 'A máquina ainda está sem peças. Escolha uma na gaveta!' : GS.L.falhas[GS.L.goals.findIndex((g, i) => !GS.sim.goalsDone[i])] : ['Quase! Tente mudar uma peça de lugar.', 'Hmm, a máquina parou. Que tal girar alguma peça?', 'Ops! Aperte Voltar e tente outra ideia.'][GS.tries % 3]); }
       updateGoalChips(); }
     draw();
     if (GS.fps && !GS.fps.checked && GS.view === '3d' && document.visibilityState === 'visible' && dt < 250) { GS.fps.n++; GS.fps.sum = (GS.fps.sum || 0) + dt; if (GS.fps.n >= 90) { GS.fps.checked = true; if (GS.fps.sum / GS.fps.n > 45) { setView('2d'); toast('O 3D ficou lento aqui. Voltamos para o 2D.'); } } }
@@ -3259,7 +3262,10 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     const next = GS.hint + 1; const cost = next === 1 ? 'grátis' : next === 2 ? '−100 pontos' : '−400 pontos';
     modal(`<h2>Dica ${next} de 3</h2><p>${next === 1 ? 'Vou mostrar onde falta algo.' : next === 2 ? 'Vou mostrar uma peça e onde ela vai.' : 'Vou mostrar a solução inteira.'}</p><p class="eyebrow">Custo: ${cost}</p><div class="row"><button class="btn ghost" data-act="close">Ainda não</button><button class="btn go" data-act="hintYes">Quero a dica</button></div>`); };
   ACT.hintYes = () => { closeModal(); GS.hint++; const t = (GS.L.hints || [])[Math.min(GS.hint - 1, (GS.L.hints || []).length - 1)]; bubble(GS.hint === 3 ? 'As peças amarelas mostram a solução. Coloque-as nos lugares!' : (t || 'Olhe a área marcada!')); };
-  function bubble(text) { const b = $('#bubble'); if (!text) { b.hidden = true; return; } b.hidden = false; $('#bubble-text').textContent = text; if (DB.set.voice) SND.say(text, 'robo'); clearTimeout(b._h); b._h = setTimeout(() => b.hidden = true, 7000); }
+  // o balão do Robô fica no topo, sobre o título da fase (e não sobre o cenário, onde escondia cesto, sino e bola); a letra diminui até caber
+  function ondeBalao() { const b = $('#bubble'), h = b.parentElement, t = h.querySelector('.titles'), x = $('#bubble-text'), dir = [...h.children].filter(e => e !== b && e.offsetWidth && e.offsetLeft > t.offsetLeft + 5).reduce((m, e) => Math.min(m, e.offsetLeft), h.offsetWidth - 8);
+    b.style.left = t.offsetLeft + 'px'; b.style.width = Math.min(720, dir - t.offsetLeft - 8) + 'px'; const alt = h.offsetHeight - b.offsetTop - 2; x.style.minHeight = Math.min(alt, 64) + 'px'; for (let f = 19; f >= 12; f--) { x.style.fontSize = f + 'px'; if (x.offsetHeight <= alt) break; } }
+  function bubble(text) { const b = $('#bubble'); clearTimeout(b._h); b.hidden = !text; b.parentElement.classList.toggle('fala', !!text); if (!text) return; $('#bubble-text').textContent = text; ondeBalao(); if (DB.set.voice) SND.say(text, 'robo'); b._h = setTimeout(() => bubble(null), 7000); }
 
   /* ----- vitória e pontuação ----- */
   function score() { const L = GS.L, sim = GS.sim; const lines = []; let total = 1000; lines.push(['Máquina funcionou!', 1000]);
