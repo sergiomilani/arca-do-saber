@@ -118,6 +118,10 @@
   function save(d) { return write(KEY, d); }
   var cur = function (d) { return d.players.filter(function (p) { return p.id === d.cur; })[0] || null; };
 
+  /* Já brincou com este jogador? (serve para não trocar um mundo construído por um jogador vazio de mesmo nome) */
+  var jogou = function (q, k) { var cheio = function (o) { return !!o && typeof o === 'object' && Object.keys(o).length > 0; };
+    if (k !== BL) return cheio(q.prog) || cheio(q.stars) || +q.xp > 0 || +q.best > 0 || +q.coins > 0;
+    return Object.keys(q.caps || {}).some(function (c) { c = q.caps[c] || {}; return c.done || c.stars > 0 || c.ck > 0; }) || Object.keys(q.builds || {}).some(function (b) { b = q.builds[b]; return !!b && ['d', 'a', 'dia'].some(function (x) { return b[x] && b[x].length > 0; }); }); };
   /* Garante que o jogador existe no jogo e devolve o id dele lá. */
   function ensure(d, p, k) {
     var db = read(k); if (!db || typeof db !== 'object') db = {};
@@ -125,6 +129,8 @@
     var used = d.players.filter(function (x) { return x.id !== p.id; }).map(function (x) { return x.g[k]; });
     var q = L.filter(function (x) { return x && p.g[k] && String(x.id) === p.g[k]; })[0]
       || L.filter(function (x) { return x && norm(nomeDe(x)) === norm(p.name) && used.indexOf(String(x.id)) < 0; })[0];
+    /* ligado a um jogador vazio, mas existe outro de mesmo nome, sem dono, com progresso: fica com ele (o vazio não é apagado) */
+    if (q && !jogou(q, k)) q = L.filter(function (x) { return x && x !== q && norm(nomeDe(x)) === norm(p.name) && used.indexOf(String(x.id)) < 0 && jogou(x, k); }).sort(function (a, b) { return JSON.stringify(b).length - JSON.stringify(a).length; })[0] || q;
     if (!q) {
       if (L.length >= MAX) return null;   /* jogo cheio: a criança escolhe na tela do próprio jogo */
       q = { id: uid(), name: p.name };
@@ -193,7 +199,7 @@
   function noJogo(file) { var k = GAMES[file].k, d = load(), p = cur(d), gid = p ? ensure(d, p, k) : null;
     addEventListener('load', function () {
       if (gid) { var n = 0, t = setInterval(function () { var b = Array.prototype.filter.call(document.querySelectorAll('[data-act="pick"],[data-act="pickProfile"]'), function (x) { return x.getAttribute('data-id') === gid; })[0];
-        if (b && b.getClientRects().length) { clearInterval(t); b.click(); } else if (++n > (file === 'jesusblox.html' ? 400 : 15)) clearInterval(t); }, 100); }
+        if (b && b.getClientRects().length) { clearInterval(t); b.click(); } else if (++n > (file === 'jesusblox.html' ? 400 : file === 'blocos.html' ? 200 : 15)) clearInterval(t); }, 100); }
       /* trocar de jogador dentro do jogo vale também para o menu */
       document.addEventListener('click', function (e) { if (!e.isTrusted || !e.target.closest || !e.target.closest('[data-act="pick"],[data-act="pickProfile"]')) return;
         setTimeout(function () { var f = load(), db = read(k), w = db && f.players.filter(function (x) { return x.g[k] && x.g[k] === String(db.cur); })[0]; if (w && w.id !== f.cur) { f.cur = w.id; save(f); } }, 300); }, true);
