@@ -80,7 +80,8 @@
   var AVS = ['🦊', '🐰', '🦁', '🐼', '🐸', '🦄', '🐯', '🐶', '🐱', '🐙'];
   var GAMES = {
     'piupiu.html': { k: 'piupiu.v1', n: 'Piu-Piu Rumo ao Ninho' }, 'engenhoca.html': { k: 'engenhoca.v1', n: 'Engenhoca Maluca' },
-    'caravana.html': { k: 'caravana.v1', n: 'Caravana dos Bichinhos' }, 'biblia.html': { k: 'biblia.v1', n: 'Gibi da Bíblia' }, 'trilha.html': { k: 'trilha.v1', n: 'Trilha dos Cubos' }, 'blocos.html': { k: 'blocos.v1', n: 'Viagem dos Blocos' }, 'jesusblox.html': { k: 'jesusblox.v1', n: 'JesusBlox' } };
+    'caravana.html': { k: 'caravana.v1', n: 'Caravana dos Bichinhos' }, 'biblia.html': { k: 'biblia.v1', n: 'Gibi da Bíblia' }, 'trilha.html': { k: 'trilha.v1', n: 'Trilha dos Cubos' }, 'blocos.html': { k: 'blocos.v1', n: 'Viagem dos Blocos' }, 'jesusblox.html': { k: 'jesusblox.v1', n: 'JesusBlox' }, 'blockly/index.html': { k: 'programar.v1', n: 'Programar com Blocos' } };
+  var PROG = 'programar.v1', BLK = /\/blockly\/[^\/]*$/.test(location.pathname), MENU = (BLK ? '../' : '') + 'index.html';
   var read = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   var write = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   var clean = function (n) { return String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 14); };
@@ -155,6 +156,14 @@
     d.players = d.players.filter(function (x) { return x.id !== id; }); if (d.cur === id) d.cur = null; save(d);
     var u = read(USO) || {}; Object.keys(u).forEach(function (x) { if (u[x] && u[x][id]) delete u[x][id]; }); write(USO, u); }
 
+  /* Programar com Blocos guardava um progresso só para todos (chaves soltas maze1, bq-rascunho-...). Cada jogador do cadastro fica com uma cópia; as chaves soltas só saem depois de conferir a gravação. */
+  function migraProg() { var soltas = [], i, k; try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (/^(puzzle|maze|bird|turtle|movie|music)\d+$|^bq-(rascunho-|maze-pele$)/.test(k)) soltas.push(k); } } catch (e) { return; }
+    if (!soltas.length) return; var d = load(); if (!d.players.length) return;
+    var ids = d.players.map(function (p) { return ensure(d, p, PROG); }); if (ids.indexOf(null) >= 0) return;
+    var db = read(PROG); profs(PROG); db.profiles.forEach(function (q) { if (!q || ids.indexOf(String(q.id)) < 0) return; q.arq = q.arq || {}; q.prog = q.prog || {};
+      soltas.forEach(function (k) { if (q.arq[k] === undefined) q.arq[k] = localStorage.getItem(k); if (!/^bq-/.test(k)) q.prog[k] = 1; }); });
+    if (write(PROG, db) && localStorage.getItem(PROG) === JSON.stringify(db)) soltas.forEach(function (k) { localStorage.removeItem(k); }); }
+
   /* ---------- tempo de uso ---------- */
   var secs = function (id, dd) { var u = read(USO) || {}, r = (u[dd || day()] || {})[id] || {}, t = 0; Object.keys(r).forEach(function (g) { if (g !== '_mais') t += +r[g] || 0; }); return t; };
   var extra = function (id) { var u = read(USO) || {}; return +(((u[day()] || {})[id] || {})._mais) || 0; };
@@ -180,7 +189,7 @@
     var ok = function () { if (+o.querySelector('#fm-a').value === a * b) { o.remove(); done(); } else { nova(); o.querySelector('.fm-err').textContent = 'Não é isso. Tente esta outra conta.'; } };
     nova(); o.addEventListener('click', function (e) { var x = e.target.getAttribute('data-x'); if (x === '0') { o.remove(); if (back) back(); } else if (x === '1') ok(); });
     o.querySelector('#fm-a').addEventListener('keydown', function (e) { if (e.key === 'Enter') ok(); }); }
-  function descanso(p, onMais) { var o = win('<h2>🌙 Hora de descansar, ' + esc(p.name) + '!</h2><p>O tempo de jogo de hoje acabou. Seu progresso está guardado. Que tal desenhar, correr ou ler um livro?</p><div class="fm-row"><button class="fm-b" data-x="m">Adulto: mais 15 minutos</button><a class="fm-b go" href="index.html' + esc(location.search) + '">🏠 Voltar ao menu</a></div>', 'Hora de descansar');
+  function descanso(p, onMais) { var o = win('<h2>🌙 Hora de descansar, ' + esc(p.name) + '!</h2><p>O tempo de jogo de hoje acabou. Seu progresso está guardado. Que tal desenhar, correr ou ler um livro?</p><div class="fm-row"><button class="fm-b" data-x="m">Adulto: mais 15 minutos</button><a class="fm-b go" href="' + MENU + esc(BLK ? (/[?&]mute=1\b/.test(location.search) ? '?mute=1' : '') : location.search) + '">🏠 Voltar ao menu</a></div>', 'Hora de descansar');
     o.addEventListener('click', function (e) { if (e.target.getAttribute('data-x') !== 'm') return; o.style.display = 'none'; gate(function () { o.remove(); mais(p.id); if (onMais) onMais(); }, function () { o.style.display = ''; }); }); return o; }
   function mais(id) { var d = load(), u = read(USO) || {}, t = day(); u[t] = u[t] || {}; u[t][id] = u[t][id] || {};
     u[t][id]._mais = Math.max(0, Math.ceil(secs(id) / 60) - d.limit) + 15; write(USO, u); }
@@ -196,7 +205,7 @@
     if (matchMedia('(hover: hover)').matches) o.querySelector('#fm-n').focus(); }
 
   /* ---------- dentro de um jogo ---------- */
-  function noJogo(file) { var k = GAMES[file].k, d = load(), p = cur(d), gid = p ? ensure(d, p, k) : null;
+  function noJogo(file) { var k = GAMES[file].k, d = load(), p = cur(d), gid = p ? ensure(d, p, k) : null; window.Familia.aqui = gid;
     addEventListener('load', function () {
       if (gid) { var n = 0, t = setInterval(function () { var b = Array.prototype.filter.call(document.querySelectorAll('[data-act="pick"],[data-act="pickProfile"]'), function (x) { return x.getAttribute('data-id') === gid; })[0];
         if (b && b.getClientRects().length) { clearInterval(t); b.click(); } else if (++n > (file === 'jesusblox.html' ? 400 : file === 'blocos.html' ? 200 : 15)) clearInterval(t); }, 100); }
@@ -206,7 +215,10 @@
       var last = Date.now(), aberto = null, touch = function () { last = Date.now(); };
       ['pointerdown', 'pointermove', 'keydown'].forEach(function (e) { addEventListener(e, touch, { capture: true, passive: true }); });
       var vis = function (id) { var t = document.getElementById(id); return !!(t && t.getClientRects().length); };
-      setInterval(function () {
+      /* no Programar cada fase é uma página: ao sair, soma os segundos que faltavam para a próxima contagem */
+      var conta = Date.now(); if (BLK) addEventListener('pagehide', function () { var f = load(), w = cur(f), s = Math.round((Date.now() - conta) / 1000); if (w && !aberto && !document.hidden && s > 0 && s <= 12 && Date.now() - last < 120000) { conta = Date.now(); addUso(w.id, file, s); } });
+      if (BLK && over(d, p) && /\/(index\.html)?$/.test(location.pathname)) aberto = descanso(p, function () { aberto = null; });
+      setInterval(function () { conta = Date.now();
         if (document.hidden) return; var f = load(), db = read(k), who = db && f.players.filter(function (x) { return x.g[k] && x.g[k] === String(db.cur); })[0] || cur(f); if (!who) return;
         if (!aberto && Date.now() - last < 120000) addUso(who.id, file, 10);
         if (!aberto && over(f, who)) { var passou = secs(who.id) - (f.limit + extra(who.id)) * 60;   /* deixa terminar a fase: até 5 minutos */
@@ -228,7 +240,8 @@
     addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); }); }
 
   window.Familia = { load: load, save: save, cur: cur, ensure: ensure, add: addPlayer, edit: editPlayer, remove: removePlayer, gate: gate, secs: secs, day: day, uso: function () { return read(USO) || {}; }, profs: profs, GAMES: GAMES, esc: esc, novo: novo, over: over, more: mais, MAX: MAX };
-  var file = location.pathname.split('/').pop() || 'index.html';
+  var file = BLK ? 'blockly/index.html' : location.pathname.split('/').pop() || 'index.html';
+  if (BLK || !GAMES[file]) migraProg();
   if (GAMES[file]) noJogo(file);
   else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', noMenu); else noMenu();
 })();

@@ -2,6 +2,16 @@
 (function () {
   var jogo = (/(\w+)\.html$/.exec(location.pathname) || [])[1] || 'index';
   var MUTE = /[?&]mute=1\b/.test(location.search); try { if (MUTE) sessionStorage.bqMudo = 1; else MUTE = !!sessionStorage.bqMudo; } catch (e) {}
+  /* bqLS: parece o localStorage, mas guarda na ficha da criança escolhida no menu (programar.v1). Sem jogador, usa o localStorage mesmo. */
+  var cru = null, base = null, ler = function () { var t = localStorage.getItem('programar.v1'); if (t !== cru || !base) { cru = t; try { base = JSON.parse(t || 'null'); } catch (e) { base = null; } } return base; };
+  var ficha = function () { var id = window.Familia && Familia.aqui, d = id && ler(); return d && d.profiles ? d.profiles.filter(function (q) { return q && String(q.id) === id; })[0] : null; };
+  var salva = function () { var t = JSON.stringify(base); localStorage.setItem('programar.v1', t); cru = t; }, tem = function (o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); };
+  var LS = {
+    getItem: function (k) { var q = ficha(); return q ? tem(q.arq, k) ? q.arq[k] : null : localStorage.getItem(k); },
+    setItem: function (k, v) { var q = ficha(); if (!q) return localStorage.setItem(k, v); q.arq = q.arq || {}; q.arq[k] = String(v); if (!/^bq-/.test(k)) { q.prog = q.prog || {}; q.prog[k] = 1; } salva(); },
+    /* a marca de fase vencida (prog) fica: a tela tira e devolve o programa salvo só para mostrar o começo da fase */
+    removeItem: function (k) { var q = ficha(); if (!q) return localStorage.removeItem(k); if (tem(q.arq, k)) { delete q.arq[k]; salva(); } } };
+  window.bqLS = new Proxy(LS, { get: function (o, k) { if (o[k]) return o[k]; var v = LS.getItem(k); return v === null ? undefined : v; }, set: function (o, k, v) { LS.setItem(k, v); return true; }, deleteProperty: function (o, k) { LS.removeItem(k); return true; } });
   if (MUTE) {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (AC) { var Q = function () { var c = new AC(), g = c.createGain(); g.gain.value = 0; g.connect(c.destination); Object.defineProperty(c, 'destination', { get: function () { return g; } }); return c; };
@@ -30,9 +40,9 @@
   ['click', 'touchend'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target.closest && e.target.closest('#runButton')) passos = 0; }, true); });
   /* rascunho: o que a criança montou e ainda não acertou. As fases vencidas continuam nas chaves de sempre (maze1, bird2...) */
   var chave = function () { return 'bq-rascunho-' + jogo + (((/[?&]level=(\d+)/.exec(location.search) || [])[1]) || 1); }, pronto = false, espera = 0;
-  window.bqRascunho = function () { var x = null; try { x = localStorage.getItem(chave()); if (x && !/<block/.test(x)) x = null; if (x && new DOMParser().parseFromString(x, 'text/xml').getElementsByTagName('parsererror').length) x = null; } catch (e) { x = null; } return x; };
-  window.bqEsquece = function () { try { localStorage.removeItem(chave()); } catch (e) {} };
-  function guarda() { if (!pronto || !window.bqJogo) return; try { localStorage.setItem(chave(), window.bqJogo.salva()); } catch (e) {} }
+  window.bqRascunho = function () { var x = null; try { x = bqLS.getItem(chave()); if (x && !/<block/.test(x)) x = null; if (x && new DOMParser().parseFromString(x, 'text/xml').getElementsByTagName('parsererror').length) x = null; } catch (e) { x = null; } return x; };
+  window.bqEsquece = function () { try { bqLS.removeItem(chave()); } catch (e) {} };
+  function guarda() { if (!pronto || !window.bqJogo) return; try { bqLS.setItem(chave(), window.bqJogo.salva()); } catch (e) {} }
   addEventListener('load', function () { var n = 0, q = setInterval(function () { if (++n > 80) clearInterval(q); if (!window.bqJogo || !window.bqJogo.ws()) return; clearInterval(q); setTimeout(function () { pronto = true; window.bqJogo.ouve(function () { clearTimeout(espera); espera = setTimeout(guarda, 400); }); }, 50); }, 60); });
   /* no lugar das janelas do sistema, que travam a tela até alguém tocar em OK */
   window.alert = function (t) { console.warn('aviso do jogo:', String(t)); recado('Opa! Esse programa tem um bloco que o computador não entendeu. Confira os encaixes.'); };
@@ -75,7 +85,7 @@
     var arruma = function () { var t = document.getElementById('title'); if (!t || t.bq) return; t.bq = 1;
       var a = t.querySelector('a'), nome = t.textContent.split(':').pop().trim(); a.id = 'bq-volta'; a.textContent = '◀ Voltar'; a.setAttribute('aria-label', 'Voltar para a lista de jogos de blocos');
       while (a.nextSibling) a.nextSibling.remove(); var n = document.createElement('span'); n.className = 'bq-nome'; n.textContent = nome; t.appendChild(n);
-      [].forEach.call(document.querySelectorAll('.level_dot,.level_number'), function (e) { var k = e.id.replace('level', ''); e.textContent = k; e.setAttribute('aria-label', 'Fase ' + k); try { if (localStorage.getItem(jogo + k)) e.classList.add('bq-ok'); } catch (x) {} });
+      [].forEach.call(document.querySelectorAll('.level_dot,.level_number'), function (e) { var k = e.id.replace('level', ''); e.textContent = k; e.setAttribute('aria-label', 'Fase ' + k); try { if (bqLS.getItem(jogo + k)) e.classList.add('bq-ok'); } catch (x) {} });
       var ok = document.getElementById('doneOk'), ca = document.querySelector('#dialogDoneButtons .addHideHandler'); if (ok) ok.textContent = 'Continuar ▶'; if (ca) ca.textContent = 'Ficar aqui';
       var v = document.createElement('div'); v.id = 'bq-vire'; v.innerHTML = '<b>🔄</b><span>Vire o aparelho de lado<br>para brincar com os blocos.</span>'; var c = a.cloneNode(true); c.removeAttribute('id'); v.appendChild(c); document.body.appendChild(v);
       setTimeout(function () { scrollTo(0, 0); dispatchEvent(new Event('resize')); }, 60); };

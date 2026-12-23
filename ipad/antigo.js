@@ -22,6 +22,12 @@
       document.addEventListener(p[0], function (e) { for (var i = 0; i < e.changedTouches.length; i++) { var t = e.changedTouches[i]; if (manda(p[1], t, t.target) && p[0] === 'touchmove') e.preventDefault(); } if (p[0] === 'touchmove' && !rola(e.target)) e.preventDefault(); }, { capture: true, passive: false }); });
   }
   if (!Element.prototype.setPointerCapture) Element.prototype.setPointerCapture = function () {};
+  /* o iOS 12 não conhece { block, inline } e alinhava pelo topo, empurrando a página inteira: aqui só a lista em volta rola */
+  Element.prototype.scrollIntoView = function (o) { var e = this, r = e.getBoundingClientRect(), y = o && o.block || (o === false ? 'end' : 'start'), x = o && o.inline || 'nearest', p = e.parentNode;
+    var conta = function (m, ini, fim, a, b) { return m === 'center' ? (ini + fim) / 2 - (a + b) / 2 : m === 'start' ? ini - a : m === 'end' ? fim - b : ini < a ? ini - a : fim > b ? fim - b : 0; };
+    for (; p && p.nodeType === 1 && p !== document.body && p !== document.documentElement; p = p.parentNode) { var c = getComputedStyle(p), q = p.getBoundingClientRect(), v = /auto|scroll/.test(c.overflowY) && p.scrollHeight > p.clientHeight + 1, h = /auto|scroll/.test(c.overflowX) && p.scrollWidth > p.clientWidth + 1;
+      if (v) p.scrollTop += conta(y, r.top, r.bottom, q.top, q.bottom); if (h) p.scrollLeft += conta(x, r.left, r.right, q.left, q.right); if (v || h) return; }
+    if (!document.documentElement.classList.contains('cheia') && !/\/blockly\//.test(location.pathname)) scrollBy(0, conta(y, r.top, r.bottom, 0, innerHeight)); };
   if (typeof globalThis === 'undefined') window.globalThis = window;
   if (!Array.prototype.flatMap) Array.prototype.flatMap = function (f, a) { return Array.prototype.concat.apply([], this.map(f, a)); };
   if (!Object.fromEntries) Object.fromEntries = function (l) { var o = {}; Array.from(l).forEach(function (x) { o[x[0]] = x[1]; }); return o; };

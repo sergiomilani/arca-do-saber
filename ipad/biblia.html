@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
 <script src="antigo.js"></script>
@@ -11,7 +11,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -93,7 +93,7 @@ h1, h2, h3 { font-family: 'Baloo 2', system-ui, sans-serif; margin: 0; line-heig
 #hand { position: absolute; font-size: 46px; pointer-events: none; margin: -4px 0 0 -14px; animation: tap 1s ease-in-out infinite; filter: drop-shadow(0 3px 0 #0005); z-index: 5; }
 #hand[hidden] { display: none; }
 @media (orientation: landscape) and (max-height: 600px) {
-  .bar { padding-block: 5px; }
+  .bar { padding-top: 5px; padding-bottom: 5px; }
   #scr-story .page { grid-template-columns: minmax(0, 1fr) minmax(230px, 34%); grid-template-rows: 1fr auto; grid-template-areas: "stage cap" "stage foot"; align-content: stretch; gap: 10px; }
   .cap { align-self: start; font-size: 16px; max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .foot { flex-direction: column; align-items: stretch; }
@@ -209,7 +209,7 @@ g.shake, .in.shake { animation: shake .4s; }
 .ib { display: block; text-align: center; line-height: 1; }
 .pcard { display: block; text-align: center; } .pcard > * { display: block; }
 .opt { display: block; text-align: center; width: 100%; } .opt > .em, .opt > b { display: block; } .opt > svg { display: block; margin: 0 auto; }
-</style>
+ .fx10 > * + * { margin-left: 10px; }</style>
 </head>
 <body>
 
@@ -595,7 +595,7 @@ const STORIES = [
     { q: 'O que Deus fez no sétimo dia?', o: [['😴', 'Descansou'], ['🔨', 'Construiu uma casa'], ['🌊', 'Fez o mar']] }],
   q8: [
     { q: 'Toque na ordem em que Deus criou:', order: [['💡', 'A luz'], ['🌳', 'As plantas'], ['🐟', 'Os peixes'], ['👫', 'As pessoas']] },
-    { q: 'Complete: “Deus viu tudo o que tinha feito, e era muito ___.” (Gênesis 1:31)', o: [['👍', 'bom'], ['🤏', 'pequeno'], ['🌑', 'escuro']] },
+    { q: 'Complete: “Deus viu tudo o que tinha feito, e era muito ___.” (Gênesis 1:31)', o: [['👍', 'bom'], ['🐜', 'pequeno'], ['🌑', 'escuro']] },
     { q: 'Por que devemos cuidar da natureza?', o: [['💚', 'Porque foi Deus quem fez e pediu para cuidarmos'], ['🤷', 'Porque ela não é de ninguém'], ['🙈', 'Porque ela é feia']] }],
   panels: [
   { cap: 'No começo, não havia nada. Tudo era escuro e silencioso. Então Deus falou: “Haja luz!”',
@@ -671,7 +671,7 @@ const STORIES = [
   q8: [
     { q: 'Toque na ordem da história:', order: [['🔨', 'Noé constrói a arca'], ['🦒', 'Os animais entram'], ['🌧️', 'Chove muito'], ['🕊️', 'A pomba volta'], ['🌈', 'O arco-íris']] },
     { q: 'O que a pomba trouxe no bico?', o: [['🌿', 'Uma folhinha de oliveira'], ['🐟', 'Um peixinho'], ['🍎', 'Uma maçã']] },
-    { q: 'Por que Noé construiu a arca antes de começar a chover?', o: [['🙏', 'Porque confiava em Deus'], ['🪵', 'Porque gostava de madeira'], ['😨', 'Porque estava com medo']] },
+    { q: 'Por que Noé construiu a arca antes de começar a chover?', o: [['🙏', 'Porque confiava em Deus'], ['🌳', 'Porque gostava de madeira'], ['😨', 'Porque estava com medo']] },
     { q: 'Complete: “Coloquei o meu arco-íris nas ___, como sinal da minha promessa.” (Gênesis 9:13)', o: [['☁️', 'nuvens'], ['🌊', 'águas'], ['⛰️', 'montanhas']] }],
   panels: [
   { cap: 'Muito tempo depois, muitas pessoas esqueceram de Deus e não faziam o bem. Mas Noé amava a Deus e tratava todos com bondade.',
@@ -778,7 +778,7 @@ const STORIES = [
   q8: [
     { q: 'Toque na ordem da história:', order: [['🧥', 'José ganha a túnica'], ['🐪', 'A caravana leva José'], ['🌾', 'José guarda comida'], ['🤗', 'José perdoa os irmãos']] },
     { q: 'Por que José guardou comida nos celeiros?', o: [['🌾', 'Porque viriam anos de fome'], ['💰', 'Para vender caro'], ['🐭', 'Para os ratinhos']] },
-    { q: 'Complete: “Vocês planejaram o mal, mas Deus transformou tudo em ___.” (Gênesis 50:20)', o: [['💛', 'bem'], ['🪨', 'pedra'], ['💤', 'sono']] }],
+    { q: 'Complete: “Vocês planejaram o mal, mas Deus transformou tudo em ___.” (Gênesis 50:20)', o: [['💛', 'bem'], ['🌑', 'pedra'], ['💤', 'sono']] }],
   panels: [
   { cap: 'Jacó tinha doze filhos. Ele deu ao filho José uma túnica colorida, muito bonita!',
     hint: '👆 Toque nas faixas para colorir a túnica',
@@ -886,7 +886,7 @@ const STORIES = [
     { q: 'Quantas pedrinhas Davi pegou?', o: [['5️⃣', 'Cinco'], ['2️⃣', 'Duas'], ['🔟', 'Dez']] },
     { q: 'Quem ajudou Davi a vencer?', o: [['🙏', 'Deus'], ['🛡️', 'A armadura'], ['🦁', 'Um leão']] }],
   q8: [
-    { q: 'Toque na ordem da história:', order: [['🐑', 'Davi cuida das ovelhas'], ['😨', 'O exército fica com medo'], ['🪨', 'Davi escolhe as pedrinhas'], ['🎉', 'A vitória']] },
+    { q: 'Toque na ordem da história:', order: [['🐑', 'Davi cuida das ovelhas'], ['😨', 'O exército fica com medo'], ['🌑', 'Davi escolhe as pedrinhas'], ['🎉', 'A vitória']] },
     { q: 'Por que Davi não teve medo do gigante?', o: [['🙏', 'Porque confiava em Deus'], ['💪', 'Porque era mais forte'], ['🛡️', 'Porque tinha armadura']] },
     { q: 'Complete: “Você vem com espada e lança, mas eu venho em nome do ___.” (1 Samuel 17:45)', o: [['✨', 'Senhor'], ['👑', 'rei'], ['🐑', 'rebanho']] }],
   panels: [
@@ -902,7 +902,7 @@ const STORIES = [
     end: [bub(14, 70, 'Que medo!', 'l')] },
   { cap: 'Davi disse ao rei: “Eu vou! Deus me protegeu do leão e do urso quando eu cuidava das ovelhas, e vai me proteger agora.”',
     hint: '👆 O que Davi levou para a luta?',
-    draw: () => `${bg('#FFE9C0', '#FFF6E0')}<rect y="400" width="800" height="100" fill="#C9B48A"/>${tent(110, 410)}${rei(620, 470, .95)}${person({ ...DAVI, x: 340, y: 470, s: 1 })}${optCard(215, 105, '🛡️', 'Armadura pesada', 0)}${optCard(585, 105, '🪨', 'Funda e pedrinhas', 1)}`,
+    draw: () => `${bg('#FFE9C0', '#FFF6E0')}<rect y="400" width="800" height="100" fill="#C9B48A"/>${tent(110, 410)}${rei(620, 470, .95)}${person({ ...DAVI, x: 340, y: 470, s: 1 })}${optCard(215, 105, '🛡️', 'Armadura pesada', 0)}${optCard(585, 105, '🌑', 'Funda e pedrinhas', 1)}`,
     act: c => c.choose(() => c.add(ring(340, 360)), 'A armadura era grande e pesada demais para Davi!'),
     end: [bub(43, 64, 'Deus vai me ajudar!', 'l')] },
   { cap: 'Davi foi até o riacho e escolheu cinco pedrinhas bem lisas.',
@@ -1195,10 +1195,10 @@ const STORIES = [
   cover: () => `${meadow()}${road}${person({ ...SAM, x: 330, y: 470, s: 1.7, arms: 'wave', cls: '' })}${A('jumento', 560, 480, 1.7, { cls: '' })}${hearts(330, 190)}`,
   q6: [
     { q: 'Quem parou para ajudar o homem machucado?', o: [['💚', 'O samaritano'], ['🚶', 'O sacerdote'], ['🐪', 'Um camelo']] },
-    { q: 'O que o samaritano fez?', o: [['🩹', 'Cuidou dos machucados'], ['😆', 'Deu risada'], ['🏃', 'Foi embora correndo']] },
+    { q: 'O que o samaritano fez?', o: [['⛑️', 'Cuidou dos machucados'], ['😆', 'Deu risada'], ['🏃', 'Foi embora correndo']] },
     { q: 'Quem contou essa história?', o: [['✨', 'Jesus'], ['👑', 'O rei Davi'], ['🧔', 'Noé']] }],
   q8: [
-    { q: 'Toque na ordem da história:', order: [['🤕', 'O viajante é atacado'], ['🚶', 'Dois homens passam direto'], ['🩹', 'O samaritano cuida dele'], ['🏠', 'Os dois chegam à hospedaria']] },
+    { q: 'Toque na ordem da história:', order: [['🤕', 'O viajante é atacado'], ['🚶', 'Dois homens passam direto'], ['⛑️', 'O samaritano cuida dele'], ['🏠', 'Os dois chegam à hospedaria']] },
     { q: 'Por que foi uma surpresa o samaritano ajudar?', o: [['💔', 'Judeus e samaritanos não se davam bem'], ['👶', 'Ele era um bebê'], ['🌙', 'Ele estava dormindo']] },
     { q: 'Complete: “Ame o seu ___ como a você mesmo.” (Lucas 10:27)', o: [['🤝', 'próximo'], ['🏠', 'telhado'], ['💰', 'dinheiro']] }],
   panels: [
@@ -1227,7 +1227,7 @@ const STORIES = [
   { cap: 'Ele limpou os machucados do homem com vinho e azeite e colocou faixas bem limpinhas.',
     hint: '✋ Arraste os 3 cuidados até o viajante',
     draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${road}${person({ ...SAM, x: 230, y: 450, s: 1.1, arms: 'wave' })}${sleeper(420, 465, VIA)}${[370, 430, 490].map(x => `<circle cx="${x}" cy="455" r="22" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>`).join('')}
-      ${[['🍇', 'vinho'], ['🫒', 'azeite'], ['🩹', 'faixas']].map(([e, t], i) => `<g class="d" data-to="v" data-x="${400 + i * 130}" data-y="180"><circle r="52" fill="#fff" stroke="#222" stroke-width="4"/><text y="8" font-size="38" text-anchor="middle">${e}</text><text y="34" font-size="20" font-weight="900" font-family="Nunito,sans-serif" text-anchor="middle" fill="#222">${t}</text></g>`).join('')}`,
+      ${[['🍇', 'vinho'], ['🌿', 'azeite'], ['🧻', 'faixas']].map(([e, t], i) => `<g class="d" data-to="v" data-x="${400 + i * 130}" data-y="180"><circle r="52" fill="#fff" stroke="#222" stroke-width="4"/><text y="8" font-size="38" text-anchor="middle">${e}</text><text y="34" font-size="20" font-weight="900" font-family="Nunito,sans-serif" text-anchor="middle" fill="#222">${t}</text></g>`).join('')}`,
     act: c => c.drag({ v: [[370, 455], [430, 455], [490, 455]] }, (el, z) => { el.innerHTML = ''; c.add(`<g class="pop"><rect x="${z.x - 20}" y="${z.y - 9}" width="40" height="18" rx="7" fill="#fff" stroke="#C9B8A8" stroke-width="3"/><path transform="translate(${z.x} ${z.y + 3}) scale(.7)" d="${heart}" fill="#E5484D"/></g>`); }, 110),
     end: [bub(37, 84, 'Muito obrigado!', 'l')] },
   { cap: 'O samaritano colocou o homem no seu animal e o levou até uma hospedaria, para descansar.',
@@ -1258,7 +1258,7 @@ const STORIES = [
     { q: 'Quem estava no túmulo e falou com as mulheres?', o: [['👼', 'Um anjo'], ['🦁', 'Um leão'], ['👑', 'Um rei']] }],
   q8: [
     { q: 'Toque na ordem da história:', order: [['🌿', 'Jesus entra em Jerusalém'], ['🍞', 'A última ceia'], ['✝️', 'Jesus morre na cruz'], ['🌅', 'Jesus está vivo']] },
-    { q: 'O que as mulheres encontraram no domingo?', o: [['🪨', 'O túmulo vazio'], ['🔒', 'O túmulo fechado'], ['🏠', 'Uma casa nova']] },
+    { q: 'O que as mulheres encontraram no domingo?', o: [['🌑', 'O túmulo vazio'], ['🔒', 'O túmulo fechado'], ['🏠', 'Uma casa nova']] },
     { q: 'Complete: “Eu estou com vocês ___, até o fim dos tempos.” (Mateus 28:20)', o: [['📅', 'todos os dias'], ['🎂', 'só no aniversário'], ['🌙', 'de vez em quando']] }],
   panels: [
   { cap: 'Jesus entrou em Jerusalém montado em um jumento. O povo ficou feliz e colocou ramos pelo caminho.',

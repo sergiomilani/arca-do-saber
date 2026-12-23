@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".cards", "> :nth-child(12):last-child", "tem-1"], [".platform", "> :nth-child(13)", "tem-2"], [".mbox", ".raios", "tem-3"]]</script>
 <script src="antigo.js"></script>
@@ -9,7 +9,7 @@
 <script src="familia.js"></script>
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Caravana dos Bichinhos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -27,7 +27,7 @@ html, body { height: 100%; }
 body { margin: 0; background: #BFE6FF; color: var(--ink); font: 800 16px var(--body); overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus { outline: 4px solid var(--gold); outline-offset: 2px; }
-.scr { display: none; height: 100%; flex-direction: column; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); padding-block: 10px; box-sizing: border-box; }
+.scr { display: none; height: 100%; flex-direction: column; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); padding-top: 10px; padding-bottom: 10px; box-sizing: border-box; }
 .scr.on { display: flex; }
 .scr { width: 100%; } .scr > * { min-width: 0; }
 .pz, #map-body { grid-template-columns: minmax(0, 1fr); width: 100%; }
@@ -211,7 +211,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.05; text-wra
 
 @media (max-height: 520px) {
   :root { --bs: 50px; }
-  .scr { padding-block: 6px; }
+  .scr { padding-top: 6px; padding-bottom: 6px; }
   .ibtn { width: 40px; height: 40px; font-size: 19px; }
   .topbar h2 { font-size: 18px; }
   #instr { margin-top: 4px; font-size: 14px; } #instr p { padding: 5px 10px; }
@@ -340,7 +340,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.05; text-wra
   #scr-play[data-type="train"] .pz { grid-template-columns: 124px minmax(0, 1fr) 124px; } [data-type="train"] .track { grid-column: 1 / -1; } [data-type="train"] #b-undo { grid-column: 1; grid-row: 2; align-self: center; white-space: normal; font-size: 15px; line-height: 1.1; padding: 8px 10px; width: 116px; } [data-type="train"] .platform { grid-column: 2; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-</style>
+ .fx10 > * + * { margin-left: 10px; }</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="cor0" cx=".36" cy=".28" r=".85"><stop stop-color="#A9CCFF"/><stop offset=".5" stop-color="#5B9BFF"/><stop offset="1" stop-color="#3672DB"/></radialGradient><radialGradient id="cor1" cx=".36" cy=".28" r=".85"><stop stop-color="#FFC3E1"/><stop offset=".5" stop-color="#FF86C2"/><stop offset="1" stop-color="#DC5698"/></radialGradient><radialGradient id="cor2" cx=".36" cy=".28" r=".85"><stop stop-color="#ACF0BC"/><stop offset=".5" stop-color="#5FD27C"/><stop offset="1" stop-color="#35A755"/></radialGradient><radialGradient id="cor3" cx=".36" cy=".28" r=".85"><stop stop-color="#FFF0A8"/><stop offset=".5" stop-color="#FFD54A"/><stop offset="1" stop-color="#E0A91C"/></radialGradient><radialGradient id="sol"><stop offset=".4" stop-color="#FFF0A0" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient></defs></svg>
 <div id="bg" aria-hidden="true"></div>
@@ -402,7 +402,7 @@ const DESC = [
   ['tem um olho só', 'tem dois olhos', 'usa óculos', 'tem olhos sonolentos'],
   ['tem topete', 'tem laço', 'usa boné', 'tem antenas'],
   ['tem patinhas', 'anda de rodinhas', 'pula de molas', 'usa tênis']];
-const RIC = [['🔵', '🩷', '🟢', '🟡'], ['☝️', '👀', '🕶️', '😴'], ['💇', '🎀', '🧢', '📡'], ['🐾', '🛞', '🌀', '👟']];
+const RIC = [['🔵', '🩷', '💚', '💛'], ['☝️', '👀', '🕶️', '😴'], ['💇', '🎀', '🧢', '📡'], ['🐾', '🛞', '🌀', '👟']];
 const rtx = (t, v, neg) => `<span class="ric">${RIC[t][v]}</span>${neg ? 'não ' : ''}${DESC[t][v]}`;
 const ICON = ['🎨', '👀', '🎩', '👟'], NAMEART = ['a cor', 'os olhos', 'a cabeça', 'os pés'];
 const COL = [['#5B9BFF', '#2F6FD6'], ['#FF86C2', '#D2508F'], ['#5FD27C', '#2E9E4D'], ['#FFD54A', '#D4A010']];
@@ -606,7 +606,7 @@ function instr() {
 }
 function hearts() {
   if (G.type === 'memory') { $('#hearts').textContent = '🔍 ' + G.errs; $('#hearts').setAttribute('aria-label', G.errs + ' erros'); return; }
-  const left = Math.max(0, G.maxE - G.errs), sym = G.type === 'lock' ? ['🔑', '▫️'] : ['❤️', '🤍'];
+  const left = Math.max(0, G.maxE - G.errs), sym = G.type === 'lock' ? ['🔑', '▫️'] : ['❤️', '🖤'];
   $('#hearts').textContent = sym[0].repeat(left) + sym[1].repeat(G.maxE - left);
   $('#hearts').setAttribute('aria-label', `${left} chances`);
 }

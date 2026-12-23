@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
 <script src="antigo.js"></script>
@@ -11,7 +11,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -190,12 +190,12 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .node.cur { margin-top: 38px; } .ins .spk, .bub .ib, .spk.ib { min-width: 44px; min-height: 44px; } .tile { min-width: 44px; min-height: 44px; }
 #modal { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .card .tito { width: 120px; justify-self: center; } .skins .tito { width: 70px; }
-@media (max-height: 520px) and (orientation: landscape) { .card .tito { width: 70px; } .path { padding-bottom: 40px; } .lbody { padding-left: max(16px, var(--el)); padding-right: max(16px, var(--er)); max-width: calc(760px + var(--el) + var(--er)); } #modal { padding-block: 8px; } .card { max-height: 100%; } }
+@media (max-height: 520px) and (orientation: landscape) { .card .tito { width: 70px; } .path { padding-bottom: 40px; } .lbody { padding-left: max(16px, var(--el)); padding-right: max(16px, var(--er)); max-width: calc(760px + var(--el) + var(--er)); } #modal { padding-top: 8px; padding-bottom: 8px; } .card { max-height: 100%; } }
 @media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) { .tab { flex: 1 1 auto; font-size: 14px; padding: 0 4px; } .tabs { gap: 5px; } .stats { gap: 6px; font-size: 16px; } .bar { gap: 6px; } }
 @media (min-width: 700px) and (min-height: 521px) { .card { max-width: 540px; } }
 @media (min-width: 1000px) and (min-height: 700px) { .lbody { zoom: 1.2; } .lt { max-width: 912px; } } @media (min-width: 1200px) and (min-height: 900px) { .lbody { zoom: 1.4; } .lt { max-width: 1064px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-</style>
+ .fx10 > * + * { margin-left: 10px; }</style>
 </head>
 <body>
 <section id="scr-title" class="scr on" aria-label="Início">
@@ -298,7 +298,7 @@ const COLS = ['#3D8BE8', '#F28C28', '#3FB34F', '#9B5DE5', '#E5484D'];
 /* ---------- conteúdo ---------- */
 const BIO = [['#58CC02', '#3E9A00', '🌳'], ['#1CB0F6', '#1289C0', '🌊'], ['#E5A400', '#B88300', '🏜️'], ['#7FB7D9', '#5B93B5', '❄️'], ['#9B5DE5', '#7340B0', '💎'], ['#E5484D', '#B03034', '🌋'], ['#2E9E5B', '#1E7442', '🌴'], ['#E86AA6', '#B9427E', '🌸'], ['#5C6BC0', '#3B4A9C', '🌙'], ['#C98A2B', '#9A6516', '🏰']];
 const EN = [
-  { t: 'Cores', e: '🎨', w: [['red', 'vermelho', '🟥'], ['blue', 'azul', '🟦'], ['green', 'verde', '🟩'], ['yellow', 'amarelo', '🟨'], ['orange', 'laranja', '🟧'], ['purple', 'roxo', '🟪'], ['black', 'preto', '⬛'], ['white', 'branco', '⬜']],
+  { t: 'Cores', e: '🎨', w: [['red', 'vermelho', '❤️'], ['blue', 'azul', '💙'], ['green', 'verde', '💚'], ['yellow', 'amarelo', '💛'], ['orange', 'laranja', '🧡'], ['purple', 'roxo', '💜'], ['black', 'preto', '🖤'], ['white', 'branco', '⬜']],
     s: [['The ball is red', 'A bola é vermelha'], ['I like blue', 'Eu gosto de azul'], ['The sun is yellow', 'O sol é amarelo']] },
   { t: 'Animais', e: '🐶', w: [['dog', 'cachorro', '🐶'], ['cat', 'gato', '🐱'], ['fish', 'peixe', '🐟'], ['bird', 'pássaro', '🐦'], ['cow', 'vaca', '🐮'], ['pig', 'porco', '🐷'], ['horse', 'cavalo', '🐴'], ['sheep', 'ovelha', '🐑'], ['bee', 'abelha', '🐝']],
     s: [['The cat is black', 'O gato é preto'], ['I have a dog', 'Eu tenho um cachorro'], ['The pig is pink', 'O porco é rosa']] },
@@ -465,7 +465,7 @@ const BT = [
     [1, 'Quem entrou na arca com a família de Noé?', '🦒 Os animais', ['👑 Um rei', '💂 Os soldados', '🎪 Um circo'], 'Gênesis 7:8-9'],
     [1, 'O que caiu do céu quando a arca ficou pronta?', '🌧️ Muita chuva', ['❄️ Neve', '🍂 Folhas', '⭐ Estrelas'], 'Gênesis 7:12'],
     [1, 'Que ave trouxe uma folha para Noé?', '🕊️ A pomba', ['🦉 A coruja', '🐔 A galinha', '🦆 O pato'], 'Gênesis 8:11'],
-    [1, 'O que Deus colocou nas nuvens como sinal da sua promessa?', '🌈 O arco-íris', ['🎈 Um balão', '🪁 Uma pipa', '🌙 A lua'], 'Gênesis 9:13'],
+    [1, 'O que Deus colocou nas nuvens como sinal da sua promessa?', '🌈 O arco-íris', ['🎈 Um balão', '🎏 Uma pipa', '🌙 A lua'], 'Gênesis 9:13'],
     [1, 'O que Deus fez no sétimo dia, depois de criar tudo?', '😌 Descansou', ['😢 Chorou', '🏃 Correu', '🎣 Pescou'], 'Gênesis 2:2'],
     [2, 'Quantos dias e noites choveu na história de Noé?', '40', ['7', '12', '100'], 'Gênesis 7:12'],
     [2, 'De que árvore era a folha que a pomba trouxe?', 'Oliveira', ['Figueira', 'Palmeira', 'Macieira'], 'Gênesis 8:11'],
@@ -480,7 +480,7 @@ const BT = [
   { e: '🧥🌊', a: 'José perdoou os irmãos e cuidou deles. Muito tempo depois, Deus usou Moisés para tirar o povo do Egito!', o: ['História de Moisés', ['Cesto no rio', 'Arbusto em fogo', 'Mar aberto', 'Mandamentos']], q: [
     [1, 'O que Jacó deu de presente ao seu filho José?', '🧥 Uma túnica', ['🐴 Um cavalo', '⛵ Um barco', '👑 Uma coroa'], 'Gênesis 37:3'],
     [1, 'O que José viu no sonho, junto com o sol e a lua?', '⭐ Estrelas', ['🐟 Peixes', '🐘 Elefantes', '🎈 Balões'], 'Gênesis 37:9'],
-    [1, 'O que José guardou para o tempo da fome?', '🌾 Grãos', ['🧊 Gelo', '🧸 Brinquedos', '🪨 Pedras'], 'Gênesis 41:48-49'],
+    [1, 'O que José guardou para o tempo da fome?', '🌾 Grãos', ['❄️ Gelo', '🧸 Brinquedos', '🌑 Pedras'], 'Gênesis 41:48-49'],
     [1, 'Onde a mãe de Moisés escondeu o bebê?', '🧺 Em um cesto, no rio', ['🌳 Em cima da árvore', '🏰 Em um castelo', '🕳️ Em um poço'], 'Êxodo 2:3'],
     [1, 'Quem encontrou o bebê Moisés no rio?', '👸 A filha do Faraó', ['🎣 Um pescador', '💂 Um soldado', '👑 O rei Davi'], 'Êxodo 2:5-6'],
     [1, 'O que Moisés viu pegando fogo sem se queimar?', '🌿 Um arbusto', ['🏠 Uma casa', '⛵ Um barco', '📖 Um livro'], 'Êxodo 3:2'],
@@ -498,7 +498,7 @@ const BT = [
     [3, 'O que o Faraó fez depois que o povo saiu do Egito?', 'Foi atrás do povo', ['Foi morar com o povo', 'Deu barcos ao povo', 'Fez uma festa'], 'Êxodo 14:5-8']] },
   { e: '🐑🦁', a: 'Davi era um pastor corajoso. Daniel orava todos os dias. E Jonas aprendeu a obedecer a Deus!', o: ['História de Jonas', ['Barco', 'Tempestade', 'Grande peixe', 'Nínive']], q: [
     [1, 'De que animais Davi cuidava?', '🐑 Ovelhas', ['🐘 Elefantes', '🐟 Peixes', '🐔 Galinhas'], '1 Samuel 16:11'],
-    [1, 'O que Davi usou contra o gigante Golias?', '🪨 Uma pedra', ['🏹 Uma flecha', '🔨 Um martelo', '🪢 Uma corda'], '1 Samuel 17:49-50'],
+    [1, 'O que Davi usou contra o gigante Golias?', '🌑 Uma pedra', ['🏹 Uma flecha', '🔨 Um martelo', '🧵 Uma corda'], '1 Samuel 17:49-50'],
     [1, 'Como era Golias?', '🗻 Muito alto', ['🐜 Muito pequeno', '👶 Um bebê', '🐦 Um passarinho'], '1 Samuel 17:4'],
     [1, 'Que instrumento Davi tocava para o rei?', '🎶 Harpa', ['🥁 Tambor', '🎺 Trombeta', '🎹 Piano'], '1 Samuel 16:23'],
     [1, 'Daniel foi colocado junto de que animais?', '🦁 Leões', ['🐻 Ursos', '🐺 Lobos', '🐍 Cobras'], 'Daniel 6:16'],

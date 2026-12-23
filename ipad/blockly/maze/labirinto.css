@@ -78,3 +78,5 @@
 .lb-15 #lb-fases span { gap: 2px; } .lb-15 #lb-fases i { width: 5px; height: 5px; } .lb-15 #lb-fases i:nth-child(n+11) { background: #C9B3F0; } .lb-15 #lb-fases i.ok:nth-child(n+11) { background: #7B3FC4; }
 .lb-15 .lb-trilha a { width: 50px; height: 50px; margin: -25px; font-size: 21px; } .lb-trilha a.mais { background: #8D5BE0; color: #fff; box-shadow: 0 5px 0 #5B2EA6; } .lb-trilha a.mais.ok { background: #6A35C2; } #lb-mapa h2 small { font-size: 15px; font-weight: 700; color: #6A35C2; margin-left: 10px; }
 @media (min-height: 560px) { .lb-15 #lb-fases i { width: 7px; height: 7px; } .lb-15 .lb-trilha a { width: 56px; height: 56px; margin: -28px; } }
+
+@media (min-height: 560px) and (max-width: 900px) { #lb #runButton, #lb #resetButton { font-size: 17px; padding: 0 4px; } #lb #runButton span, #lb #resetButton span { margin-left: 2px; } }
