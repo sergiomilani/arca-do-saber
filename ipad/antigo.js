@@ -13,6 +13,12 @@
   if (A) { var W = function () { var c = new A(); L.push(c); return c; }; W.prototype = A.prototype; window.AudioContext = window.webkitAudioContext = W; }
   var acorda = function () { L.forEach(function (c) { if (c.state !== 'running' && c.state !== 'closed') try { c.resume(); } catch (e) {} }); };
   ['touchend', 'click'].forEach(function (n) { addEventListener(n, acorda, true); });
+  /* no ícone da tela de início, link comum abriria a barra do Safari: troca de página por aqui (roda por último, respeita quem já cancelou) */
+  window.addEventListener('click', function (e) { var a = !e.defaultPrevented && e.target.closest && e.target.closest('a[href]'); if (!a || a.target || a.origin !== location.origin || !/\.html$/.test(a.pathname)) return; e.preventDefault(); location.href = a.href; });
+  /* altura do que aparece de verdade, com ou sem a barra do Safari */
+  var alt = function () { var d = document.documentElement; if (d.classList.contains('cheia')) d.style.height = innerHeight + 'px'; scrollTo(0, d.classList.contains('cheia') ? 0 : pageYOffset); };
+  if (!/(index\.html|\/)$/.test(location.pathname)) document.documentElement.classList.add('cheia');
+  addEventListener('resize', alt); addEventListener('load', alt); alt();
   /* :has() vira classe */
   var TEM = window.__TEM || [], roda = 0, ve = function () { roda = 0; TEM.forEach(function (x) { [].forEach.call(document.querySelectorAll(x[0]), function (e) { var s = x[1].charAt(0) === '+' ? !!(e.nextElementSibling && e.nextElementSibling.matches(x[1].slice(1).trim())) : !!e.querySelector(x[1]); if (e.classList.contains(x[2]) !== s) e.classList.toggle(x[2], s); }); }); };
   document.addEventListener('DOMContentLoaded', function () { ve(); new MutationObserver(function () { if (!roda) { roda = 1; Promise.resolve().then(ve); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] }); });

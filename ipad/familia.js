@@ -4,7 +4,14 @@
    Nada daqui sai do aparelho. */
 /* Voz: escolhe a mais natural do aparelho. Antes os jogos pegavam a primeira da lista, quase sempre uma voz sintética antiga. */
 (function () {
-  if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
+  /* No app Android não existe voz do aparelho na página: este substituto mudo deixa os jogos pedirem as falas, que tocam gravadas. */
+  if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) { try {
+    var U = function (t) { this.text = String(t === undefined ? '' : t); this.lang = ''; this.rate = this.pitch = this.volume = 1; this.voice = null; this.o = {}; };
+    U.prototype.addEventListener = function (n, f) { (this.o[n] = this.o[n] || []).push(f); }; U.prototype.removeEventListener = function (n, f) { this.o[n] = (this.o[n] || []).filter(function (x) { return x !== f; }); };
+    U.prototype.dispatchEvent = function (e) { var u = this; (u.o[e.type] || []).slice().forEach(function (f) { f.call(u, e); }); if (u['on' + e.type]) u['on' + e.type](e); return true; };
+    var rel = 0, SS = { speaking: false, pending: false, paused: false, onvoiceschanged: null, getVoices: function () { return []; }, addEventListener: function () {}, removeEventListener: function () {}, pause: function () {}, resume: function () {},
+      speak: function (u) { SS.speaking = true; clearTimeout(rel); rel = setTimeout(function () { SS.speaking = false; u.dispatchEvent({ type: 'end', utterance: u }); }, 700 + u.text.length * 55); }, cancel: function () { clearTimeout(rel); SS.speaking = false; } };
+    Object.defineProperty(window, 'speechSynthesis', { value: SS, configurable: true }); window.SpeechSynthesisUtterance = U; } catch (e) { return; } }
   var S = speechSynthesis, fala = S.speak.bind(S);
   var RUIM = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox)\b/i;
   var nota = function (v) { var n = v.name + ' ' + v.voiceURI, p = 0;
@@ -25,10 +32,11 @@
   window.vozSemNome = function (t, nome) { if (!nome) return t; var n = nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return t.replace(new RegExp('^' + n + ', (.)'), function (_, c) { return c.toUpperCase(); }).replace(new RegExp(', ' + n + '(?=[,.!?])', 'g'), ''); };
   var nomeAtual = function () { try { var d = JSON.parse(localStorage.getItem(JOGO + '.v1')); return (d.players || d.profiles).filter(function (p) { return p.id === d.cur; })[0][d.players ? 'nome' : 'name'] || ''; } catch (e) { return ''; } };
-  var JOGO = { 'biblia.html': 'biblia', 'blocos.html': 'blocos', 'jesusblox.html': 'jesusblox', 'piupiu.html': 'piupiu', 'engenhoca.html': 'engenhoca', 'caravana.html': 'caravana', 'trilha.html': 'trilha', 'index.html': 'menu', '': 'menu' }[location.pathname.split('/').pop()];
+  var JOGO = { 'biblia.html': 'biblia', 'blocos.html': 'blocos', 'jesusblox.html': 'jesusblox', 'piupiu.html': 'piupiu', 'engenhoca.html': 'engenhoca', 'caravana.html': 'caravana', 'trilha.html': 'trilha', 'index.html': 'menu', '': 'menu' }[location.pathname.split('/').pop()], PASTA = 'voz/';
+  if (/\/blockly\/[^/]*$/.test(location.pathname)) { JOGO = 'programar'; PASTA = '../voz/'; }
   if (!JOGO || /[?&]mute=1\b/.test(location.search) || !(window.AudioContext || window.webkitAudioContext)) { JOGO = null; return; }
   var ONDE = {}, PAC = {}, fila = [], atual = null, vez = 0, ac = null, para = S.cancel.bind(S), indice = null;
-  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = 'voz/' + n + '.js'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
+  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
   window.vozPacote = function (n, d) { if (PAC[n]) PAC[n].d = d; };
   window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); }); };
   var limite = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); };
@@ -100,7 +108,7 @@
   }
   /* Quem já jogava antes do cadastro único: junta os jogadores de mesmo nome dos vários jogos. */
   function importar(out) {
-    ['trilha.v1', 'biblia.v1', 'caravana.v1', 'piupiu.v1', 'engenhoca.v1', BL].forEach(function (k) {
+    ['trilha.v1', 'biblia.v1', 'caravana.v1', 'piupiu.v1', 'engenhoca.v1', 'jesusblox.v1', BL].forEach(function (k) {
       profs(k).forEach(function (q) { var nm = clean(q.name); if (!nm) return;
         var p = out.players.filter(function (x) { return norm(x.name) === norm(nm); })[0];
         if (!p) { if (out.players.length >= MAX) return; p = { id: uid(), name: nm, age: ageOf(q.age), av: AVS.indexOf(q.av) >= 0 ? q.av : AVS[out.players.length], g: {} }; out.players.push(p); }
@@ -124,6 +132,7 @@
       else if (k === 'caravana.v1') { q.age = p.age >= 8 ? 8 : 6; q.av = [0, 0, 0, 0].map(function () { return Math.floor(Math.random() * 4); }); q.stars = {}; q.best = 0; q.col = []; q.seen = {}; }
       else if (k === 'trilha.v1') { q.age = p.age; q.av = p.av; q.xp = 0; q.gems = 0; q.streak = 0; q.last = ''; q.td = { d: '', xp: 0 }; q.pos = { ing: 0, mat: 0 }; q.skin = 0; q.owned = [0]; q.seen = {}; if (!db.course) db.course = 'ing'; }
       else if (k === 'biblia.v1') { q.age = p.age; q.av = p.av; q.prog = {}; }
+      else if (k === 'jesusblox.v1') { q.age = p.age; q.av = p.av; q.prog = {}; }
       else { q.av = p.av; q.prog = {}; if (k === 'piupiu.v1') q.fails = {}; }
       L.push(q);
     }
