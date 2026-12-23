@@ -40,7 +40,7 @@
   window.addEventListener('click', function (e) { var a = !e.defaultPrevented && e.target.closest && e.target.closest('a[href]'); if (!a || a.target || a.origin !== location.origin || !/\.html$/.test(a.pathname)) return; e.preventDefault(); location.href = a.href; });
   /* altura do que aparece de verdade, com ou sem a barra do Safari */
   var alt = function () { var d = document.documentElement; if (d.classList.contains('cheia')) d.style.height = innerHeight + 'px'; scrollTo(0, d.classList.contains('cheia') ? 0 : pageYOffset); };
-  if (!/(index\.html|\/)$|\/blockly\//.test(location.pathname)) document.documentElement.classList.add('cheia');
+  if (!/((index|pais)\.html|\/)$|\/blockly\//.test(location.pathname)) document.documentElement.classList.add('cheia');
   addEventListener('resize', alt); addEventListener('load', alt); alt();
   /* :has() vira classe */
   var TEM = window.__TEM || [], roda = 0, ve = function () { roda = 0; TEM.forEach(function (x) { [].forEach.call(document.querySelectorAll(x[0]), function (e) { var s = x[1].charAt(0) === '+' ? !!(e.nextElementSibling && e.nextElementSibling.matches(x[1].slice(1).trim())) : !!e.querySelector((x[1].charAt(0) === '>' ? ':scope ' : '') + x[1]); if (e.classList.contains(x[2]) !== s) e.classList.toggle(x[2], s); }); }); };

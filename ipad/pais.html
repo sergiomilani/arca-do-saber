@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
+<script>window.__TEM=[]</script>
+<script src="antigo.js?v=c9a87785"></script>
+
+<title>Área dos Pais</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=c9a87785">
+<style>
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #EAF4FB; color: #2B2A33; font: 700 16px/1.5 Nunito, system-ui, sans-serif; padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 920px; margin: 0 auto; display: grid; gap: 16px; }
+main[hidden] { display: none; }.top > * { margin: calc(12px / 2) calc(12px / 2); } .top { display: flex; ; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+h1, h2, h3 { font-family: 'Baloo 2', system-ui, sans-serif; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: 32px; } h2 { font-size: 23px; } h3 { font-size: 19px; }
+section { background: #fff; border-radius: 20px; padding: 16px 20px; display: grid; gap: 12px; }
+p { margin: 0; } .q { color: #5B5968; }
+.b { font: 800 17px 'Baloo 2', system-ui, sans-serif; border: 0; border-radius: 14px; min-height: 44px; padding: 6px 16px; background: #DDE9F2; color: #1F3B52; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.b.on, .b.go { background: #1F6B9C; color: #fff; } .b.del { background: #FBE3E1; color: #9A1F17; }
+.b:focus, input:focus, select:focus { outline: 3px solid #1F6B9C; outline-offset: 2px; }.row > * { margin: calc(8px / 2) calc(8px / 2); } .row { display: flex; flex-wrap: wrap; ; align-items: center; }
+.kid { border-top: 2px solid #EAF4FB; padding-top: 14px; display: grid; gap: 10px; } .kid:first-of-type { border: 0; padding: 0; }
+.kid .av { font-size: 32px; line-height: 1; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } @media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; } .days div { display: grid; grid-template-rows: 18px 64px 18px; text-align: center; font-size: 13px; }
+.days span { align-self: end; justify-self: center; width: 70%; background: #1F6B9C; border-radius: 5px 5px 0 0; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+input, select { font: 700 17px Nunito, system-ui, sans-serif; min-height: 44px; border: 2px solid #B9CDDB; border-radius: 12px; padding: 4px 12px; background: #fff; color: inherit; }
+textarea { display: block; width: 100%; font: 700 14px/1.4 ui-monospace, Menlo, monospace; border: 2px solid #B9CDDB; border-radius: 12px; padding: 8px 12px; background: #fff; color: inherit; resize: vertical; } textarea:focus { outline: 3px solid #1F6B9C; outline-offset: 2px; }
+h4 { font: 800 17px/1.2 'Baloo 2', system-ui, sans-serif; margin: 0 0 4px; } .sem { background: #F4F9FD; border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; } .sem ul { margin-bottom: 6px; }
+.tj { list-style: none; padding: 0; } .tj li { display: grid; grid-template-columns: 1fr auto; } .tj i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #1F6B9C; }
+.fala { border-left: 4px solid #1F6B9C; padding-left: 10px; }
+.pg-cx { background: #F4F9FD; border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; margin-bottom: 10px; } .pg-cx .two { gap: 10px 18px; } .ruim { color: #9A1F17; } #copia > .row { margin: 10px 0; }
+.pg-arq { position: relative; overflow: hidden; } .pg-arq input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 60px; } .pg-arq:focus-within { outline: 3px solid #1F6B9C; outline-offset: 2px; }
+dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin: 0; color: #5B5968; }
+ .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
+<script src="familia.js?v=c9a87785"></script>
+<script src="progresso.js?v=c9a87785"></script>
+</head>
+<body>
+<main hidden>
+  <div class="top"><h1>Área dos Pais</h1><a class="b" id="volta" href="index.html">🏠 Voltar aos jogos</a></div>
+  <section aria-labelledby="h-k"><h2 id="h-k">Como as crianças estão indo</h2><div id="kids"></div></section>
+  <section aria-labelledby="h-b" id="s-copia"><h2 id="h-b">Guardar o progresso</h2><div id="copia"></div></section>
+  <section aria-labelledby="h-l"><h2 id="h-l">Tempo de jogo por dia</h2>
+    <p class="q">Vale para cada criança. Quando o tempo acaba, ela pode terminar a fase (até 5 minutos) e vê um aviso para descansar. Só um adulto libera mais 15 minutos.</p>
+    <div class="row" id="lim" role="group" aria-label="Limite por dia"></div></section>
+  <section aria-labelledby="h-g"><h2 id="h-g">O que cada jogo treina</h2><dl>
+    <dt>Piu-Piu Rumo ao Ninho</dt><dd>Planejar antes de agir e escolher a ajuda certa na hora certa.</dd>
+    <dt>Engenhoca Maluca</dt><dd>Causa e efeito, rampas, polias e engrenagens; testar, errar e ajustar.</dd>
+    <dt>Caravana dos Bichinhos</dt><dd>Lógica: descobrir regras, comparar características e classificar.</dd>
+    <dt>Trilha dos Cubos</dt><dd>Primeiras palavras e frases em inglês; contas, horas, formas e frações; histórias da Bíblia.</dd>
+    <dt>Gibi da Bíblia</dt><dd>Leitura e compreensão com histórias da Bíblia. Você decide se faz sentido para a sua família.</dd>
+    <dt>Programar com Blocos</dt><dd>Dar ordens em sequência e repetir passos, a base da programação.</dd></dl></section>
+  <section aria-labelledby="h-d"><h2 id="h-d">Dicas para brincar junto</h2><ul>
+    <li>Peça para a criança explicar como resolveu. Explicar ajuda a fixar.</li>
+    <li>Quando ela travar, pergunte “o que você já tentou?” antes de mostrar a resposta.</li>
+    <li>Leve para a vida: ver as horas no relógio, dividir a pizza em partes iguais, falar as cores em inglês.</li></ul></section>
+  <section aria-labelledby="h-p"><h2 id="h-p">Privacidade</h2><ul>
+    <li>Sem anúncios, sem compras e sem conta.</li>
+    <li>Nome ou apelido, idade, progresso e tempo de jogo ficam guardados só neste aparelho. Os jogos não enviam esses dados a ninguém. Se você salvar uma cópia do progresso, ela vai só para onde você escolher.</li>
+    <li>Para apagar tudo de uma criança, use “Apagar” no cartão dela, aqui em cima.</li>
+    <li id="web">Nesta versão da internet, as letras e a biblioteca 3D vêm de sites públicos (Google Fonts e cdnjs), e alguns navegadores usam a internet para a voz que lê os textos. Se você limpar os dados do navegador, o progresso some.</li></ul></section>
+  <section aria-labelledby="h-c"><h2 id="h-c">Créditos</h2><p class="q">Programar com Blocos usa os jogos Blockly Games, da Google (licença Apache 2.0). Sons do jogo Música: FluidR3 GM e Salamander Grand Piano, de Alexander Holm (licença CC BY 3.0). Voz gravada dos jogos: gerada por computador com o Kokoro-82M, de hexgrad (licença Apache 2.0). Letras Baloo 2, Nunito e Press Start 2P (licença OFL). Visão 3D com three.js (licença MIT).</p></section>
+</main>
+<script>
+(function () {
+  var F = window.Familia, $ = function (s) { return document.querySelector(s); }, E = F.esc;
+  var EN = ['Cores', 'Animais', 'Números', 'Comida', 'Família e casa', 'Frases', 'Corpo', 'Roupas', 'Natureza', 'Ações'];
+  var MA = ['Contar', 'Somar', 'Subtrair', 'Maior, menor e sequências', 'Dezenas', 'Multiplicar', 'Dividir', 'Horas', 'Formas e frações', 'Problemas'];
+  var volta = 'index.html' + location.search; $('#volta').href = volta; document.querySelectorAll('.lk').forEach(function (a) { a.href += location.search; });
+  if (window.Capacitor) $('#web').remove();
+  var min = function (s) { return s > 0 ? Math.max(1, Math.round(s / 60)) : 0; };
+  var nota = function (r) { return typeof r === 'number' ? r : r && typeof r.stars === 'number' ? r.stars : r && Array.isArray(r.stars) ? r.stars.filter(Boolean).length : 0; };
+  function prog(p) { var out = [];
+    Object.keys(F.GAMES).forEach(function (f) { var g = F.GAMES[f], q = F.profs(g.k).filter(function (x) { return p.g[g.k] && String(x.id) === p.g[g.k]; })[0]; if (!q) return;
+      if (g.k === 'trilha.v1') { var pos = q.pos || {}, t = function (n, L) { n = +n || 0; var u = Math.floor(n / 7); return u >= L.length ? 'terminou as ' + L.length + ' unidades' : 'está em “' + L[u] + '” (unidade ' + (u + 1) + ' de ' + L.length + ')'; };
+        if (pos.ing) out.push('Inglês: ' + t(pos.ing, EN)); if (pos.mat) out.push('Matemática: ' + t(pos.mat, MA)); if (pos.bib) out.push('Bíblia: ' + (pos.bib >= 7 ? 'terminou a unidade' : pos.bib + ' de 7 fases')); return; }
+      var r = g.k === 'caravana.v1' ? q.stars : q.prog, ks = Object.keys(r || {}).filter(function (k) { return nota(r[k]) > 0; }); if (!ks.length) return;
+      if (g.k === 'programar.v1') { out.push(g.n + ': ' + ks.length + (ks.length === 1 ? ' fase' : ' fases')); return; }
+      var st = ks.reduce(function (a, k) { return a + nota(r[k]); }, 0); out.push(g.n + ': ' + ks.length + (ks.length === 1 ? ' fase' : ' fases') + ', ' + st + ' ⭐'); });
+    return out; }
+  function kids() { var d = F.load(), box = $('#kids');
+    if (!d.players.length) { box.innerHTML = '<p>Nenhum jogador ainda. Crie o primeiro no menu dos jogos.</p>'; return; }
+    box.innerHTML = d.players.map(function (p) { var ds = [], mx = 1, tot = 0; for (var i = 6; i >= 0; i--) { var x = new Date(); x.setDate(x.getDate() - i); var m = min(F.secs(p.id, F.day(x))); tot += m; mx = Math.max(mx, m); ds.push([['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][x.getDay()], m]); }
+      var L = prog(p);
+      return '<div class="kid"><div class="top"><div class="row"><span class="av" aria-hidden="true">' + p.av + '</span><h3>' + E(p.name) + ', ' + p.age + ' anos</h3></div><div class="row"><button class="b" data-e="' + E(p.id) + '">Editar</button><button class="b del" data-d="' + E(p.id) + '">Apagar</button></div></div><div class="ed"></div>'
+        + '<div class="two"><div><p>Progresso</p>' + (L.length ? '<ul>' + L.map(function (t) { return '<li>' + E(t) + '</li>'; }).join('') + '</ul>' : '<p class="q">Ainda não completou nenhuma fase.</p>') + '</div><div><p>Últimos 7 dias: ' + tot + ' min</p><div class="days" role="img" aria-label="Minutos por dia: ' + ds.map(function (a) { return a[0] + ' ' + a[1]; }).join(', ') + '">' + ds.map(function (a) { return '<div><b>' + (a[1] || '') + '</b><span style="height:' + Math.round(a[1] / mx * 64) + 'px"></span>' + a[0] + '</div>'; }).join('') + '</div></div></div>' + (window.Progresso ? Progresso.semana(p) : '') + '</div>'; }).join(''); }
+  function lim() { var d = F.load(); $('#lim').innerHTML = [0, 15, 30, 45, 60, 90].map(function (m) { return '<button class="b' + (d.limit === m ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + (d.limit === m) + '">' + (m ? m + ' min' : 'Sem limite') + '</button>'; }).join(''); }
+  $('#lim').onclick = function (e) { var b = e.target.closest('[data-m]'); if (!b) return; var d = F.load(); d.limit = +b.getAttribute('data-m'); F.save(d); lim(); };
+  $('#kids').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var k = b.closest('.kid'), ed = k.querySelector('.ed'), d = F.load(), g = function (a) { return b.getAttribute(a); };
+    var who = function (id) { return d.players.filter(function (p) { return p.id === id; })[0]; }, p;
+    if (p = who(g('data-e'))) ed.innerHTML = '<div class="row"><label>Nome <input maxlength="14" value="' + E(p.name) + '"></label><label>Idade <select>' + [5, 6, 7, 8, 9, 10, 11, 12].map(function (a) { return '<option value="' + a + '"' + (a === p.age ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></label><button class="b go" data-s="' + E(p.id) + '">Salvar</button><button class="b" data-c="1">Cancelar</button></div>';
+    else if (p = who(g('data-d'))) ed.innerHTML = '<div class="row"><p>Apagar ' + E(p.name) + ' e todo o progresso em todos os jogos? Não dá para desfazer.</p><button class="b del" data-r="' + E(p.id) + '">Apagar de vez</button><button class="b" data-c="1">Cancelar</button></div>';
+    else if (p = who(g('data-s'))) { var nn = ed.querySelector('input').value.trim(), dup = [].some.call(document.querySelectorAll('[data-e]'), function (b) { var o = who(b.getAttribute('data-e')); return o && o.id !== p.id && o.name.toLowerCase() === nn.toLowerCase(); }); if (!nn || dup) { var er = ed.querySelector('[role=alert]') || ed.appendChild(document.createElement('p')); er.setAttribute('role', 'alert'); er.style.color = '#B3261E'; er.textContent = dup ? 'Já existe um jogador com esse nome.' : 'Escreva o nome ou apelido.'; } else { F.edit(p.id, ed.querySelector('input').value, ed.querySelector('select').value); kids(); } }
+    else if (p = who(g('data-r'))) { F.remove(p.id); if (window.Progresso) Progresso.esquece(); kids(); copia(); }
+    else ed.innerHTML = ''; };
+  /* guardar e recuperar: tudo em progresso.js */
+  function copia() { if (window.Progresso) { var v = $('#copia'), n = v.cloneNode(false); v.parentNode.replaceChild(n, v); Progresso.painel(n, function () { kids(); lim(); }); } else $('#s-copia').hidden = true; }
+  F.gate(function () { $('main').hidden = false; kids(); lim(); copia(); }, function () { location.href = volta; });
+})();
+</script>
+</body>
+</html>

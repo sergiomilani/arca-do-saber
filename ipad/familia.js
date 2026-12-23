@@ -36,7 +36,7 @@
   if (/\/blockly\/[^/]*$/.test(location.pathname)) { JOGO = 'programar'; PASTA = '../voz/'; }
   if (!JOGO || /[?&]mute=1\b/.test(location.search) || !(window.AudioContext || window.webkitAudioContext)) { JOGO = null; return; }
   var ONDE = {}, PAC = {}, fila = [], atual = null, vez = 0, ac = null, para = S.cancel.bind(S), indice = null;
-  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=dea7f04f'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
+  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=c9a87785'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
   window.vozPacote = function (n, d) { if (PAC[n]) PAC[n].d = d; };
   window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); }); };
   var limite = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); };
@@ -154,7 +154,8 @@
   function removePlayer(id) { var d = load(), p = d.players.filter(function (x) { return x.id === id; })[0]; if (!p) return;
     Object.keys(p.g).forEach(function (k) { var db = read(k), L = lista(db, k); if (!L) return; db[campo(k)] = L.filter(function (q) { return q && String(q.id) !== p.g[k]; }); if (String(db.cur) === p.g[k]) db.cur = null; write(k, db); });
     d.players = d.players.filter(function (x) { return x.id !== id; }); if (d.cur === id) d.cur = null; save(d);
-    var u = read(USO) || {}; Object.keys(u).forEach(function (x) { if (u[x] && u[x][id]) delete u[x][id]; }); write(USO, u); }
+    var u = read(USO) || {}; Object.keys(u).forEach(function (x) { if (u[x] && u[x][id]) delete u[x][id]; }); write(USO, u);
+    var ms = read('missao.v1'); if (ms && ms.j && ms.j[id]) { delete ms.j[id]; write('missao.v1', ms); } }
 
   /* Programar com Blocos guardava um progresso só para todos (chaves soltas maze1, bq-rascunho-...). Cada jogador do cadastro fica com uma cópia; as chaves soltas só saem depois de conferir a gravação. */
   function migraProg() { var soltas = [], i, k; try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (/^(puzzle|maze|bird|turtle|movie|music)\d+$|^bq-(rascunho-|maze-pele$)/.test(k)) soltas.push(k); } } catch (e) { return; }
@@ -237,7 +238,9 @@
       if (!p) { e.preventDefault(); if (d.players.length === 1) { d.cur = d.players[0].id; save(d); location.href = a.href; } else if (!d.players.length) novo(function () { location.href = a.href; }); else { box.classList.remove('fm-pisca'); void box.offsetWidth; box.classList.add('fm-pisca'); box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } });
     /* no app, o progresso guardado pode chegar um instante depois da página */
     var n = 0, t = setInterval(function () { var d = load(); if (JSON.stringify(d.players.map(function (p) { return p.name; })) !== JSON.stringify(JSON.parse(antes.slice(0, antes.lastIndexOf(']') + 1)).map(function (p) { return p.name; }))) draw(); if (++n > 8) clearInterval(t); }, 400);
-    addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); }); }
+  }
+  /* voltou pelo botão do navegador: a página congelada teria o progresso velho e salvaria por cima */
+  addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
   window.Familia = { load: load, save: save, cur: cur, ensure: ensure, add: addPlayer, edit: editPlayer, remove: removePlayer, gate: gate, secs: secs, day: day, uso: function () { return read(USO) || {}; }, profs: profs, GAMES: GAMES, esc: esc, novo: novo, over: over, more: mais, MAX: MAX };
   var file = BLK ? 'blockly/index.html' : location.pathname.split('/').pop() || 'index.html';

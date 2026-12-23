@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".art", "img", "tem-1"], ["#familia", ".on", "tem-2"], ["header", ".fm-p:nth-of-type(4)", "tem-3"]]</script>
-<script src="antigo.js?v=dea7f04f"></script>
+<script src="antigo.js?v=c9a87785"></script>
 
 <title>Arca do Saber</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=dea7f04f">
+<link rel="stylesheet" href="fonts/fonts.css?v=c9a87785">
 <style>
 
 :root { color-scheme: light;
@@ -158,11 +158,13 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
       <div class="info"><h2>Programar com Blocos</h2><span>Encaixe blocos e dê ordens ao computador.</span><b class="play">Jogar ▶</b></div>
     </a>
   </nav>
-  
+  <a id="pais" href="pais.html">👪 Área dos Pais</a>
 </main>
-<script src="familia.js?v=dea7f04f"></script>
+<script src="familia.js?v=c9a87785"></script>
+<script src="missao.js?v=c9a87785"></script>
 <script>
 { // leva junto ?mute=1 nos testes locais
+  document.getElementById('pais').href += location.search;
   if (location.search) for (const a of document.querySelectorAll('.game')) a.href = a.dataset.href + location.search;
 }
 { // versículo do dia: muda à meia-noite do aparelho, funciona sem internet; textos em paráfrase própria

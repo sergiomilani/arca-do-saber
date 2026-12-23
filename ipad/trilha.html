@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=dea7f04f"></script>
+<script src="antigo.js?v=c9a87785"></script>
 
-<script src="familia.js?v=dea7f04f"></script>
+<script src="familia.js?v=c9a87785"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=dea7f04f">
+<link rel="stylesheet" href="fonts/fonts.css?v=c9a87785">
 <style>
 
 :root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #58CC02; --okd: #3E9A00; --bad: #FF4B4B; --badd: #C93434; --gold: #FFC800; --paper: #FFFDF6; --blue: #1CB0F6; --blued: #1289C0; }
@@ -166,7 +166,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .lbody.tem-2 .keypad { align-content: start; } .lbody.tem-2 .answer, .lbody.tem-2 .keypad { grid-column: 2; }
   .line { min-height: 46px; } .tile { padding: 6px 12px; font-size: 18px; min-height: 44px; } .bank { gap: 6px; }
   .lbody > .qv.tem-3 svg { max-height: 104px; }
-  .lbody > * { flex-shrink: 0; } .qv svg { max-height: 122px; width: auto; max-width: 100%; }
+  .lbody > * { flex-shrink: 0; } .qv svg { max-height: 116px; width: auto; max-width: 100%; }
   .qv .big { font-size: 48px; line-height: 1.1; }
   .qv .say button { height: 64px; font-size: 34px; }
   .opts { grid-template-columns: repeat(4, 1fr); } .opts.three { grid-template-columns: repeat(3, 1fr); }
@@ -182,7 +182,13 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   #scr-done .tito { width: 90px; }
   .card { max-width: 720px; padding: 12px 18px; gap: 7px; } .card h2 { font-size: 20px; } .card input { padding: 6px 10px; font-size: 19px; }
   .pick button { height: 44px; min-width: 46px; font-size: 21px; } #np-av { flex-wrap: nowrap; } .card .tito { width: 70px; justify-self: center; }
-}
+}.cd > * { margin: calc(10px / 2) calc(10px / 2); } .cd { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; ; }
+.dica { background: #FFF6D6; border: 3px solid #FFD23F; border-radius: 14px; padding: 6px 12px; font-size: 18px; font-weight: 900; color: #5A4300; text-align: center; max-width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; } .dica .lamp { flex: none; margin-right: 8px; }
+.opts.two { grid-template-columns: 1fr 1fr !important; }
+.dica svg { max-width: 100%; height: auto; max-height: 120px; vertical-align: middle; } .dica .em { font-size: 40px; vertical-align: middle; } .dica .en { font-size: 24px; color: #A560E8; letter-spacing: 1px; }
+.dica button { width: 48px; height: 48px; border-radius: 12px; border: 3px solid #E5E5E5; background: #fff; font-size: 22px; vertical-align: middle; }
+.dica i { font-style: normal; display: inline-block; min-width: 34px; margin: 2px; padding: 4px 6px; border-radius: 8px; background: #fff; border: 2px solid #E0C46A; font-size: 20px; box-sizing: border-box; }
+@media (max-height: 520px) and (orientation: landscape) { .dica { padding: 3px 10px; font-size: 16px; max-width: 380px; } .dica svg { max-height: 84px; } .dica .em { font-size: 32px; } .dica button { width: 44px; height: 44px; } .cd .qv.ty .em { display: none; } .cd-type { flex-wrap: nowrap; } .cd-type .dica { flex: 0 1 auto; } .cd-type .dica .en { font-size: 19px; letter-spacing: 0; } .cd-type .qv { flex: none; } .cd .qv svg { max-height: 112px; } }
 
 #scr-title, #scr-map, #scr-lesson { padding-left: 0; padding-right: 0; --el: env(safe-area-inset-left, 0px); --er: env(safe-area-inset-right, 0px); }
 #scr-title .top { padding-left: max(14px, var(--el)); padding-right: max(14px, var(--er)); } .bar, .lt { padding-left: max(10px, var(--el)); padding-right: max(10px, var(--er)); } .lt { box-sizing: border-box; max-width: calc(760px + var(--el) + var(--er)); }
@@ -287,7 +293,8 @@ function cubeSVG(k, icon = '', lock = false) { const [t, a, b, g] = CUBE[k];
 function blocks(n, o = {}) { const per = o.per || 5, s = o.s || 40, col = o.c || '#3D8BE8', x0 = o.cross || 0; const rows = Math.ceil(n / per) || 1, w = Math.min(n, per) * s + 4, h = rows * s + 4; let g = '';
   for (let i = 0; i < n; i++) { const x = 2 + (i % per) * s, y = 2 + Math.floor(i / per) * s, crossed = i >= n - x0, c = crossed ? '#C9CED6' : col;
     g += `<rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s - 2}" fill="${c}"/><rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s * .2}" fill="${sh(c, .35)}"/><rect x="${x + s * .75}" y="${y + 1}" width="${s * .25 - 1}" height="${s - 2}" fill="${sh(c, -.22)}"/><rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s - 2}" fill="none" stroke="#0005" stroke-width="1.5"/>`
-      + (crossed ? `<path d="M${x + 6} ${y + 6}L${x + s - 6} ${y + s - 6}M${x + s - 6} ${y + 6}L${x + 6} ${y + s - 6}" stroke="#E5484D" stroke-width="4"/>` : ''); }
+      + (crossed ? `<path d="M${x + 6} ${y + 6}L${x + s - 6} ${y + s - 6}M${x + s - 6} ${y + 6}L${x + 6} ${y + s - 6}" stroke="#E5484D" stroke-width="4"/>` : '')
+      + (o.num !== undefined && !crossed ? `<text x="${x + s * .42}" y="${y + s * .72}" text-anchor="middle" font-size="${s * .46}" font-weight="900" fill="#fff" stroke="#0008" stroke-width="${s * .07}" paint-order="stroke">${o.lin ? i % per + 1 : o.num + i + 1}</text>` : ''); }
   return `<svg class="cube3" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${n} blocos">${g}</svg>`; }
 function tens(t, u, c = '#3FB34F') { const s = 22, w = t * (s + 6) + (u ? Math.ceil(u / 5) * s + 10 : 0) + 4, h = 10 * s + 4; let g = '';
   for (let i = 0; i < t; i++) for (let j = 0; j < 10; j++) g += `<rect x="${2 + i * (s + 6)}" y="${2 + j * s}" width="${s}" height="${s}" fill="${j % 2 ? c : sh(c, .15)}" stroke="#0005" stroke-width="1.5"/>`;
@@ -325,9 +332,9 @@ function clockSVG(h, m) { const a = (h % 12 + m / 60) * 30, b = m * 6, hand = (a
   let n = ''; for (let i = 1; i <= 12; i++) { const r = (i * 30 - 90) * Math.PI / 180; n += `<text x="${(70 + 50 * Math.cos(r)).toFixed(1)}" y="${(76 + 50 * Math.sin(r)).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#3C3C3C">${i}</text>`; }
   return `<svg viewBox="0 0 140 140" width="150" height="150" aria-hidden="true"><circle cx="70" cy="70" r="66" fill="#fff" stroke="#3C3C3C" stroke-width="5"/>${n}${hand(a, 26, 7, '#3D8BE8')}${hand(b, 38, 4, '#E5484D')}<circle cx="70" cy="70" r="5" fill="#3C3C3C"/></svg>`; }
 const SHAPES = [[3, 'triângulo'], [4, 'quadrado'], [5, 'pentágono'], [6, 'hexágono'], [0, 'círculo']];
-function shapeSVG(n, c = '#9B5DE5', sz = 120) { if (!n) return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="${c}" stroke="#3C3C3C" stroke-width="4"/></svg>`;
+function shapeSVG(n, c = '#9B5DE5', sz = 120, num) { if (!n) return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="${c}" stroke="#3C3C3C" stroke-width="4"/></svg>`;
   const pts = []; for (let i = 0; i < n; i++) { const r = (i * 360 / n - 90 + (n === 4 ? 45 : 0)) * Math.PI / 180; pts.push(`${(50 + 44 * Math.cos(r)).toFixed(1)},${(52 + 44 * Math.sin(r)).toFixed(1)}`); }
-  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true"><polygon points="${pts.join(' ')}" fill="${c}" stroke="#3C3C3C" stroke-width="4" stroke-linejoin="round"/></svg>`; }
+  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true"><polygon points="${pts.join(' ')}" fill="${c}" stroke="#3C3C3C" stroke-width="4" stroke-linejoin="round"/>${num ? pts.map((_, i) => { const m = ((i + .5) * 360 / n - 90 + (n === 4 ? 45 : 0)) * Math.PI / 180, d = 44 * Math.cos(Math.PI / n) - 13; return `<text x="${(50 + d * Math.cos(m)).toFixed(1)}" y="${(57 + d * Math.sin(m)).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${i + 1}</text>`; }).join('') : ''}</svg>`; }
 function fracSVG(n, k) { const w = 200 / n; let g = ''; for (let i = 0; i < n; i++) g += `<rect x="${4 + i * w}" y="4" width="${w}" height="70" fill="${i < k ? '#F28C28' : '#fff'}" stroke="#3C3C3C" stroke-width="4"/>`; return `<svg viewBox="0 0 208 78" width="230" height="86" aria-hidden="true">${g}</svg>`; }
 const NOMES = ['Lia', 'Davi', 'Nina', 'Theo', 'Malu', 'Caio'];
 const hh = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
@@ -340,73 +347,105 @@ const small = () => { const p = P(); return !p || p.age <= 6; };
 const IV = [1, 3, 7, 14];
 const dayN = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 const WU = {}; EN.forEach((U, u) => U.w.forEach(w => { if (!WU[w[0]]) WU[w[0]] = { u, w }; }));
-const keysOf = (c, u) => c === 'ing' ? EN[u].w.map(w => 'e:' + w[0]) : c === 'bib' ? Object.keys(BQ) : ['m:' + u];
+const FR = {}; EN.forEach((U, u) => U.s.forEach((x, j) => { FR[`s:${u}.${j}`] = { u, s: x }; }));   /* frases de montar */
+const keysOf = (c, u) => c === 'ing' ? EN[u].w.map(w => 'e:' + w[0]).concat(EN[u].s.map((_, j) => `s:${u}.${j}`)) : c === 'bib' ? Object.keys(BQ).concat(BT.map((_, i) => 'o:' + i)) : ['m:' + u];
 function revOf(p) { if (!p.rev || typeof p.rev !== 'object') { p.rev = {};   /* perfil antigo: o que já foi feito volta aos poucos, uma unidade por dia */
-    for (const c of ['ing', 'mat']) for (let u = 0; u < COURSES[c].length && (u + 1) * 7 <= ((p.pos && p.pos[c]) || 0); u++) keysOf(c, u).forEach(k => { p.rev[k] = { a: 1, e: 0, n: 0, d: dayN() + 1 + u }; }); }
+    for (const c of ['ing', 'mat']) for (let u = 0; u < COURSES[c].length && (u + 1) * 7 <= ((p.pos && p.pos[c]) || 0); u++) keysOf(c, u).filter(k => k[0] !== 's').forEach(k => { p.rev[k] = { a: 1, e: 0, n: 0, d: dayN() + 1 + u }; }); }
   return p.rev; }
 function mark(keys, ok) { const p = P(); if (!p || !keys) return; const R = revOf(p), t = dayN();
   keys.forEach(k => { const x = R[k] = R[k] || { a: 0, e: 0, n: -1, d: t };
     if (!ok) { x.e++; x.n = 0; x.d = t + 1; } else { x.a++; if (x.d <= t) { x.n = Math.min(x.n + 1, IV.length - 1); x.d = t + IV[x.n]; } } }); save(); }
-const known = (c, k) => c === 'ing' ? k.startsWith('e:') && WU[k.slice(2)] : c === 'bib' ? BQ[k] : k.startsWith('m:') && MA[+k.slice(2)];
+const known = (c, k) => c === 'ing' ? (k.startsWith('e:') && WU[k.slice(2)]) || FR[k] : c === 'bib' ? BQ[k] || (/^o:\d+$/.test(k) && BT[+k.slice(2)]) : k.startsWith('m:') && MA[+k.slice(2)];
 function due(p, c) { const R = revOf(p), t = dayN(), bad = x => x.e / Math.max(1, x.a + x.e);
+  for (const k in R) if (R[k].d > t + 14) R[k].d = t + 1;   /* o relógio do aparelho estava adiantado: não deixa a revisão sumir */
   return Object.keys(R).filter(k => known(c, k) && R[k].d <= t).sort((a, b) => bad(R[b]) - bad(R[a]) || R[b].e - R[a].e || R[a].d - R[b].d); }
 function review() { const p = P(), c = DB.course || 'ing', d = due(p, c); if (!d.length) { toast('Nada para revisar agora! 🌱'); return; }
-  const six = p.age <= 6, n = Math.max(6, Math.min(8, d.length)), ks = Array.from({ length: n }, (_, i) => d[i % d.length]);
+  /* poucos itens vencidos: completa com outros já vistos (os mais perto de vencer), para não repetir a mesma pergunta */
+  const six = p.age <= 6, R = revOf(p), ks = d.slice(0, 8), mais = Object.keys(R).filter(k => known(c, k) && R[k].d > dayN()).sort((x, y) => R[x].d - R[y].d);
+  while (ks.length < 6 && mais.length) ks.push(mais.shift());
+  if (c === 'mat') for (let i = 0; ks.length < 6; i++) ks.push(ks[i]);
   const TY = six ? ['listen', 'img'] : p.age >= 8 ? ['listen', 'word', 'type', 'pt2en'] : ['listen', 'word', 'pt2en'];
-  const q = c === 'mat' ? genMat(0, 0, false, ks.map(k => +k.slice(2))) : c === 'bib' ? ks.map(bibEx) : ks.map((k, i) => { const { u, w } = WU[k.slice(2)]; return engEx(TY[(i + Math.floor(i / d.length)) % TY.length], w, EN[u].w, six); });
-  Object.assign(L, { c, u: 0, i: -1, test: false, review: true, q, hearts: 5, ok: 0, miss: 0, t0: Date.now() }); L.total = q.length; L.idx = 0; show('scr-lesson'); next(); }
+  const q = c === 'mat' ? genMat(0, 0, false, ks.map(k => +k.slice(2))) : c === 'bib' ? ks.map(k => k[0] === 'o' ? bibOrd(+k.slice(2)) : bibEx(k))
+    : ks.map((k, i) => { if (FR[k]) return buildEx(FR[k].u, FR[k].s, Math.random() < .35, nv('ing:' + FR[k].u)); const { u, w } = WU[k.slice(2)]; NIV = nv('ing:' + u); return assunto(engEx(NIV < 0 ? (i % 2 ? 'img' : 'listen') : TY[i % TY.length], w, EN[u].w, six), 'ing:' + u); });
+  Object.assign(L, { c, u: 0, i: -1, test: false, review: true, q, hearts: 5, ok: 0, miss: 0, bar: 0, lem: 0, t0: Date.now() }); L.total = q.length; L.idx = 0; show('scr-lesson'); next(); }
+
+/* ---------- dificuldade que se ajusta ----------
+   p.nivel guarda, por assunto ("ing:3", "mat:0", "bib:2"): v de -2 (com bastante ajuda) a 2 (mais difícil) e h, os últimos acertos (1) e erros (0).
+   Só a primeira tentativa conta. A criança não vê nível nem nota. Perfil antigo: a Matemática começa no p.boost que já tinha. */
+let NIV = 0;
+function nv(s) { const p = P(), x = p && p.nivel && p.nivel[s]; return x ? Math.max(-2, Math.min(2, +x.v || 0)) : p && s.startsWith('mat:') ? Math.max(0, Math.min(2, +p.boost || 0)) : 0; }
+function anota(s, ok) { const p = P(); if (!p || !s) return 0; if (!p.nivel || typeof p.nivel !== 'object') p.nivel = {};
+  const v = nv(s), h = (((p.nivel[s] || {}).h || '') + (ok ? 1 : 0)).slice(-6), e = h.split('0').length - 1, d = h.endsWith('00') || e >= 3 ? -1 : !e && h.length >= (v < 0 ? 4 : 6) ? 1 : 0;
+  p.nivel[s] = { v: Math.max(-2, Math.min(2, v + d)), h: d ? '' : h }; save(); return d; }
+/* menos opções: fica a certa e algumas erradas */
+function poda(ops, ans, n) { if (ops.length <= n) return ops; const er = shuffle(ops.filter(o => o.v !== ans)).slice(0, n - 1); return ops.filter(o => o.v === ans || er.includes(o)); }
+function assunto(ex, s, mk) { ex.s = s; if (mk) ex.mk = mk; if (ex.t === 'pick' && NIV < 0) ex.opts = poda(ex.opts, ex.ans, Math.max(2, (small() ? 3 : 4) + (NIV < -1 ? -1 : small() ? 0 : -1))); return ex; }
+/* na segunda tentativa, ou quando o assunto está difícil: menos opções, dica com desenho e nada de teclado de números */
+function ajuda(ex) { if (ex.t === 'teach' || !(ex.re || (ex.s && nv(ex.s) <= -2))) return ex; const x = { ...ex, help: true };
+  if (x.t === 'num') { x.t = 'pick'; x.opts = numOpts(x.ans, 3, Math.max(2, Math.ceil(x.ans * .2))); }
+  if (x.t === 'pick' && x.re) x.opts = poda(x.opts, x.ans, 2);
+  if (x.t === 'build' && x.srcL !== 'x') x.bank = shuffle(x.ans); return x; }
+/* depois de dois erros seguidos: um cartão que relembra o assunto, e só então a lição continua */
+function lembra(ex) { const [c, u] = ex.s.split(':'); if (c === 'mat') return mathTeach(+u, small());
+  if (c === 'bib') return { t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${BT[u].e}</span>`, text: BT[u].a };
+  const w = ex.w || pickR(EN[u].w); return { t: 'teach', w, de: 1, ins: [S('Escute!')], text: '' }; }
+const faixa = (a, sep = '') => a.map(x => `<i>${x}</i>`).join(sep);
+/* evita repetir a mesma pergunta na lição */
+const sig = ex => ex.t + JSON.stringify([ex.ins, ex.k, ex.ans, ex.sg]);
+function novo(us, f) { let ex; for (let t = 0; t < 30; t++) { ex = f(); if (!us.has(sig(ex))) break; } us.add(sig(ex)); return ex; }
 
 /* ---------- geradores ---------- */
 const S = (t, l = 'pt') => [t, l];
 function numOpts(ans, n = 4, spread = 3) { const s = new Set([ans]); let g = 0; while (s.size < n && g++ < 60) { const v = ans + (rnd(spread * 2 + 1) - spread); if (v >= 0) s.add(v); } let k = 1; while (s.size < n) s.add(ans + spread + k++); return shuffle([...s]).map(v => ({ h: `<b style="font-size:34px">${v}</b>`, v, txt: true })); }
-function numEx(ins, say, q, ans, kp) { return kp ? { t: 'num', ins, say, q, ans, show: String(ans) } : { t: 'pick', ins, say, q, opts: numOpts(ans, small() ? 3 : 4, Math.max(2, Math.ceil(ans * .2))), ans, show: String(ans) }; }
-function genMat(u, k, test, only) { const p = P(), six = p.age <= 6, L = Math.min(3, (six ? 0 : 1) + (k >= 3 ? 1 : 0) + (test ? 1 : 0) + (p.boost || 0)), N = test ? 10 : 8, out = [], kp = () => !six && Math.random() < .4;
+function numEx(ins, say, q, ans, kp, aj) { return Object.assign(kp ? { t: 'num', ins, say, q, ans, show: String(ans) } : { t: 'pick', ins, say, q, opts: numOpts(ans, small() && NIV < 1 ? 3 : 4, NIV > 0 ? 2 : Math.max(2, Math.ceil(ans * .2))), ans, show: String(ans) }, aj); }
+function genMat(u, k, test, only) { const p = P(), six = p.age <= 6, N = test ? 10 : 8, out = [], us = new Set(), kp = () => !six && NIV >= 0 && Math.random() < [.4, .65, .9][NIV]; let L = 0;
+  const qv = x => `<div class="qv">${x}</div>`, conta2 = (a, b) => ({ qh: qv(`${blocks(a, { c: COLS[0], num: 0 })}<span class="eq">+</span>${blocks(b, { c: COLS[1], num: a })}`) }), torres = (a, b, o) => ({ dica: `${tens(Math.floor(a / 10), a % 10)} ${o} ${tens(Math.floor(b / 10), b % 10, '#3D8BE8')}` });
   const plus = (a, b) => `<div class="qv">${blocks(a, { c: COLS[0] })}<span class="eq">+</span>${blocks(b, { c: COLS[1] })}</div>`;
   const G = [
-    () => pickR([() => { const n = 1 + rnd([6, 10, 15, 20][L]); return numEx([S('Quantos blocos tem aqui?')], null, `<div class="qv">${blocks(n, { c: pickR(COLS) })}</div>`, n, kp()); },
-      () => { const n = rnd([9, 19, 49, 99][L]) + 1; return numEx([S(`Que número vem depois do ${n}?`)], null, `<div class="qv"><span class="big">${n} ➡️ ❓</span></div>`, n + 1, kp()); },
-      () => { const a = 1 + rnd([6, 10, 12, 15][L]); let b = 1 + rnd([6, 10, 12, 15][L]); if (b === a) b = a + 1; const opts = shuffle([a, b]).map((v, i) => ({ h: blocks(v, { c: COLS[i + 2], s: 22 }), v })); return { t: 'pick', ins: [S('Qual grupo tem mais blocos?')], opts, ans: Math.max(a, b), show: `o grupo com ${Math.max(a, b)}` }; }])(),
+    () => pickR([() => { const n = 1 + rnd([6, 10, 15, 20][L]), c = pickR(COLS); return numEx([S('Quantos blocos tem aqui?')], null, qv(blocks(n, { c })), n, kp(), { qh: qv(blocks(n, { c, num: 0 })) }); },
+      () => { const n = rnd([9, 19, 49, 99][L]) + 1; return numEx([S(`Que número vem depois do ${n}?`)], null, `<div class="qv"><span class="big">${n} ➡️ ❓</span></div>`, n + 1, kp(), { dica: faixa([n - 2, n - 1, n].filter(x => x >= 0).concat('❓')) }); },
+      () => { const a = 1 + rnd([6, 10, 12, 15][L]); let b = 1 + rnd([6, 10, 12, 15][L]); if (b === a) b = a + 1; const cor = {}, opts = shuffle([a, b]).map((v, i) => ({ h: blocks(v, { c: cor[v] = COLS[i + 2], s: 22 }), v })); return { sg: [a, b].sort(), dica: [a, b].map(v => blocks(v, { per: 20, s: 12, c: cor[v] })).join('<br>'), t: 'pick', ins: [S('Qual grupo tem mais blocos?')], opts, ans: Math.max(a, b), show: `o grupo com ${Math.max(a, b)}` }; }])(),
     () => { const M = [5, 10, 20, 50][L], a = 1 + rnd(M - 1), b = 1 + rnd(Math.max(1, M - a)), story = Math.random() < .35;
       const ins = story ? [S(`${pickR(['Tito', 'A Raposa Tito'])} tinha ${a} ${a === 1 ? 'diamante' : 'diamantes'} e achou mais ${b}. Quantos ele tem agora?`)] : [S(`Quanto é ${a} + ${b}?`)];
-      return numEx(ins, story ? null : [S(`Quanto é ${a} mais ${b}?`)], a + b <= 20 ? plus(a, b) : `<div class="qv"><span class="big" style="font-size:64px">${a} + ${b}</span></div>`, a + b, kp()); },
+      return numEx(ins, story ? null : [S(`Quanto é ${a} mais ${b}?`)], a + b <= 20 ? plus(a, b) : `<div class="qv"><span class="big" style="font-size:64px">${a} + ${b}</span></div>`, a + b, kp(), a + b <= 20 ? conta2(a, b) : torres(a, b, '+')); },
     () => { const M = [6, 10, 20, 50][L], a = 2 + rnd(M - 1), b = 1 + rnd(a - 1), story = Math.random() < .35;
       const ins = story ? [S(`Havia ${a} ${a === 1 ? 'bloco' : 'blocos'} na torre. ${b === 1 ? 'Caiu' : 'Caíram'} ${b}. Quantos ficaram?`)] : [S(`Quanto é ${a} − ${b}?`)];
-      return numEx(ins, story ? null : [S(`Quanto é ${a} menos ${b}?`)], a <= 20 ? `<div class="qv">${blocks(a, { c: COLS[3], cross: b })}</div>` : `<div class="qv"><span class="big" style="font-size:64px">${a} − ${b}</span></div>`, a - b, kp()); },
+      return numEx(ins, story ? null : [S(`Quanto é ${a} menos ${b}?`)], a <= 20 ? `<div class="qv">${blocks(a, { c: COLS[3], cross: b })}</div>` : `<div class="qv"><span class="big" style="font-size:64px">${a} − ${b}</span></div>`, a - b, kp(), a <= 20 ? { qh: qv(blocks(a, { c: COLS[3], cross: b, num: 0 })) } : torres(a, b, '−')); },
     () => Math.random() < .5 ? (() => { const M = [10, 20, 50, 100][L], a = rnd(M), b = Math.random() < .2 ? a : rnd(M), ans = a > b ? '>' : a < b ? '<' : '=';
-        return { t: 'pick', ins: [S(`Compare: ${a} e ${b}`)], say: [S(`Compare ${a} e ${b}. Qual sinal usar?`)], q: `<div class="qv"><span class="big" style="font-size:64px">${a} ❓ ${b}</span></div>`, opts: shuffle([['>', 'maior'], ['<', 'menor'], ['=', 'igual']]).map(([v, t]) => ({ h: `<b style="font-size:40px">${v}</b><small>${t}</small>`, v, txt: true })), ans, show: `${a} ${ans} ${b}` }; })()
-      : (() => { const st = pickR([[1], [1, 2], [2, 5, 10], [2, 3, 5, 10]][L]), a = rnd(st * 5) + 1, seq = [0, 1, 2].map(i => a + i * st); return numEx([S('Que número completa a sequência?')], null, `<div class="qv"><span class="big" style="font-size:54px">${seq.join(', ')}, ❓</span></div>`, a + 3 * st, kp()); })(),
-    () => six ? (() => { const u = rnd(10); return numEx([S('Quantos blocos? Uma torre tem 10.')], null, `<div class="qv">${tens(1, u)}</div>`, 10 + u, false); })()
-      : pickR([() => { const t = 1 + rnd(L > 1 ? 9 : 5), u = rnd(10); return numEx([S('Que número é este? Cada torre tem 10.')], null, `<div class="qv">${tens(t, u)}</div>`, t * 10 + u, kp()); },
-        () => { const a = (1 + rnd(5)) * 10, b = (1 + rnd(4)) * 10; return numEx([S(`Quanto é ${a} + ${b}?`)], [S(`Quanto é ${a} mais ${b}?`)], `<div class="qv">${tens(a / 10, 0)}<span class="eq">+</span>${tens(b / 10, 0, '#3D8BE8')}</div>`, a + b, kp()); },
-        () => { const n = 11 + rnd(88); return numEx([S(`Quantas dezenas tem o número ${n}?`)], null, `<div class="qv"><span class="big" style="font-size:72px">${n}</span></div>`, Math.floor(n / 10), kp()); }])(),
-    () => six ? (Math.random() < .5 ? (() => { const a = 1 + rnd(5); return numEx([S(`Qual é o dobro de ${a}?`)], null, plus(a, a), a * 2, false); })()
-        : (() => { const a = 1 + rnd(5); return numEx([S(`Qual é a metade de ${a * 2}?`)], null, `<div class="qv">${blocks(a * 2, { c: COLS[4], per: a })}</div>`, a, false); })())
-      : (() => { const a = 2 + rnd(L > 1 ? 4 : 3), b = pickR(L > 1 ? [2, 3, 4, 5, 10] : [2, 3, 5]); return numEx([S(`Quanto é ${a} × ${b}?`)], [S(`Quanto é ${a} vezes ${b}?`)], `<div class="qv">${blocks(a * b, { per: b, c: COLS[rnd(5)], s: b > 5 ? 18 : 26 })}</div>`, a * b, kp()); })(),
+        return { t: 'pick', ins: [S(`Compare: ${a} e ${b}`)], say: [S(`Compare ${a} e ${b}. Qual sinal usar?`)], q: `<div class="qv"><span class="big" style="font-size:64px">${a} ❓ ${b}</span></div>`, opts: shuffle([['>', 'maior'], ['<', 'menor'], ['=', 'igual']]).map(([v, t]) => ({ h: `<b style="font-size:40px">${v}</b><small>${t}</small>`, v, txt: true })), ans, show: `${a} ${ans} ${b}`, dica: [a, b].map((v, i) => `<svg viewBox="0 0 240 26" width="240" height="26" aria-hidden="true"><rect x="36" y="3" width="${(v / Math.max(a, b, 1) * 200 + 2).toFixed(0)}" height="20" fill="${COLS[i]}"/><text x="30" y="20" text-anchor="end" font-size="18" font-weight="900">${v}</text></svg>`).join('<br>') }; })()
+      : (() => { const st = pickR([[1], [1, 2], [2, 5, 10], [2, 3, 5, 10]][L]), a = rnd(st * 5) + 1, seq = [0, 1, 2].map(i => a + i * st); return numEx([S('Que número completa a sequência?')], null, `<div class="qv"><span class="big" style="font-size:54px">${seq.join(', ')}, ❓</span></div>`, a + 3 * st, kp(), { dica: faixa(seq.concat('❓'), ` +${st} ` ) }); })(),
+    () => six ? (() => { const u = rnd(10), t = NIV > 0 ? 1 + rnd(NIV + 1) : 1; return numEx([S('Quantos blocos? Uma torre tem 10.')], null, qv(tens(t, u)), t * 10 + u, false, { dica: faixa(Array(t).fill(10).concat(u), ' + ') }); })()
+      : pickR([() => { const t = 1 + rnd(L > 1 ? 9 : 5), u = rnd(10); return numEx([S('Que número é este? Cada torre tem 10.')], null, `<div class="qv">${tens(t, u)}</div>`, t * 10 + u, kp(), { dica: `${faixa([t])} × 10 + ${faixa([u])}` }); },
+        () => { const a = (1 + rnd(5)) * 10, b = (1 + rnd(4)) * 10; return numEx([S(`Quanto é ${a} + ${b}?`)], [S(`Quanto é ${a} mais ${b}?`)], `<div class="qv">${tens(a / 10, 0)}<span class="eq">+</span>${tens(b / 10, 0, '#3D8BE8')}</div>`, a + b, kp(), { dica: `${faixa([a / 10])} + ${faixa([b / 10])} torres de 10` }); },
+        () => { const n = 11 + rnd(88); return numEx([S(`Quantas dezenas tem o número ${n}?`)], null, `<div class="qv"><span class="big" style="font-size:72px">${n}</span></div>`, Math.floor(n / 10), kp(), { dica: tens(Math.floor(n / 10), n % 10) }); }])(),
+    () => six ? (Math.random() < .5 ? (() => { const a = 1 + rnd(5) + (NIV > 0 ? rnd(6) : 0); return numEx([S(`Qual é o dobro de ${a}?`)], null, plus(a, a), a * 2, false, conta2(a, a)); })()
+        : (() => { const a = 1 + rnd(5) + (NIV > 0 ? rnd(6) : 0), o = { c: COLS[4], per: a, s: a > 5 ? 28 : 40 }; return numEx([S(`Qual é a metade de ${a * 2}?`)], null, qv(blocks(a * 2, o)), a, false, { qh: qv(blocks(a * 2, { ...o, num: 0, lin: 1 })) }); })())
+      : (() => { const a = 2 + rnd(L > 1 ? 4 : 3), b = pickR(L > 1 ? [2, 3, 4, 5, 10] : [2, 3, 5]); return numEx([S(`Quanto é ${a} × ${b}?`)], [S(`Quanto é ${a} vezes ${b}?`)], `<div class="qv">${blocks(a * b, { per: b, c: COLS[rnd(5)], s: b > 5 ? 18 : 26 })}</div>`, a * b, kp(), { dica: faixa(Array.from({ length: a - 1 }, (_, i) => b * (i + 1)).concat('❓'), ` +${b} `) }); })(),
     // 7. dividir / repartir
-    () => { const g = six ? pickR([2, 3]) : pickR(L > 1 ? [2, 3, 4, 5] : [2, 3]), each = 1 + rnd(six ? 3 : L > 1 ? 6 : 4), tot = g * each, thing = pickR(['diamantes', 'maçãs', 'blocos', 'biscoitos']);
-      const pic = `<div class="qv">${blocks(tot, { per: each, c: COLS[rnd(5)], s: tot > 20 ? 20 : 28 })}</div>`;
-      return Math.random() < .5 || six ? numEx([S(`São ${tot} ${thing} para ${g} amigos. Cada um ganha ${thing === 'maçãs' ? 'quantas' : 'quantos'}, igualzinho?`)], null, pic, each, kp())
-        : numEx([S(`Quanto é ${tot} ÷ ${g}?`)], [S(`Quanto é ${tot} dividido por ${g}?`)], `<div class="qv"><span class="big" style="font-size:64px">${tot} ÷ ${g}</span></div>`, each, kp()); },
+    () => { const g = six ? pickR(NIV > 0 ? [2, 3, 4] : [2, 3]) : pickR(L > 1 ? [2, 3, 4, 5] : [2, 3]), each = 1 + rnd(six ? (NIV > 0 ? 5 : 3) : L > 1 ? 6 : 4), tot = g * each, thing = pickR(['diamantes', 'maçãs', 'blocos', 'biscoitos']);
+      const o = { per: each, c: COLS[rnd(5)], s: tot > 20 ? 20 : 28 }, pic = qv(blocks(tot, o)), pn = blocks(tot, { ...o, num: 0, lin: 1 });
+      return Math.random() < .5 || six ? numEx([S(`São ${tot} ${thing} para ${g} amigos. Cada um ganha ${thing === 'maçãs' ? 'quantas' : 'quantos'}, igualzinho?`)], null, pic, each, kp(), { qh: qv(pn) })
+        : numEx([S(`Quanto é ${tot} ÷ ${g}?`)], [S(`Quanto é ${tot} dividido por ${g}?`)], `<div class="qv"><span class="big" style="font-size:64px">${tot} ÷ ${g}</span></div>`, each, kp(), { dica: pn }); },
     // 8. horas
     () => { const h = 1 + rnd(12), m = six || L < 2 ? (six ? 0 : pickR([0, 30])) : pickR([0, 15, 30, 45]);
-      if (six) { const opts = new Set([h]); while (opts.size < 3) opts.add(1 + rnd(12)); return { t: 'pick', ins: [S('Que horas são? O ponteiro pequeno mostra a hora.')], q: `<div class="qv">${clockSVG(h, 0)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:30px">${v} h</b>`, v, txt: true })), ans: h, show: `${h} horas` }; }
-      const ans = hh(h, m), opts = new Set([ans]); while (opts.size < 4) opts.add(Math.random() < .5 ? hh(1 + rnd(12), m) : hh(h, pickR([0, 15, 30, 45])));
-      return { t: 'pick', ins: [S('Que horas são?')], q: `<div class="qv">${clockSVG(h, m)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:30px">${v}</b>`, v, txt: true })), ans, show: ans }; },
+      if (six) { const opts = new Set([h]); while (opts.size < (NIV > 0 ? 4 : 3)) opts.add(1 + rnd(12)); return { t: 'pick', dica: '<span style="color:#1F6FC4">Azul: a hora</span>', ins: [S('Que horas são? O ponteiro pequeno mostra a hora.')], q: `<div class="qv">${clockSVG(h, 0)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:30px">${v} h</b>`, v, txt: true })), ans: h, show: `${h} horas` }; }
+      const ans = hh(h, m), opts = new Set([ans]); while (opts.size < 4) opts.add(Math.random() < .5 ? hh(NIV > 0 ? (h + pickR([0, 10])) % 12 + 1 : 1 + rnd(12), m) : hh(h, pickR([0, 15, 30, 45])));
+      return { t: 'pick', dica: '<span style="color:#1F6FC4">Azul: a hora</span><br><span style="color:#C2302F">Vermelho: os minutos</span><br>3 → 15 · 6 → 30 · 9 → 45', ins: [S('Que horas são?')], q: `<div class="qv">${clockSVG(h, m)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:30px">${v}</b>`, v, txt: true })), ans, show: ans }; },
     // 9. formas e frações
-    () => { if (six || Math.random() < .45) { const sh = pickR(SHAPES.slice(0, six ? 4 : 5)); if (Math.random() < .5 && sh[0]) return numEx([S(`Quantos lados tem o ${sh[1]}?`)], null, `<div class="qv">${shapeSVG(sh[0], pickR(COLS))}</div>`, sh[0], kp());
-        const opts = shuffle(SHAPES.slice(0, six ? 4 : 5)).filter(x => x !== sh).slice(0, (six ? 3 : 4) - 1).concat([sh]); return { t: 'pick', ins: [S(`Qual é o ${sh[1]}?`)], opts: shuffle(opts).map(x => ({ h: shapeSVG(x[0], COLS[rnd(5)], 70), v: x[1] })), ans: sh[1], show: sh[1] }; }
+    () => { if (six || Math.random() < .45) { const sh = pickR(SHAPES.slice(0, six && NIV < 1 ? 4 : 5)), cs = pickR(COLS); if (Math.random() < .5 && sh[0]) return numEx([S(`Quantos lados tem o ${sh[1]}?`)], null, qv(shapeSVG(sh[0], cs)), sh[0], kp(), { qh: qv(shapeSVG(sh[0], cs, 120, 1)) });
+        const opts = shuffle(SHAPES.slice(0, six && NIV < 1 ? 4 : 5)).filter(x => x !== sh).slice(0, (six && NIV < 1 ? 3 : 4) - 1).concat([sh]); return { t: 'pick', dica: sh[0] ? `Conte os lados: ${faixa([sh[0]])}` : 'Não tem pontas', ins: [S(`Qual é o ${sh[1]}?`)], opts: shuffle(opts).map(x => ({ h: shapeSVG(x[0], COLS[rnd(5)], 70), v: x[1] })), ans: sh[1], show: sh[1] }; }
       const n = pickR(L > 1 ? [2, 3, 4, 5, 6] : [2, 3, 4]), k = L > 1 ? 1 + rnd(n - 1) : 1, ans = `${k}/${n}`, opts = new Set([ans]); while (opts.size < 4) { const n2 = 2 + rnd(5); const k2 = 1 + rnd(n2 - 1); if (![...opts].some(o => { const [x, y] = o.split('/'); return x * n2 === k2 * y; })) opts.add(`${k2}/${n2}`); }
-      return { t: 'pick', ins: [S('Que fração da barra está pintada de laranja?')], q: `<div class="qv">${fracSVG(n, k)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:32px">${v}</b>`, v, txt: true })), ans, show: ans }; },
+      return { t: 'pick', dica: `<span style="color:#B85A00">pintadas: ${k}</span><br>todas as partes: ${n}`, ins: [S('Que fração da barra está pintada de laranja?')], q: `<div class="qv">${fracSVG(n, k)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:32px">${v}</b>`, v, txt: true })), ans, show: ans }; },
     // 10. problemas
-    () => { if (six) { const a = 2 + rnd(9), b = 1 + rnd(8), add = Math.random() < .5 || b >= a;
-        return add ? numEx([S(`${pickR(NOMES)} tinha ${a} figurinhas e ganhou ${b}. Quantas tem agora?`)], null, plus(a, b), a + b, false) : numEx([S(`Tinha ${a} passarinhos na árvore. Voaram ${b}. Quantos ficaram?`)], null, `<div class="qv">${blocks(a, { c: COLS[2], cross: b })}</div>`, a - b, false); }
+    () => { if (six) { const alto = NIV > 0, a = alto ? 6 + rnd(5) : 2 + rnd(9), b = alto ? 3 + rnd(6) : 1 + rnd(8), add = Math.random() < .5 || b >= a || b < 2;
+        return add ? numEx([S(`${pickR(NOMES)} tinha ${a} figurinhas e ganhou ${b}. Quantas tem agora?`)], null, plus(a, b), a + b, false, conta2(a, b)) : numEx([S(`Tinha ${a} passarinhos na árvore. Voaram ${b}. Quantos ficaram?`)], null, `<div class="qv">${blocks(a, { c: COLS[2], cross: b })}</div>`, a - b, false, { qh: qv(blocks(a, { c: COLS[2], cross: b, num: 0 })) }); }
       const big = `<div class="qv"><span class="big" style="font-size:54px">🧩</span></div>`;
-      return pickR([() => { const a = 2 + rnd(L > 1 ? 8 : 4), b = 2 + rnd(L > 1 ? 8 : 4), c = 1 + rnd(9); return numEx([S(`Tito tem ${a} caixas com ${b} diamantes em cada. Depois achou mais ${c}. Quantos diamantes ele tem?`)], null, big, a * b + c, kp()); },
-        () => { const a = 20 + rnd(L > 1 ? 60 : 30), b = 1 + rnd(15), c = 1 + rnd(10); return numEx([S(`${pickR(NOMES)} tinha ${a} blocos. Usou ${b} numa casa e ganhou ${c}. Com quantos ficou?`)], null, big, a - b + c, kp()); },
-        () => { const g = pickR([2, 3, 4, 5]), e = 2 + rnd(L > 1 ? 8 : 5); return numEx([S(`${g * e} figurinhas foram divididas igualmente entre ${g} crianças. Quantas cada uma ganhou?`)], null, big, e, kp()); },
-        () => { const a = 5 + rnd(L > 1 ? 40 : 15), d = 3 + rnd(L > 1 ? 30 : 10); return numEx([S(`Um trem tem ${a} vagões. Outro tem ${a + d}. Quantos vagões a mais tem o segundo?`)], null, big, d, kp()); }])(); },
+      return pickR([() => { const a = 2 + rnd(L > 1 ? 8 : 4), b = 2 + rnd(L > 1 ? 8 : 4), c = 1 + rnd(9); return numEx([S(`Tito tem ${a} caixas com ${b} diamantes em cada. Depois achou mais ${c}. Quantos diamantes ele tem?`)], null, big, a * b + c, kp(), { dica: `Primeiro ${faixa([`${a} × ${b}`])}<br>depois ${faixa([`+ ${c}`])}` }); },
+        () => { const a = 20 + rnd(L > 1 ? 60 : 30), b = 1 + rnd(15), c = 1 + rnd(10); return numEx([S(`${pickR(NOMES)} tinha ${a} blocos. Usou ${b} numa casa e ganhou ${c}. Com quantos ficou?`)], null, big, a - b + c, kp(), { dica: `Primeiro ${faixa([`${a} − ${b}`])}<br>depois ${faixa([`+ ${c}`])}` }); },
+        () => { const g = pickR([2, 3, 4, 5]), e = 2 + rnd(L > 1 ? 8 : 5); return numEx([S(`${g * e} figurinhas foram divididas igualmente entre ${g} crianças. Quantas cada uma ganhou?`)], null, big, e, kp(), { dica: faixa([`${g * e} ÷ ${g}`]) + '<br>' + faixa([`${g} × ❓ = ${g * e}`]) }); },
+        () => { const a = 5 + rnd(L > 1 ? 40 : 15), d = 3 + rnd(L > 1 ? 30 : 10); return numEx([S(`Um trem tem ${a} vagões. Outro tem ${a + d}. Quantos vagões a mais tem o segundo?`)], null, big, d, kp(), { dica: faixa([`${a + d} − ${a}`]) }); }])(); },
   ];
-  const mk = x => ({ ...G[x](), k: ['m:' + x] });
+  const faz = x => { NIV = nv('mat:' + x); L = Math.max(0, Math.min(3, (six ? 0 : 1) + (k >= 3 ? 1 : 0) + (test ? 1 : 0) + NIV)); return assunto({ ...G[x](), k: ['m:' + x] }, 'mat:' + x, () => mk(x)); }, mk = x => novo(us, () => faz(x));
   if (only) return only.map(mk);
   if (k === 0 && !test) out.push(mathTeach(u, six));
   while (out.length < N) out.push(mk(u));
@@ -425,7 +464,12 @@ function mathTeach(u, six) { const T = [
     ['<span class="big" style="font-size:60px">🧩</span>', six ? 'Nas historinhas, ganhar é somar e perder é tirar!' : 'Leia com calma, descubra o que acontece primeiro e faça uma conta de cada vez.']];
   const [q, t] = T[u]; return { t: 'teach', ins: [S('Aprenda!')], q, text: t }; }
 const typable = w => /^[a-z]{2,8}$/.test(w[0]);
-function engEx(t, w, pool, six) { const ops = shuffle([w, ...shuffle(pool.filter(x => x !== w)).slice(0, (six ? 3 : 4) - 1)]), k = ['e:' + w[0]]; if (t === 'type' && !typable(w)) t = 'word';
+/* figuras que servem para mais de uma palavra não aparecem juntas ("please" e "thank you" usam mãozinhas e carinhas parecidas) */
+const PARECE = [['please', 'sad'], ['please', 'thank you']], junto = (a, b) => !PARECE.some(x => x.includes(a[0]) && x.includes(b[0]));
+const outras = (w, pool, n) => shuffle(pool.filter(x => x !== w)).filter(x => junto(x, w)).slice(0, n);
+function engEx(t, w, pool, six) { const x = engEx0(t, w, pool, six), say = `<button data-say="${esc(w[0])}" aria-label="Ouvir">🔊</button>`; x.w = w; x.sg = x.t + JSON.stringify(x.ins);
+  x.dica = t === 'img' || t === 'listen' ? `<b class="en">${esc(w[0])}</b> = ${esc(w[1])}` : x.t === 'type' ? `<b class="en">${w[0].split('').map((l, i) => i % 2 && i < w[0].length - 1 ? '_' : l).join(' ')}</b>` : `${t === 'pt2en' ? `<span class="em">${w[2]}</span>` : esc(w[1])} ${say}`; return x; }
+function engEx0(t, w, pool, six) { const ops = shuffle([w, ...outras(w, pool, (six && NIV < 1 ? 3 : 4) - 1)]), k = ['e:' + w[0]]; if (t === 'type' && !typable(w)) t = 'word';
   const pics = () => ops.map(x => ({ h: `<span class="em">${x[2]}</span>`, v: x[0] })), txts = () => ops.map(x => ({ h: x[0], v: x[0], en: x[0], txt: true }));
   const say = `<div class="say"><button data-say="${esc(w[0])}" aria-label="Ouvir">🔊</button><button class="slow" data-say="${esc(w[0])}" data-slow="1" aria-label="Ouvir devagar">🐢</button></div>`;
   if (t === 'img') return { t: 'pick', k, ins: [S('Qual destes é '), S(w[0], 'en'), S('?')], opts: pics(), ans: w[0], show: `${w[0]} = ${w[2]} ${w[1]}` };
@@ -436,22 +480,29 @@ function engEx(t, w, pool, six) { const ops = shuffle([w, ...shuffle(pool.filter
 /* completar a frase: a tradução aparece e é falada, então só uma opção serve */
 const NOPL = ['foot', 'tooth', 'hair', 'bread', 'milk', 'water', 'cheese'];
 function gapEx(U, six) { const c = []; U.s.forEach(s => U.w.forEach(w => { const m = s[0].match(new RegExp('\\b' + w[0] + '(s?)\\b', 'i')); if (m) c.push([s, w, m]); }));
-  const [s, w, m] = pickR(c), pl = m[1], form = x => x[0] + pl, pool = U.w.filter(x => x !== w && !new RegExp('\\b' + x[0] + '\\b', 'i').test(s[0]) && !(pl && NOPL.includes(x[0]))), ops = shuffle([w, ...shuffle(pool).slice(0, (six ? 3 : 4) - 1)]);
-  return { t: 'pick', k: ['e:' + w[0]], ins: [S('Complete a frase:')], say: [S('Complete a frase:'), S(s[1])], q: `<div class="qv gap"><b class="en">${esc(s[0].slice(0, m.index))}<i>&nbsp;?&nbsp;</i>${esc(s[0].slice(m.index + m[0].length))}</b><span>${esc(s[1])}</span></div>`,
+  const [s, w, m] = pickR(c), pl = m[1], form = x => x[0] + pl, pool = U.w.filter(x => x !== w && !new RegExp('\\b' + x[0] + '\\b', 'i').test(s[0]) && !(pl && NOPL.includes(x[0]))), ops = shuffle([w, ...outras(w, pool, (six && NIV < 1 ? 3 : 4) - 1)]);
+  return { t: 'pick', w, dica: `<span class="em">${w[2]}</span> ${esc(w[1])}`, k: ['e:' + w[0]], ins: [S('Complete a frase:')], say: [S('Complete a frase:'), S(s[1])], q: `<div class="qv gap"><b class="en">${esc(s[0].slice(0, m.index))}<i>&nbsp;?&nbsp;</i>${esc(s[0].slice(m.index + m[0].length))}</b><span>${esc(s[1])}</span></div>`,
     opts: ops.map(x => ({ h: `${six ? `<span class="em">${x[2]}</span>` : ''}${form(x)}`, v: form(x), en: form(x), txt: true })), ans: form(w), show: s[0] }; }
-function genEng(u, k, test) { const p = P(), six = p.age <= 6, U = EN[u], N = test ? 10 : 8, pool = test || k >= 3 ? U.w : U.w.slice(0, Math.min(U.w.length, 4 + 2 * k)), out = [];
+function buildEx(u, s, en2pt, v) { NIV = v; const src = en2pt ? s[0] : s[1], dst = (en2pt ? s[1] : s[0]).split(' '), todas = []; EN.forEach(x => x.s.forEach(y => todas.push(...(en2pt ? y[1] : y[0]).split(' '))));
+  const extra = [...new Set(shuffle(todas.filter(x => !dst.some(d => d.toLowerCase() === x.toLowerCase()))))].slice(0, NIV > 0 ? Math.max(3, Math.min(5, 8 - dst.length)) : 3); while (extra.length > 2 && dst.concat(extra).join('').length > 36) extra.pop();   /* cabe na tela deitada */
+  return assunto({ t: 'build', k: [`s:${u}.${EN[u].s.indexOf(s)}`], ins: en2pt ? [S('Traduza para o português:')] : [S('Escreva em inglês:')], src, srcL: en2pt ? 'en' : 'pt', ans: dst, bank: shuffle([...dst, ...extra]), show: dst.join(' '), dica: `Começa com ${faixa([esc(dst[0])])}` }, 'ing:' + u); }
+function genEng(u, k, test) { const p = P(), six = p.age <= 6, U = EN[u], N = test ? 10 : 8, pool = test || k >= 3 ? U.w : U.w.slice(0, Math.min(U.w.length, 4 + 2 * k)), out = [], us = new Set(), uso = {};
+  const pal = ws => { const m = Math.min(...ws.map(w => uso[w[0]] || 0)), w = pickR(ws.filter(w => (uso[w[0]] || 0) === m)); return w; };   /* as palavras se revezam */
   p.seen = p.seen || {};
   if (!test) pool.filter(w => !p.seen[w[0]]).slice(0, 3).forEach(w => out.push({ t: 'teach', w, ins: [S('Nova palavra!')], text: '' }));
   const T = {
-    ...Object.fromEntries(['img', 'word', 'listen', 'pt2en', 'type'].map(t => [t, () => { const ws = t === 'type' ? pool.filter(typable) : pool; return engEx(ws.length ? t : 'word', pickR(ws.length ? ws : pool), pool, six); }])),
+    ...Object.fromEntries(['img', 'word', 'listen', 'pt2en', 'type'].map(t => [t, () => { const ws = t === 'type' ? pool.filter(typable) : pool; return engEx(ws.length ? t : 'word', pal(ws.length ? ws : pool), pool, six); }])),
     gap: () => gapEx(U, six),
-    pairs: () => ({ t: 'pairs', ins: [S('Toque nos pares')], ws: shuffle(pool).slice(0, six ? 3 : 4) }),
-    build: () => { const s = pickR(U.s), en2pt = Math.random() < .35, src = en2pt ? s[0] : s[1], dst = (en2pt ? s[1] : s[0]).split(' '), extra = shuffle((en2pt ? EN.flatMap(x => x.s.map(y => y[1])) : EN.flatMap(x => x.s.map(y => y[0]))).join(' ').split(' ').filter(x => !dst.some(d => d.toLowerCase() === x.toLowerCase()))).slice(0, 3);
-      return { t: 'build', ins: en2pt ? [S('Traduza para o português:')] : [S('Escreva em inglês:')], src, srcL: en2pt ? 'en' : 'pt', ans: dst, bank: shuffle([...dst, ...new Set(extra)]), show: dst.join(' ') }; },
+    pairs: () => ({ t: 'pairs', ins: [S('Toque nos pares')], ws: shuffle(pool).reduce((a, w) => a.length < (six && NIV < 2 ? 3 : 4) && a.every(x => junto(x, w)) ? a.concat([w]) : a, []) }),
+    build: () => buildEx(u, pickR(U.s), Math.random() < .35, NIV),
   };
   const order = six ? ['img', 'listen', 'pairs', 'listen', 'img', 'listen', 'img', 'pairs', 'listen', 'img'] : ['img', 'word', 'listen', 'pt2en', 'pairs', k >= 2 || test ? 'build' : 'gap', 'listen', p.age >= 8 && (k >= 1 || test) ? 'type' : 'pt2en', k >= 3 || test ? 'gap' : 'build', 'word'];
   if (six && (k >= 1 || test)) order[4] = 'gap';
-  for (let i = 0; i < N; i++) out.push(T[order[i]]());
+  /* mais ajuda: reconhecer em vez de escrever; mais difícil: escrever e montar em vez de reconhecer */
+  const TROCA = six ? { '-2': { gap: 'img', pairs: 'img' }, '-1': { gap: 'img' }, 1: { img: 'word' }, 2: { img: 'word', pairs: 'gap' } }
+    : { '-2': { type: 'img', build: 'listen', gap: 'word', pt2en: 'img', word: 'listen' }, '-1': { type: 'listen', build: 'gap', pt2en: 'word' }, 1: { img: 'pt2en', word: 'pt2en' }, 2: { img: 'build', word: p.age >= 8 ? 'type' : 'gap', listen: p.age >= 8 ? 'type' : 'pt2en' } };
+  const item = t => { const e = novo(us, () => { NIV = nv('ing:' + u); return T[(TROCA[NIV] || {})[t] || t](); }); if (e.w) uso[e.w[0]] = (uso[e.w[0]] || 0) + 1; return assunto(e, 'ing:' + u, () => item(t)); };
+  for (let i = 0; i < N; i++) out.push(item(order[i]));
   return out; }
 
 /* ---------- Bíblia: histórias e valores ----------
@@ -555,15 +606,19 @@ const BT = [
     [3, 'Que rainha teve coragem de pedir ao rei pela vida do seu povo?', 'Ester', ['Rute', 'Débora', 'Miriã'], 'Ester 7:3']] },
 ];
 const BQ = {}; BT.forEach((T, i) => T.q.forEach((q, j) => { BQ[`b:${i}.${j}`] = q; }));
-const bibLv = () => { const p = P(), a = p ? p.age : 6; return a <= 6 ? [1] : a <= 9 ? [2, 1] : [3, 2]; };
-function bibEx(k) { const [, q, a, w, ref] = BQ[k], six = small(), o = shuffle([a, ...shuffle(w).slice(0, six ? 2 : 3)]), pic = /\p{Extended_Pictographic}/u.test(a);
-  return { t: 'pick', k: [k], ins: [S(q)], opts: o.map(x => { const i = x.indexOf(' '); return { h: pic ? `<span class="em">${x.slice(0, i)}</span>${esc(x.slice(i + 1))}` : esc(x), v: x, pt: x, txt: !pic }; }), ans: a, show: pic ? a.slice(a.indexOf(' ') + 1) : a, ref }; }
-function bibOrd(i) { const [src, a] = BT[i].o; return { t: 'build', ins: [S('Toque na ordem em que aconteceu:')], src, srcL: 'x', ans: a, bank: shuffle(a), show: a.join(' → ') }; }
-function genBib(u, k, test) { const lv = bibLv(), six = small(), N = test ? 10 : 8, T = test ? BT.map((_, i) => i) : [k], out = [];
-  const pool = l => shuffle(T.flatMap(i => BT[i].q.map((q, j) => [q[0], `b:${i}.${j}`]).filter(x => x[0] === l).map(x => x[1])));
-  if (!six) shuffle(T).slice(0, test ? 2 : 1).forEach(i => out.push(bibOrd(i)));
-  lv.flatMap(pool).slice(0, N - out.length).sort((x, y) => BQ[x][0] - BQ[y][0]).forEach(x => out.push(bibEx(x)));
-  if (!six) out.push(...out.splice(0, test ? 2 : 1));
+/* níveis das perguntas, na ordem em que são usadas, e quantas do nível mais difícil entram */
+const bibLv = v => { const p = P(), a = p ? p.age : 6; return a <= 6 ? (v > 0 ? [2, 1] : [1]) : a <= 9 ? (v < 0 ? [1, 2] : v > 0 ? [3, 2, 1] : [2, 1]) : v < -1 ? [1, 2] : v < 0 ? [2, 3] : [3, 2]; };
+const bibMax = (l, v) => v > 0 && l === (small() ? 2 : 3) && P().age <= 9 ? v * 2 : 99;
+function bibEx(k) { const [, q, a, w, ref] = BQ[k], six = small(), i0 = k.slice(2).split('.')[0], o = shuffle([a, ...shuffle(w).slice(0, six ? 2 : 3)]), pic = /\p{Extended_Pictographic}/u.test(a); NIV = nv('bib:' + i0);
+  return assunto({ t: 'pick', k: [k], ins: [S(q)], opts: o.map(x => { const i = x.indexOf(' '); return { h: pic ? `<span class="em">${x.slice(0, i)}</span>${esc(x.slice(i + 1))}` : esc(x), v: x, pt: x, txt: !pic }; }), ans: a, show: pic ? a.slice(a.indexOf(' ') + 1) : a, ref, dica: `📖 ${esc(ref)}` }, 'bib:' + i0); }
+function bibOrd(i) { const [src, a] = BT[i].o; return { t: 'build', k: ['o:' + i], s: 'bib:' + i, ins: [S('Toque na ordem em que aconteceu:')], src, srcL: 'x', ans: a, bank: shuffle(a), show: a.join(' → '), dica: `Começa com ${faixa([esc(a[0])])}` }; }
+function genBib(u, k, test) { const six = small(), N = test ? 10 : 8, T = test ? BT.map((_, i) => i) : [k], out = [], usa = new Set();
+  /* a próxima pergunta ainda não usada, no nível em que a criança está naquele assunto */
+  const tira = i => { const v = nv('bib:' + i), n = l => [...usa].filter(x => x.startsWith(`b:${i}.`) && BQ[x][0] === l).length;
+    for (const l of bibLv(v)) { if (n(l) >= bibMax(l, v)) continue; const c = BT[i].q.map((q, j) => [q[0], `b:${i}.${j}`]).filter(x => x[0] === l && !usa.has(x[1])); if (c.length) { const x = pickR(c)[1]; usa.add(x); return x; } } return null; };
+  const faz = (x, i) => Object.assign(bibEx(x), { mk: () => { const y = tira(i); return y && faz(y, i); } });
+  const ord = six ? [] : shuffle(T).slice(0, test ? 2 : 1).map(bibOrd), qs = []; for (let i = 0, g = 0; qs.length < N - ord.length && g < 99; i++, g++) { const t = T[i % T.length], x = tira(t); if (x) qs.push([x, t]); }
+  qs.sort((x, y) => BQ[x[0]][0] - BQ[y[0]][0]).forEach(x => out.push(faz(x[0], x[1]))); out.push(...ord);
   if (!test) out.unshift({ t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${BT[k].e}</span>`, text: BT[k].a });
   return out; }
 const GEN = { ing: genEng, mat: genMat, bib: genBib };
@@ -592,7 +647,7 @@ function renderMap() { const p = P(); if (!p) return renderTitle(); hush(); cons
   $('#s-fire').textContent = `🔥${sn}`; $('#s-fire').classList.toggle('off', p.last !== dayStr()); $('#s-fire').setAttribute('aria-label', `${sn} dias seguidos`); $('#s-gem').textContent = `💎${p.gems}`;
   $('#g-bar').style.width = Math.min(100, tx / 30 * 100) + '%'; $('#g-txt').textContent = `${Math.min(tx, 30)}/30 XP`;
   const OFF = ['0px', '56px', '84px', '56px', '0px', '-56px', '-84px'];
-  const dv = due(p, c), ds = new Set(dv), rb = $('#rev'); rb.hidden = !dv.length; rb.innerHTML = `🔄 Revisar <b>${dv.length > 9 ? '9+' : dv.length}</b>`; rb.setAttribute('aria-label', `Revisar, ${dv.length} ${{ ing: 'palavras', mat: 'tipos de conta', bib: 'perguntas' }[c]}`);
+  const dv = due(p, c), ds = new Set(dv), rb = $('#rev'); rb.hidden = !dv.length; rb.innerHTML = `🔄 Revisar <b>${dv.length > 9 ? '9+' : dv.length}</b>`; rb.setAttribute('aria-label', `Revisar, ${dv.length} ${{ ing: 'palavras e frases', mat: 'tipos de conta', bib: 'perguntas' }[c]}`);
   const sinal = ui => keysOf(c, ui).some(k => ds.has(k)) ? '<span class="fr">🔄 Revisar</span>' : pos >= (ui + 1) * 7 ? '<span class="fr ok">🌱 Fresca</span>' : '';
   let h = ''; U.forEach((un, ui) => { const [b, bd] = BIO[c === 'bib' ? 9 : ui];
     h += `<div class="unit" style="--b:${b};--bd:${bd}"><div><small class="px">UNIDADE ${ui + 1}</small><h3>${(small() && un.t6) || un.t}</h3></div>${sinal(ui)}<span class="ue" aria-hidden="true">${un.e}</span></div>`;
@@ -620,24 +675,25 @@ function openNode(i) { const p = P(), c = DB.course || 'ing', pos = p.pos[c] || 
   if (NODE[j] === 'chest') { if (i < pos) { toast('Você já abriu este baú!'); return; } const g = 5 + rnd(6); p.gems += g; p.pos[c] = pos + 1; save(); SFX.gem();
     modal(`<div class="card">${tito('wow')}<h2>Baú aberto!</h2><p style="font-size:40px;margin:0">💎 +${g}</p><button class="btn go" data-act="close">Oba!</button></div>`); speak([S(`Você ganhou ${g} diamantes!`)]); renderMap(); $('#modal').classList.add('on'); return; }
   const test = NODE[j] === 'test', k = LK[j] || 0;
-  Object.assign(L, { c, u, i, test, review: false, q: GEN[c](u, k, test), hearts: 5, ok: 0, miss: 0, t0: Date.now() });
+  Object.assign(L, { c, u, i, test, review: false, q: GEN[c](u, k, test), hearts: 5, ok: 0, miss: 0, bar: 0, lem: 0, t0: Date.now() });
   L.total = L.q.length; L.idx = 0; show('scr-lesson'); next(); }
-function hdr() { $('#l-bar').style.width = (L.ok / L.total * 100) + '%'; $('#l-hearts').textContent = `❤️ ${L.hearts}`; }
+function hdr() { L.bar = Math.max(L.bar, L.ok / L.total * 100); $('#l-bar').style.width = L.bar + '%'; $('#l-hearts').textContent = `❤️ ${L.hearts}`; }
 function insHTML(ins) { return ins.map(([t, l]) => l === 'en' ? `<b class="en">${esc(t)}</b>` : esc(t)).join(''); }
-function sayEx(ex) { if (ex.t === 'teach') return speak(ex.w ? [S('Nova palavra!'), S(ex.w[0], 'en'), S(`quer dizer ${ex.w[1]}`)] : [S(ex.text)]);
+function sayEx(ex) { if (ex.t === 'teach') return speak(ex.w ? [S(ex.de ? 'Escute!' : 'Nova palavra!'), S(ex.w[0], 'en'), S(`quer dizer ${ex.w[1]}`)] : [S(ex.text)]);
   const parts = ex.say || ex.ins; speak(ex.listen ? [...parts, S(ex.listen, 'en')] : ex.t === 'build' ? [...parts, S(ex.src, ex.srcL)] : parts); }
-function next() { hdr(); const ex = L.q.shift(); if (!ex) return finish(); L.ex = ex; L.val = null;
+function next() { hdr(); let ex = L.q.shift(); if (!ex) return finish(); ex = ajuda(ex); L.ex = ex; L.val = null;
   const b = $('#lbody'), foot = $('#lfoot'); foot.className = 'lfoot'; foot.innerHTML = '<button class="btn go" id="chk" disabled>Verificar</button>';
   let h = `<div class="ins"><button class="spk" data-act="sayEx" aria-label="Ouvir de novo">🔊</button><span>${insHTML(ex.ins)}</span></div>`;
-  if (ex.t === 'teach') { if (ex.w) { h = `<span class="new px">NOVA PALAVRA</span><div class="teach"><span class="em">${ex.w[2]}</span><span class="w">${esc(ex.w[0])}</span><span class="pt">${esc(ex.w[1])}</span><button class="btn blue" data-say="${esc(ex.w[0])}">🔊 Ouvir</button></div>`; P().seen[ex.w[0]] = 1; }
+  if (ex.t === 'teach') { if (ex.w) { h = `<span class="new px">${ex.de ? 'VAMOS LEMBRAR' : 'NOVA PALAVRA'}</span><div class="teach"><span class="em">${ex.w[2]}</span><span class="w">${esc(ex.w[0])}</span><span class="pt">${esc(ex.w[1])}</span><button class="btn blue" data-say="${esc(ex.w[0])}">🔊 Ouvir</button></div>`; const p = P(); (p.seen = p.seen || {})[ex.w[0]] = 1; }
       else h += `<div class="qv">${ex.q}</div><div class="mascot">${tito()}<div class="bub">${esc(ex.text)}</div></div>`;
     b.innerHTML = h; foot.innerHTML = '<button class="btn go" id="chk">Continuar</button>'; $('#chk').onclick = () => { L.ok++; SFX.tap(); next(); }; sayEx(ex); return; }
-  if (ex.q) h += ex.q;
-  if (ex.t === 'pick') h += `<div class="opts${ex.opts.length === 3 ? ' three' : ''}">${ex.opts.map((o, i) => `<button class="opt${o.txt ? ' txt' : ''}" data-o="${i}">${o.h}</button>`).join('')}</div>`;
+  const dica = ex.help && !ex.qh && ex.dica ? `<div class="dica"><span class="lamp">💡</span><div>${ex.dica}</div></div>` : '', q = ex.help && ex.qh || ex.q || '';
+  if (q || (dica && ex.t !== 'build')) h += dica ? `<div class="cd cd-${ex.t}">${q}${dica}</div>` : q;
+  if (ex.t === 'pick') h += `<div class="opts${ex.opts.length === 3 ? ' three' : ex.opts.length === 2 ? ' two' : ''}">${ex.opts.map((o, i) => `<button class="opt${o.txt ? ' txt' : ''}" data-o="${i}">${o.h}</button>`).join('')}</div>`;
   if (ex.t === 'type') h += `<div class="answer" id="ans" aria-live="polite">?</div><div class="abc">${ABC}</div>`;
   if (ex.t === 'num') h += `<div class="answer" id="ans" aria-live="polite">?</div><div class="keypad">${KEYS}</div>`;
   if (ex.t === 'pairs') { const L1 = shuffle(ex.ws), R1 = shuffle(ex.ws); h += `<div class="pairs"><div class="col">${L1.map(w => `<button class="opt txt" data-pl="${esc(w[0])}">${esc(w[0])}</button>`).join('')}</div><div class="col">${R1.map(w => `<button class="opt" data-pr="${esc(w[0])}"><span class="em">${w[2]}</span></button>`).join('')}</div></div>`; }
-  if (ex.t === 'build') h += `<div class="mascot">${tito()}<div class="bub">${ex.srcL === 'en' ? `<button class="spk ib" data-say="${esc(ex.src)}" aria-label="Ouvir" style="display:inline-grid;width:36px;height:36px;font-size:16px;vertical-align:middle">🔊</button> ` : ''}${esc(ex.src)}</div></div><div class="line" id="line"></div><div class="bank">${ex.bank.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div>`;
+  if (ex.t === 'build') h += `<div class="mascot">${tito()}<div class="bub">${ex.srcL === 'en' ? `<button class="spk ib" data-say="${esc(ex.src)}" aria-label="Ouvir" style="display:inline-grid;width:36px;height:36px;font-size:16px;vertical-align:middle">🔊</button> ` : ''}${esc(ex.src)}</div>${dica}</div><div class="line" id="line"></div><div class="bank">${ex.bank.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div>`;
   b.innerHTML = h; b.scrollTop = 0; $('#chk').onclick = check; bind(ex); sayEx(ex); }
 const ABC = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((l, i) => `<div>${[...l].map(x => `<button data-l="${x}">${x}</button>`).join('')}${i === 2 ? '<button data-l="del" class="del" aria-label="Apagar">⌫</button>' : ''}</div>`).join('');
 let TYPE = null;   /* teclado de verdade, quando houver */
@@ -648,28 +704,31 @@ function bind(ex) { TYPE = null; const b = $('#lbody'), chk = $('#chk');
   if (ex.t === 'type') { let v = ''; TYPE = k => { v = k === 'del' ? v.slice(0, -1) : (v + k).slice(0, 10); $('#ans').textContent = v || '?'; L.val = v; chk.disabled = !v; SFX.tap(); }; b.querySelectorAll('[data-l]').forEach(el => el.onclick = () => TYPE(el.dataset.l)); }
   if (ex.t === 'pairs') { let selL = null, selR = null, left = ex.ws.length; chk.style.display = 'none';
     const tryM = () => { if (!selL || !selR) return; if (selL.dataset.pl === selR.dataset.pr) { [selL, selR].forEach(x => { x.classList.remove('sel'); x.classList.add('right'); setTimeout(() => x.classList.add('done'), 250); }); SFX.ok(); if (--left === 0) setTimeout(() => result(true), 500); }
-      else { mark(['e:' + selL.dataset.pl], false); [selL, selR].forEach(x => { x.classList.remove('sel'); x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 450); }); SFX.bad(); } selL = selR = null; };
+      else { ex.er = (ex.er || 0) + 1; ex.w = ex.ws.find(w => w[0] === selL.dataset.pl); mark(['e:' + selL.dataset.pl], false); [selL, selR].forEach(x => { x.classList.remove('sel'); x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 450); }); SFX.bad(); } selL = selR = null; };
     b.querySelectorAll('[data-pl]').forEach(el => el.onclick = () => { b.querySelectorAll('[data-pl]').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); selL = el; speak([S(el.dataset.pl, 'en')]); tryM(); });
     b.querySelectorAll('[data-pr]').forEach(el => el.onclick = () => { b.querySelectorAll('[data-pr]').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); selR = el; SFX.tap(); tryM(); }); }
   if (ex.t === 'build') { const line = $('#line'), sel = [];
     const draw = () => { line.innerHTML = sel.map((i, n) => `<button class="tile" data-n="${n}">${esc(ex.bank[i])}</button>`).join(''); b.querySelectorAll('.bank .tile').forEach(t => t.classList.toggle('used', sel.includes(+t.dataset.t))); L.val = sel.map(i => ex.bank[i]); chk.disabled = !sel.length;
       line.querySelectorAll('.tile').forEach(t => t.onclick = () => { sel.splice(+t.dataset.n, 1); SFX.tap(); draw(); }); };
     b.querySelectorAll('.bank .tile').forEach(t => t.onclick = () => { const i = +t.dataset.t; if (sel.includes(i)) return; sel.push(i); SFX.tap(); if (ex.srcL === 'pt') speak([S(ex.bank[i], 'en')]); draw(); }); } }
+/* em português dá para dizer sem o "eu" e com ou sem "a/o" antes de meu, minha, sua */
+const solto = a => norm(a).replace(/^eu /, '').replace(/(^| )(o|a|os|as) (?=(meus?|minhas?|seus?|suas?)( |$))/g, '$1');
 const norm = a => a.map(w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')).join(' ');
 function check() { const ex = L.ex; let ok;
-  if (ex.t === 'build') ok = norm(L.val) === norm(ex.ans); else ok = L.val === ex.ans;
+  if (ex.t === 'build') ok = norm(L.val) === norm(ex.ans) || (ex.srcL === 'en' && solto(L.val) === solto(ex.ans)); else ok = L.val === ex.ans;
   if (ex.t === 'pick') { const sel = $('.opt.sel'); if (sel) sel.classList.add(ok ? 'right' : 'wrong'); }
   result(ok); }
 const PRAISE = ['Muito bem!', 'Incrível!', 'Mandou bem!', 'Perfeito!', 'Isso aí!', 'Show de bola!'];
-function result(ok) { const ex = L.ex, foot = $('#lfoot'); const rf = ex.ref ? `<p>📖 ${esc(ex.ref)}</p>` : ''; TYPE = null; mark(ex.t === 'pairs' ? ex.ws.map(w => 'e:' + w[0]) : ex.k, ok); $$('#lbody button').forEach(b => { if (!b.dataset.say && b.dataset.act !== 'sayEx') b.disabled = true; });
-  if (ok) { L.ok++; SFX.ok(); const t = pickR(PRAISE); foot.className = 'lfoot ok'; foot.innerHTML = `<div class="fb"><div><h3>✅ ${t}</h3>${rf}</div><button class="btn go" id="cont">Continuar</button></div>`; speak([S(t)]); }
-  else { L.miss++; L.hearts--; SFX.bad(); if (!ex.re) L.q.push({ ...ex, re: true, opts: ex.opts && shuffle(ex.opts) });
+function result(ok) { const ex = L.ex, foot = $('#lfoot'); const rf = ex.ref ? `<p>📖 ${esc(ex.ref)}</p>` : ''; TYPE = null; const mud = ex.re ? 0 : anota(ex.s, ex.t === 'pairs' ? (ex.er || 0) < 2 : ok); mark(ex.t === 'pairs' ? ex.ws.map(w => 'e:' + w[0]) : ex.k, ok); $$('#lbody button').forEach(b => { if (!b.dataset.say && b.dataset.act !== 'sayEx') b.disabled = true; });
+  if (mud) { L.q = L.q.map(x => x.s === ex.s && x.mk && !x.re ? x.mk() || x : x);   /* o resto da lição acompanha a criança */
+    if (mud < 0 && L.lem < 3) { L.lem++; L.total++; L.q.unshift(lembra(ex)); } }
+  if (ok) { L.ok++; if (ex.re && L.hearts < 5) L.hearts++; SFX.ok(); const t = pickR(PRAISE); foot.className = 'lfoot ok'; foot.innerHTML = `<div class="fb"><div><h3>✅ ${t}</h3>${rf}</div><button class="btn go" id="cont">Continuar</button></div>`; speak([S(t)]); }
+  else { L.miss++; L.hearts--; SFX.bad(); if (!ex.re) L.q.push({ ...ex, re: true, opts: ex.opts && shuffle(ex.opts), bank: ex.bank && shuffle(ex.bank) });
     foot.className = 'lfoot bad'; foot.innerHTML = `<div class="fb"><div><h3>❌ Quase!</h3><p>Resposta certa: <b>${esc(ex.show)}</b></p>${rf}</div><button class="btn red" id="cont">Continuar</button></div>`;
     speak(L.c === 'ing' && /^[a-z ]+/i.test(ex.show) && ex.t !== 'build' ? [S('Quase! A resposta certa é'), S(ex.show.split(' =')[0], 'en')] : [S('Quase! A resposta certa é ' + ex.show)]); }
   hdr(); $('#cont').onclick = () => { if (L.hearts <= 0) return outOfHearts(); next(); }; $('#cont').focus(); }
-function outOfHearts() { hush(); modal(`<div class="card">${tito('sad')}<h2>Os corações acabaram!</h2><p style="margin:0">Errar faz parte de aprender. Vamos tentar de novo?</p><div class="row"><button class="btn" data-act="quitNow">Sair</button><button class="btn go" data-act="retry">Tentar de novo</button></div></div>`); speak([S('Os corações acabaram! Errar faz parte de aprender. Vamos tentar de novo?')]); }
+function outOfHearts() { hush(); modal(`<div class="card">${tito('sad')}<h2>Os corações acabaram!</h2><p style="margin:0">Errar faz parte de aprender. Vamos tentar de novo?</p><div class="row"><button class="btn" data-act="quitNow">Sair</button><button class="btn go" data-act="segue">Tentar de novo</button></div></div>`); speak([S('Os corações acabaram! Errar faz parte de aprender. Vamos tentar de novo?')]); }
 function finish() { const p = P(), first = L.i === (p.pos[L.c] || 0), perfect = L.miss === 0, xp = (L.test ? 20 : 10) + (perfect ? 5 : 0), gems = first ? (L.test ? 10 : 2) + (perfect ? 3 : 0) : perfect ? 1 : 0;
-  let up = false; if (L.c === 'mat' && !L.test && !L.review) { const b0 = p.boost || 0; p.boost = perfect ? Math.min(2, b0 + 1) : L.miss >= 3 ? Math.max(0, b0 - 1) : b0; up = p.boost > b0; }
   if (first) p.pos[L.c] = L.i + 1; p.xp += xp; p.gems += gems;
   const today = dayStr(), newDay = p.last !== today; if (newDay) { p.streak = p.last === dayStr(-1) ? p.streak + 1 : 1; p.last = today; }
   p.td = { d: today, xp: todayXP(p) + xp }; save(); SFX.win();
@@ -678,7 +737,7 @@ function finish() { const p = P(), first = L.i === (p.pos[L.c] || 0), perfect = 
   $('#scr-done').innerHTML = `${tito('wow')}<div><h2 class="px">${title}</h2>${newDay ? `<p style="font-size:22px;margin:8px 0">🔥 ${p.streak} ${p.streak === 1 ? 'dia' : 'dias seguidos'}!</p>` : ''}
     <div class="cards"><div class="sc" style="--c:#FFC800"><small>XP</small><b>⚡ ${xp}</b></div><div class="sc" style="--c:#58CC02"><small>ACERTOS</small><b>🎯 ${acc}%</b></div><div class="sc" style="--c:#1CB0F6"><small>TEMPO</small><b>⏱️ ${tm}</b></div><div class="sc" style="--c:#9B5DE5"><small>DIAMANTES</small><b>💎 +${gems}</b></div></div>
     <p><button class="btn go" data-act="toMap" style="min-width:220px">Continuar</button></p></div>`;
-  show('scr-done'); speak([S(`${title} Você ganhou ${xp} pontos e ${gems} diamantes!`)]); if (up) setTimeout(() => toast('⬆️ Tito deixou a Matemática mais difícil!'), 900); }
+  show('scr-done'); speak([S(`${title} Você ganhou ${xp} pontos e ${gems} diamantes!`)]); }
 
 /* ---------- Corrida do Tito: 60 segundos de contas ---------- */
 const KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => `<button data-k="${n}">${n}</button>`).join('') + '<button data-k="del" class="del" aria-label="Apagar">⌫</button>';
@@ -710,12 +769,12 @@ const ACT = {
   toTitle: renderTitle, toMap: () => { closeModal(); renderMap(); }, course: d => { DB.course = d.c; save(); renderMap(); SFX.tap(); },
   node: d => { SFX.tap(); openNode(+d.i); }, shop, mute: () => { DB.mute = !DB.mute; save(); muteIcons(); if (DB.mute) hush(); },
   sayEx: () => sayEx(L.ex), quit: () => modal(`<div class="card">${tito('sad')}<h2>Quer mesmo sair?</h2><p style="margin:0">Você vai perder o que fez nesta lição.</p><div class="row"><button class="btn go" data-act="close">Continuar jogando</button><button class="btn red" data-act="quitNow">Sair</button></div></div>`),
-  quitNow: () => { clearInterval(RC.t); closeModal(); hush(); renderMap(); }, race: () => { SFX.tap(); closeModal(); race(); }, retry: () => { closeModal(); L.review ? review() : openNode(L.i); }, review: () => { SFX.tap(); review(); },
+  quitNow: () => { clearInterval(RC.t); closeModal(); hush(); renderMap(); }, race: () => { SFX.tap(); closeModal(); race(); }, segue: () => { closeModal(); L.hearts = 3; next(); }, review: () => { SFX.tap(); review(); },
 };
 document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { speak([[s.dataset.say, 'en', s.dataset.slow ? .45 : .8]]); return; }
   const a = e.target.closest('[data-act]'); if (a && ACT[a.dataset.act]) ACT[a.dataset.act](a.dataset); });
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
-window.__TC = { DB, P, L, genEng, genMat, genBib, BT, openNode, renderMap, next, check, result, save, COURSES };
+window.__TC = { nv, DB, P, L, genEng, genMat, genBib, BT, openNode, renderMap, next, check, result, save, COURSES };
 if (P()) renderMap(); else renderTitle();
 </script>
 </body>

@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=dea7f04f"></script>
+<script src="antigo.js?v=c9a87785"></script>
 
-<script src="familia.js?v=dea7f04f"></script>
+<script src="familia.js?v=c9a87785"></script>
 <title>Piu-Piu Rumo ao Ninho</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de quebra-cabeça: dê profissões aos pintinhos para levá-los até o ninho da Mamãe Galinha.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=dea7f04f">
+<link rel="stylesheet" href="fonts/fonts.css?v=c9a87785">
 <style>
 
 :root { --cream: #FFF6E0; --cream2: #FFE9BE; --ink: #3B2414; --ink2: #7A5536; --wood: #B8743A; --wood2: #7E4A1E; --go: #2E9D49; --go2: #1E6E33; --sun: #FFC233; --bad: #D84315; --panel: #2B1A0E;
@@ -151,6 +151,8 @@ body, #scr-game { background: var(--ceu); }
 .confs { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; } .conf { position: absolute; top: -30px; width: 11px; height: 11px; border-radius: 2px; animation: cai 3s linear forwards; } .conf.bola { border-radius: 50%; } .conf.fita { width: 6px; height: 24px; border-radius: 4px; } @keyframes cai { to { transform: translateY(115vh) rotate(720deg); } }
 .ibtn { flex-shrink: 0; } @media (max-width: 740px) { #app.lowh .topbar h2 { font-size: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.ajuda { background: #FFF3C4; border: 2px solid #F2C94C; border-radius: 14px; padding: 7px 12px; margin: 8px auto 0; color: #5E3A1A; text-align: left; font-size: 16px; line-height: 1.3; }
+#bar.calma .rate, #bar.calma .sep, #hud-tools.calma #b-nuke { display: none; }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
 
 <div id="app">
@@ -363,7 +365,7 @@ body, #scr-game { background: var(--ceu); }
           if (!crossed) continue; if (a.dir && w.dir !== a.dir) continue; if (a.ymin != null && w.y < a.ymin) continue; if (a.ymax != null && w.y > a.ymax) continue;
           if (a.state && w.state !== a.state) continue;
           pick = w; break; }
-        if (pick && assign(sim, pick, a.s)) { a.used = true; a.at = { x: pick.x, y: pick.y, t: sim.tick }; lastT = sim.tick; lastW = pick; }
+        if (pick && assign(sim, pick, a.s)) { a.used = true; a.at = { x: pick.x, y: pick.y, t: sim.tick, w: pick.id }; lastT = sim.tick; lastW = pick; }
         if (!a.loose) break; // um passo por vez, em ordem (passo 'loose' não segura os seguintes)
       }
       for (const w of sim.walkers) prev.set(w.id, w.x);
@@ -428,7 +430,7 @@ body, #scr-game { background: var(--ceu); }
   /* ===================== MUNDO 2 — Caverna de Cristais (combinações) ===================== */
   lv({ id: 9, world: 2, name: 'Ploft de Confete!', tip: 'Ninguém sai do buraco! Ponha um GUARDA colado na parede fina e depois dê CONFETE para ele.',
     w: 360, terrain: [GND(0, 360, 160), R(140, 118, 8, 42), R(220, 118, 5, 42), ST(140, 112, 85, 6)], entrance: { x: 182, y: 124 }, exit: { x: 310, y: 159 },
-    count: 10, need: 8, rate: 40, skills: { block: 1, bomb: 1 }, sol: [{ s: 'block', x: 214, dir: 1 }, { s: 'bomb', same: true }], deco: ['crystal:40', 'crystal:290'] });
+    count: 10, need: 8, rate: 40, skills: { block: 2, bomb: 2 }, sol: [{ s: 'block', x: 214, dir: 1 }, { s: 'bomb', same: true }], deco: ['crystal:40', 'crystal:290'] });
 
   lv({ id: 10, world: 2, name: 'Ponte e Túnel', tip: 'Primeiro a escada sobre a água, depois o túnel no cristal.',
     w: 480, terrain: [GND(0, 200, 160), GND(214, 266, 160), P(300, 160, 310, 90, 370, 86, 382, 160)], hazards: [WATER(200, 14, 178)], entrance: { x: 40, y: 112 }, exit: { x: 440, y: 159 },
@@ -476,7 +478,7 @@ body, #scr-game { background: var(--ceu); }
     count: 15, need: 12, rate: 30, skills: { bash: 1, build: 1 }, sol: [{ s: 'bash', x: 106 }, { s: 'build', x: 276 }], deco: ['lolli:240'] });
 
   lv({ id: 21, world: 3, name: 'Espera Aí, Turma!', tip: 'A ponte é longa: um GUARDA segura a turma até a escada ficar pronta. Depois... confete nele!',
-    w: 460, terrain: [GND(0, 200, 160), GND(244, 216, 160)], hazards: [WATER(200, 44, 178)], entrance: { x: 40, y: 112 }, exit: { x: 420, y: 159 },
+    w: 460, terrain: [GND(0, 200, 160), GND(236, 224, 160)], hazards: [WATER(200, 36, 178)], entrance: { x: 40, y: 112 }, exit: { x: 420, y: 159 },
     count: 20, need: 16, rate: 90, skills: { build: 2, block: 1, bomb: 1 }, sol: [{ s: 'block', x: 150, who: 1, loose: true }, { s: 'build', x: 196, who: 0 }, { s: 'build', who: 0, state: 'shrug' }, { s: 'bomb', state: 'block', after: 60 }], deco: ['candy:100'] });
 
   lv({ id: 22, world: 3, name: 'Elevador de Doces', tip: 'Três escadas seguidas até o topo do sorvete!',
@@ -506,7 +508,7 @@ body, #scr-game { background: var(--ceu); }
 
   lv({ id: 28, world: 4, name: 'Portão do Castelo', tip: 'O portão é de massa fina, o resto é aço. Guarda colado no portão... e confete!',
     w: 400, terrain: [R(0, 160, 400, 40), ST(220, 90, 30, 50), R(220, 140, 4, 20)], entrance: { x: 60, y: 116 }, exit: { x: 360, y: 159 },
-    count: 15, need: 12, rate: 40, skills: { block: 1, bomb: 1, dig: 1 }, sol: [{ s: 'block', x: 214, dir: 1 }, { s: 'bomb', same: true }], deco: ['cloud:120'] });
+    count: 15, need: 12, rate: 40, skills: { block: 2, bomb: 2, dig: 1 }, sol: [{ s: 'block', x: 214, dir: 1 }, { s: 'bomb', same: true }], deco: ['cloud:120'] });
 
   lv({ id: 29, world: 4, name: 'Fosso do Castelo', tip: 'Ponte sobre o fosso, túnel na muralha e o ninho no porão do castelo!',
     w: 520, terrain: [R(0, 150, 220, 50), R(236, 150, 284, 50), R(300, 90, 40, 60), ER(380, 166, 120, 20)], hazards: [WATER(220, 16, 168)], entrance: { x: 40, y: 106 }, exit: { x: 470, y: 185 },
@@ -521,7 +523,7 @@ body, #scr-game { background: var(--ceu); }
     count: 12, need: 8, rate: 1, skills: { mine: 1, build: 2, dig: 1 }, sol: [{ s: 'mine', x: 120 }, { s: 'build', x: 316, ymin: 150 }], deco: ['cloud:60', 'cloud:420'] });
 
   lv({ id: 32, world: 4, name: 'O Grande Ninho', tip: 'A fase final! Use tudo que aprendeu. A Mamãe Galinha está esperando!',
-    w: 720, terrain: [R(0, 110, 204, 8), R(196, 70, 8, 40), R(0, 170, 720, 30), P(300, 170, 306, 120, 370, 116, 376, 170), ER(410, 170, 22, 30), R(456, 146, 264, 24)], hazards: [WATER(410, 22, 182)], entrance: { x: 40, y: 70 }, exit: { x: 670, y: 145 },
+    w: 720, terrain: [R(0, 110, 204, 8), R(196, 70, 8, 40), R(0, 170, 720, 30), P(300, 170, 306, 120, 370, 116, 376, 170), ER(410, 170, 16, 30), R(456, 146, 264, 24)], hazards: [WATER(410, 16, 182)], entrance: { x: 40, y: 70 }, exit: { x: 670, y: 145 },
     count: 25, need: 18, rate: 30, skills: { dig: 1, bash: 1, build: 3, block: 1, bomb: 1, float: 2, climb: 2, mine: 1 },
     sol: [{ s: 'dig', x: 120, who: 0 }, { s: 'bash', x: 296, ymin: 160, who: 0 }, { s: 'block', x: 380, ymin: 160, dir: 1, who: 1, loose: true }, { s: 'build', x: 406, who: 0 }, { s: 'build', who: 0, state: 'shrug' }, { s: 'bomb', state: 'block', after: 50 }], deco: ['cloud:200', 'cloud:600'] });
 
@@ -531,7 +533,7 @@ body, #scr-game { background: var(--ceu); }
     count: 12, need: 10, rate: 40, skills: { dig: 1, bash: 1 }, sol: [{ s: 'dig', x: 120 }, { s: 'bash', x: 210, ymin: 150 }], deco: ['weed:60', 'shell:300', 'coral:380'] });
 
   lv({ id: 34, world: 5, name: 'Ouriços', tip: 'Muitos ouriços! Toque de novo no construtor enquanto ele trabalha: ganha mais tijolos.',
-    w: 420, terrain: [GND(0, 420, 160)], hazards: [SPK(180, 40, 160)], entrance: { x: 40, y: 112 }, exit: { x: 370, y: 159 },
+    w: 420, terrain: [GND(0, 420, 160)], hazards: [SPK(180, 32, 160)], entrance: { x: 40, y: 112 }, exit: { x: 370, y: 159 },
     count: 12, need: 10, rate: 1, skills: { build: 3 }, sol: [{ s: 'build', x: 174 }, { s: 'build', same: true, state: 'build', after: 30 }], deco: ['weed:100', 'shell:320'] });
 
   lv({ id: 35, world: 5, name: 'Concha Gigante', tip: 'O ninho está em cima da concha. Só escalando!',
@@ -544,7 +546,7 @@ body, #scr-game { background: var(--ceu); }
 
   lv({ id: 37, world: 5, name: 'Navio Afundado', tip: 'A turma ficou presa no navio! Guarda colado na tábua fina... e confete!',
     w: 400, terrain: [GND(0, 400, 160), R(150, 110, 8, 50), R(262, 110, 5, 50), ST(150, 104, 117, 6)], entrance: { x: 206, y: 118 }, exit: { x: 345, y: 159 },
-    count: 10, need: 8, rate: 40, skills: { block: 1, bomb: 1 }, sol: [{ s: 'block', x: 256, dir: 1 }, { s: 'bomb', same: true }], deco: ['anchor:60', 'weed:380'] });
+    count: 10, need: 8, rate: 40, skills: { block: 2, bomb: 2 }, sol: [{ s: 'block', x: 256, dir: 1 }, { s: 'bomb', same: true }], deco: ['anchor:60', 'weed:380'] });
 
   lv({ id: 38, world: 5, name: 'Dois Corais', tip: 'Dois corais no caminho: dois túneis!',
     w: 420, terrain: [GND(0, 420, 160), R(140, 116, 16, 44), R(260, 116, 16, 44)], entrance: { x: 40, y: 112 }, exit: { x: 370, y: 159 },
@@ -555,7 +557,7 @@ body, #scr-game { background: var(--ceu); }
     count: 15, need: 11, rate: 20, skills: { dig: 1, build: 2, bash: 1 }, sol: [{ s: 'dig', x: 100 }, { s: 'build', x: 296, ymin: 150 }, { s: 'bash', x: 350, ymin: 150 }], deco: ['coral:200', 'weed:480'] });
 
   lv({ id: 40, world: 5, name: 'Tesouro do Mar', tip: 'Fase chefe! Guarda, escada longa, confete... e mina até o tesouro!',
-    w: 520, terrain: [GND(0, 200, 160), GND(244, 276, 160), ST(380, 160, 140, 6), ER(400, 172, 100, 22)], hazards: [WATER(200, 44, 178)], entrance: { x: 40, y: 112 }, exit: { x: 460, y: 193 },
+    w: 520, terrain: [GND(0, 200, 160), GND(236, 284, 160), ST(380, 160, 140, 6), ER(400, 172, 100, 22)], hazards: [WATER(200, 36, 178)], entrance: { x: 40, y: 112 }, exit: { x: 460, y: 193 },
     count: 20, need: 14, rate: 90, skills: { build: 2, block: 1, bomb: 1, mine: 1, dig: 1 },
     sol: [{ s: 'block', x: 150, who: 1, loose: true }, { s: 'build', x: 196, who: 0 }, { s: 'build', who: 0, state: 'build', after: 20 }, { s: 'bomb', state: 'block', after: 80 }, { s: 'mine', x: 340, who: 0 }], deco: ['chest:470', 'weed:120'] });
 
@@ -573,7 +575,7 @@ body, #scr-game { background: var(--ceu); }
     count: 10, need: 7, rate: 40, skills: { float: 10 }, sol: [0, 1, 2, 3, 4, 5, 6].map(i => ({ s: 'float', who: i })), deco: ['fern:250'] });
 
   lv({ id: 44, world: 6, name: 'Espinheiro', tip: 'Dois espinheiros! Uma escada para cada um.',
-    w: 520, terrain: [GND(0, 520, 160)], hazards: [SPK(160, 22, 160), SPK(320, 22, 160)], entrance: { x: 40, y: 112 }, exit: { x: 470, y: 159 },
+    w: 520, terrain: [GND(0, 520, 160)], hazards: [SPK(160, 12, 160), SPK(320, 12, 160)], entrance: { x: 40, y: 112 }, exit: { x: 470, y: 159 },
     count: 12, need: 10, rate: 1, skills: { build: 3 }, sol: [{ s: 'build', x: 154 }, { s: 'build', x: 314, same: true }], deco: ['mush:240', 'fern:420'] });
 
   lv({ id: 45, world: 6, name: 'Árvore Oca', tip: 'Escale a árvore: o ninho está escondido lá dentro!',
@@ -585,18 +587,18 @@ body, #scr-game { background: var(--ceu); }
     count: 12, need: 9, rate: 40, skills: { mine: 2, dig: 1 }, sol: [{ s: 'mine', x: 50 }], deco: ['mush:410'] });
 
   lv({ id: 47, world: 6, name: 'Ponte Suspensa', tip: 'Guarda segurando a turma, escada bem comprida e confete. Depois, um túnel!',
-    w: 560, terrain: [GND(0, 200, 160), GND(244, 316, 160), R(400, 116, 16, 44)], hazards: [WATER(200, 44, 178)], entrance: { x: 40, y: 112 }, exit: { x: 500, y: 159 },
+    w: 560, terrain: [GND(0, 200, 160), GND(236, 324, 160), R(400, 116, 16, 44)], hazards: [WATER(200, 36, 178)], entrance: { x: 40, y: 112 }, exit: { x: 500, y: 159 },
     count: 20, need: 14, rate: 90, skills: { build: 2, block: 1, bomb: 1, bash: 1 },
     sol: [{ s: 'block', x: 150, who: 1, loose: true }, { s: 'build', x: 196, who: 0 }, { s: 'build', who: 0, state: 'build', after: 20 }, { s: 'bomb', state: 'block', after: 80 }, { s: 'bash', x: 380, who: 0 }], deco: ['fern:300', 'mush:530'] });
 
   lv({ id: 48, world: 6, name: 'Coração da Floresta', tip: 'A última fase! Cave, fure, construa e leve todos para a Mamãe Galinha!',
-    w: 680, terrain: [R(0, 104, 220, 14), R(214, 80, 6, 24), GND(0, 380, 160), P(260, 160, 266, 104, 320, 100, 326, 160), GND(392, 288, 160), R(512, 136, 168, 24)], hazards: [WATER(380, 12, 178), SPK(470, 30, 160)], entrance: { x: 40, y: 60 }, exit: { x: 640, y: 135 },
+    w: 680, terrain: [R(0, 104, 220, 14), R(214, 80, 6, 24), GND(0, 380, 160), P(260, 160, 266, 104, 320, 100, 326, 160), GND(392, 288, 160), R(512, 136, 168, 24)], hazards: [WATER(380, 12, 178), SPK(476, 24, 160)], entrance: { x: 40, y: 60 }, exit: { x: 640, y: 135 },
     count: 25, need: 17, rate: 30, skills: { dig: 1, bash: 1, build: 4, climb: 2, float: 2 },
     sol: [{ s: 'dig', x: 120 }, { s: 'bash', x: 240, ymin: 150 }, { s: 'build', x: 376, ymin: 150 }, { s: 'build', x: 464, ymin: 150 }, { s: 'build', same: true, state: 'build', after: 20 }], deco: ['mush:40', 'fern:520', 'mush:660'] });
 
   /* ===================== Mundo 7: Haras dos Cavalinhos (mais difícil) ===================== */
   lv({ id: 49, world: 7, name: 'Porteira Fechada', tip: 'Uma cerca e depois espinhos. O mesmo cavalinho abre o túnel e faz a escada!',
-    w: 460, terrain: [GND(0, 460, 160), R(200, 116, 16, 44)], hazards: [SPK(320, 22, 160)], entrance: { x: 40, y: 112 }, exit: { x: 420, y: 159 },
+    w: 460, terrain: [GND(0, 460, 160), R(200, 116, 16, 44)], hazards: [SPK(320, 12, 160)], entrance: { x: 40, y: 112 }, exit: { x: 420, y: 159 },
     count: 15, need: 13, rate: 50, time: 180, skills: { bash: 1, build: 1 }, sol: [{ s: 'bash', x: 180 }, { s: 'build', x: 314, same: true }], deco: ['fence:110', 'tree:440'] });
 
   lv({ id: 50, world: 7, name: 'Celeiro de Três Andares', tip: 'Três andares e nenhum buraco a mais. Ache o lugar certo de cavar em cada um!',
@@ -604,7 +606,7 @@ body, #scr-game { background: var(--ceu); }
     count: 12, need: 11, rate: 40, skills: { dig: 3 }, sol: [{ s: 'dig', x: 165 }, { s: 'dig', x: 265, ymin: 90, ymax: 101 }, { s: 'dig', x: 200, ymin: 130, ymax: 141 }], deco: ['fence:360'] });
 
   lv({ id: 51, world: 7, name: 'Riacho do Haras', tip: 'Um guarda segura a turma enquanto a ponte fica pronta. Depois, confete nele!',
-    w: 460, terrain: [GND(0, 200, 160), GND(244, 216, 160)], hazards: [WATER(200, 44, 178)], entrance: { x: 40, y: 112 }, exit: { x: 410, y: 159 },
+    w: 460, terrain: [GND(0, 200, 160), GND(236, 224, 160)], hazards: [WATER(200, 36, 178)], entrance: { x: 40, y: 112 }, exit: { x: 410, y: 159 },
     count: 20, need: 18, rate: 90, time: 180, skills: { build: 2, block: 1, bomb: 1 },
     sol: [{ s: 'block', x: 150, who: 1, loose: true }, { s: 'build', x: 196, who: 0 }, { s: 'build', who: 0, state: 'build', after: 20 }, { s: 'bomb', state: 'block', after: 80 }], deco: ['reed:250', 'fence:440'] });
 
@@ -613,7 +615,7 @@ body, #scr-game { background: var(--ceu); }
     count: 15, need: 14, rate: 60, time: 180, skills: { bash: 3 }, sol: [{ s: 'bash', x: 140 }, { s: 'bash', x: 270, same: true }, { s: 'bash', x: 400, same: true }], deco: ['fence:60', 'tree:520'] });
 
   lv({ id: 53, world: 7, name: 'Grande Corrida do Haras', tip: 'Cave para descer, fure a cerca e pule os espinhos com uma escada. Rápido!',
-    w: 620, terrain: [R(0, 104, 200, 12), R(194, 80, 6, 24), GND(0, 620, 160), R(300, 116, 16, 44)], hazards: [SPK(440, 22, 160)], entrance: { x: 40, y: 60 }, exit: { x: 580, y: 159 },
+    w: 620, terrain: [R(0, 104, 200, 12), R(194, 80, 6, 24), GND(0, 620, 160), R(300, 116, 16, 44)], hazards: [SPK(440, 12, 160)], entrance: { x: 40, y: 60 }, exit: { x: 580, y: 159 },
     count: 20, need: 17, rate: 60, time: 170, skills: { dig: 1, bash: 1, build: 1 }, sol: [{ s: 'dig', x: 120 }, { s: 'bash', x: 280, ymin: 150 }, { s: 'build', x: 434, ymin: 150 }], deco: ['fence:520', 'tree:600'] });
 
   /* ===================== Mundo 8: Toca dos Coelhinhos ===================== */
@@ -630,16 +632,16 @@ body, #scr-game { background: var(--ceu); }
     count: 15, need: 13, rate: 50, time: 180, skills: { dig: 1, bash: 1 }, sol: [{ s: 'dig', x: 130 }, { s: 'bash', x: 280, ymin: 150 }], deco: ['mush:420', 'fern:500'] });
 
   lv({ id: 57, world: 8, name: 'Espinhos na Horta', tip: 'Dois canteiros de espinhos e só duas escadas. O mesmo coelhinho faz as duas!',
-    w: 520, terrain: [GND(0, 520, 160)], hazards: [SPK(160, 16, 160), SPK(320, 16, 160)], entrance: { x: 40, y: 112 }, exit: { x: 470, y: 159 },
+    w: 520, terrain: [GND(0, 520, 160)], hazards: [SPK(160, 12, 160), SPK(320, 12, 160)], entrance: { x: 40, y: 112 }, exit: { x: 470, y: 159 },
     count: 12, need: 10, rate: 1, time: 150, skills: { build: 2 }, sol: [{ s: 'build', x: 154 }, { s: 'build', x: 314, same: true }], deco: ['flower:240', 'fern:420'] });
 
   lv({ id: 58, world: 8, name: 'A Grande Toca', tip: 'Desça com o mineiro, fure a raiz e faça uma escada sobre os espinhos.',
-    w: 600, terrain: [R(0, 90, 300, 46), GND(0, 600, 180), R(380, 126, 18, 54)], hazards: [SPK(470, 20, 180)], entrance: { x: 40, y: 46 }, exit: { x: 560, y: 179 },
+    w: 600, terrain: [R(0, 90, 300, 46), GND(0, 600, 180), R(380, 126, 18, 54)], hazards: [SPK(470, 12, 180)], entrance: { x: 40, y: 46 }, exit: { x: 560, y: 179 },
     count: 18, need: 15, rate: 50, time: 200, skills: { mine: 1, bash: 1, build: 1 }, sol: [{ s: 'mine', x: 50 }, { s: 'bash', x: 360, ymin: 170 }, { s: 'build', x: 464, ymin: 170 }], deco: ['mush:20', 'flower:580'] });
 
   /* ===================== Mundo 9: Pista do Tatu Turbo ===================== */
   lv({ id: 59, world: 9, name: 'Largada Turbo', tip: 'Eles saem rapidinho! Fure o morro e faça a escada antes que se percam.',
-    w: 520, terrain: [GND(0, 520, 160), C(220, 152, 20)], hazards: [SPK(360, 22, 160)], entrance: { x: 40, y: 112 }, exit: { x: 480, y: 159 },
+    w: 520, terrain: [GND(0, 520, 160), C(220, 152, 20)], hazards: [SPK(360, 12, 160)], entrance: { x: 40, y: 112 }, exit: { x: 480, y: 159 },
     count: 20, need: 17, rate: 85, time: 150, skills: { bash: 1, build: 1, block: 1 }, sol: [{ s: 'bash', x: 186 }, { s: 'build', x: 354, same: true }], deco: ['tree:100', 'flower:500'] });
 
   lv({ id: 60, world: 9, name: 'Rampa Radical', tip: 'Desça em rampa com o mineiro e depois escale o paredão!',
@@ -655,7 +657,7 @@ body, #scr-game { background: var(--ceu); }
     count: 15, need: 13, rate: 60, time: 200, skills: { bash: 2, dig: 1 }, sol: [{ s: 'bash', x: 160 }, { s: 'bash', x: 300, same: true }, { s: 'dig', x: 490, same: true }], deco: ['tree:60', 'flower:600'] });
 
   lv({ id: 63, world: 9, name: 'Corrida Final do Tatu', tip: 'Cave, fure e construa duas escadas. A pista mais difícil da corrida!',
-    w: 700, terrain: [R(0, 104, 220, 12), R(214, 80, 6, 24), GND(0, 700, 160), C(320, 152, 20)], hazards: [SPK(430, 20, 160), SPK(560, 20, 160)], entrance: { x: 40, y: 60 }, exit: { x: 650, y: 159 },
+    w: 700, terrain: [R(0, 104, 220, 12), R(214, 80, 6, 24), GND(0, 700, 160), C(320, 152, 20)], hazards: [SPK(430, 12, 160), SPK(560, 12, 160)], entrance: { x: 40, y: 60 }, exit: { x: 650, y: 159 },
     count: 22, need: 18, rate: 70, time: 200, skills: { dig: 1, bash: 1, build: 2 }, sol: [{ s: 'dig', x: 130 }, { s: 'bash', x: 286, ymin: 150 }, { s: 'build', x: 424, ymin: 150 }, { s: 'build', x: 554, same: true }], deco: ['tree:40', 'flower:680'] });
 
   /* ===================== Mundo 10: Base dos Heróis ===================== */
@@ -672,7 +674,7 @@ body, #scr-game { background: var(--ceu); }
     count: 12, need: 10, rate: 40, time: 200, skills: { climb: 11, dig: 1 }, sol: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => ({ s: 'climb', who: i, loose: true })).concat([{ s: 'dig', x: 255, ymin: 50, ymax: 61 }]), deco: ['cloud:80'] });
 
   lv({ id: 67, world: 10, skin: 'rock', name: 'Ponte do Grandão', tip: 'Dois rios! Um guarda espera, a ponte sai em dois pedaços... e depois outra ponte!',
-    w: 620, terrain: [GND(0, 200, 160), GND(244, 176, 160), GND(440, 180, 160)], hazards: [WATER(200, 44, 178), WATER(420, 20, 178)], entrance: { x: 40, y: 112 }, exit: { x: 570, y: 159 },
+    w: 620, terrain: [GND(0, 200, 160), GND(236, 184, 160), GND(434, 186, 160)], hazards: [WATER(200, 36, 178), WATER(420, 14, 178)], entrance: { x: 40, y: 112 }, exit: { x: 570, y: 159 },
     count: 20, need: 17, rate: 90, time: 220, skills: { build: 3, block: 1, bomb: 1 },
     sol: [{ s: 'block', x: 150, who: 1, loose: true }, { s: 'build', x: 196, who: 0 }, { s: 'build', who: 0, state: 'build', after: 20 }, { s: 'build', x: 414, who: 0 }, { s: 'bomb', state: 'block', after: 60 }], deco: ['cloud:300'] });
 
@@ -877,7 +879,7 @@ body, #scr-game { background: var(--ceu); }
     } else {
       const sg = g.createRadialGradient(BW * 0.7, 150, 10, BW * 0.7, 150, 160); sg.addColorStop(0, 'rgba(255,230,170,.85)'); sg.addColorStop(1, 'rgba(255,230,170,0)'); g.fillStyle = sg; g.fillRect(0, 0, BW, H);
       for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(r() * BW, r() * 60, 0.5, 0, TAU); g.fill(); }
-      if (noite) { const lx = BW * 0.36; const lg = g.createRadialGradient(lx, 40, 6, lx, 40, 52); lg.addColorStop(0, 'rgba(255,244,200,.55)'); lg.addColorStop(1, 'rgba(255,244,200,0)'); g.fillStyle = lg; g.fillRect(lx - 52, 0, 104, 92); g.fillStyle = '#FFF4CF'; g.beginPath(); g.arc(lx, 40, 15, 0, TAU); g.fill(); g.fillStyle = 'rgba(214,190,130,.45)'; for (const [dx, dy, q] of [[-5, -4, 3], [5, 3, 4], [-3, 7, 2]]) { g.beginPath(); g.arc(lx + dx, 40 + dy, q, 0, TAU); g.fill(); } } else arcoIris(g, BW * 0.3, 176, 128, 0.5);
+      if (noite) { const lx = BW * 0.36; const lg = g.createRadialGradient(lx, 40, 6, lx, 40, 52); lg.addColorStop(0, 'rgba(255,244,200,.55)'); lg.addColorStop(1, 'rgba(255,244,200,0)'); g.fillStyle = lg; g.fillRect(lx - 52, 0, 104, 92); g.fillStyle = '#FFF4CF'; g.beginPath(); g.arc(lx, 40, 15, 0, TAU); g.fill(); g.fillStyle = 'rgba(214,190,130,.45)'; for (const [dx, dy, q] of [[-5, -4, 3], [5, 3, 4], [-3, 7, 2]]) { g.beginPath(); g.arc(lx + dx, 40 + dy, q, 0, TAU); g.fill(); } }
       for (let i = 0; i < 4; i++) castle(g, 70 + i * 150, 132 + (i % 2) * 10, i);
       for (let i = 0; i < 10; i++) cloud(g, (i * 61 + 20) % BW, 146 + (i % 3) * 14, 1.6 + (i % 2) * 0.6, 'rgba(255,255,255,.45)');
       for (let i = 0; i < 5; i++) bird(g, 60 + i * 110, 40 + (i % 3) * 12);
@@ -1290,7 +1292,8 @@ body, #scr-game { background: var(--ceu); }
   window.__NG = GS;
   const cv = () => $('#cv');
   ACT.play = d => { closeModal(); startLevel(+d.id); };
-  function startLevel(id) { const L = LV(id); if (!L) return; NR.setSkin(skinOf(L)); clearTimeout(finishT); Object.assign(GS, { L, sim: NE.create(L), fx: new NR.FX(), paused: true, speed: 1, acc: 0, joy: 0, over: false, nukeArm: 0, hover: null, stuckTold: false, used: 0, usedBy: {}, tip: null });
+  function startLevel(id, ajuda) { const L = LV(id); if (!L) return; NR.setSkin(skinOf(L)); clearTimeout(finishT); Object.assign(GS, { ajuda: ajuda || 0, passo: 0, alvo: null, foraDoAlvo: 0, contou: false, L, sim: NE.create(L), fx: new NR.FX(), paused: true, speed: 1, acc: 0, joy: 0, over: false, nukeArm: 0, hover: null, stuckTold: false, used: 0, usedBy: {}, tip: null });
+    if (GS.ajuda === 3) GS.sim.timeLeft *= 2;
     NR.freeLayer(GS.layer); if (GS.bg) GS.bg.c.width = 0; GS.layer = NR.makeTerrainLayer(GS.sim, L.world, hdR()); GS.bg = NR.makeBackground(L.world, L.w, Math.min(2, hdR()));
     const av = NE.SKILLS.filter(k => L.skills[k] > 0); GS.skill = av[0] || null;
     pinta(L.world); show('scr-game'); $('#g-title').textContent = `${L.id}. ${L.name}`; buildBar(); resize(); GS.cam.x = L.entrance.x - GS.vw / 2; GS.cam.y = L.entrance.y - GS.vh / 2; clampCam(); updateHud();
@@ -1301,12 +1304,36 @@ body, #scr-game { background: var(--ceu); }
     const v = speechSynthesis.getVoices().find(x => /pt[-_]BR/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) { } }
   function intro() { const L = GS.L, av = NE.SKILLS.filter(k => L.skills[k] > 0);
     const c = modal(`<canvas class="intro-th" width="384" height="168" data-th="${L.id}" aria-hidden="true"></canvas><p class="eyebrow">${esc(WORLDS[L.world])} · fase ${L.id}</p><h2>${esc(L.name)}</h2><p class="goal">Leve ${L.need} de ${L.count} ${NR.SKINS[skinOf(L)].many} ao ninho</p><p>${esc(L.tip)}</p>
-      ${av.length ? `<div class="skills-row">${av.map(k => `<div><canvas data-ic="${k}" width="40" height="40"></canvas>${SK[k]} ×${L.skills[k]}</div>`).join('')}</div>` : '<p><b>Nenhuma profissão nesta fase: só assista!</b></p>'}
-      <div class="row"><button class="btn ghost" data-act="quit">Mapa</button><button class="btn go" data-act="go">Vamos! ▶</button></div>`);
+      ${ajudaTxt()}${av.length ? `<div class="skills-row">${av.map(k => `<div><canvas data-ic="${k}" width="40" height="40"></canvas>${SK[k]} ×${L.skills[k]}</div>`).join('')}</div>` : '<p><b>Nenhuma profissão nesta fase: só assista!</b></p>'}
+      <div class="row"><button class="btn ghost" data-act="quit">Mapa</button>${ajudaBtn(false)}<button class="btn go" data-act="go">Vamos! ▶</button></div>`);
     c.querySelectorAll('[data-ic]').forEach(k => k.getContext('2d').drawImage(NR.skillIcon(k.dataset.ic, 40), 0, 0)); const th = c.querySelector('.intro-th'); if (th) drawThumb(th); const g = c.querySelector('.goal'); talk(L.name + '. ' + (g ? g.textContent : '')); }
-  ACT.go = () => { closeModal(); GS.paused = false; updateBar(); hint(GS.L.tip, 6000); talk(GS.L.tip); };
-  ACT.quit = () => { closeModal(); if (GS.L) mapWorld = GS.L.world; stopGame(); show('scr-map'); renderMap(); NA.startMusic(0); };
-  ACT.restart = () => { if (GS.L) startLevel(GS.L.id); };
+  ACT.go = () => { closeModal(); GS.paused = false; updateBar(); if (GS.ajuda) guia(); const t = GS.ajuda === 3 ? FALA_CALMA : GS.L.tip; hint(t, 6000); talk(t); };
+
+  /* ----- ajuda em degraus para quem trava (cresce com as falhas seguidas na mesma fase) -----
+     1ª falha: o que olhar · 2ª: mostra o lugar e a profissão certa · 3ª em diante: com calma, a turma espera a criança tocar */
+  const FALA_LUGAR = 'Quer uma ajuda? Eu mostro o lugar certo.', FALA_CALMA = 'Vamos juntos, com calma! Quando alguém brilhar, toque nele.';
+  const OLHE = { climb: 'Dê Escalar a cada um que precisa subir a parede.', float: 'Quem vai cair de um lugar alto precisa da Folha.', bomb: 'O Confete abre um buraco. Procure a parede mais fininha.', block: 'Escolha um para ser o Guarda antes da turma chegar ao perigo.',
+    build: 'Comece a Escada bem pertinho do perigo, mas antes dele.', bash: 'Dê o Túnel a quem está chegando perto da parede.', mine: 'O Mineiro desce na diagonal. Veja para que lado ele está andando.', dig: 'Procure um chão macio que fique no caminho do ninho.' };
+  function plano(L) { if (!tipPlans[L.id]) { try { tipPlans[L.id] = NE.runScript(L, L.sol).plan.filter(a => a.used && a.at).sort((a, b) => a.at.t - b.at.t); } catch (e) { tipPlans[L.id] = []; } } return tipPlans[L.id]; }
+  function proximo() { const ja = Object.assign({}, GS.usedBy); return plano(GS.L).find(a => !(ja[a.s] > 0 && ja[a.s]--)) || null; }
+  const falhas = () => (GS.L && DB.fails[GS.L.id]) || 0;
+  const ajudaTxt = () => GS.ajuda === 3 ? '<p class="ajuda">🐢 <b>Com calma:</b> tem mais tempo, e a turma espera você tocar.</p>' : GS.ajuda === 2 ? '<p class="ajuda">💡 A marca amarela mostra onde e o que usar.</p>' : '';
+  const ajudaBtn = forte => { if (!plano(GS.L).length) return ''; const n = falhas(), k = n >= 3 ? 3 : n >= 2 ? 2 : 0; return k && GS.ajuda < k ? `<button class="btn ${forte ? 'go' : 'ghost'}" data-act="ajuda" data-n="${k}">${k === 3 ? '🐢 Com calma, juntos' : '💡 Mostrar o lugar'}</button>` : ''; };
+  ACT.ajuda = d => { if (GS.L) startLevel(GS.L.id, +d.n); };
+  // marca o próximo passo e leva a câmera até ele quando estiver fora da tela
+  function guia() { const st = GS.ajuda === 3 ? plano(GS.L)[GS.passo] : proximo(); if (!st || !GS.sim || (GS.ajuda === 2 && !GS.sim.skills[st.s])) { GS.tip = null; return; }
+    GS.tip = { x: st.at.x, y: st.at.y, s: st.s, until: Infinity }; GS.skill = st.s; const c = GS.cam; if (st.at.x < c.x + 20 || st.at.x > c.x + GS.vw - 20 || st.at.y < c.y + 45 || st.at.y > c.y + GS.vh - 8) { c.x = st.at.x - GS.vw / 2; c.y = st.at.y - 15 - GS.vh / 2; clampCam(); } updateBar(); }
+  // com calma: na hora certa a turma para e espera o toque (a simulação fica igual à solução conferida)
+  function espera() { if (GS.ajuda !== 3) return false; const st = plano(GS.L)[GS.passo]; if (!st || GS.sim.tick < st.at.t) return false;
+    if (!GS.alvo) { GS.alvo = GS.sim.walkers.find(w => w.id === st.at.w) || null; if (!GS.alvo || !NE.canAssign(GS.sim, GS.alvo, st.s)) { GS.alvo = null; GS.passo++; guia(); return false; } GS.foraDoAlvo = 0; guia(); NA.play('select'); hint(`Agora! Toque em quem está brilhando para usar ${SK[st.s]}.`, 600000); } return true; }
+  function tocaCalma(wp) { const w = GS.alvo; if (!w) { hint(plano(GS.L)[GS.passo] ? 'Espere alguém chegar na marca amarela.' : 'Agora é só esperar a turma chegar ao ninho!', 2500); return; }
+    if (Math.hypot(w.x - wp.x, w.y - 5 - wp.y) > 26 && ++GS.foraDoAlvo < 3) { NA.play('ui'); GS.fx.add({ k: 'miss', x: wp.x, y: wp.y }); return; }
+    const s = plano(GS.L)[GS.passo].s; if (NE.assign(GS.sim, w, s)) { GS.used++; GS.usedBy[s] = (GS.usedBy[s] || 0) + 1; NA.play('assign'); const ev = GS.sim.events.pop(); if (ev) GS.fx.add(ev); }
+    GS.alvo = null; GS.passo++; hint('Isso!', 1200); guia(); }
+  // recomeçar ou sair quando já não dava mais para vencer também conta como falha (senão a ajuda nunca apareceria)
+  function contaFalha() { const s = GS.sim, L = GS.L; if (!s || !L || GS.over || GS.contou || s.saved >= L.need) return; if (s.stuck || L.count - s.lost < L.need) { GS.contou = true; DB.fails[L.id] = (DB.fails[L.id] || 0) + 1; save(); } }
+  ACT.quit = () => { closeModal(); contaFalha(); if (GS.L) mapWorld = GS.L.world; stopGame(); show('scr-map'); renderMap(); NA.startMusic(0); };
+  ACT.restart = () => { if (GS.L) { contaFalha(); startLevel(GS.L.id, GS.ajuda); } };
   // o navegador pode apagar o desenho guardado (aba escondida, celular trocando de app): refaz terreno e fundo
   function refreshGfx() { if (!GS.sim || !GS.layer) return; NR.rebuildLayer(GS.layer); if (GS.bg) { const R = GS.bg.R; GS.bg.c.width = 0; GS.bg = NR.makeBackground(GS.L.world, GS.L.w, R); } }
   let gfxCheck = 0;
@@ -1318,7 +1345,7 @@ body, #scr-game { background: var(--ceu); }
   function buildBar() { const b = $('#bar'), L = GS.L; b.innerHTML = '';
     NE.SKILLS.filter(k => L.skills[k] > 0).forEach((k, i) => { const e = document.createElement('button'); e.className = 'sk'; e.dataset.act = 'skill'; e.dataset.k = k; e.setAttribute('aria-label', `${SK[k]}: ${SKD[k]}`); e.title = `${i + 1}. ${SK[k]} — ${SKD[k]}`;
       e.innerHTML = `<canvas width="44" height="44"></canvas><small>${SK[k]}</small><span class="c"></span>`; b.appendChild(e); e.querySelector('canvas').getContext('2d').drawImage(NR.skillIcon(k, 44), 0, 0); });
-    b.insertAdjacentHTML('beforeend', `<span class="sep"></span><div class="rate"><button data-act="rateDn" aria-label="Pintinhos saem mais devagar">−</button><div class="v"><small>Saída</small><b id="g-rate"></b></div><button data-act="rateUp" aria-label="Pintinhos saem mais rápido">+</button></div><span class="sep"></span>`); $('#hud-tools').innerHTML = (`<button class="sk tool" id="b-pause" data-act="pause" aria-label="Pausar"></button><button class="sk tool" id="b-fast" data-act="fast" aria-label="Acelerar"></button><button class="sk tool" id="b-tip" data-act="tip" aria-label="Dica: onde usar a próxima profissão">${BICO.dica}</button><span class="sep"></span><button class="sk tool" id="b-nuke" data-act="nuke" aria-label="Confete para todos (toque duas vezes)">🎉</button>`); $('#mini-wrap').innerHTML = '<canvas id="mini" width="320" height="60" aria-label="Mapa da fase: toque para mover a câmera"></canvas>';
+    b.insertAdjacentHTML('beforeend', `<span class="sep"></span><div class="rate"><button data-act="rateDn" aria-label="Pintinhos saem mais devagar">−</button><div class="v"><small>Saída</small><b id="g-rate"></b></div><button data-act="rateUp" aria-label="Pintinhos saem mais rápido">+</button></div><span class="sep"></span>`); b.classList.toggle('calma', GS.ajuda === 3); $('#hud-tools').classList.toggle('calma', GS.ajuda === 3); $('#hud-tools').innerHTML = (`<button class="sk tool" id="b-pause" data-act="pause" aria-label="Pausar"></button><button class="sk tool" id="b-fast" data-act="fast" aria-label="Acelerar"></button><button class="sk tool" id="b-tip" data-act="tip" aria-label="Dica: onde usar a próxima profissão">${BICO.dica}</button><span class="sep"></span><button class="sk tool" id="b-nuke" data-act="nuke" aria-label="Confete para todos (toque duas vezes)">🎉</button>`); $('#mini-wrap').innerHTML = '<canvas id="mini" width="320" height="60" aria-label="Mapa da fase: toque para mover a câmera"></canvas>';
     const m = $('#mini'); const mm = e => { const r = lrect(m), q = pt(e); GS.cam.x = (q.x - r.left) / r.width * GS.L.w - GS.vw / 2; GS.cam.y = (q.y - r.top) / r.height * H - GS.vh / 2; clampCam(); };
     m.addEventListener('pointerdown', e => { mm(e); m._d = true; try { m.setPointerCapture(e.pointerId); } catch (er) { } }); m.addEventListener('pointermove', e => { if (m._d) mm(e); }); m.addEventListener('pointerup', () => m._d = false);
     updateBar(); }
@@ -1326,11 +1353,11 @@ body, #scr-game { background: var(--ceu); }
     const r = $('#g-rate'); if (r) r.textContent = GS.sim.rate; const p = $('#b-pause'); if (p) { p.classList.toggle('on', GS.paused); poe(p, GS.paused ? 'segue' : 'pausa'); p.setAttribute('aria-label', GS.paused ? 'Continuar' : 'Pausar'); } const f = $('#b-fast'); if (f) { f.classList.toggle('on', GS.speed !== 1); poe(f, GS.speed === 0.5 ? 'lento' : 'rapido'); f.setAttribute('aria-label', GS.speed === 3 ? 'Rápido. Toque para ir devagar' : GS.speed === 0.5 ? 'Devagar. Toque para velocidade normal' : 'Acelerar'); }
     const n = $('#b-nuke'); if (n) n.classList.toggle('on', GS.nukeArm > performance.now()); }
   ACT.skill = d => { GS.skill = d.k; NA.play('select'); updateBar(); hint(`${SK[d.k]}: ${SKD[d.k]}`, 2600); };
-  ACT.rateUp = () => { if (!GS.sim) return; GS.sim.rate = Math.min(99, GS.sim.rate + 5); updateBar(); };
-  ACT.rateDn = () => { if (!GS.sim) return; GS.sim.rate = Math.max(GS.sim.minRate, GS.sim.rate - 5); updateBar(); };
+  ACT.rateUp = () => { if (!GS.sim || GS.ajuda === 3) return; GS.sim.rate = Math.min(99, GS.sim.rate + 5); updateBar(); };
+  ACT.rateDn = () => { if (!GS.sim || GS.ajuda === 3) return; GS.sim.rate = Math.max(GS.sim.minRate, GS.sim.rate - 5); updateBar(); };
   ACT.pause = () => { GS.paused = !GS.paused; updateBar(); };
   ACT.fast = () => { GS.speed = GS.speed === 1 ? 3 : GS.speed === 3 ? 0.5 : 1; hint(GS.speed === 3 ? '⏩ Rápido!' : GS.speed === 0.5 ? '🐢 Devagar: mais tempo para mirar.' : 'Velocidade normal.', 1600); updateBar(); };
-  ACT.nuke = () => { const now = performance.now(); if (GS.nukeArm > now) { NE.nuke(GS.sim); GS.nukeArm = 0; GS.paused = false; toast('🎉 Confete para todos!'); } else { GS.nukeArm = now + 2500; toast('Toque de novo para virar todo mundo confete!', 2500); } updateBar(); };
+  ACT.nuke = () => { if (GS.ajuda === 3) return; const now = performance.now(); if (GS.nukeArm > now) { NE.nuke(GS.sim); GS.nukeArm = 0; GS.paused = false; toast('🎉 Confete para todos!'); } else { GS.nukeArm = now + 2500; toast('Toque de novo para virar todo mundo confete!', 2500); } updateBar(); };
 
   /* tamanho do palco: em tela pequena aumenta o zoom e a câmera também sobe e desce */
   function hdR() { const st = $('#stage'); const h = (st && st.clientHeight) || 400; return Math.max(2, Math.min(3, Math.round(Math.max(h / H, 2.1) * Math.min(2, window.devicePixelRatio || 1)))); }
@@ -1351,9 +1378,9 @@ body, #scr-game { background: var(--ceu); }
       if (!drag || drag.id !== e.pointerId) return; const q = pt(e), dx = q.x - drag.p.x, dy = q.y - drag.p.y; if (!drag.moved && Math.hypot(dx, dy) > (drag.touch ? 16 : 8)) { drag.moved = true; GS.hover = null; } if (drag.touch && !drag.moved) GS.hover = toWorld(e);
       if (drag.moved) { GS.cam.x = drag.cx - dx / GS.s; GS.cam.y = drag.cy - dy / GS.s; clampCam(); } });
     st.addEventListener('pointerup', e => { if (!drag || !GS.sim) { drag = null; return; } if (drag.id !== e.pointerId) return; const d = drag; drag = null; if (d.moved) return;
-      const wp = toWorld(e), w = pick(wp, d.touch); if (d.touch) GS.hover = null; if (!GS.skill) { toast('Escolha uma profissão aqui embaixo!'); return; }
+      const wp = toWorld(e), w = pick(wp, d.touch); if (d.touch) GS.hover = null; if (GS.ajuda === 3) { if (!GS.over && !GS.paused) tocaCalma(wp); return; } if (!GS.skill) { toast('Escolha uma profissão aqui embaixo!'); return; }
       if (!w) { NA.play('ui'); GS.fx.add({ k: 'miss', x: wp.x, y: wp.y }); return; } if (!GS.sim.skills[GS.skill]) { toast('Acabou essa profissão!'); return; }
-      if (NE.assign(GS.sim, w, GS.skill)) { GS.used = (GS.used || 0) + 1; GS.usedBy[GS.skill] = (GS.usedBy[GS.skill] || 0) + 1; GS.tip = null; NA.play('assign'); const ev = GS.sim.events.pop(); if (ev) GS.fx.add(ev); if (!GS.sim.skills[GS.skill]) { const nx = NE.SKILLS.find(k => GS.sim.skills[k] > 0); if (nx) GS.skill = nx; } updateBar(); } else { toast(GS.skill === 'climb' || GS.skill === 'float' ? 'Esse aí já sabe isso!' : 'Esse aí não pode agora.', 1400); } });
+      if (NE.assign(GS.sim, w, GS.skill)) { GS.used = (GS.used || 0) + 1; GS.usedBy[GS.skill] = (GS.usedBy[GS.skill] || 0) + 1; GS.tip = null; NA.play('assign'); const ev = GS.sim.events.pop(); if (ev) GS.fx.add(ev); if (!GS.sim.skills[GS.skill]) { const nx = NE.SKILLS.find(k => GS.sim.skills[k] > 0); if (nx) GS.skill = nx; } if (GS.ajuda) guia(); updateBar(); } else { toast(GS.skill === 'climb' || GS.skill === 'float' ? 'Esse aí já sabe isso!' : 'Esse aí não pode agora.', 1400); } });
     st.addEventListener('pointerleave', () => { GS.hover = null; GS.mouse = null; }); st.addEventListener('pointercancel', () => { drag = null; });
     st.addEventListener('wheel', e => { e.preventDefault(); GS.cam.x += (e.deltaX || e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? GS.vw * GS.s : 1) / GS.s; clampCam(); }, { passive: false });
     window.addEventListener('resize', () => { layout(); resize(); }); window.addEventListener('orientationchange', () => setTimeout(() => { layout(); resize(); }, 250));
@@ -1366,7 +1393,7 @@ body, #scr-game { background: var(--ceu); }
 
   /* ----- laço principal ----- */
   function loop(t) { GS.raf = requestAnimationFrame(loop); const dt = Math.min(100, t - GS.last); GS.last = t; GS.frame++; const sim = GS.sim; if (!sim) return;
-    if (!GS.paused && !GS.over) { GS.acc += dt * GS.speed; let n = 0; while (GS.acc >= TICK && n < 12) { GS.acc -= TICK; n++; NE.step(sim); events(); if (sim.done) break; } }
+    if (!GS.paused && !GS.over) { const px = GS.ajuda === 3 && plano(GS.L)[GS.passo]; GS.acc += dt * (px && px.at.t - sim.tick < 60 ? 0.5 : GS.speed); let n = 0; while (GS.acc >= TICK && n < 12) { if (espera()) { GS.acc = 0; break; } GS.acc -= TICK; n++; NE.step(sim); events(); if (sim.done) break; } }
     if (GS.mouse && !drag && $('#modal').hidden) { const r = lrect($('#stage')); const m = GS.mouse.x - r.left; if (m < 28) GS.cam.x -= 3; else if (m > r.width - 28) GS.cam.x += 3; clampCam(); }
     NR.updateTerrain(GS.layer, sim, GS.frame); if (++gfxCheck % 240 === 0 && gfxLost()) refreshGfx(); draw(); if (GS.frame % 6 === 0) { updateHud(); drawMini(); } if (performance.now() > GS.hintUntil) $('#hint').hidden = true;
     if (GS.joy > 0) GS.joy--; if (sim.done && !GS.over) { GS.over = true; if (sim.saved >= L0().need) { GS.fx.add({ k: 'win', x: GS.cam.x + GS.vw / 2, y: GS.cam.y, w: GS.vw }); GS.joy = 90; } finish(); }
@@ -1396,6 +1423,7 @@ body, #scr-game { background: var(--ceu); }
     if (okHov && GS.skill === 'build') { g.fillStyle = 'rgba(255,255,255,.45)'; for (let i = 0; i < 12; i++) g.fillRect(hov.dir > 0 ? hov.x + i * 2 : hov.x - i * 2 - 5, hov.y - i, 6, 1); }
     for (const w of sim.walkers) { if (!w.alive || w.state === 'poof' || w.state === 'gone') continue; if (/^(walk|block|build|bash|shrug|exit)$/.test(w.state)) { g.fillStyle = 'rgba(20,10,0,.2)'; g.beginPath(); g.ellipse(w.x + 0.5, w.y + 0.3, 5, 1.1, 0, 0, Math.PI * 2); g.fill(); } NR.drawChick(g, w, GS.frame, w === hov && okHov); }
     if (hov) { g.strokeStyle = okHov ? '#FFFFFF' : 'rgba(255,255,255,.5)'; g.lineWidth = 0.8; g.setLineDash(okHov ? [] : [1.5, 1.5]); g.beginPath(); g.arc(hov.x + 0.5, hov.y - 4, 8.5, 0, Math.PI * 2); g.stroke(); g.setLineDash([]); }
+    if (GS.alvo) { const w = GS.alvo, r = 9 + Math.sin(GS.frame * 0.25) * 1.5; g.save(); g.fillStyle = 'rgba(255,240,130,.45)'; g.strokeStyle = '#FFF'; g.lineWidth = 1.6; g.beginPath(); g.arc(w.x + 0.5, w.y - 4, r, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore(); NR.drawChick(g, w, GS.frame, true); }
     if (GS.tip && performance.now() < GS.tip.until) { const t = GS.tip, p = 1 + Math.sin(GS.frame * 0.2) * 0.15, by = Math.sin(GS.frame * 0.15) * 2;
       g.save(); g.globalAlpha = 0.9; g.strokeStyle = '#FFE15D'; g.lineWidth = 1.4; g.setLineDash([2, 2]); g.beginPath(); g.arc(t.x + 0.5, t.y - 4, 10 * p, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
       g.fillStyle = 'rgba(255,225,93,.22)'; g.beginPath(); g.arc(t.x + 0.5, t.y - 4, 10 * p, 0, Math.PI * 2); g.fill();
@@ -1419,36 +1447,35 @@ body, #scr-game { background: var(--ceu); }
   const pars = {}; function parOf(L) { if (pars[L.id] == null) { try { pars[L.id] = Math.max(L.need, NE.runScript(L, L.sol).saved); } catch (e) { pars[L.id] = L.count; } } return pars[L.id]; }
   let finishT = 0;
   function finish() { const s = GS.sim, L = GS.L; if (!s) return; const won = s.saved >= L.need; const par = parOf(L), half = L.need + Math.ceil((par - L.need) / 2);
-    const stars = won ? (s.saved >= par ? 3 : s.saved >= half ? 2 : 1) : 0;
+    const stars = won ? Math.min(GS.ajuda === 3 ? 2 : 3, s.saved >= par ? 3 : s.saved >= half ? 2 : 1) : 0;
     if (won) { const old = DB.prog[L.id] || { stars: 0, best: 0 }; DB.prog[L.id] = { stars: Math.max(old.stars || 0, stars), best: Math.max(old.best || 0, s.saved) }; DB.fails[L.id] = 0; NA.play('win'); }
-    else { DB.fails[L.id] = (DB.fails[L.id] || 0) + 1; NA.play('lose'); } save();
+    else { if (!GS.contou) { GS.contou = true; DB.fails[L.id] = (DB.fails[L.id] || 0) + 1; } NA.play('lose'); } save();
     const nxt = LV(L.id + 1); const canSkip = !won && (DB.fails[L.id] || 0) >= 3 && nxt && !DB.prog[L.id];
     clearTimeout(finishT); finishT = setTimeout(() => { if (GS.L !== L || $('#scr-game').hidden) return; showResult(won, stars, s, L, half, par, nxt, canSkip); }, 700); }
   function whyLost(L) { const sim = GS.sim; if (!sim) return ''; const n = { splat: 0, drown: 0, poof: 0, gone: 0 }; let left = 0;
     for (const w of sim.walkers) { if (n[w.state] != null) n[w.state]++; else if (w.state !== 'exit') left++; }
     left += Math.max(0, L.count - sim.released);
-    const p = [], pl = k => k === 1 ? 'pintinho' : 'pintinhos';
+    const p = [], pl = k => k === 1 ? 'amigo' : 'amigos';
     if (n.splat) p.push(`💥 ${n.splat} ${pl(n.splat)} caiu${n.splat > 1 ? 'ram' : ''} de muito alto (a 🍃 Folha ajuda)`);
     if (n.drown) p.push(`💧 ${n.drown} ${n.drown > 1 ? 'caíram' : 'caiu'} na água`);
     if (n.poof) p.push(`🎉 ${n.poof} ${n.poof > 1 ? 'estouraram' : 'estourou'} (confete ou espinhos)`);
     if (n.gone) p.push(`⬇️ ${n.gone} ${n.gone > 1 ? 'saíram' : 'saiu'} pela borda`);
     if (left && sim.timeLeft <= 0) p.push(`⏰ o tempo acabou com ${left} ainda no caminho`);
-    return p.length ? `<br><small style="display:block;margin-top:6px;line-height:1.5">${p.join('<br>')}<br>Toque 💡 para ver uma dica.</small>` : ''; }
-  function showResult(won, stars, s, L, half, par, nxt, canSkip) {
+    return p.length ? `<br><small style="display:block;margin-top:6px;line-height:1.5">${p.join('<br>')}</small>` : ''; }
+  function showResult(won, stars, s, L, half, par, nxt, canSkip) { const aj = won ? '' : ajudaBtn(true), px = won ? null : proximo() || plano(L)[0];
     const c = modal(`<div class="result">${won ? `<div class="stars raios"><canvas class="pulo" width="112" height="140" aria-hidden="true"></canvas>${[1, 2, 3].map(i => `<span class="${stars >= i ? 'on' : ''}" style="animation-delay:${i * 0.25}s">★</span>`).join('')}<canvas class="pulo" width="112" height="140" aria-hidden="true"></canvas></div>` : '<div style="font-size:64px">🐣</div>'}
       <h2>${won ? ['Muito bem!', 'Que turma esperta!', 'Piu-piu, chegamos!'][L.id % 3] : s.saved >= L.need * 0.6 ? 'Quase!' : 'Ops! Vamos de novo?'}</h2>
-      <p class="big">${s.saved} de ${L.count} no ninho</p><p>${won ? (stars < 3 ? `Para ${stars === 1 ? 'mais uma estrela' : 'a 3ª estrela'}, salve ${stars === 1 ? half : par}.` : 'Três estrelas! Perfeito!') : `Precisava de ${L.need}. Tente de novo: dá para conseguir!${whyLost(L)}`}</p></div>
-      <div class="row">${canSkip ? '<button class="btn ghost" data-act="skip">Pular esta fase</button>' : ''}<button class="btn ghost" data-act="quit">Mapa</button><button class="btn ${won && nxt ? '' : 'go'}" data-act="restart">↻ De novo</button>${won && nxt ? `<button class="btn go" data-act="play" data-id="${nxt.id}">Próxima ▶</button>` : ''}</div>`);
-    if (won) { c.classList.add('vitoria'); bichosDaFesta(c, L); festa(L); }
+      <p class="big">${s.saved} de ${L.count} no ninho</p><p>${won ? (GS.ajuda === 3 && stars === 2 ? 'Conseguimos juntos! Sem a ajuda, você pode ganhar mais estrelas.' : stars < 3 ? `Para ${stars === 1 ? 'mais uma estrela' : 'a 3ª estrela'}, salve ${stars === 1 ? half : par}.` : 'Três estrelas! Perfeito!') : `Precisava de ${L.need}. Tente de novo: dá para conseguir!${whyLost(L)}`}</p>${px ? `<p class="ajuda">👀 <b>O que olhar:</b> ${OLHE[px.s]}</p>` : ''}</div>
+      <div class="row">${canSkip ? '<button class="btn ghost" data-act="skip">Pular esta fase</button>' : ''}<button class="btn ghost" data-act="quit">Mapa</button><button class="btn ${won && nxt ? '' : aj ? 'ghost' : 'go'}" data-act="restart">↻ De novo</button>${aj}${won && nxt ? `<button class="btn go" data-act="play" data-id="${nxt.id}">Próxima ▶</button>` : ''}</div>`);
+    if (!won && aj) talk(falhas() === 2 ? FALA_LUGAR : ''); if (won) { c.classList.add('vitoria'); bichosDaFesta(c, L); festa(L); }
     if (won) [1, 2, 3].forEach(i => { if (stars >= i) setTimeout(() => NA.play('star'), 250 * i + 200); }); }
   // dica: mostra onde a melhor solução conhecida usa a próxima profissão
   const tipPlans = {}, tipIcons = {};
   ACT.tip = () => { const L = GS.L, sim = GS.sim; if (!L || !sim || GS.over) return;
-    if (!tipPlans[L.id]) { try { tipPlans[L.id] = NE.runScript(L, L.sol).plan.filter(a => a.used && a.at).sort((a, b) => a.at.t - b.at.t); } catch (e) { tipPlans[L.id] = []; } }
-    const pl = tipPlans[L.id]; if (!pl.length) { hint('Nesta fase não precisa de profissão. É só esperar!', 3000); return; }
+    if (GS.ajuda === 3) { guia(); return; } const pl = plano(L); if (!pl.length) { hint('Nesta fase não precisa de profissão. É só esperar!', 3000); return; }
     const ja = Object.assign({}, GS.usedBy), st = pl.find(a => !(ja[a.s] > 0 && ja[a.s]--)); if (!st) { hint('Você já usou as profissões da dica. Se ficou difícil, toque ↻ e tente de novo!', 4000); return; }
     if (!sim.skills[st.s]) { hint('A dica usa uma profissão que acabou. Toque ↻ para tentar de novo!', 4000); return; }
-    GS.tip = { x: st.at.x, y: st.at.y, s: st.s, until: performance.now() + 9000 }; GS.skill = st.s; updateBar();
+    GS.tip = { x: st.at.x, y: st.at.y, s: st.s, until: GS.ajuda ? Infinity : performance.now() + 9000 }; GS.skill = st.s; updateBar();
     GS.cam.x = st.at.x - GS.vw / 2; GS.cam.y = st.at.y - 15 - GS.vh / 2; clampCam(); NA.play('assign');
     hint(`💡 Use ${SK[st.s]} num pintinho quando ele passar na marca amarela.`, 6000); };
   ACT.skip = () => { const L = GS.L; DB.prog[L.id] = { stars: 0, best: 0, skipped: true }; save(); const n = LV(L.id + 1); closeModal(); if (n) startLevel(n.id); };
