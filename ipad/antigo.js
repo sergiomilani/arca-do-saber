@@ -1,10 +1,13 @@
 (function () {
   /* toque -> pointer events (o Safari do iOS 12 não tem) */
+  /* o dedo rola a lista em que está; na cena do Gibi e fora de listas, a página fica parada */
+  var rola = function (el) { if (!document.documentElement.classList.contains('cheia')) return true; if (el.closest && el.closest('#scene')) return false;
+    for (; el && el.nodeType === 1 && el !== document.body; el = el.parentNode) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return true; if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return true; } return false; };
   if (!window.PointerEvent || /[?&]toque=1\b/.test(location.search)) {
     var manda = function (tipo, t, alvo) { var e = new MouseEvent(tipo, { bubbles: true, cancelable: true, clientX: t.clientX, clientY: t.clientY, screenX: t.screenX, screenY: t.screenY, button: 0, buttons: tipo === 'pointerup' ? 0 : 1 });
       Object.defineProperty(e, 'pointerId', { value: t.identifier + 2 }); Object.defineProperty(e, 'pointerType', { value: 'touch' }); Object.defineProperty(e, 'isPrimary', { value: true }); return !alvo.dispatchEvent(e); };
     [['touchstart', 'pointerdown'], ['touchmove', 'pointermove'], ['touchend', 'pointerup'], ['touchcancel', 'pointercancel']].forEach(function (p) {
-      document.addEventListener(p[0], function (e) { for (var i = 0; i < e.changedTouches.length; i++) { var t = e.changedTouches[i]; if (manda(p[1], t, t.target) && p[0] === 'touchmove') e.preventDefault(); if (p[0] === 'touchmove' && t.target.closest && t.target.closest('svg')) e.preventDefault(); } }, { capture: true, passive: false }); });
+      document.addEventListener(p[0], function (e) { for (var i = 0; i < e.changedTouches.length; i++) { var t = e.changedTouches[i]; if (manda(p[1], t, t.target) && p[0] === 'touchmove') e.preventDefault(); } if (p[0] === 'touchmove' && !rola(e.target)) e.preventDefault(); }, { capture: true, passive: false }); });
   }
   if (!Element.prototype.setPointerCapture) Element.prototype.setPointerCapture = function () {};
   if (!Object.fromEntries) Object.fromEntries = function (l) { var o = {}; Array.from(l).forEach(function (x) { o[x[0]] = x[1]; }); return o; };

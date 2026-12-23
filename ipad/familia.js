@@ -157,7 +157,7 @@
   var over = function (d, p) { return !!(p && d.limit && secs(p.id) >= (d.limit + extra(p.id)) * 60); };
 
   /* ---------- janelas ---------- */
-  var CSS = '.fm-ov{-webkit-text-size-adjust:100%;text-size-adjust:100%;position:fixed;top: 0; right: 0; bottom: 0; left: 0;z-index:10000;background:rgba(20,30,60,.62);display:grid;place-items:center;overflow:auto;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}'
+  var CSS = '.fm-ov{-webkit-text-size-adjust:100%;text-size-adjust:100%;position:fixed;top: 0; right: 0; bottom: 0; left: 0;z-index:10000;background:rgba(20,30,60,.62);display:grid;place-items:center;overflow:auto; -webkit-overflow-scrolling: touch;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}'
     + '.fm-card{background:#FFF9EE;color:#3A2A1C;border-radius:26px;padding:18px 22px;width:min(560px,100%);box-shadow:0 10px 0 #8E5A2B;font:800 17px/1.35 Nunito,system-ui,sans-serif;display:grid;gap:10px;box-sizing:border-box;text-align:left}'
     + '.fm-card *{box-sizing:border-box}.fm-card h2{margin:0;font:800 27px/1.1 "Baloo 2",system-ui,sans-serif}.fm-card p{margin:0}.fm-card label{display:grid;gap:4px}'
     + '.fm-card input{font:800 20px Nunito,system-ui,sans-serif;padding:8px 14px;border-radius:14px;border:3px solid #D9C3A0;background:#fff;color:#3A2A1C;width:100%;min-height:46px}'
