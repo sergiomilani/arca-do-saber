@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".ctrl", "#cam-ctl:not([hidden])", "tem-1"]]</script>
-<script src="antigo.js?v=a1a5e118"></script>
+<script src="antigo.js?v=c1b33c37"></script>
 
-<script src="familia.js?v=a1a5e118"></script>
+<script src="familia.js?v=c1b33c37"></script>
 <title>Engenhoca Maluca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de máquinas em cadeia para crianças: monte engenhocas malucas com rampas, bolas, polias, ventiladores, ímãs e lasers.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=a1a5e118">
+<link rel="stylesheet" href="fonts/fonts.css?v=c1b33c37">
 <style>
 
 :root {
@@ -1781,10 +1781,14 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     0: { sky1: '#F5F5F5', sky2: '#E0E0E0', wall: '#8D6E63', wall2: '#6D4C41', floor: '#A1887F', deco: 'grid' }
   };
 
-  function poly(ctx, v) { ctx.beginPath(); ctx.moveTo(v[0].x, v[0].y); for (let i = 1; i < v.length; i++) ctx.lineTo(v[i].x, v[i].y); ctx.closePath(); }
+  let EIXO = null; const ESC = {}, escura = c => ESC[c] || (ESC[c] = '#' + [1, 3, 5].map((i, k) => Math.round((c.length === 4 ? parseInt(c[(i + 1) / 2] + c[(i + 1) / 2], 16) : parseInt(c.slice(i, i + 2), 16)) * 0.40 + [59, 42, 31][k] * 0.30).toString(16).padStart(2, '0')).join(''));
+  function eixoDe(v) { if (v.length === 4) { const m = (a, b) => [(a.x + b.x) / 2, (a.y + b.y) / 2], A = m(v[0], v[1]), B = m(v[2], v[3]), C = m(v[1], v[2]), D = m(v[3], v[0]); let p = Math.hypot(A[0] - B[0], A[1] - B[1]) <= Math.hypot(C[0] - D[0], C[1] - D[1]) ? [A, B] : [C, D]; if (p[0][1] > p[1][1] + 0.01 || (Math.abs(p[0][1] - p[1][1]) <= 0.01 && p[0][0] > p[1][0])) p.reverse(); return [p[0][0], p[0][1], p[1][0], p[1][1]]; }
+    let a = 1e9, b = -1e9; for (const q of v) { if (q.y < a) a = q.y; if (q.y > b) b = q.y; } return [0, a, 0, b]; }
+  function luz(ctx, e) { const g = ctx.createLinearGradient(e[0], e[1], e[2], e[3]), sc = ctx.shadowColor; g.addColorStop(0, 'rgba(255,255,255,.46)'); g.addColorStop(0.22, 'rgba(255,255,255,.16)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(0.72, 'rgba(24,10,40,.08)'); g.addColorStop(1, 'rgba(24,10,40,.34)'); ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.fillStyle = g; ctx.fill(); ctx.shadowColor = sc; }
+  function poly(ctx, v) { EIXO = eixoDe(v); ctx.beginPath(); ctx.moveTo(v[0].x, v[0].y); for (let i = 1; i < v.length; i++) ctx.lineTo(v[i].x, v[i].y); ctx.closePath(); }
   // contorno 20% mais grosso: no celular o mundo 1600×900 aparece a ~0,4× e o traço de 3 virava 1 px
   const LW = 1.2;
-  function fillStroke(ctx, fill, stroke, lw) { if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke !== false) { ctx.strokeStyle = stroke || INK; ctx.lineWidth = (lw || 3) * LW; ctx.stroke(); } }
+  function fillStroke(ctx, fill, stroke, lw) { const e = EIXO, hex = typeof fill === 'string' && fill[0] === '#'; EIXO = null; if (fill) { ctx.fillStyle = fill; ctx.fill(); if (hex && e && Math.abs(e[2] - e[0]) + Math.abs(e[3] - e[1]) >= 9) luz(ctx, e); } if (stroke !== false) { const tinta = !stroke || stroke === INK; ctx.strokeStyle = tinta && hex ? escura(fill) : stroke || INK; ctx.lineWidth = (lw || 3) * LW * (tinta ? 0.8 : 1); ctx.stroke(); } }
   const noShadow = ctx => { ctx.shadowColor = 'rgba(0,0,0,0)'; };
   const RM = () => !!(G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches);
   // parafusos: marcam peça presa pela fase (não dá para mexer)
@@ -1792,9 +1796,9 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   const isLevelFixed = p => p.fixed && !p.s.uid && !(p.id || '').startsWith('_') && p.id !== 'pv' && p.id !== 'gh'; // pv/gh = ícone da gaveta e fantasma de arrasto
   function parts(b) { return b.parts.length > 1 ? b.parts.slice(1) : [b]; }
   function drawBody(ctx, b, fill, stroke, lw) { for (const p of parts(b)) { poly(ctx, p.vertices); fillStroke(ctx, fill, stroke, lw); } }
-  function circle(ctx, x, y, r, fill, stroke, lw) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); fillStroke(ctx, fill, stroke, lw); }
+  function circle(ctx, x, y, r, fill, stroke, lw) { EIXO = [x - r * 0.35, y - r, x + r * 0.35, y + r]; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); fillStroke(ctx, fill, stroke, lw); }
   function at(ctx, b, fn) { ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(b.angle); fn(); ctx.restore(); }
-  function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function rrect(ctx, x, y, w, h, r) { EIXO = [0, y, 0, y + h]; ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function eyes(ctx, x, y, sep, r, look, closed) {
     for (const s of [-1, 1]) { if (closed) { ctx.beginPath(); ctx.arc(x + s * sep, y, r, 0.1, Math.PI - 0.1); ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.stroke(); continue; }
       circle(ctx, x + s * sep, y, r, '#fff', INK, 2); circle(ctx, x + s * sep + (look || 0) * r * 0.35, y, r * 0.5, INK, false); circle(ctx, x + s * sep + (look || 0) * r * 0.35 + r * 0.15, y - r * 0.2, r * 0.15, '#fff', false); }
