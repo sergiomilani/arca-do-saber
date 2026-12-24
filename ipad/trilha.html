@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=04b0847d"></script>
+<script src="antigo.js?v=3d282d67"></script>
 
-<script src="familia.js?v=04b0847d"></script>
+<script src="familia.js?v=3d282d67"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=04b0847d">
+<link rel="stylesheet" href="fonts/fonts.css?v=3d282d67">
 <style>
 
 :root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #3C960A; --okd: #2A6E04; --bad: #E03535; --badd: #A92626; --gold: #FFC800; --paper: #FFFDF6; --blue: #1283C4; --blued: #0C6394; }
@@ -247,6 +247,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @media (max-height: 520px) and (orientation: landscape) { .palco { padding: 4px 8px 8px; } .lbody { padding-top: 8px; padding-bottom: 12px; border-radius: 18px; } .lt { padding-top: 5px; padding-bottom: 5px; } .fb .tito { width: 44px; } .podio { width: 120px; } .fimc { padding: 8px 18px 2px; } .mascot .bub.fig { font-size: 40px; padding: 0 12px; } .errou .opt, .errou .opt.txt { min-height: 44px; padding: 2px 6px; } .errou .opt .em { font-size: 28px; } .lbody.errou { gap: 6px; } .errou .ins { font-size: 17px; } .errou .qv svg { max-height: 84px; } .errou .answer { min-height: 38px; font-size: 24px; } .lfoot.bad { padding-top: 4px; padding-bottom: 4px; } .errou .par { flex-direction: row; justify-content: center; } .errou .par > * { margin: 0 12px; width: auto; } .errou .opt.txt, .errou .opts .opt { font-size: 18px; line-height: 1.15; } }
 .par { display: flex; flex-direction: column; align-items: center; width: 100%; } .par > .dica { margin-top: 9px; }
  .dica i.resp { background: #58CC02; border-color: #3C9A00; color: #fff; }
+ @media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) { #scr-map .bar #hub-home span { display: none; } #scr-map .bar .tab { font-size: 13px; padding: 0 2px; letter-spacing: -.2px; } #scr-map .bar .tabs { gap: 4px; } }
+@media (min-width: 521px) and (max-width: 740px) { #scr-map .bar #hub-home span { display: none; } #scr-map .bar .tab { font-size: 11.5px; letter-spacing: -.4px; padding: 0; } #scr-map .stats .fire { display: none; } #scr-map .bar .tabs { gap: 2px; } }
+@media (min-width: 521px) and (max-width: 640px) { #scr-map .bar .tab { font-size: 10.5px; border-width: 2px; } }
+@media (min-width: 741px) and (max-width: 900px) and (orientation: portrait) { #scr-map .bar #hub-home span, #scr-map .bar .te { display: none; } #scr-map .bar .tab { font-size: 14px; padding: 0 2px; letter-spacing: -.3px; } #scr-map .bar .tabs { gap: 4px; } }
 @media (max-width: 520px) { .fb { grid-template-columns: auto 1fr; } .fb .tito { width: 46px; } .fb .btn { min-width: 120px; grid-column: 1 / -1; width: 100%; } .palco { padding: 6px 8px 10px; } }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
 </head>
@@ -272,6 +276,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
       <button class="tab" role="tab" data-act="course" data-c="bib"><span class="te" aria-hidden="true">📖 </span>Bíblia</button>
       <button class="tab" role="tab" data-act="course" data-c="por"><span class="te" aria-hidden="true">✏️ </span>Português</button>
       <button class="tab" role="tab" data-act="course" data-c="val"><span class="te" aria-hidden="true">💛 </span>Vida</button>
+      <button class="tab" role="tab" data-act="course" data-c="cie"><span class="te" aria-hidden="true">🌱 </span>Ciências</button>
     </div>
     <div class="stats"><span class="fire" id="s-fire"></span><span id="s-gem"></span></div>
     <button class="ib" data-act="shop" aria-label="Loja do Tito">🛒</button>
@@ -390,7 +395,7 @@ function shapeSVG(n, c = '#9B5DE5', sz = 120, num) { if (!n) return `<svg viewBo
 function fracSVG(n, k) { const w = 200 / n; let g = ''; for (let i = 0; i < n; i++) g += `<rect x="${4 + i * w}" y="4" width="${w}" height="70" fill="${i < k ? '#F28C28' : '#fff'}" stroke="#3C3C3C" stroke-width="4"/>`; return `<svg viewBox="0 0 208 78" width="230" height="86" aria-hidden="true">${g}</svg>`; }
 const NOMES = ['Lia', 'Davi', 'Nina', 'Theo', 'Malu', 'Caio'];
 const hh = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
-const COURSES = { ing: EN, mat: MA, get bib() { return BIB; }, get por() { return PO; }, get val() { return VI; } };
+const COURSES = { ing: EN, mat: MA, get bib() { return BIB; }, get por() { return PO; }, get val() { return VI; }, get cie() { return CI; } };
 const NODE = ['l', 'l', 'l', 'chest', 'l', 'l', 'test'], LK = { 0: 0, 1: 1, 2: 2, 4: 3, 5: 4 };
 const small = () => { const p = P(); return !p || p.age <= 6; };
 
@@ -400,14 +405,15 @@ const IV = [1, 3, 7, 14];
 const dayN = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 const WU = {}; EN.forEach((U, u) => U.w.forEach(w => { if (!WU[w[0]]) WU[w[0]] = { u, w }; }));
 const FR = {}; EN.forEach((U, u) => U.s.forEach((x, j) => { FR[`s:${u}.${j}`] = { u, s: x }; }));   /* frases de montar */
-const keysOf = (c, u) => c === 'ing' ? EN[u].w.map(w => 'e:' + w[0]).concat(EN[u].s.map((_, j) => `s:${u}.${j}`)) : c === 'bib' ? temasBib(u).reduce((a, i) => a.concat(BT[i].q.map((_, j) => `b:${i}.${j}`), 'o:' + i), []) : c === 'por' || c === 'val' ? banco(c, u).map(x => x[1]) : ['m:' + u];
+const BANCO = c => c === 'por' || c === 'val' || c === 'cie';
+const keysOf = (c, u) => c === 'ing' ? EN[u].w.map(w => 'e:' + w[0]).concat(EN[u].s.map((_, j) => `s:${u}.${j}`)) : c === 'bib' ? temasBib(u).reduce((a, i) => a.concat(BT[i].q.map((_, j) => `b:${i}.${j}`), 'o:' + i), []) : BANCO(c) ? banco(c, u).map(x => x[1]) : ['m:' + u];
 function revOf(p) { if (!p.rev || typeof p.rev !== 'object') { p.rev = {};   /* perfil antigo: o que já foi feito volta aos poucos, uma unidade por dia */
     for (const c of ['ing', 'mat']) for (let u = 0; u < COURSES[c].length && (u + 1) * 7 <= ((p.pos && p.pos[c]) || 0); u++) keysOf(c, u).filter(k => k[0] !== 's').forEach(k => { p.rev[k] = { a: 1, e: 0, n: 0, d: dayN() + 1 + u }; }); }
   return p.rev; }
 function mark(keys, ok) { const p = P(); if (!p || !keys) return; const R = revOf(p), t = dayN();
   keys.forEach(k => { const x = R[k] = R[k] || { a: 0, e: 0, n: -1, d: t };
     if (!ok) { x.e++; x.n = 0; x.d = t + 1; } else { x.a++; if (x.d <= t) { x.n = Math.min(x.n + 1, IV.length - 1); x.d = t + IV[x.n]; } } }); save(); }
-const known = (c, k) => c === 'ing' ? (k.startsWith('e:') && WU[k.slice(2)]) || FR[k] : c === 'bib' ? BQ[k] || (/^o:\d+$/.test(k) && BT[+k.slice(2)]) : c === 'por' || c === 'val' ? /^(p[eog]?|v):/.test(k) && (chave(k) || {}).c === c : k.startsWith('m:') && MA[+k.slice(2)];
+const known = (c, k) => c === 'ing' ? (k.startsWith('e:') && WU[k.slice(2)]) || FR[k] : c === 'bib' ? BQ[k] || (/^o:\d+$/.test(k) && BT[+k.slice(2)]) : BANCO(c) ? /^(p[eog]?|v|n):/.test(k) && (chave(k) || {}).c === c : k.startsWith('m:') && MA[+k.slice(2)];
 function due(p, c) { const R = revOf(p), t = dayN(), bad = x => x.e / Math.max(1, x.a + x.e);
   for (const k in R) if (R[k].d > t + 14) R[k].d = t + 1;   /* o relógio do aparelho estava adiantado: não deixa a revisão sumir */
   return Object.keys(R).filter(k => known(c, k) && R[k].d <= t).sort((a, b) => bad(R[b]) - bad(R[a]) || R[b].e - R[a].e || R[a].d - R[b].d); }
@@ -417,7 +423,7 @@ function review() { const p = P(), c = DB.course || 'ing', d = due(p, c); if (!d
   while (ks.length < 6 && mais.length) ks.push(mais.shift());
   if (c === 'mat') for (let i = 0; ks.length < 6; i++) ks.push(ks[i]);
   const TY = six ? ['listen', 'img'] : p.age >= 8 ? ['listen', 'word', 'type', 'pt2en'] : ['listen', 'word', 'pt2en'];
-  const q = c === 'mat' ? genMat(0, 0, false, ks.map(k => +k.slice(2))) : c === 'por' || c === 'val' ? ks.map(bancoEx) : c === 'bib' ? ks.map(k => k[0] === 'o' ? bibOrd(+k.slice(2)) : bibEx(k))
+  const q = c === 'mat' ? genMat(0, 0, false, ks.map(k => +k.slice(2))) : BANCO(c) ? ks.map(bancoEx) : c === 'bib' ? ks.map(k => k[0] === 'o' ? bibOrd(+k.slice(2)) : bibEx(k))
     : ks.map((k, i) => { if (FR[k]) return buildEx(FR[k].u, FR[k].s, Math.random() < .35, nv('ing:' + FR[k].u)); const { u, w } = WU[k.slice(2)]; NIV = nv('ing:' + u); return assunto(engEx(NIV < 0 ? (i % 2 ? 'img' : 'listen') : TY[i % TY.length], w, EN[u].w, six), 'ing:' + u); });
   Object.assign(L, { c, u: 0, i: -1, test: false, review: true, q, hearts: 5, ok: 0, miss: 0, bar: 0, lem: 0, t0: Date.now() }); L.total = q.length; L.idx = 0; show('scr-lesson'); next(); }
 
@@ -439,7 +445,7 @@ function ajuda(ex) { if (ex.t === 'teach' || !(ex.re || (ex.s && nv(ex.s) <= -2)
   if (x.t === 'build' && x.srcL !== 'x') x.bank = shuffle(x.ans); return x; }
 /* depois de dois erros seguidos: um cartão que relembra o assunto, e só então a lição continua */
 function lembra(ex) { const [c, u] = ex.s.split(':'); if (c === 'mat') return mathTeach(+u, small());
-  if (c === 'por' || c === 'val') return { t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${COURSES[c][u].e}</span>`, text: COURSES[c][u].a };
+  if (BANCO(c)) return { t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${COURSES[c][u].e}</span>`, text: COURSES[c][u].a };
   if (c === 'bib') return { t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${BT[u].e}</span>`, text: BT[u].a };
   const w = ex.w || pickR(EN[u].w); return { t: 'teach', w, de: 1, ins: [S('Escute!')], text: '' }; }
 const faixa = (a, sep = '') => a.map(x => `<i>${x}</i>`).join(sep);
@@ -1137,8 +1143,148 @@ const VI = [
     [3, 'Como saber se um jogo ou aplicativo está mandando em você?', 'Quando você deixa de dormir, estudar ou brincar por causa dele', ['Quando você joga um pouco e para', 'Quando ele tem música', 'Quando os seus pais jogam junto'], 'Uma coisa boa vira problema quando toma o lugar de tudo.', '1 Coríntios 6:12'],
     [3, 'Um vídeo mostra uma pessoa famosa dizendo algo estranho. O que lembrar?', 'O computador consegue criar vídeos falsos', ['Se está em vídeo, é verdade', 'Se tem muitas curtidas, é verdade', 'Se é engraçado, é verdade'], 'Hoje é fácil inventar imagem e voz. Procure a informação em outro lugar.', 'Provérbios 14:15']] },
 ];
+/* ---------- curso de Ciências: a natureza que Deus criou ----------
+   [nível, pergunta, certa, erradas, porquê] (nível 1: até 6 anos, com figuras; só emojis até 2017, por causa do iPad antigo) */
+const CI = [
+  { t: 'Meu corpo', e: '💪', a: 'Deus fez o nosso corpo com muito capricho. Cada parte tem um trabalho, e todas trabalham juntas!', q: [
+    [1, 'Com o que a gente sente o cheiro da flor?', '👃 Nariz', ['👂 Orelha', '👀 Olhos', '✋ Mão'], 'O nariz sente os cheiros bons e os ruins.'],
+    [1, 'Com o que a gente escuta a música?', '👂 Orelha', ['👃 Nariz', '👅 Língua', '👣 Pés'], 'O som entra pela orelha e chega lá dentro do ouvido.'],
+    [1, 'Com o que a gente sente o gosto da comida?', '👅 Língua', ['👀 Olhos', '👂 Orelha', '✋ Mão'], 'A língua sente o doce, o salgado, o azedo e o amargo.'],
+    [1, 'O que fica dentro da cabeça e ajuda a pensar?', '🧠 Cérebro', ['❤️ Coração', '👣 Pés', '👅 Língua'], 'O cérebro pensa, lembra e manda no corpo todo.'],
+    [1, 'O que bate dentro do peito?', '❤️ Coração', ['🧠 Cérebro', '👃 Nariz', '👂 Orelha'], 'O coração empurra o sangue para o corpo todo.'],
+    [1, 'O que faz bem para os dentes?', '😁 Escovar todo dia', ['🍭 Comer muita bala', '🙈 Nunca escovar', '🍬 Dormir com bala'], 'A escova tira os restinhos de comida que estragam os dentes.'],
+    [2, 'Para que servem os ossos?', 'Para sustentar o corpo', ['Para sentir cheiro', 'Para guardar comida', 'Para ouvir sons'], 'Os ossos juntos formam o esqueleto, que deixa a gente em pé.'],
+    [2, 'O que os pulmões fazem?', 'Puxam e soltam o ar', ['Mastigam a comida', 'Empurram o sangue', 'Enxergam as cores'], 'Quando você respira fundo, os pulmões se enchem de ar.'],
+    [2, 'Para onde vai a comida depois que a gente engole?', 'Para o estômago', ['Para os pulmões', 'Para o coração', 'Para o cérebro'], 'No estômago, a comida vira uma papinha que o corpo aproveita.'],
+    [2, 'Por que o coração bate mais rápido quando a gente corre?', 'Para levar mais sangue aos músculos', ['Porque ele quer dormir', 'Porque a comida acabou', 'Porque ele ficou menor'], 'Correndo, os músculos precisam de mais oxigênio, e o sangue leva.'],
+    [2, 'Por que lavar as mãos antes de comer?', 'Para tirar os micróbios', ['Para a mão crescer', 'Para a comida esfriar', 'Para ficar com mais fome'], 'Os micróbios são tão pequenos que a gente não vê, mas podem dar dor de barriga.'],
+    [3, 'O que o sangue leva para todas as partes do corpo?', 'Oxigênio e nutrientes', ['Só água', 'Ossos novos', 'Comida inteira'], 'O oxigênio vem do ar, e os nutrientes vêm da comida.'],
+    [3, 'O que faz os ossos se moverem?', 'Os músculos', ['As unhas', 'Os cabelos', 'Os dentes'], 'Quando o músculo encolhe, ele puxa o osso.'],
+    [3, 'Qual é o maior órgão do corpo?', 'A pele', ['O coração', 'O olho', 'O estômago'], 'A pele cobre e protege o corpo inteiro.'],
+    [3, 'O que acontece enquanto a gente dorme?', 'O corpo descansa, cresce e guarda o que aprendeu', ['O coração para de bater', 'A gente para de respirar', 'O cérebro desliga'], 'Dormir bem ajuda a crescer e a aprender.'],
+    [3, 'Por que a gente sua?', 'Para refrescar o corpo', ['Para ficar mais pesado', 'Para limpar a roupa', 'Para enxergar melhor'], 'O suor seca na pele e leva embora o calor.']] },
+  { t: 'Bichos', e: '🐾', a: 'Deus criou bichos de muitos jeitos: uns voam, uns nadam, uns pulam. Vamos conhecer como eles vivem!', q: [
+    [1, 'Qual bicho vive dentro da água?', '🐟 Peixe', ['🐴 Cavalo', '🐔 Galinha', '🐒 Macaco'], 'O peixe tem nadadeiras para nadar.'],
+    [1, 'Qual bicho nasce do ovo?', '🐥 Pintinho', ['🐶 Cachorro', '🐮 Vaca', '🐱 Gato'], 'A galinha esquenta o ovo, e o pintinho quebra a casca.'],
+    [1, 'Quem faz o mel?', '🐝 Abelha', ['🦋 Borboleta', '🐜 Formiga', '🐞 Joaninha'], 'A abelha junta o néctar das flores e faz o mel na colmeia.'],
+    [1, 'O que a lagarta pode virar?', '🦋 Borboleta', ['🐍 Cobra', '🐦 Passarinho', '🐸 Sapo'], 'Ela se fecha, muda por dentro e sai com asas!'],
+    [1, 'Qual bicho tem penas?', '🦉 Coruja', ['🐰 Coelho', '🐢 Tartaruga', '🐟 Peixe'], 'Só as aves têm penas. A coruja é uma ave.'],
+    [1, 'Quem carrega a casa nas costas?', '🐌 Caracol', ['🐰 Coelho', '🐦 Passarinho', '🐜 Formiga'], 'Quando tem perigo, o caracol se esconde na concha.'],
+    [2, 'O que os mamíferos fazem quando são bebês?', 'Mamam o leite da mãe', ['Comem pedrinhas', 'Voam para longe', 'Quebram a casca do ninho'], 'Cachorro, vaca, baleia e gente são mamíferos.'],
+    [2, 'Como o peixe respira dentro da água?', 'Pelas brânquias', ['Pelo rabo', 'Pelos olhos', 'Pelas nadadeiras'], 'As brânquias pegam o oxigênio que está na água.'],
+    [2, 'O que o girino vira quando cresce?', 'Um sapo', ['Um peixe', 'Uma cobra', 'Um jacaré'], 'Ele ganha patas, perde o rabo e sai da água.'],
+    [2, 'O que é um animal herbívoro?', 'Um animal que come plantas', ['Um animal que come carne', 'Um animal que não come', 'Um animal que só bebe água'], 'A vaca, o cavalo e o coelho são herbívoros.'],
+    [2, 'Quantas patas tem um inseto?', 'Seis', ['Quatro', 'Oito', 'Dez'], 'A formiga e a abelha são insetos. A aranha tem oito patas: ela não é inseto!'],
+    [3, 'A baleia vive no mar. Que tipo de animal ela é?', 'Mamífero', ['Peixe', 'Réptil', 'Ave'], 'Ela sobe para respirar o ar e dá leite para o filhote.'],
+    [3, 'Qual destes animais é vertebrado?', 'Sapo', ['Minhoca', 'Polvo', 'Borboleta'], 'Vertebrado é quem tem coluna, com ossos por dentro.'],
+    [3, 'Na cadeia alimentar, quem vem primeiro?', 'As plantas', ['Os leões', 'As cobras', 'Os coelhos'], 'As plantas fazem o próprio alimento, e os outros dependem delas.'],
+    [3, 'Para que serve a camuflagem?', 'Para se esconder', ['Para voar mais alto', 'Para fazer barulho', 'Para beber água'], 'O bicho fica parecido com o lugar, e quase ninguém o vê.'],
+    [3, 'Por que algumas aves viajam para longe no inverno?', 'Para achar calor e comida', ['Para trocar de bico', 'Para dormir no mar', 'Porque esqueceram o ninho'], 'Essa viagem se chama migração.']] },
+  { t: 'Plantas', e: '🌻', a: 'As plantas são vivas! Elas nascem, crescem e nos dão comida, sombra e ar bom para respirar.', q: [
+    [1, 'O que a planta precisa para crescer?', '💧 Água e luz', ['🍕 Pizza', '🧦 Meias', '🎵 Música'], 'Sem água e sem luz, a planta fica fraquinha.'],
+    [1, 'De onde nasce o pé de feijão?', '🌱 Da semente', ['⚽ Da bola', '☁️ Da nuvem', '🚗 Do carro'], 'O grão de feijão é uma semente. Plante um e veja!'],
+    [1, 'Qual destes cresce na árvore?', '🍎 Maçã', ['🥕 Cenoura', '🧀 Queijo', '🥚 Ovo'], 'A maçã nasce no galho da macieira.'],
+    [1, 'Qual destes cresce embaixo da terra?', '🥕 Cenoura', ['🍌 Banana', '🍇 Uva', '🍎 Maçã'], 'A cenoura é uma raiz que a gente come.'],
+    [1, 'Que parte da planta é colorida e cheirosa?', '🌸 Flor', ['🍃 Folha', '🌳 Tronco', '🌰 Semente'], 'A cor e o cheiro da flor chamam as abelhas.'],
+    [1, 'Quem visita as flores e ajuda as plantas?', '🐝 Abelha', ['🐟 Peixe', '🐧 Pinguim', '🐻 Urso'], 'A abelha leva o pólen de uma flor para a outra.'],
+    [2, 'O que a raiz faz?', 'Puxa a água da terra', ['Faz sombra', 'Dá cheiro bom', 'Chama as abelhas'], 'A raiz bebe a água e segura a planta no chão.'],
+    [2, 'Onde a planta faz o alimento dela?', 'Nas folhas', ['Nas pedras', 'Na raiz', 'No vaso'], 'As folhas pegam a luz do Sol para fazer o alimento.'],
+    [2, 'O que a fruta guarda lá dentro?', 'As sementes', ['As raízes', 'As folhas', 'As flores'], 'A fruta protege as sementes até elas caírem na terra.'],
+    [2, 'O que acontece quando a planta fica sem água?', 'Ela murcha', ['Ela cresce mais', 'Ela muda de lugar', 'Ela vira pedra'], 'Se for regada logo, muitas vezes ela se levanta de novo.'],
+    [2, 'Como uma árvore cresce, do começo ao fim?', 'Semente, broto, árvore', ['Árvore, broto, semente', 'Broto, semente, árvore', 'Semente, árvore, broto'], 'Primeiro a semente, depois o broto, e por fim a árvore grande.'],
+    [3, 'Como se chama o jeito de a planta fazer o próprio alimento?', 'Fotossíntese', ['Digestão', 'Migração', 'Evaporação'], 'Foto quer dizer luz: ela usa a luz do Sol.'],
+    [3, 'O que a planta usa na fotossíntese?', 'Luz, água e gás carbônico', ['Terra, fogo e vento', 'Sal, areia e óleo', 'Só água'], 'Com isso, ela faz açúcar para crescer.'],
+    [3, 'Que gás as plantas soltam na fotossíntese?', 'Oxigênio', ['Gás carbônico', 'Fumaça', 'Hélio'], 'É o gás que nós precisamos para respirar.'],
+    [3, 'Que substância deixa as folhas verdes?', 'Clorofila', ['Ferrugem', 'Pólen', 'Açúcar'], 'É a clorofila que pega a luz do Sol.'],
+    [3, 'O que é polinização?', 'Levar o pólen de uma flor para outra', ['Cortar os galhos', 'Regar a raiz', 'Juntar as folhas secas'], 'Abelhas, borboletas, passarinhos e o vento fazem isso.']] },
+  { t: 'Água e tempo', e: '☔', a: 'A água viaja: sobe para o céu, vira nuvem e volta como chuva. É sempre a mesma água!', q: [
+    [1, 'De onde cai a chuva?', '☁️ Da nuvem', ['🌙 Da Lua', '🌳 Da árvore', '⭐ Da estrela'], 'Quando a nuvem fica cheia de água, chove.'],
+    [1, 'O que usar num dia de chuva?', '☔ Guarda-chuva', ['👓 Óculos', '⚽ Bola', '📖 Livro'], 'O guarda-chuva deixa a gente sequinho.'],
+    [1, 'O que usar num dia de muito sol?', '👒 Chapéu', ['🧣 Cachecol', '🧤 Luvas', '🧥 Casaco'], 'O chapéu faz sombra no rosto. E não esqueça de beber água!'],
+    [1, 'O que a água vira quando fica muito, muito fria?', '❄️ Gelo', ['🔥 Fogo', '🌿 Grama', '💨 Vento'], 'No congelador, a água fica dura: é o gelo.'],
+    [1, 'Qual estação é a mais quente?', '🌞 Verão', ['⛄ Inverno', '🍂 Outono', '🌸 Primavera'], 'No verão, os dias são quentes e compridos.'],
+    [1, 'O que balança as folhas e empurra a pipa?', '💨 Vento', ['🌙 Lua', '☁️ Nuvem', '💧 Água'], 'O vento é o ar andando.'],
+    [2, 'O que acontece com a poça quando o sol esquenta?', 'A água vira vapor e sobe', ['A água vira areia', 'A água fica doce', 'A água vira gelo'], 'O vapor é tão fininho que a gente nem vê.'],
+    [2, 'De que são feitas as nuvens?', 'De gotinhas de água', ['De algodão', 'De açúcar', 'De papel'], 'São gotinhas bem pequenas e, às vezes, pedacinhos de gelo.'],
+    [2, 'O que faz o gelo derreter?', 'O calor', ['O escuro', 'O silêncio', 'O frio'], 'Esquentou, o gelo volta a ser água.'],
+    [2, 'A água do mar tem gosto de quê?', 'De sal', ['De açúcar', 'De limão', 'De nada'], 'Por isso ela não serve para matar a sede.'],
+    [2, 'Qual destas águas é boa para beber?', 'A água filtrada', ['A água da poça', 'A água do mar', 'A água do balde de limpeza'], 'O filtro segura a sujeira. Na dúvida, pergunte a um adulto.'],
+    [3, 'Qual é o nome de quando a água vira vapor?', 'Evaporação', ['Congelamento', 'Derretimento', 'Digestão'], 'É assim que a roupa seca no varal.'],
+    [3, 'Quais são os três estados da água?', 'Sólido, líquido e gasoso', ['Doce, salgado e azedo', 'Quente, morno e azul', 'Rio, lago e mar'], 'Gelo é sólido, água é líquida e vapor é gasoso.'],
+    [3, 'O que acontece com o vapor quando esfria lá no alto?', 'Vira gotinhas e forma nuvens', ['Vira pedra', 'Some para sempre', 'Vira areia'], 'Isso se chama condensação.'],
+    [3, 'Onde está a maior parte da água da Terra?', 'Nos oceanos', ['Nos rios', 'Nas nuvens', 'Nos lagos'], 'Quase toda a água do planeta é salgada. Por isso cuidamos bem da água doce.'],
+    [3, 'Por que vemos o raio antes de ouvir o trovão?', 'Porque a luz é mais rápida que o som', ['Porque o trovão espera a chuva', 'Porque o raio é mais leve', 'Porque o trovão é pequeno'], 'Os dois acontecem juntos, mas a luz chega primeiro.']] },
+  { t: 'Céu e Terra', e: '🌍', a: 'No princípio, Deus criou os céus e a terra. Vamos olhar para cima e descobrir o que tem lá!', q: [
+    [1, 'O que ilumina o nosso dia?', '🌞 Sol', ['🌙 Lua', '☁️ Nuvem', '🌳 Árvore'], 'O Sol dá luz e calor para a Terra.'],
+    [1, 'O que brilha no céu de noite?', '🌙 Lua', ['🌞 Sol', '🐟 Peixe', '🌸 Flor'], 'Tem noite de lua cheia e noite de lua fininha.'],
+    [1, 'Em que planeta a gente mora?', '🌍 Terra', ['🌙 Lua', '🌞 Sol', '⭐ Estrela'], 'A Terra tem ar, água e tudo o que a gente precisa.'],
+    [1, 'Com o que a Terra se parece?', '⚽ Com uma bola', ['📦 Com uma caixa', '🍕 Com uma fatia', '📏 Com uma régua'], 'A Terra é redonda como uma bola, só que gigante!'],
+    [1, 'Quem viaja para o espaço?', '🚀 Astronauta', ['🚜 Fazendeiro', '🚒 Bombeiro', '🚌 Motorista'], 'O astronauta vai de foguete e usa uma roupa especial.'],
+    [1, 'O que fazer para proteger os olhos do Sol?', '😌 Não olhar direto para ele', ['👀 Olhar bem firme', '🔭 Olhar com a luneta', '⏰ Olhar por muito tempo'], 'A luz do Sol é tão forte que machuca os olhos.'],
+    [2, 'O Sol é o quê?', 'Uma estrela', ['Um planeta', 'Uma lua', 'Uma nuvem'], 'Ele parece maior porque está mais perto que as outras estrelas.'],
+    [2, 'Por que existe o dia e a noite?', 'Porque a Terra gira', ['Porque o Sol apaga', 'Porque a Lua empurra o Sol', 'Porque as nuvens tampam o céu'], 'Quando o nosso lado fica virado para o Sol, é dia.'],
+    [2, 'Quanto tempo a Terra leva para girar uma vez?', 'Um dia', ['Um ano', 'Um minuto', 'Uma semana'], 'Um giro inteiro tem um dia e uma noite: 24 horas.'],
+    [2, 'A Lua gira em volta de quem?', 'Da Terra', ['De Marte', 'De uma nuvem', 'De um foguete'], 'Ela leva quase um mês para dar a volta.'],
+    [2, 'De onde vem a luz da Lua?', 'Do Sol', ['Dela mesma', 'Das cidades', 'Dos raios'], 'A Lua funciona como um espelho: ela devolve a luz do Sol.'],
+    [3, 'Quantos planetas giram em volta do Sol?', 'Oito', ['Dois', 'Cinco', 'Vinte'], 'Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno.'],
+    [3, 'Qual é o maior planeta do Sistema Solar?', 'Júpiter', ['Terra', 'Marte', 'Mercúrio'], 'Caberiam mais de mil Terras dentro dele.'],
+    [3, 'Quanto tempo a Terra leva para dar a volta no Sol?', 'Um ano', ['Um dia', 'Uma semana', 'Um mês'], 'A cada aniversário, você deu mais uma volta no Sol!'],
+    [3, 'O que causa as estações do ano?', 'A inclinação da Terra', ['O tamanho da Lua', 'A força do vento', 'O calor das cidades'], 'A Terra viaja inclinada, e cada parte recebe mais ou menos sol.'],
+    [3, 'O que nos puxa para o chão?', 'A gravidade', ['O vento', 'A sombra', 'A luz'], 'Na Lua a gravidade é menor, e os astronautas pulam alto.']] },
+  { t: 'Materiais e forças', e: '🔨', a: 'Tem coisa dura e coisa mole. Umas boiam, outras afundam. Vamos descobrir por quê!', q: [
+    [1, 'O que pode ser feito de madeira?', '🚪 Porta', ['🧦 Meia', '🥛 Leite', '🎈 Balão'], 'A madeira vem das árvores e é bem firme.'],
+    [1, 'Qual destes é macio?', '🐑 Lã da ovelha', ['🔨 Martelo', '🔑 Chave', '⚓ Âncora'], 'A lã é fofinha e serve para fazer blusas.'],
+    [1, 'Qual destes é o mais leve?', '🍃 Folha', ['🚗 Carro', '🐘 Elefante', '🚂 Trem'], 'A folha é tão leve que o vento leva.'],
+    [1, 'O que boia na água?', '⚽ Bola', ['🔑 Chave', '⚓ Âncora', '🔩 Parafuso'], 'A bola é cheia de ar, por isso ela boia.'],
+    [1, 'O que quebra fácil se cair?', '🥛 Copo de vidro', ['⚽ Bola', '🧦 Meia', '📖 Livro'], 'Se quebrar, não pegue os cacos: chame um adulto.'],
+    [1, 'O que rola mais fácil?', '⚽ Bola', ['📦 Caixa', '📖 Livro', '🚪 Porta'], 'O que é redondo rola!'],
+    [2, 'O que o ímã puxa?', 'O prego de ferro', ['A folha de papel', 'A colher de madeira', 'O copo de plástico'], 'O ímã puxa o ferro, mas não puxa papel nem madeira.'],
+    [2, 'De onde vem o papel?', 'Da madeira das árvores', ['Do leite', 'Da areia', 'Do ferro'], 'Usar os dois lados da folha poupa árvores.'],
+    [2, 'O vidro é feito com o quê?', 'Com areia derretida', ['Com gelo', 'Com papel', 'Com leite'], 'A areia derrete num forno muito quente e vira vidro.'],
+    [2, 'O que acontece quando a gente empurra o carrinho com mais força?', 'Ele anda mais rápido', ['Ele fica mais pesado', 'Ele muda de cor', 'Ele fica menor'], 'Mais força, mais velocidade!'],
+    [2, 'Onde o carrinho desliza melhor?', 'No piso liso', ['Na areia', 'Na grama alta', 'No tapete grosso'], 'O piso liso segura menos as rodinhas.'],
+    [3, 'Que força aparece quando duas coisas se esfregam?', 'O atrito', ['A gravidade', 'O eco', 'O vapor'], 'É o atrito que faz a bicicleta frear. Esfregue as mãos e sinta!'],
+    [3, 'Por que um navio de ferro boia?', 'Porque ele é oco e empurra muita água', ['Porque o ferro é mais leve que a água', 'Porque ele anda rápido', 'Porque o mar é salgado'], 'Um pedaço de ferro afunda, mas o navio tem muito ar por dentro.'],
+    [3, 'Para que serve uma alavanca?', 'Para levantar peso com menos força', ['Para medir a chuva', 'Para esquentar a água', 'Para guardar o vento'], 'A gangorra é uma alavanca. Na Engenhoca também tem!'],
+    [3, 'Qual destas mudanças não dá para desfazer?', 'Queimar o papel', ['Derreter o gelo', 'Dobrar a roupa', 'Encher o balde'], 'O papel vira cinza e nunca mais volta a ser papel.'],
+    [3, 'Qual destes materiais deixa a eletricidade passar?', 'O cobre', ['A borracha', 'A madeira seca', 'O plástico'], 'O cobre vai dentro dos fios. Nunca mexa na tomada!']] },
+  { t: 'Luz, som e calor', e: '💡', a: 'Deus disse: haja luz! E a luz apareceu. Com a luz, vemos as cores. Com o som, ouvimos a música.', q: [
+    [1, 'O que faz luz no escuro?', '🔦 Lanterna', ['🥄 Colher', '📖 Livro', '👟 Tênis'], 'A lanterna ajuda a enxergar no escuro.'],
+    [1, 'O que costuma ser quente?', '🍲 Sopa', ['🍦 Sorvete', '❄️ Gelo', '⛄ Boneco de neve'], 'Sopa quente a gente assopra para esfriar.'],
+    [1, 'O que faz muito barulho?', '🥁 Tambor', ['🍃 Folha', '🌸 Flor', '📖 Livro'], 'Quando a gente bate, o tambor treme e faz som.'],
+    [1, 'O que aparece no chão quando o sol bate em você?', '👤 Sombra', ['💧 Água', '🌸 Flor', '⭐ Estrela'], 'O seu corpo tampa a luz, e a sombra aparece.'],
+    [1, 'Que tinta aparece quando misturamos azul e amarelo?', '💚 Verde', ['❤️ Vermelho', '💜 Roxo', '🖤 Preto'], 'Azul com amarelo dá verde. Experimente com tinta!'],
+    [1, 'Em que a criança não pode mexer?', '🔥 No fogo', ['📖 No livro', '⚽ Na bola', '🍎 Na maçã'], 'O fogo queima. Só um adulto pode mexer.'],
+    [2, 'Como a sombra aparece?', 'Quando algo tampa a luz', ['Quando o chão molha', 'Quando o vento para', 'Quando faz frio'], 'Sem luz não tem sombra!'],
+    [2, 'Quando a nossa sombra fica mais comprida?', 'No fim da tarde', ['Ao meio-dia', 'No escuro', 'Quando chove'], 'No fim da tarde o Sol está baixo, e a sombra estica.'],
+    [2, 'Ponha a mão no pescoço e fale. O que você sente?', 'Um tremor', ['Um gelo', 'Um cheiro', 'Um vento'], 'O som nasce quando alguma coisa treme bem rápido.'],
+    [2, 'Como o casaco ajuda no frio?', 'Ele segura o calor do corpo', ['Ele fabrica fogo', 'Ele acende uma luz', 'Ele espanta as nuvens'], 'Quem esquenta é você! O casaco não deixa o calor fugir.'],
+    [2, 'Por que muitas panelas têm cabo de plástico ou madeira?', 'Para não queimar a mão', ['Para a comida ter gosto', 'Para a panela boiar', 'Para fazer mais barulho'], 'O calor passa depressa pelo metal e devagar pela madeira.'],
+    [3, 'O que é o eco?', 'O som que bate e volta', ['Um som que nunca para', 'Um bicho da caverna', 'Uma música antiga'], 'O som bate na montanha e volta para o seu ouvido.'],
+    [3, 'Por que vemos a maçã vermelha?', 'Porque ela devolve a luz vermelha', ['Porque ela está quente', 'Porque o olho é vermelho', 'Porque ela brilha sozinha'], 'A luz bate na maçã, e a parte vermelha volta para os nossos olhos.'],
+    [3, 'Por que não dá para ouvir sons no espaço?', 'Porque lá não tem ar', ['Porque lá é frio', 'Porque lá é escuro', 'Porque lá é longe'], 'O som precisa de alguma coisa para viajar, como o ar ou a água.'],
+    [3, 'Para onde vai o calor?', 'Do mais quente para o mais frio', ['Do mais frio para o mais quente', 'Só para baixo', 'Ele nunca se move'], 'Por isso o leite quente esfria na mesa.'],
+    [3, 'O que acontece com o ar quando esquenta?', 'Fica mais leve e sobe', ['Fica duro', 'Vira água', 'Fica pesado e desce'], 'É assim que o balão de ar quente voa.']] },
+  { t: 'Cuidar da criação', e: '🌳', a: 'Deus colocou o homem no jardim para cuidar dele. Cuidar da natureza é cuidar de um presente!', q: [
+    [1, 'Onde a gente joga o lixo?', '🗑️ Na lixeira', ['🌊 No mar', '🚗 Na rua', '🌸 No jardim'], 'Lixo no lugar certo deixa tudo limpo e bonito.'],
+    [1, 'O que fazer com a torneira enquanto escova os dentes?', '💧 Fechar', ['🌊 Deixar aberta', '🏃 Sair correndo', '🎵 Cantar para ela'], 'Torneira fechada poupa muita água.'],
+    [1, 'O que fazer com a luz quando sai do quarto?', '🌙 Apagar', ['💡 Deixar acesa', '🔦 Acender mais uma', '🙈 Fingir que não viu'], 'Luz apagada poupa energia.'],
+    [1, 'Você achou um ninho com ovinhos. O que fazer?', '👀 Só olhar de longe', ['✋ Pegar os ovos', '🏠 Levar para casa', '⚽ Derrubar com a bola'], 'A mamãe passarinho vai voltar para cuidar deles.'],
+    [1, 'O que ajuda a natureza?', '🌳 Plantar uma árvore', ['🔥 Pôr fogo no mato', '🗑️ Jogar lixo no rio', '✋ Arrancar as flores'], 'A árvore dá sombra, fruta e casa para os passarinhos.'],
+    [1, 'O que fazer com o brinquedo que não usa mais?', '🎁 Dar de presente', ['🌊 Jogar no rio', '🔨 Quebrar', '🔥 Queimar'], 'O que não serve mais para você pode alegrar alguém.'],
+    [2, 'O que quer dizer reciclar?', 'Transformar lixo em coisa nova', ['Enterrar todo o lixo', 'Comprar mais coisas', 'Queimar o lixo'], 'Uma latinha reciclada pode virar outra latinha.'],
+    [2, 'Em que lixeira colorida vai o papel?', 'Na azul', ['Na amarela', 'Na verde', 'Na vermelha'], 'Azul é papel, vermelho é plástico, verde é vidro e amarelo é metal.'],
+    [2, 'Em que lixeira colorida vai a garrafa de plástico?', 'Na vermelha', ['Na azul', 'Na verde', 'Na amarela'], 'Vermelho é plástico, azul é papel, verde é vidro e amarelo é metal.'],
+    [2, 'O que o plástico jogado no mar faz?', 'Machuca os animais', ['Vira alga', 'Some no mesmo dia', 'Vira peixe'], 'A tartaruga pode achar que o saquinho é comida.'],
+    [2, 'Qual banho gasta menos água?', 'O banho curto', ['O banho bem demorado', 'O banho de meia hora', 'O banho com duas torneiras abertas'], 'Feche o chuveiro na hora de se ensaboar.'],
+    [3, 'O que é compostagem?', 'Transformar restos de comida em adubo', ['Queimar o lixo no quintal', 'Guardar latas em casa', 'Lavar bem as frutas'], 'Cascas de fruta viram alimento para a terra.'],
+    [3, 'Qual destas energias se renova todo dia?', 'A energia do Sol', ['O carvão', 'A gasolina', 'O diesel'], 'O carvão e a gasolina um dia acabam. O Sol nasce todo dia.'],
+    [3, 'Como as florestas ajudam a chuva?', 'As árvores soltam vapor de água no ar', ['As árvores empurram as nuvens', 'As folhas fabricam raios', 'As raízes esfriam o Sol'], 'Esse vapor sobe, forma nuvens e chove até bem longe.'],
+    [3, 'Para fazer menos lixo, o que vem primeiro?', 'Reduzir o que a gente compra', ['Jogar tudo fora', 'Comprar sacolas novas', 'Esconder o lixo'], 'Primeiro reduzir, depois usar de novo e, por último, reciclar.'],
+    [3, 'O que é um animal ameaçado de extinção?', 'Um animal que pode desaparecer', ['Um animal muito grande', 'Um animal bravo', 'Um animal que dorme no inverno'], 'Restam poucos dele no mundo. Quando cuidamos da casa dele, ele pode voltar.']] },
+];
 /* ---------- motor dos cursos de Português e Para a Vida ----------
-   chaves da revisão: p:u.j e v:u.j (perguntas), pe:u.j (escrita certa), po:u.j (montar frase), pg:tipo:palavra (feitas com as palavras de PW) */
+   chaves da revisão: p:u.j, v:u.j e n:u.j (perguntas de Português, Vida e Ciências), pe:u.j (escrita certa), po:u.j (montar frase), pg:tipo:palavra (feitas com as palavras de PW) */
 const PWI = {}; PW.forEach(x => PWI[x.w] = x);
 const semAc = w => /^[a-z]+$/.test(w), Mai = w => w[0].toUpperCase() + w.slice(1), ORD = ['primeira', 'segunda', 'terceira', 'quarta', 'quinta'];
 const CONFUNDE = ['CKSQ', 'GJ', 'UOW', 'IEY', 'XZ'];
@@ -1149,17 +1295,17 @@ const TIPO = {   /* em cada unidade: [nível, tipo, palavras que servem] */
   rima: [[1, 'rima', PW.filter(x => RIMA[x.w])]], escreve: [] };
 /* todas as chaves de uma unidade, com o nível */
 function banco(c, u) { const U = COURSES[c][u]; if (U.bk) return U.bk; const o = [];
-  U.q.forEach((q, j) => o.push([q[0], (c === 'val' ? 'v:' : 'p:') + u + '.' + j, 0])); (U.esc || []).forEach((q, j) => o.push([q[0], `pe:${u}.${j}`, 1])); (U.o || []).forEach((q, j) => o.push([q[0], `po:${u}.${j}`, 1]));
+  U.q.forEach((q, j) => o.push([q[0], ({ val: 'v:', cie: 'n:' }[c] || 'p:') + u + '.' + j, 0])); (U.esc || []).forEach((q, j) => o.push([q[0], `pe:${u}.${j}`, 1])); (U.o || []).forEach((q, j) => o.push([q[0], `po:${u}.${j}`, 1]));
   (TIPO[U.g] || []).forEach(([l, t, ws]) => ws.forEach(x => o.push([l, `pg:${t}:${x.w || x}`, 1]))); return U.bk = o; }
 const PU = { letra: 0, silaba: 1, rima: 2 }, TU = { ini: 0, vog: 0, dic: 0, cont: 1, mont: 1, falta: 1, forte: 1, rima: 2 };
 /* pergunta de uma chave salva; null se ela não existe mais */
 function chave(k) { const a = String(k).split(':'), n = (a[1] || '').split('.').map(Number); if (a[0] === 'pg') return TU[a[1]] === undefined || (a[1] !== 'dic' && !PWI[a[2]]) ? null : { c: 'por', u: TU[a[1]] };
-  const c = a[0] === 'v' ? 'val' : 'por', U = COURSES[c][n[0]], L_ = U && (a[0] === 'pe' ? U.esc : a[0] === 'po' ? U.o : /^[pv]$/.test(a[0]) ? U.q : null); return L_ && L_[n[1]] ? { c, u: n[0], q: L_[n[1]] } : null; }
+  const c = { v: 'val', n: 'cie' }[a[0]] || 'por', U = COURSES[c][n[0]], L_ = U && (a[0] === 'pe' ? U.esc : a[0] === 'po' ? U.o : /^[pvn]$/.test(a[0]) ? U.q : null); return L_ && L_[n[1]] ? { c, u: n[0], q: L_[n[1]] } : null; }
 const grande = (e, w = '') => `<div class="qv pal"><span class="em">${e}</span>${w ? `<b>${w}</b>` : ''}</div>`;
 const letraOpt = l => ({ h: `<span style="font-size:34px">${l}</span>`, v: l, pt: l });
 function bancoEx(k) { const { c, u, q } = chave(k), s = c + ':' + u, six = small(), t = k.split(':'); NIV = nv(s); const n4 = six ? 2 : 3;
   const ex = (() => {
-    if (t[0] === 'p' || t[0] === 'v') { const [l, qt, a, w, , extra] = q, m = qt.match(/^(.*\?) (\p{Extended_Pictographic}\uFE0F?)$/u), o = shuffle([a, ...shuffle(w).slice(0, n4)]), pic = /^[\p{Extended_Pictographic}\d]/u.test(a) && a.includes(' ') && /\p{Extended_Pictographic}|\u20E3/u.test(a.split(' ')[0]), ler = c === 'por' && extra;
+    if (/^[pvn]$/.test(t[0])) { const [l, qt, a, w, , extra] = q, m = qt.match(/^(.*\?) (\p{Extended_Pictographic}\uFE0F?)$/u), o = shuffle([a, ...shuffle(w).slice(0, n4)]), pic = /^[\p{Extended_Pictographic}\d]/u.test(a) && a.includes(' ') && /\p{Extended_Pictographic}|\u20E3/u.test(a.split(' ')[0]), ler = c === 'por' && extra;
       return { t: 'pick', ins: [S(m ? m[1] : qt)], q: m ? grande(m[2]) : ler ? `<div class="ler">${esc(extra)}</div>` : '', say: ler ? [S(extra), S(qt)] : null, opts: o.map(x => { const i = x.indexOf(' '); return { h: pic ? `<span class="em">${x.slice(0, i)}</span>${esc(x.slice(i + 1))}` : esc(x), v: x, pt: l === 1 ? x : '', txt: !pic }; }), ans: a, show: pic ? a.slice(a.indexOf(' ') + 1) : a, porq: q[4], ref: c === 'val' ? q[5] : '', falaR: l === 1 }; }
     if (t[0] === 'pe') { const [, e, a, w, r] = q; return { t: 'pick', ins: [S('Qual está escrita do jeito certo?')], say: [S('Qual está escrita do jeito certo?'), S(a)], q: grande(e), opts: shuffle([a, ...shuffle(w).slice(0, n4)]).map(x => ({ h: esc(x), v: x, txt: 1 })), ans: a, show: a, porq: r }; }
     if (t[0] === 'po') { const a = q[1].split(' '); let bank = shuffle(a); if (bank.join() === a.join()) bank = a.slice().reverse(); return { t: 'build', ins: [S('Monte a frase. Ela começa com letra maiúscula!')], src: q[1] + '.', vis: '🧱 …', srcL: 'x', mudo: 1, ans: a, bank, show: q[1] + '.', dica: `Começa com ${faixa([esc(a[0]), esc(a[1])])}` }; }
@@ -1178,7 +1324,7 @@ function bancoEx(k) { const { c, u, q } = chave(k), s = c + ':' + u, six = small
     return { t: 'pick', ins: [S('O que rima com esta palavra?')], say: [S('O que rima com esta palavra?'), S(w)], q: grande(x.e, w), opts: shuffle([a, ...o]).map(y => ({ h: `<span class="em">${PWI[y].e}</span>${y}`, v: y, pt: y })), ans: a, show: a, porq: `${Mai(w)} e ${a} terminam com o mesmo som.`, porqS: [S(w), S(a), S('Terminam com o mesmo som!')], falaR: 0 };
   })();
   ex.k = [k]; if (ex.t === 'pick' && ex.opts.some(o => o.txt && String(o.v).length > 20)) ex.larga = 1; return assunto(ex, s); }
-const bancoLv = (c, v) => { const a = P() ? P().age : 6; return c === 'val' ? (a <= 6 ? [1, 2] : a <= 9 ? [2, 1, 3] : [3, 2, 1]) : a <= 6 ? (v > 0 ? [2, 1] : [1, 2]) : a <= 9 ? (v < 0 ? [1, 2] : v > 0 ? [3, 2, 1] : [2, 1, 3]) : v < -1 ? [1, 2, 3] : v < 0 ? [2, 3, 1] : [3, 2, 1]; };
+const bancoLv = (c, v) => { const a = P() ? P().age : 6; return c === 'val' || c === 'cie' ? (a <= 6 ? [1, 2] : a <= 9 ? [2, 1, 3] : [3, 2, 1]) : a <= 6 ? (v > 0 ? [2, 1] : [1, 2]) : a <= 9 ? (v < 0 ? [1, 2] : v > 0 ? [3, 2, 1] : [2, 1, 3]) : v < -1 ? [1, 2, 3] : v < 0 ? [2, 3, 1] : [3, 2, 1]; };
 function genBanco(c, u, k, test) { const N = test ? 10 : 8, R = revOf(P()), usa = new Set(), vez = [0, 0], out = [], nLv = {};
   const T = test ? shuffle([u, u, u, u, u, u, u].concat([...Array(3)].map(() => u ? rnd(u) : u))) : Array(N).fill(u);   /* o castelo também lembra as unidades de antes */
   const tira = i => { const v = nv(c + ':' + i), lv = bancoLv(c, v), B = banco(c, i);
@@ -1190,7 +1336,7 @@ function genBanco(c, u, k, test) { const N = test ? 10 : 8, R = revOf(P()), usa 
   T.slice(0, N).map(i => [tira(i), i]).filter(x => x[0]).sort((a, b) => a[0][0] - b[0][0]).forEach(([x, i]) => out.push(faz(x, i)));
   if (!test && !k) out.unshift({ t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${COURSES[c][u].e}</span>`, text: COURSES[c][u].a });
   return out; }
-const GEN = { ing: genEng, mat: genMat, bib: genBib, por: (u, k, x) => genBanco('por', u, k, x), val: (u, k, x) => genBanco('val', u, k, x) };
+const GEN = { ing: genEng, mat: genMat, bib: genBib, por: (u, k, x) => genBanco('por', u, k, x), val: (u, k, x) => genBanco('val', u, k, x), cie: (u, k, x) => genBanco('cie', u, k, x) };
 
 /* ---------- telas ---------- */
 function show(id) { $$('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
@@ -1216,7 +1362,7 @@ function renderMap() { const p = P(); if (!p) return renderTitle(); hush(); cons
   $('#s-fire').textContent = `🔥${sn}`; $('#s-fire').classList.toggle('off', p.last !== dayStr()); $('#s-fire').setAttribute('aria-label', `${sn} dias seguidos`); $('#s-gem').textContent = `💎${p.gems}`;
   $('#g-bar').style.width = Math.min(100, tx / 30 * 100) + '%'; $('#g-txt').textContent = `${Math.min(tx, 30)}/30 XP`;
   const OFF = ['0px', '56px', '84px', '56px', '0px', '-56px', '-84px'];
-  const dv = due(p, c), ds = new Set(dv), rb = $('#rev'); rb.hidden = !dv.length; rb.innerHTML = `🔄 Revisar <b>${dv.length > 9 ? '9+' : dv.length}</b>`; rb.setAttribute('aria-label', `Revisar, ${dv.length} ${{ ing: 'palavras e frases', mat: 'tipos de conta', bib: 'perguntas', por: 'perguntas', val: 'perguntas' }[c]}`);
+  const dv = due(p, c), ds = new Set(dv), rb = $('#rev'); rb.hidden = !dv.length; rb.innerHTML = `🔄 Revisar <b>${dv.length > 9 ? '9+' : dv.length}</b>`; rb.setAttribute('aria-label', `Revisar, ${dv.length} ${{ ing: 'palavras e frases', mat: 'tipos de conta', bib: 'perguntas', por: 'perguntas', val: 'perguntas', cie: 'perguntas' }[c]}`);
   const sinal = ui => keysOf(c, ui).some(k => ds.has(k)) ? '<span class="fr">🔄 Revisar</span>' : pos >= (ui + 1) * 7 ? '<span class="fr ok">🌱 Fresca</span>' : '';
   let h = ''; U.forEach((un, ui) => { const [b, bd] = BIO[c === 'bib' ? [9, 4, 6][ui] : ui];
     h += `<div class="unit" style="--b:${b};--bd:${bd}"><div><small class="px">UNIDADE ${ui + 1}</small><h3>${(small() && un.t6) || un.t}</h3></div>${sinal(ui)}<span class="ue" aria-hidden="true">${un.e}</span></div>`;

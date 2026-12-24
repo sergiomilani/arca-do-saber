@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[["#familia", ".on", "tem-1"], ["header", ".fm-p:nth-of-type(4)", "tem-2"]]</script>
-<script src="antigo.js?v=04b0847d"></script>
+<script src="antigo.js?v=3d282d67"></script>
 
 <title>Arca do Saber</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=04b0847d">
+<link rel="stylesheet" href="fonts/fonts.css?v=3d282d67">
 <style>
 
 :root { color-scheme: light;
@@ -118,7 +118,7 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
     </a>
     <a class="game tri" data-href="trilha.html" href="trilha.html">
       <div class="art"><img src="capa_tri.jpg" alt="" draggable="false"></div>
-      <div class="info"><h2>Trilha dos Cubos</h2><span>Lições de Português, Matemática, Inglês, Bíblia e valores para a vida.</span><b class="play">Jogar ▶</b></div>
+      <div class="info"><h2>Trilha dos Cubos</h2><span>Lições de Português, Matemática, Inglês, Ciências, Bíblia e valores.</span><b class="play">Jogar ▶</b></div>
     </a>
     <a class="game blo" data-href="blockly/index.html" href="blockly/index.html">
       <div class="art"><img src="capa_blo.jpg" alt="" draggable="false"></div>
@@ -127,8 +127,8 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
   </nav>
   <a id="pais" href="pais.html">👪 Área dos Pais</a>
 </main>
-<script src="familia.js?v=04b0847d"></script>
-<script src="missao.js?v=04b0847d"></script>
+<script src="familia.js?v=3d282d67"></script>
+<script src="missao.js?v=3d282d67"></script>
 <script>
 { // leva junto ?mute=1 nos testes locais
   document.getElementById('pais').href += location.search;
@@ -223,7 +223,7 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
     'biblia.html': () => read('biblia.v1').map(q => [q.name, sum(q.prog), '⭐']),
     'blocos.html': () => Familia.profs('blocos.v1').map(q => [q.name, sum(q.prog), '⭐']),
     'jesusblox.html': () => read('jesusblox.v1').map(q => [q.name, sum(q.prog), '⭐']),
-    'trilha.html': () => read('trilha.v1').map(q => [q.name, ((q.pos && q.pos.ing) || 0) + ((q.pos && q.pos.mat) || 0) + ((q.pos && q.pos.bib) || 0) + ((q.pos && q.pos.por) || 0) + ((q.pos && q.pos.val) || 0), '🧱']),
+    'trilha.html': () => read('trilha.v1').map(q => [q.name, ((q.pos && q.pos.ing) || 0) + ((q.pos && q.pos.mat) || 0) + ((q.pos && q.pos.bib) || 0) + ((q.pos && q.pos.por) || 0) + ((q.pos && q.pos.val) || 0) + ((q.pos && q.pos.cie) || 0), '🧱']),
     'blockly/index.html': () => Familia.profs('programar.v1').map(q => [q.name, sum(q.prog), '🧩']) };
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   for (const a of document.querySelectorAll('.game')) { let rows = [];

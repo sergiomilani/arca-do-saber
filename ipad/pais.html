@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=04b0847d"></script>
+<script src="antigo.js?v=3d282d67"></script>
 
 <title>Área dos Pais</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=04b0847d">
+<link rel="stylesheet" href="fonts/fonts.css?v=3d282d67">
 <style>
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 * { box-sizing: border-box; min-width: 0; }
@@ -38,8 +38,8 @@ h4 { font: 800 17px/1.2 'Baloo 2', system-ui, sans-serif; margin: 0 0 4px; } .se
 .lk1 { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; } .lk1 b { font-weight: 800; } .lk1 .q { display: block; font-size: 15px; } details { border-top: 2px solid #EAF4FB; padding-top: 8px; } summary { font: 800 18px/1.3 'Baloo 2', system-ui, sans-serif; min-height: 44px; padding: 10px 0; cursor: pointer; } ol { margin: 0 0 10px; padding-left: 24px; } #lim-um { display: grid; gap: 10px; } #senha input { width: 130px; } .ok { color: #22682E; }
 dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin: 0; color: #5B5968; }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
-<script src="familia.js?v=04b0847d"></script>
-<script src="progresso.js?v=04b0847d"></script>
+<script src="familia.js?v=3d282d67"></script>
+<script src="progresso.js?v=3d282d67"></script>
 </head>
 <body>
 <main hidden>
@@ -87,7 +87,7 @@ dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin:
   function prog(p) { var out = [];
     Object.keys(F.GAMES).forEach(function (f) { var g = F.GAMES[f], q = F.profs(g.k).filter(function (x) { return p.g[g.k] && String(x.id) === p.g[g.k]; })[0]; if (!q) return;
       if (g.k === 'trilha.v1') { var pos = q.pos || {}, t = function (n, L) { n = +n || 0; var u = Math.floor(n / 7); return u >= L.length ? 'terminou as ' + L.length + ' unidades' : 'está em “' + L[u] + '” (unidade ' + (u + 1) + ' de ' + L.length + ')'; };
-        if (pos.ing) out.push('Inglês: ' + t(pos.ing, EN)); if (pos.mat) out.push('Matemática: ' + t(pos.mat, MA)); if (pos.por) out.push('Português: ' + t(pos.por, Progresso.POU)); if (pos.val) out.push('Para a Vida: ' + t(pos.val, Progresso.VIU)); if (pos.bib) out.push('Bíblia: ' + t(pos.bib, Progresso.BIU)); return; }
+        if (pos.ing) out.push('Inglês: ' + t(pos.ing, EN)); if (pos.mat) out.push('Matemática: ' + t(pos.mat, MA)); if (pos.por) out.push('Português: ' + t(pos.por, Progresso.POU)); if (pos.val) out.push('Para a Vida: ' + t(pos.val, Progresso.VIU)); if (pos.cie) out.push('Ciências: ' + t(pos.cie, Progresso.CIU)); if (pos.bib) out.push('Bíblia: ' + t(pos.bib, Progresso.BIU)); return; }
       var r = g.k === 'caravana.v1' ? q.stars : q.prog, ks = Object.keys(r || {}).filter(function (k) { return nota(r[k]) > 0; }); if (!ks.length) return;
       if (g.k === 'programar.v1') { out.push(g.n + ': ' + ks.length + (ks.length === 1 ? ' fase' : ' fases')); return; }
       var st = ks.reduce(function (a, k) { return a + nota(r[k]); }, 0); out.push(g.n + ': ' + ks.length + (ks.length === 1 ? ' fase' : ' fases') + ', ' + st + ' ⭐'); });
