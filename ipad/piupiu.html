@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=116c9f92"></script>
+<script src="antigo.js?v=c9ff6d88"></script>
 
-<script src="familia.js?v=116c9f92"></script>
+<script src="familia.js?v=c9ff6d88"></script>
 <title>Piu-Piu Rumo ao Ninho</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de quebra-cabeça: dê profissões aos pintinhos para levá-los até o ninho da Mamãe Galinha.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=116c9f92">
+<link rel="stylesheet" href="fonts/fonts.css?v=c9ff6d88">
 <style>
 
 :root { --cream: #FFF6E0; --cream2: #FFE9BE; --ink: #3B2414; --ink2: #7A5536; --wood: #B8743A; --wood2: #7E4A1E; --go: #2E9D49; --go2: #1E6E33; --sun: #FFC233; --bad: #D84315; --panel: #2B1A0E;
@@ -110,7 +110,7 @@ button:focus { outline: 4px solid #2979FF; outline-offset: 2px; }
 .bar { justify-content: safe center; }
  #app.lowh .card { padding: 14px 18px; } #app.lowh .card h2 { font-size: 24px; } #app.lowh .stars { font-size: 44px; } #app.lowh .big { font-size: 28px; } #app.lowh .card p { font-size: 16px; }
 #app.lowh .title-box .btn { font-size: 22px; padding: 10px 32px; } #app.lowh .wtab { height: 64px; width: 150px; } #app.lowh #levels { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-@media (max-width: 520px) { #levels { grid-template-columns: 1fr 1fr; gap: 8px; } .lvl .nm { font-size: 13px; } .wtab { width: 140px; height: 72px; } .topbar { gap: 6px; } .topbar h2 { font-size: 0; } .topbar h2::after { content: ''; } .pill { font-size: 14px; padding: 5px 8px; } .topbar .ibtn { width: 42px; height: 42px; } }
+@media (max-width: 520px) { #levels { grid-template-columns: 1fr 1fr; gap: 8px; } .lvl .nm { font-size: 13px; } .wtab { width: 140px; height: 72px; } .topbar { gap: 6px; } .topbar h2 { font-size: 0; } .topbar h2::after { content: ''; } .pill { font-size: 14px; padding: 5px 8px; } .topbar .ibtn { width: 40px; height: 42px; } .pill { padding: 5px 6px; } .topbar { gap: 4px; padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); } }
 
 .ibtn .seta { display: block; } #mini-wrap { right: max(8px, env(safe-area-inset-right, 0px)); }
 .mapbody { padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)); }
@@ -1476,7 +1476,7 @@ body, #scr-game { background: var(--ceu); }
     for (const w of sim.walkers) { if (n[w.state] != null) n[w.state]++; else if (w.state !== 'exit') left++; }
     left += Math.max(0, L.count - sim.released);
     const p = [], pl = k => k === 1 ? 'amigo' : 'amigos';
-    if (n.splat) p.push(`💥 ${n.splat} ${pl(n.splat)} caiu${n.splat > 1 ? 'ram' : ''} de muito alto (a 🍃 Folha ajuda)`);
+    if (n.splat) p.push(`💥 ${n.splat} ${pl(n.splat)} ${n.splat > 1 ? 'caíram' : 'caiu'} de muito alto (a 🍃 Folha ajuda)`);
     if (n.drown) p.push(`💧 ${n.drown} ${n.drown > 1 ? 'caíram' : 'caiu'} na água`);
     if (n.poof) p.push(`🎉 ${n.poof} ${n.poof > 1 ? 'estouraram' : 'estourou'} (confete ou espinhos)`);
     if (n.gone) p.push(`⬇️ ${n.gone} ${n.gone > 1 ? 'saíram' : 'saiu'} pela borda`);

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[["#familia", ".on", "tem-1"], ["header", ".fm-p:nth-of-type(4)", "tem-2"]]</script>
-<script src="antigo.js?v=116c9f92"></script>
+<script src="antigo.js?v=c9ff6d88"></script>
 
 <title>Arca do Saber</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=116c9f92">
+<link rel="stylesheet" href="fonts/fonts.css?v=c9ff6d88">
 <style>
 
 :root { color-scheme: light;
@@ -127,8 +127,8 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
   </nav>
   <a id="pais" href="pais.html">👪 Área dos Pais</a>
 </main>
-<script src="familia.js?v=116c9f92"></script>
-<script src="missao.js?v=116c9f92"></script>
+<script src="familia.js?v=c9ff6d88"></script>
+<script src="missao.js?v=c9ff6d88"></script>
 <script>
 { // leva junto ?mute=1 nos testes locais
   document.getElementById('pais').href += location.search;
@@ -175,7 +175,7 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
     ["Peçam, e vocês vão receber. Procurem, e vão achar.", "Mateus 7:7"],
     ["Vou me deitar e dormir em paz, porque Deus me protege.", "Salmos 4:8"],
     ["Ajudem uns aos outros nas dificuldades.", "Gálatas 6:2"],
-    ["Deus amou tanto o mundo que deu o seu único Filho.", "João 3:16"],
+    ["Deus amou tanto o mundo que deu o seu único Filho, para que quem crê nele tenha a vida eterna.", "João 3:16"],
     ["Que tudo o que respira louve ao Senhor!", "Salmos 150:6"],
     ["Deus está perto de quem está com o coração triste.", "Salmos 34:18"],
     ["Quem anda com os sábios aprende a ser sábio.", "Provérbios 13:20"],
@@ -209,7 +209,7 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
   const para = () => { if (tts) speechSynthesis.cancel(); bt.classList.remove('on'); };
   bt.hidden = !tts; mostra();
   bt.onclick = () => { if (bt.classList.contains('on')) return para(); if (mudo) return; speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(hoje[0] + ' ' + ref(hoje[1]).replace(/^1 /, 'Primeira ').replace(':', ', versículo ').replace('-', ' a ')), vs = speechSynthesis.getVoices(); u.lang = 'pt-BR'; const vz = vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)); if (vz) u.voice = vz;
+    const u = new SpeechSynthesisUtterance(hoje[0] + ' ' + ref(hoje[1]).replace(/^1 /, 'Primeira ').replace(/:(\d+)-(\d+)$/, (_, a, b) => `, versículos ${a} ${b - a === 1 ? 'e' : 'a'} ${b}`).replace(':', ', versículo ')), vs = speechSynthesis.getVoices(); u.lang = 'pt-BR'; const vz = vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)); if (vz) u.voice = vz;
     u.onend = u.onerror = () => bt.classList.remove('on'); bt.classList.add('on'); speechSynthesis.speak(u); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) para(); else { const a = hoje; mostra(); if (a !== hoje) para(); } }); addEventListener('pagehide', para);
 }

@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".ctrl", "#cam-ctl:not([hidden])", "tem-1"]]</script>
-<script src="antigo.js?v=116c9f92"></script>
+<script src="antigo.js?v=c9ff6d88"></script>
 
-<script src="familia.js?v=116c9f92"></script>
+<script src="familia.js?v=c9ff6d88"></script>
 <title>Engenhoca Maluca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de máquinas em cadeia para crianças: monte engenhocas malucas com rampas, bolas, polias, ventiladores, ímãs e lasers.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=116c9f92">
+<link rel="stylesheet" href="fonts/fonts.css?v=c9ff6d88">
 <style>
 
 :root {
@@ -3208,7 +3208,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   const stage = () => $('#stage');
 
   /* ----- simulação ----- */
-  ACT.play = ACT.play; ACT.toggleRun = () => { if (GS.mode === 'run') stopRun(); else run(); };
+  ACT.play = ACT.play; let ligouT = 0; ACT.toggleRun = () => { if (GS.mode === 'run') { if (Date.now() - ligouT < 400) return; stopRun(); } else { ligouT = Date.now(); run(); } };
   function run() { GS.drag = null; GS.sel = null; GS.pending = null; placeFloat(); renderDrawer(); GS.sim = EM.build(GS.L, GS.placed.map(s => Object.assign({}, s))); applySkins(GS.sim); GS.mode = 'run'; GS.tries++; if (GS.tries > 1) GS.firstTry = false; GS.acc = 0; GS.stallShown = false; GS.trails = new Map(); GS.fx = new R2D.FX(); GS.cena = -1; tip(null); updateButtons(); bubble(null); if (R3D.ok) R3D.invalidate(); SND.play('click'); SND.setRunning(true); }
   function stopRun() { if (GS.mode !== 'run') return; GS.mode = 'build'; SND.setRunning(false); GS.sim = null; if (R3D.ok) R3D.invalidate(); updateButtons(); updateGoalChips(); placeFloat(); }
   ACT.speed = () => { GS.speed = GS.speed === 1 ? 2 : GS.speed === 2 ? 0.25 : 1; updateButtons(); };

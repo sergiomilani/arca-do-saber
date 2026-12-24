@@ -36,7 +36,7 @@
   if (/\/blockly\/[^/]*$/.test(location.pathname)) { JOGO = 'programar'; PASTA = '../voz/'; }
   if (!JOGO || /[?&]mute=1\b/.test(location.search) || !(window.AudioContext || window.webkitAudioContext)) { JOGO = null; return; }
   var ONDE = {}, PAC = {}, fila = [], atual = null, vez = 0, ac = null, para = S.cancel.bind(S), indice = null;
-  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=116c9f92'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
+  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=c9ff6d88'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
   window.vozPacote = function (n, d) { if (PAC[n]) PAC[n].d = d; };
   window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); }); };
   var limite = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); };
@@ -254,11 +254,12 @@
   function cria(done) { var age = 0, av = AVS[0], o = win('<h2>Novo jogador</h2><label>Nome ou apelido<input id="fm-n" maxlength="14" autocomplete="off" enterkeyhint="done"></label><p>Quantos anos?</p><div class="fm-pick" data-k="a">' + [5, 6, 7, 8, 9, 10, 11, 12].map(function (a) { return '<button data-v="' + a + '" aria-label="' + a + ' anos">' + a + '</button>'; }).join('') + '</div><p>Escolha um bichinho</p><div class="fm-pick" data-k="v">' + AVS.map(function (a, i) { return '<button data-v="' + a + '"' + (i ? '' : ' class="on"') + '>' + a + '</button>'; }).join('') + '</div><p class="fm-err" role="alert"></p><div class="fm-row"><button class="fm-b" data-x="0">Cancelar</button><button class="fm-b go" data-x="1">Pronto ▶</button></div>', 'Novo jogador');
     var err = function (t) { o.querySelector('.fm-err').textContent = t; };
     o.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var g = b.closest('.fm-pick');
-      if (g) { g.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); if (g.getAttribute('data-k') === 'a') age = +b.getAttribute('data-v'); else av = b.getAttribute('data-v'); return; }
+      if (g) { g.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); if (g.getAttribute('data-k') === 'a') age = +b.getAttribute('data-v'); else av = b.getAttribute('data-v'); err(''); return; }
       if (b.getAttribute('data-x') === '0') return o.remove();
       var nm = clean(o.querySelector('#fm-n').value); if (!nm) return err('Escreva o nome ou apelido.'); if (!age) return err('Escolha a idade.');
       if (load().players.some(function (p) { return norm(p.name) === norm(nm); })) return err('Já existe um jogador com esse nome.');
       var p = addPlayer(nm, age, av); o.remove(); if (done) done(p); });
+    o.querySelector('#fm-n').addEventListener('input', function () { err(''); });
     o.querySelector('#fm-n').addEventListener('keydown', function (e) { if (e.key === 'Enter') e.target.blur(); });
     if (matchMedia('(hover: hover)').matches) o.querySelector('#fm-n').focus(); }
 
