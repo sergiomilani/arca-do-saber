@@ -80,3 +80,8 @@
 @media (min-height: 560px) { .lb-15 #lb-fases i { width: 7px; height: 7px; } .lb-15 .lb-trilha a { width: 56px; height: 56px; margin: -28px; } }
 
 @media (min-height: 560px) and (max-width: 900px) { #lb #lb-pe #runButton, #lb #lb-pe #resetButton, #lb #lb-pe #lb-play { font-size: 17px; padding: 0 4px; } #lb #runButton span, #lb #resetButton span, #lb #lb-play span { margin-left: 2px; } }
+
+
+.lb-f1, .lb-f2 { opacity: 0; } .anda .lb-f0 { opacity: 0; } .anda .lb-f1 { animation: lb-passo1 .34s steps(1) infinite; } .anda .lb-f2 { animation: lb-passo2 .34s steps(1) infinite; }
+@keyframes lb-passo1 { 0% { opacity: 1; } 50%, 100% { opacity: 0; } } @keyframes lb-passo2 { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+#lb-ave .av1, #lb-ave .av2 { opacity: 0; } #lb-ave.voa .av0 { opacity: 0; } #lb-ave.voa .av1 { animation: lb-passo1 .3s steps(1) infinite; } #lb-ave.voa .av2 { animation: lb-passo2 .3s steps(1) infinite; }

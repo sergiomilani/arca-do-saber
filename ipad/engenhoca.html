@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".ctrl", "#cam-ctl:not([hidden])", "tem-1"]]</script>
-<script src="antigo.js?v=c489a3a9"></script>
+<script src="antigo.js?v=a1a5e118"></script>
 
-<script src="familia.js?v=c489a3a9"></script>
+<script src="familia.js?v=a1a5e118"></script>
 <title>Engenhoca Maluca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de máquinas em cadeia para crianças: monte engenhocas malucas com rampas, bolas, polias, ventiladores, ímãs e lasers.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=c489a3a9">
+<link rel="stylesheet" href="fonts/fonts.css?v=a1a5e118">
 <style>
 
 :root {
@@ -1804,7 +1804,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
 
   const D = {}; // desenhos por tipo
   const woodPlank = (ctx, p, t) => { const b = p.bodies[0]; const w = b.bounds; drawBody(ctx, b, p.fixed && !p.movable ? t.wall : '#D9A066', INK, 3);
-    at(ctx, b, () => { ctx.strokeStyle = 'rgba(90,50,20,.35)'; ctx.lineWidth = 1.5; const L = p.type === 'plank_s' ? 110 : p.type === 'plank_l' ? 320 : 200; ctx.beginPath(); ctx.moveTo(-L / 2 + 10, -2); ctx.bezierCurveTo(-L / 6, -5, L / 6, 1, L / 2 - 12, -2); ctx.stroke();
+    at(ctx, b, () => { const L = p.type === 'plank_s' ? 110 : p.type === 'plank_l' ? 320 : 200; { const vg = ctx.createLinearGradient(0, -8, 0, 8); vg.addColorStop(0, 'rgba(255,240,205,.55)'); vg.addColorStop(0.35, 'rgba(255,240,205,.08)'); vg.addColorStop(0.65, 'rgba(70,30,0,.06)'); vg.addColorStop(1, 'rgba(70,30,0,.38)'); ctx.fillStyle = vg; ctx.fillRect(-L / 2 + 1.5, -6.5, L - 3, 13); } ctx.strokeStyle = 'rgba(90,50,20,.35)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-L / 2 + 10, -2); ctx.bezierCurveTo(-L / 6, -5, L / 6, 1, L / 2 - 12, -2); ctx.stroke();
       if (isLevelFixed(p) && p.type.startsWith('plank')) { screw(ctx, -L / 2 + 13, 0); screw(ctx, L / 2 - 13, 0); } }); };
   D.plank = D.plank_s = D.plank_l = woodPlank;
   D.wall = (ctx, p, t) => { const b = p.bodies[0]; drawBody(ctx, b, t.wall, t.wall2, 3);
@@ -1814,7 +1814,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   D.pipe = (ctx, p) => { const b = p.bodies[0]; const a = (p.s.a || 0) * Math.PI / 180, x = p.s.x, y = p.s.y; ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = 'rgba(129,212,250,.25)'; ctx.fillRect(-100, -31, 200, 62); ctx.restore(); drawBody(ctx, b, '#90CAF9', '#1565C0', 2.5); };
 
   function ballDraw(fill, deco) { return (ctx, p) => { const b = p.bodies[0], r = b.circleRadius; const skin = p.skin;
-      at(ctx, b, () => { circle(ctx, 0, 0, r, skin ? skin.c1 : fill, INK, 3); (skin && skin.deco ? DECO[skin.deco] : deco)(ctx, r, skin); ctx.beginPath(); ctx.arc(-r * 0.35, -r * 0.35, r * 0.28, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill(); }); }; }
+      at(ctx, b, () => { circle(ctx, 0, 0, r, skin ? skin.c1 : fill, INK, 3); (skin && skin.deco ? DECO[skin.deco] : deco)(ctx, r, skin); { ctx.rotate(-b.angle); const vg = ctx.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.1, 0, 0, r); vg.addColorStop(0, 'rgba(255,255,255,.45)'); vg.addColorStop(0.45, 'rgba(255,255,255,0)'); vg.addColorStop(0.75, 'rgba(20,10,40,.12)'); vg.addColorStop(1, 'rgba(20,10,40,.42)'); circle(ctx, 0, 0, r - 1, vg, false); } ctx.beginPath(); ctx.arc(-r * 0.35, -r * 0.35, r * 0.28, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill(); }); }; }
   const DECO = {
     marble: (ctx, r) => { ctx.strokeStyle = '#4FC3F7'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, r * 0.55, 0.4, 2.6); ctx.stroke(); },
     rubber: (ctx, r) => { ctx.fillStyle = '#FFEB3B'; ctx.fillRect(-r, -r * 0.2, r * 2, r * 0.4); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke(); },
@@ -2416,7 +2416,10 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     },
     grid(ctx) { ctx.strokeStyle = 'rgba(120,90,60,.10)'; ctx.lineWidth = 1.5; for (let x = 0; x < 1600; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 900); ctx.stroke(); } for (let y = 0; y < 900; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1600, y); ctx.stroke(); } }
   };
-  function paintScene(ctx, theme) {
+  const ARTX = ['jpg', 'png'], CENA = {}, avisaCena = []; let faltaCena = 0;
+  if (typeof Image !== 'undefined') for (const w in THEMES) if (+w) { const i = CENA[THEMES[w].deco] = new Image(); faltaCena++; i.onload = i.onerror = () => { i.ok = i.naturalWidth > 0; if (--faltaCena === 0) { bgCache.clear(); avisaCena.forEach(f => f()); } }; i.src = 'arte-engenhoca/cena_' + w + '.' + ARTX[0]; }
+  const cenaDe = t => { const i = CENA[t.deco]; return i && i.ok ? i : null; };
+  function paintScene(ctx, theme) { const im = cenaDe(theme); if (im) { ctx.drawImage(im, 0, 0, 1600, 900); return; }
     const g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, theme.sky1); g.addColorStop(1, theme.sky2); ctx.fillStyle = g; ctx.fillRect(0, 0, 1600, 900);
     if (theme.deco !== 'grid') { ctx.save(); ctx.strokeStyle = 'rgba(120,90,60,.05)'; ctx.lineWidth = 1; for (let x = 0; x < 1600; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 900); ctx.stroke(); } ctx.restore(); } // papel quadriculado discreto (ajuda a mirar)
     ctx.save(); (SCENE[theme.deco] || SCENE.grid)(ctx); ctx.restore();
@@ -2430,12 +2433,12 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   function background(ctx, theme, frame, W, H) {
     const layer = bgLayer(theme, ctx); if (layer) ctx.drawImage(layer, 0, 0, W, H); else paintScene(ctx, theme);
     if (RM()) frame = 0; ctx.save();
-    if (theme.deco === 'workshop') { ctx.globalAlpha = 0.3; for (const [x, y, r, s] of [[1450, 130, 60, 1], [1352, 214, 34, -1.8]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(frame * 0.003 * s); gearShape(ctx, r, r > 40 ? 10 : 6, '#D7A86E'); circle(ctx, 0, 0, r * 0.3, '#FFF4DE', INK, 2); ctx.restore(); } }
-    if (theme.deco === 'garden') { for (const [x, y, k] of [[200, 120, 1], [700, 80, 0.8], [1100, 150, 1.1]]) cloud(ctx, ((x + frame * 0.15 * k) % 1800) - 100, y, k * 1.25, 'rgba(255,255,255,.95)'); }
+    if (theme.deco === 'workshop' && !cenaDe(theme)) { ctx.globalAlpha = 0.3; for (const [x, y, r, s] of [[1450, 130, 60, 1], [1352, 214, 34, -1.8]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(frame * 0.003 * s); gearShape(ctx, r, r > 40 ? 10 : 6, '#D7A86E'); circle(ctx, 0, 0, r * 0.3, '#FFF4DE', INK, 2); ctx.restore(); } }
+    if (theme.deco === 'garden' && !cenaDe(theme)) { for (const [x, y, k] of [[200, 120, 1], [700, 80, 0.8], [1100, 150, 1.1]]) cloud(ctx, ((x + frame * 0.15 * k) % 1800) - 100, y, k * 1.25, 'rgba(255,255,255,.95)'); }
     if (theme.deco === 'space') { const r = G.EM ? G.EM.rng(11) : Math.random; for (let i = 0; i < 24; i++) { const x = r() * 1600, y = r() * 900, a = Math.max(0, Math.sin(frame * 0.03 + i * 1.7)); if (a < 0.2) continue; ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x, y - 7); ctx.lineTo(x + 1.6, y - 1.6); ctx.lineTo(x + 7, y); ctx.lineTo(x + 1.6, y + 1.6); ctx.lineTo(x, y + 7); ctx.lineTo(x - 1.6, y + 1.6); ctx.lineTo(x - 7, y); ctx.lineTo(x - 1.6, y - 1.6); ctx.fill(); } }
     if (theme.deco === 'galaxia') { const r = G.EM ? G.EM.rng(77) : Math.random; for (let i = 0; i < 26; i++) { const x = r() * 1600, y = r() * 900, a = Math.max(0, Math.sin(frame * 0.04 + i * 2.1)); if (a < 0.25) continue; ctx.globalAlpha = a; star(ctx, x, y, 5, 4, '#FFF9C4'); } ctx.globalAlpha = 1;
       const k = (frame * 3) % 2600; if (k < 900) { const x = 1700 - k * 2, y = 60 + k * 0.5; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 90, y - 22); ctx.stroke(); circle(ctx, x, y, 3.5, '#fff', false); } }
-    if (theme.deco === 'cerrado') { for (const [x, y, k] of [[150, 110, 0.9], [620, 70, 0.7], [980, 140, 1]]) cloud(ctx, ((x + frame * 0.25 * k) % 1800) - 100, y, k, 'rgba(255,250,240,.75)'); }
+    if (theme.deco === 'cerrado' && !cenaDe(theme)) { for (const [x, y, k] of [[150, 110, 0.9], [620, 70, 0.7], [980, 140, 1]]) cloud(ctx, ((x + frame * 0.25 * k) % 1800) - 100, y, k, 'rgba(255,250,240,.75)'); }
     if (theme.deco === 'park') { ctx.globalAlpha = 0.6; ctx.strokeStyle = '#EC407A'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(1380, 330, 160, 0, TAU); ctx.stroke(); ctx.lineWidth = 3; for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + frame * 0.002; const gx = 1380 + Math.cos(a) * 160, gy = 330 + Math.sin(a) * 160; ctx.beginPath(); ctx.moveTo(1380, 330); ctx.lineTo(gx, gy); ctx.stroke(); ctx.fillStyle = ['#FF4081', '#FFC107', '#40C4FF', '#69F0AE'][i % 4]; rrect(ctx, gx - 14, gy, 28, 22, 6); ctx.fill(); } circle(ctx, 1380, 330, 14, '#FFC107', false); }
     ctx.restore();
   }
@@ -2565,7 +2568,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   // desenho do cartão da história
   const contoDraw = (g, id) => { if (id === 70) { g.translate(-10, 6); g.scale(0.76, 0.76); ctx70(g); } else arcaDraw(g, 0, { bordo: ['girafa', 'girafa', 'ovelha', 'elefante'], frutas: 3 }); };
   const ctx70 = g => { barcoDraw(g, 0, { cor: '#E2694E', gente: [[JESUS, -58, { bd: -2.1 }], [PEDRO, 56]] }); ondas(g, -260, 300, 20, 90, 0, '#5FBDE3', 5, 0); for (const [x, y, k] of [[-120, 58, 0], [20, 62, 1], [130, 56, 2]]) { g.save(); g.translate(x, y); peixeDraw(g, k, 0); g.restore(); } };
-  G.R2D = { FINAIS, contoDraw, drawPiece, draw, FX, bounds, preview, THEMES, CH, DECO, gearShape, star, rrect, circle, eyes, goalMarkers, quality: Q, sceneCanvas: (w, lado) => { const Q0 = lado || 1024; const t = THEMES[w] || THEMES[0]; if (typeof document === 'undefined') return null; const c = document.createElement('canvas'); c.width = Q0; c.height = Q0 * 9 / 16; const g = c.getContext('2d'); g.scale(Q0 / 1600, Q0 / 1600); paintScene(g, t); return c; } };
+  G.R2D = { aoCarregar: f => { if (faltaCena) avisaCena.push(f); }, FINAIS, contoDraw, drawPiece, draw, FX, bounds, preview, THEMES, CH, DECO, gearShape, star, rrect, circle, eyes, goalMarkers, quality: Q, sceneCanvas: (w, lado) => { const Q0 = lado || 1024; const t = THEMES[w] || THEMES[0]; if (typeof document === 'undefined') return null; const c = document.createElement('canvas'); c.width = Q0; c.height = Q0 * 9 / 16; const g = c.getContext('2d'); g.scale(Q0 / 1600, Q0 / 1600); paintScene(g, t); return c; } };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -2992,6 +2995,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   function makeThumb(id) { const L = LV(id); if (!L) return null; try { const sim = EM.build(L, [], { design: true }); const c = document.createElement('canvas'); c.width = 288; c.height = 162; const g = c.getContext('2d'); g.scale(288 / 1600, 288 / 1600); R2D.draw(g, sim, { world: L.w || 0, frame: 0, thumb: true }); return c.toDataURL('image/jpeg', 0.8); } catch (e) { return null; } }
   function queueThumbs() { const run = ++thumbRun; const imgs = $$('#level-grid img[data-th], #special-row img[data-th]').filter(i => !i.getAttribute('src')); let k = 0;
     const step = () => { if (run !== thumbRun || $('#scr-map').hidden || k >= imgs.length) return; const im = imgs[k++], id = +im.dataset.th; if (!lvThumbs[id]) lvThumbs[id] = makeThumb(id) || ''; if (lvThumbs[id]) im.src = lvThumbs[id]; setTimeout(step, 30); }; setTimeout(step, 60); }
+  R2D.aoCarregar(() => { for (const k in thumbs) delete thumbs[k]; for (const k in vestes) delete vestes[k]; try { if (!$('#scr-map').hidden) renderMap(); } catch (e) { } });
   const thumbs = {}; function worldThumb(w) { if (w in thumbs) return thumbs[w]; thumbs[w] = null; try { const big = R2D.sceneCanvas(w); if (big) { const c = document.createElement('canvas'); c.width = 320; c.height = 180; c.getContext('2d').drawImage(big, 0, 0, 320, 180); thumbs[w] = c.toDataURL('image/jpeg', 0.75); } } catch (e) { } return thumbs[w]; }
   function renderMap() {
     const p = P(); if (!p) return show('scr-title');
@@ -3475,7 +3479,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - (window.__hidAt || 0) > 300000 && window.__hidAt) sessionStart = Date.now(); if (document.hidden) { window.__hidAt = Date.now(); SND.stopMusic(); } else if (DB.set.music && P()) SND.refreshMusic(); });
   }
   // título: a oficina de verdade, com engrenagens girando e a turma passando na esteira
-  function titleScene() { const c = $('#title-cv'); if (!c) return; const g = c.getContext('2d'); let f = 0, cast = null; const big = R2D.sceneCanvas(1, 1920); const INK = '#3b2a1f';
+  function titleScene() { const c = $('#title-cv'); if (!c) return; const g = c.getContext('2d'); let f = 0, cast = null; let big = R2D.sceneCanvas(1, 1920); R2D.aoCarregar(() => { big = R2D.sceneCanvas(1, 1920); }); const INK = '#3b2a1f';
     const gear = (x, y, r, n, cor, a) => { g.save(); g.translate(x, y); g.rotate(a); R2D.gearShape(g, r, n, cor); R2D.circle(g, 0, 0, r * 0.36, '#FFF8E1', INK, 3); g.restore(); };
     (function tick() { if ($('#scr-title').hidden) { setTimeout(tick, 400); return; } if (!reduced()) f++; else f = 60;
       const d = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight; if (!w || !h) { setTimeout(tick, 200); return; } if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }

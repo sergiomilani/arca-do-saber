@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=c489a3a9"></script>
+<script src="antigo.js?v=a1a5e118"></script>
 
-<script src="familia.js?v=c489a3a9"></script>
+<script src="familia.js?v=a1a5e118"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=c489a3a9">
+<link rel="stylesheet" href="fonts/fonts.css?v=a1a5e118">
 <style>
 
 :root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #3C960A; --okd: #2A6E04; --bad: #E03535; --badd: #A92626; --gold: #FFC800; --paper: #FFFDF6; --blue: #1283C4; --blued: #0C6394; }
@@ -43,7 +43,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .pcard.add { background: #FFF4C2; border-color: #E8C548; box-shadow: 0 5px 0 #E8C548; }
 
 
-#scr-map { background: linear-gradient(#8FD3FF, #CDEBFF); }.bar > * + * { margin-left: 8px; } .bar { display: flex; align-items: center; ; padding: 8px 10px; background: #fff; border-bottom: 3px solid #E5E5E5; flex: none; }
+#scr-map { background: #A6DCFF url(arte-trilha/fundo.jpg) center bottom / cover no-repeat; } #scr-title { background: #A6DCFF url(arte-trilha/fundo.jpg) center bottom / cover no-repeat; }.bar > * + * { margin-left: 8px; } .bar { display: flex; align-items: center; ; padding: 8px 10px; background: #fff; border-bottom: 3px solid #E5E5E5; flex: none; }
 .bar { flex-wrap: wrap; } .stats { margin-left: auto; }.tabs > * + * { margin-left: 6px; } .tabs { display: flex; ; order: 9; flex: 1 0 100%; }
 .tab { flex: 1; min-width: 0; height: 48px; border-radius: 10px; border: 3px solid #D7D7D7; box-shadow: 0 4px 0 #D7D7D7; background: #fff; font-weight: 900; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
 .tab.on { background: #DDF4FF; border-color: var(--blue); box-shadow: 0 4px 0 var(--blue); color: var(--blued); }.stats > * + * { margin-left: 10px; } .stats { display: flex; ; font-weight: 900; white-space: nowrap; }.stats span > * + * { margin-left: 2px; } .stats span { display: inline-flex; align-items: center; ; }
@@ -62,10 +62,13 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .abc { display: grid; gap: 8px; max-width: 620px; width: 100%; margin: 0 auto; }.abc div > * + * { margin-left: 5px; } .abc div { display: flex; justify-content: center; ; }
 .abc button { flex: 1 1 0; min-width: 0; max-width: 56px; height: 50px; border-radius: 9px; background: #fff; border: 2px solid #E5E5E5; box-shadow: 0 3px 0 #E5E5E5; font-size: 22px; font-weight: 900; padding: 0; } .abc .del { max-width: 72px; background: #FFF3E0; }
 .node { position: relative; display: block; width: 92px; height: 92px; margin: 6px auto; transform: translateX(var(--o)); }
-.node svg { width: 100%; height: 100%; filter: drop-shadow(0 5px 0 #0002); }
-.node.cur svg { animation: hop 1.4s ease-in-out infinite; }
-.node.lock { opacity: .85; }
-.node .tip { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); background: #fff; color: var(--okd); border: 3px solid #E5E5E5; border-radius: 10px; padding: 3px 10px; font-size: 13px; white-space: nowrap; animation: bob 1.4s ease-in-out infinite; }
+.node .cb { position: absolute; left: -4%; width: 108%; bottom: -6%; height: auto; -webkit-filter: drop-shadow(0 6px 5px rgba(20,60,90,.28)); filter: drop-shadow(0 6px 5px rgba(20,60,90,.28)); }
+.node .ilha { position: absolute; width: 190px; top: -58px; pointer-events: none; } .node .ilha.l { right: 128px; } .node .ilha.r { left: 128px; }
+@media (min-width: 700px) { .node .ilha { width: 250px; top: -96px; } .node .ilha.l { right: 160px; } .node .ilha.r { left: 160px; } }
+@media (max-width: 480px) { .node .ilha { width: 150px; top: -34px; } .node .ilha.l { right: 88px; } .node .ilha.r { left: 88px; } }
+.node.cur .cb { animation: hop 1.4s ease-in-out infinite; }
+
+.node .tip { position: absolute; left: 50%; top: -52px; z-index: 3; transform: translateX(-50%); background: #fff; color: var(--okd); border: 3px solid #E5E5E5; border-radius: 10px; padding: 3px 10px; font-size: 13px; white-space: nowrap; animation: bob 1.4s ease-in-out infinite; }
 .node .side { position: absolute; top: 4px; width: 78px; pointer-events: none; }
 .node .side.r { left: 104px; } .node .side.l { right: 104px; }
 .endcard { text-align: center; padding: 20px; }
@@ -208,7 +211,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 #scr-title, #scr-map, #scr-lesson { padding-left: 0; padding-right: 0; --el: env(safe-area-inset-left, 0px); --er: env(safe-area-inset-right, 0px); }
 #scr-title .top { padding-left: max(14px, var(--el)); padding-right: max(14px, var(--er)); } .bar, .lt { padding-left: max(10px, var(--el)); padding-right: max(10px, var(--er)); } .lt { box-sizing: border-box; max-width: calc(760px + var(--el) + var(--er)); }
 .lfoot { padding-left: max(16px, var(--el)); padding-right: max(16px, var(--er)); } .lbody { box-sizing: border-box; }
-.node.cur { margin-top: 38px; } .ins .spk, .bub .ib, .spk.ib { min-width: 44px; min-height: 44px; } .tile { min-width: 44px; min-height: 44px; }
+.node.cur { margin-top: 60px; } .tito { height: auto; display: block; } .side .tito { width: 100%; } .unit { position: relative; z-index: 2; } .ins .spk, .bub .ib, .spk.ib { min-width: 44px; min-height: 44px; } .tile { min-width: 44px; min-height: 44px; }
 #modal { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .card .tito { width: 120px; justify-self: center; } .skins .tito { width: 70px; }
 @media (max-height: 520px) and (orientation: landscape) { .card .tito { width: 70px; } .path { padding-bottom: 40px; } .lbody { padding-left: max(16px, var(--el)); padding-right: max(16px, var(--er)); max-width: calc(760px + var(--el) + var(--er)); } #modal { padding-top: 8px; padding-bottom: 8px; } .card { max-height: 100%; } }
@@ -297,7 +300,9 @@ const hush = () => { if (hasTTS) speechSynthesis.cancel(); };
 const SKINS = [['Laranja', '#F28C28', 0], ['Azul', '#3D8BE8', 30], ['Verde', '#3FB34F', 60], ['Roxo', '#9B5DE5', 90], ['Ouro', '#E8B600', 150], ['Neve', '#E9EEF5', 200]];
 const sh = (c, f) => { const n = parseInt(c.slice(1), 16), a = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f)); return '#' + a.map(v => v.toString(16).padStart(2, '0')).join(''); };
 const r_ = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
-function tito(mood = 'happy', col) { const p = P(), c = col || SKINS[(p && p.skin) || 0][1], d = sh(c, -.25), l = sh(c, .3), m = '#FFF6E8';
+const ARTX = ['jpg', 'png'], arq = n => 'arte-trilha/' + n + '.' + ARTX[n === 'fundo' ? 0 : 1];
+function tito(mood = 'happy', col) { const p = P(), i = col ? SKINS.findIndex(s => s[1] === col) : (p && p.skin) || 0; return `<img class="tito" src="${arq('tito_' + Math.max(0, i) + '_' + (mood === 'sad' || mood === 'wow' ? mood : 'happy'))}" alt="" draggable="false">`; }
+function titoSVG(mood = 'happy', col) { const p = P(), c = col || SKINS[(p && p.skin) || 0][1], d = sh(c, -.25), l = sh(c, .3), m = '#FFF6E8';
   const mouth = mood === 'sad' ? r_(40, 68, 20, 5, '#7A3B2B') + r_(35, 73, 6, 5, '#7A3B2B') + r_(59, 73, 6, 5, '#7A3B2B') : mood === 'wow' ? r_(43, 64, 14, 12, '#7A3B2B') : r_(40, 70, 20, 5, '#7A3B2B') + r_(35, 65, 6, 6, '#7A3B2B') + r_(59, 65, 6, 6, '#7A3B2B');
   return `<svg class="tito" viewBox="0 0 104 112" aria-hidden="true" shape-rendering="crispEdges">${r_(74, 84, 20, 12, c)}${r_(90, 78, 10, 12, m)}${r_(26, 80, 50, 28, c)}${r_(38, 84, 26, 22, m)}${r_(26, 104, 14, 8, d)}${r_(62, 104, 14, 8, d)}
   ${r_(12, 4, 20, 20, c)}${r_(72, 4, 20, 20, c)}${r_(18, 10, 8, 10, '#3A2A1C')}${r_(78, 10, 8, 10, '#3A2A1C')}${r_(8, 20, 88, 62, c)}${r_(8, 20, 88, 8, l)}${r_(88, 20, 8, 62, d)}
@@ -310,9 +315,10 @@ function cubeSVG(k, icon = '', lock = false) { const [t, a, b, g] = CUBE[k];
 function blocks(n, o = {}) { const per = o.per || 5, s = o.s || 40, col = o.c || '#3D8BE8', x0 = o.cross || 0; const rows = Math.ceil(n / per) || 1, w = Math.min(n, per) * s + 4, h = rows * s + 4; let g = '';
   for (let i = 0; i < n; i++) { const x = 2 + (i % per) * s, y = 2 + Math.floor(i / per) * s, crossed = i >= n - x0, c = crossed ? '#C9CED6' : col;
     g += `<rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s - 2}" fill="${c}"/><rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s * .2}" fill="${sh(c, .35)}"/><rect x="${x + s * .75}" y="${y + 1}" width="${s * .25 - 1}" height="${s - 2}" fill="${sh(c, -.22)}"/><rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s - 2}" fill="none" stroke="#0005" stroke-width="1.5"/>`
+      + `<rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s - 2}" fill="url(#luzcubo)"/>`
       + (crossed ? `<path d="M${x + 6} ${y + 6}L${x + s - 6} ${y + s - 6}M${x + s - 6} ${y + 6}L${x + 6} ${y + s - 6}" stroke="#E5484D" stroke-width="4"/>` : '')
       + (o.num !== undefined && !crossed ? `<text x="${x + s * .42}" y="${y + s * .72}" text-anchor="middle" font-size="${s * .46}" font-weight="900" fill="#fff" stroke="#0008" stroke-width="${s * .07}" paint-order="stroke">${o.lin ? i % per + 1 : o.num + i + 1}</text>` : ''); }
-  return `<svg class="cube3" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${n} blocos">${g}</svg>`; }
+  return `<svg class="cube3" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${n} blocos"><defs><linearGradient id="luzcubo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#101040" stop-opacity=".30"/></linearGradient></defs>${g}</svg>`; }
 function tens(t, u, c = '#3FB34F') { const s = 22, w = t * (s + 6) + (u ? Math.ceil(u / 5) * s + 10 : 0) + 4, h = 10 * s + 4; let g = '';
   for (let i = 0; i < t; i++) for (let j = 0; j < 10; j++) g += `<rect x="${2 + i * (s + 6)}" y="${2 + j * s}" width="${s}" height="${s}" fill="${j % 2 ? c : sh(c, .15)}" stroke="#0005" stroke-width="1.5"/>`;
   for (let k = 0; k < u; k++) g += `<rect x="${2 + t * (s + 6) + 6 + Math.floor(k / 5) * s}" y="${2 + 10 * s - (k % 5 + 1) * s}" width="${s}" height="${s}" fill="#F28C28" stroke="#0005" stroke-width="1.5"/>`;
@@ -1188,7 +1194,7 @@ function renderMap() { const p = P(); if (!p) return renderTitle(); hush(); cons
       const kind = lock ? 'stone' : nt === 'chest' ? (done ? 'stone' : 'chest') : nt === 'test' ? (done ? 'gold' : 'obs') : done ? 'gold' : 'grass';
       const icon = nt === 'chest' ? (done ? '✔️' : '🎁') : nt === 'test' ? (done ? '🏆' : '🏰') : lock ? '🔒' : done ? '⭐' : '▶️';
       const lab = `${nt === 'chest' ? 'Baú' : nt === 'test' ? 'Desafio do castelo' : 'Lição ' + (LK[j] + 1)}, unidade ${ui + 1}${done ? ', completa' : lock ? ', bloqueada' : ''}`;
-      h += `<button class="node${cur ? ' cur' : ''}${lock ? ' lock' : ''}" style="--o:${OFF[j]}" data-act="node" data-i="${i}" aria-label="${lab}">${cubeSVG(kind, icon, lock)}${cur ? `<span class="tip">${nt === 'chest' ? 'ABRIR!' : 'COMEÇAR!'}</span><span class="side ${j >= 4 || j === 0 ? 'r' : 'l'}">${tito()}</span>` : ''}</button>`; }); });
+      h += `<button class="node${cur ? ' cur' : ''}${lock ? ' lock' : ''}" style="--o:${OFF[j]}" data-act="node" data-i="${i}" aria-label="${lab}"><img class="cb" src="${arq('no_' + (nt === 'chest' ? 'bau_' : nt === 'test' ? 'cast_' : '') + (lock ? 'trava' : cur ? 'vai' : 'feita'))}" alt="" draggable="false">${(j === 2 || j === 6) && !cur ? `<img class="ilha ${j === 2 ? 'l' : 'r'}" src="${arq('ilha_' + (c === 'bib' ? [9, 4, 6][ui] : ui % 12) + '_' + (j === 2 ? 0 : 1))}" alt="" loading="lazy" draggable="false">` : ''}${cur ? `<span class="tip">${nt === 'chest' ? 'ABRIR!' : 'COMEÇAR!'}</span><span class="side ${j >= 4 || j === 0 ? 'r' : 'l'}">${tito()}</span>` : ''}</button>`; }); });
   if (c === 'mat') h = `<button class="racecard" data-act="race"><span class="em">⏱️</span><span>Corrida do Tito<small>${small() ? 'Somas' : 'Tabuada'} em 60 segundos · recorde: ${p.race || 0}</small></span></button>` + h;
   if (pos >= U.length * 7) h += `<div class="endcard">${tito('wow')}<h3>Você terminou a trilha toda! 🏆</h3></div>`;
   $('#path').innerHTML = h; show('scr-map'); muteIcons();
