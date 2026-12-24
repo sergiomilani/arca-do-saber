@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".ctrl", "#cam-ctl:not([hidden])", "tem-1"]]</script>
-<script src="antigo.js?v=ea2737e5"></script>
+<script src="antigo.js?v=8e47ff20"></script>
 
-<script src="familia.js?v=ea2737e5"></script>
+<script src="familia.js?v=8e47ff20"></script>
 <title>Engenhoca Maluca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de máquinas em cadeia para crianças: monte engenhocas malucas com rampas, bolas, polias, ventiladores, ímãs e lasers.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=ea2737e5">
+<link rel="stylesheet" href="fonts/fonts.css?v=8e47ff20">
 <style>
 
 :root {
@@ -1807,7 +1807,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   function gearShape(ctx, r, teeth, fill) { ctx.beginPath(); const n = teeth * 2; for (let i = 0; i <= n; i++) { const a = i / n * TAU, rr = i % 2 ? r : r + 7; const a2 = (i + 0.5) / n * TAU; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); ctx.lineTo(Math.cos(a2) * rr, Math.sin(a2) * rr); } ctx.closePath(); fillStroke(ctx, fill, INK, 3); }
 
   const D = {}; // desenhos por tipo
-  const PEC = {"robot":[2,2,216,264,-36,-50,72,88],"hen":[220,2,276,240,-46,-44,92,80],"fan":[498,2,132,237,-26,-39,44,79],"dog0":[632,2,372,234,-60,-46,124,78],"dog1":[2,268,372,234,-60,-46,124,78],"dog2":[376,268,372,234,-60,-46,124,78],"rocket":[750,268,180,234,-30,-40,60,78],"domino":[932,268,54,228,-9,-38,18,76],"cat0":[2,504,366,210,-60,-42,122,70],"cat1":[370,504,366,210,-60,-42,122,70],"confetti":[738,504,168,204,-28,-36,56,68],"balloon":[908,504,162,201,-27,-31,54,67],"bell":[1072,504,192,198,-32,-14,64,66],"target":[2,716,192,198,-32,-33,64,66],"toaster":[196,716,264,192,-42,-32,88,64],"lamp0":[462,716,132,192,-22,-32,44,64],"lamp1":[596,716,132,192,-22,-32,44,64],"magnet":[730,716,180,186,-30,-32,60,62],"magnet_r":[912,716,180,186,-30,-32,60,62],"popcorn":[2,916,276,180,-46,-30,92,60],"faucet":[280,916,216,168,-36,-28,72,56],"block":[498,916,156,168,-26,-28,52,56],"candle":[656,916,66,159,-11,-28,22,53],"bellows0":[724,916,252,144,-42,-24,84,48],"bellows1":[978,916,252,144,-42,-24,84,48],"weight":[2,1098,174,138,-29,-23,58,46],"cheese":[178,1098,114,138,-24,-23,38,46],"trampoline":[294,1098,348,132,-58,-16,116,44],"toast":[644,1098,138,123,-23,-21,46,41],"horn":[784,1098,192,120,-32,-20,64,40],"cart":[978,1098,138,117,-22,-17,46,39],"laser":[2,1238,222,114,-34,-20,74,38],"scissors":[226,1238,162,108,-24,-18,54,36],"spring":[390,1238,228,96,-38,-16,76,32],"mouse":[620,1238,156,96,-28,8,52,32],"bone":[778,1238,168,90,-28,-15,56,30],"egg":[948,1238,78,90,-13,-15,26,30],"kernel":[1028,1238,60,60,-10,-10,20,20]};
+  const PEC = {"boss":[2,2,624,420,-112,-76,208,140],"nino0":[628,2,168,270,-28,-60,56,90],"nino1":[798,2,168,270,-28,-60,56,90],"nino2":[968,2,168,270,-28,-60,56,90],"ninoS0":[2,424,168,270,-28,-60,56,90],"ninoS1":[172,424,168,270,-28,-60,56,90],"ninoS2":[342,424,168,270,-28,-60,56,90],"robot":[512,424,216,264,-36,-50,72,88],"ferro":[730,424,198,252,-26,-52,66,84],"hen":[930,424,276,240,-46,-44,92,80],"fan":[2,696,132,237,-26,-39,44,79],"dog0":[136,696,372,234,-60,-46,124,78],"dog1":[510,696,372,234,-60,-46,124,78],"dog2":[884,696,372,234,-60,-46,124,78],"rocket":[2,935,180,234,-30,-40,60,78],"domino":[184,935,54,228,-9,-38,18,76],"cat0":[240,935,366,210,-60,-42,122,70],"cat1":[608,935,366,210,-60,-42,122,70],"confetti":[976,935,168,204,-28,-36,56,68],"blob":[2,1171,162,204,-27,-44,54,68],"balloon":[166,1171,162,201,-27,-31,54,67],"bell":[330,1171,192,198,-32,-14,64,66],"target":[524,1171,192,198,-32,-33,64,66],"toaster":[718,1171,264,192,-42,-32,88,64],"lamp0":[984,1171,132,192,-22,-32,44,64],"lamp1":[1118,1171,132,192,-22,-32,44,64],"tatu":[2,1377,318,192,-48,-34,106,64],"tatuS":[322,1377,318,192,-48,-34,106,64],"magnet":[642,1377,180,186,-30,-32,60,62],"magnet_r":[824,1377,180,186,-30,-32,60,62],"popcorn":[2,1571,276,180,-46,-30,92,60],"faucet":[280,1571,216,168,-36,-28,72,56],"block":[498,1571,156,168,-26,-28,52,56],"tatuB":[656,1571,168,168,-28,-28,56,56],"tatuBS":[826,1571,168,168,-28,-28,56,56],"candle":[996,1571,66,159,-11,-28,22,53],"bellows0":[2,1753,252,144,-42,-24,84,48],"bellows1":[256,1753,252,144,-42,-24,84,48],"weight":[510,1753,174,138,-29,-23,58,46],"cheese":[686,1753,114,138,-24,-23,38,46],"trampoline":[802,1753,348,132,-58,-16,116,44],"toast":[2,1899,138,123,-23,-21,46,41],"horn":[142,1899,192,120,-32,-20,64,40],"cart":[336,1899,138,117,-22,-17,46,39],"laser":[476,1899,222,114,-34,-20,74,38],"scissors":[700,1899,162,108,-24,-18,54,36],"spring":[864,1899,228,96,-38,-16,76,32],"mouse":[1094,1899,156,96,-28,8,52,32],"bone":[2,2024,168,90,-28,-15,56,30],"egg":[172,2024,78,90,-13,-15,26,30],"kernel":[252,2024,60,60,-10,-10,20,20]};
   let PECI = null;
   function f3(ctx, n) { const k = PECI && PEC[n]; if (!k) return false; ctx.drawImage(PECI, k[0], k[1], k[2], k[3], k[4], k[5], k[6], k[7]); return true; }
   const f3em = (ctx, n, x, y, f) => { if (!PECI) return false; ctx.save(); ctx.translate(x, y); if (f) ctx.scale(f, 1); f3(ctx, n); ctx.restore(); return true; }, passo = w => w > 1.5 ? 'dog1' : w < -1.5 ? 'dog2' : 'dog0';
@@ -1921,7 +1921,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   const TATU = { shell: '#C98B4E', band: '#8D5A2B', belly: '#F3D6A8', skin: '#E8B98A', goggle: '#26A69A', scarf: '#FFD54F' };
   const TATU_SUPER = { shell: '#FFC93C', band: '#E89B00', belly: '#FFF3C4', skin: '#FFE08A', goggle: '#00BFA5', scarf: '#FF7043' };
   function tatuStand(ctx, C, frame, ready) {
-    const bob = ready ? Math.sin(frame * 0.3) * 1.5 : Math.sin(frame * 0.08) * 1; ctx.translate(0, bob);
+    const bob = ready ? Math.sin(frame * 0.3) * 1.5 : Math.sin(frame * 0.08) * 1; ctx.translate(0, bob); if (f3(ctx, C === TATU_SUPER ? 'tatuS' : 'tatu')) return;
     // cachecol que balança atrás
     ctx.fillStyle = C.scarf; ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-6, -8); ctx.quadraticCurveTo(-30, -14 + Math.sin(frame * 0.2) * 4, -44, -4 + Math.sin(frame * 0.25) * 5); ctx.lineTo(-40, 4); ctx.quadraticCurveTo(-26, -2, -4, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
     // perninhas
@@ -1944,7 +1944,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     rrect(ctx, 6, -2, 16, 9, 4); fillStroke(ctx, C.scarf, INK, 2.2);
   }
   function tatuBall(ctx, b, C, sp) {
-    const r = 26; circle(ctx, 0, 0, r, C.shell, INK, 3);
+    const r = 26; if (PECI) { ctx.save(); ctx.rotate(b.angle); f3(ctx, C === TATU_SUPER ? 'tatuBS' : 'tatuB'); ctx.restore(); return; } circle(ctx, 0, 0, r, C.shell, INK, 3);
     ctx.save(); ctx.rotate(b.angle); ctx.beginPath(); ctx.arc(0, 0, r - 1.5, 0, TAU); ctx.clip(); ctx.strokeStyle = C.band; ctx.lineWidth = 4.5;
     for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 10, 0, 6, r, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke(); }
     ctx.fillStyle = C.skin; ctx.beginPath(); ctx.ellipse(r - 8, 0, 7, 9, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
@@ -1982,7 +1982,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     ctx.restore(); };
 
   /* Ferruginho: robô de lata do Dr. Ferrugem (vilão original) */
-  D.ferro = critter((ctx, p, walk, sim) => { const frame = (sim && sim.frame) || 0, wob = Math.sin(frame * 0.3) * 1.5;
+  D.ferro = critter((ctx, p, walk, sim) => { const frame = (sim && sim.frame) || 0, wob = Math.sin(frame * 0.3) * 1.5; if (PECI) { ctx.translate(0, wob * 0.6); f3(ctx, 'ferro'); return; }
     // roda única
     ctx.save(); ctx.translate(0, 20); ctx.rotate(frame * 0.15); circle(ctx, 0, 0, 9, '#455A64', INK, 2.5); ctx.strokeStyle = '#90A4AE'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(6, 0); ctx.moveTo(0, -6); ctx.lineTo(0, 6); ctx.stroke(); ctx.restore();
     // corpo de lata enferrujada
@@ -2014,6 +2014,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     ctx.save(); ctx.translate(x, y);
     // chamas dos propulsores
     if (!RM()) for (const dx of [-34, 34]) { const fl = 18 + Math.sin(frame * 0.9 + dx) * 6; ctx.beginPath(); ctx.moveTo(dx - 10, 58); ctx.quadraticCurveTo(dx, 58 + fl * 2, dx + 10, 58); ctx.closePath(); fillStroke(ctx, '#FFB300', '#E65100', 2); ctx.beginPath(); ctx.moveTo(dx - 5, 58); ctx.quadraticCurveTo(dx, 58 + fl, dx + 5, 58); ctx.closePath(); ctx.fillStyle = '#FFF59D'; ctx.fill(); }
+    if (!f3(ctx, 'boss')) {
     for (const dx of [-34, 34]) { rrect(ctx, dx - 12, 44, 24, 16, 5); fillStroke(ctx, '#6D4C41', INK, 2.5); }
     // bico da chaleira (canhão) e alça
     ctx.beginPath(); ctx.moveTo(-58, 0); ctx.quadraticCurveTo(-96, -6, -104, -36); ctx.lineTo(-90, -40); ctx.quadraticCurveTo(-84, -16, -56, -18); ctx.closePath(); fillStroke(ctx, '#B87333', INK, 3);
@@ -2029,6 +2030,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(-16, -26, 8, 4, -0.6, 0, TAU); ctx.fill();
     // tampa com hélice
     ctx.beginPath(); ctx.ellipse(0, -48, 30, 10, 0, 0, TAU); fillStroke(ctx, '#8D5524', INK, 3); rrect(ctx, -4, -70, 8, 22, 3); fillStroke(ctx, '#5D4037', INK, 2);
+    }
     const pa = frame * 0.6; ctx.save(); ctx.translate(0, -70); ctx.scale(Math.cos(pa), 1); ctx.beginPath(); ctx.ellipse(-26, 0, 26, 6, 0, 0, TAU); fillStroke(ctx, '#90A4AE', INK, 2); ctx.beginPath(); ctx.ellipse(26, 0, 26, 6, 0, 0, TAU); fillStroke(ctx, '#90A4AE', INK, 2); ctx.restore();
     // escudo de energia (só o Super Tatu atravessa)
     if (!RM()) { ctx.save(); noShadow(ctx); ctx.globalAlpha = 0.35 + 0.15 * Math.sin(frame * 0.15); ctx.strokeStyle = '#E040FB'; ctx.lineWidth = 4; ctx.setLineDash([8, 10]); ctx.lineDashOffset = frame; ctx.beginPath(); ctx.arc(0, 4, 84, 0, TAU); ctx.stroke(); ctx.restore(); }
@@ -2051,8 +2053,9 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   // Nino Cometa: astronautinha de macacão verde-água, capacete de vidro e mochila-foguete
   function ninoDraw(ctx, frame, run, sup, f) {
     const leg = run ? Math.sin(frame * 0.5) * 7 : 0; ctx.scale(f, 1);
-    if (sup) { const k = 0.5 + 0.5 * Math.sin(frame * 0.4); const ag = ctx.createRadialGradient(0, -6, 10, 0, -6, 48 + k * 6); ag.addColorStop(0, 'rgba(255,255,255,.6)'); ag.addColorStop(0.5, `hsla(${(frame * 8) % 360},100%,70%,.45)`); ag.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, -6, 56, 0, TAU); ctx.fill(); }
+    if (sup) { const k = 0.5 + 0.5 * Math.sin(frame * 0.4); const ag = ctx.createRadialGradient(0, -6, 10, 0, -6, 48 + k * 6); ag.addColorStop(0, 'rgba(255,255,255,.6)'); ag.addColorStop(0.5, 'rgba(255,214,90,.5)'); ag.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, -6, 56, 0, TAU); ctx.fill(); }
     const suit = sup ? `hsl(46,95%,${(60 + Math.sin(frame * 0.2) * 9).toFixed(0)}%)` : '#26A69A';
+    if (PECI) { if (run) { ctx.beginPath(); ctx.moveTo(-20, 6); ctx.quadraticCurveTo(-16, 20 + Math.sin(frame * 0.9) * 4, -11, 6); ctx.fillStyle = '#FFB300'; ctx.fill(); } f3(ctx, 'nino' + (sup ? 'S' : '') + (leg > 2.5 ? 1 : leg < -2.5 ? 2 : 0)); return; }
     // mochila-foguete com chaminha
     rrect(ctx, -22, -18, 12, 24, 4); fillStroke(ctx, '#ECEFF1', INK, 2.4); if (run) { ctx.beginPath(); ctx.moveTo(-20, 6); ctx.quadraticCurveTo(-16, 16 + Math.sin(frame * 0.9) * 4, -12, 6); ctx.fillStyle = '#FFB300'; ctx.fill(); }
     // pernas e botas
@@ -2083,7 +2086,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     circle(ctx, -6, -2, 2.6, INK, false); circle(ctx, 6, -2, 2.6, INK, false); ctx.beginPath(); ctx.arc(0, 3, 4, 0.2, Math.PI - 0.2); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); };
 
   D.blob = (ctx, p, t, sim) => { const b = p.bodies[0], frame = (sim && sim.frame) || 0, u = p.st.up || { x: 0, y: -1 }, f = p.s.f || 1, sq = 1 + Math.sin(frame * 0.25 + b.id) * 0.08;
-    ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(Math.atan2(u.x, -u.y)); ctx.scale(f * (2 - sq), sq);
+    ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(Math.atan2(u.x, -u.y)); ctx.scale(f * (2 - sq), sq); if (f3(ctx, 'blob')) { ctx.restore(); return; }
     ctx.beginPath(); ctx.moveTo(-23, 18); ctx.bezierCurveTo(-26, -14, -12, -24, 0, -24); ctx.bezierCurveTo(12, -24, 26, -14, 23, 18); ctx.quadraticCurveTo(0, 23, -23, 18); ctx.closePath(); fillStroke(ctx, '#8E24AA', INK, 3);
     ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.beginPath(); ctx.ellipse(-9, -12, 6, 3.5, -0.5, 0, TAU); ctx.fill();
     for (const dx of [-7, 8]) { circle(ctx, dx, -4, 5.5, '#fff', INK, 1.8); circle(ctx, dx + 1.5, -3, 2.6, INK, false); }
