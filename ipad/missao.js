@@ -70,7 +70,7 @@
     if (!m || typeof m !== 'object') m = { d: '', t: [], n: 0, ant: [] }; if (!Array.isArray(m.t)) m.t = []; if (!Array.isArray(m.ant)) m.ant = []; m.n = Math.max(0, Math.floor(+m.n) || 0);
     m.t.forEach(function (t) { if (t.ok || !TAREFA[t.f]) return; if (progresso(pl, t.f) > t.b || uso(pl.id, t.f, m.d) - (+t.u || 0) >= MIN) { t.ok = 1; mudou = true; } });
     var feita = m.t.length > 0 && m.t.every(function (t) { return t.ok; });
-    if (m.d !== dia && !(feita && !m.pago)) { if (!cria) return null; var velhos = m.t.map(function (t) { return t.f; }); m = { d: dia, n: m.n, ant: velhos, pago: 0, t: escolhe(pl, velhos, fam.limit).map(function (f) { return { f: f, b: progresso(pl, f), u: uso(pl.id, f, dia), ok: 0 }; }) }; feita = false; mudou = true; }
+    if (m.d !== dia && !(feita && !m.pago)) { if (!cria) return null; var velhos = m.t.map(function (t) { return t.f; }); m = { d: dia, n: m.n, ant: velhos, pago: 0, t: escolhe(pl, velhos, F.limDe ? F.limDe(fam, pl) : fam.limit).map(function (f) { return { f: f, b: progresso(pl, f), u: uso(pl.id, f, dia), ok: 0 }; }) }; feita = false; mudou = true; }
     if (mudou) { d.j[pl.id] = m; grava(d); }
     return { pl: pl, m: m, feita: feita, qtd: m.t.filter(function (t) { return t.ok; }).length }; }
   function recebe() { var h = hoje(false); if (!h || !h.feita || h.m.pago) return null; var d = load(), m = d.j[h.pl.id]; if (!m) return null; m.pago = 1; m.n = (Math.floor(+m.n) || 0) + 1; return grava(d) ? m.n : null; }

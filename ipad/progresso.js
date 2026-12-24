@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var F = window.Familia; if (!F) return;
-  var KEYS = ['piupiu.v1', 'engenhoca.v1', 'caravana.v1', 'biblia.v1', 'trilha.v1', 'blocos.v1', 'jesusblox.v1', 'programar.v1', 'familia.v1', 'familia.uso.v1', 'missao.v1'];   /* igual a KEYS de tools/build_app.py */
+  var KEYS = ['piupiu.v1', 'engenhoca.v1', 'caravana.v1', 'biblia.v1', 'trilha.v1', 'blocos.v1', 'jesusblox.v1', 'programar.v1', 'familia.v1', 'familia.uso.v1', 'missao.v1'];   /* igual a KEYS de tools/build_app.py, menos a senha dos pais (familia.pin.v1), que fica só no aparelho */
   var FORMATO = 1, ANTES = 'progresso.antes.v1', MAX_TEXTO = 8e6, MAX_BYTES = 16e6, esc = F.esc;
   var NOME = { 'familia.v1': 'cadastro das crianças', 'familia.uso.v1': 'tempo de jogo', 'missao.v1': 'Missão do dia' };
   Object.keys(F.GAMES).forEach(function (f) { NOME[F.GAMES[f].k] = F.GAMES[f].n; });

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=cc872775"></script>
+<script src="antigo.js?v=ae00f409"></script>
 
 <title>Área dos Pais</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=cc872775">
+<link rel="stylesheet" href="fonts/fonts.css?v=ae00f409">
 <style>
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 * { box-sizing: border-box; min-width: 0; }
@@ -35,10 +35,11 @@ h4 { font: 800 17px/1.2 'Baloo 2', system-ui, sans-serif; margin: 0 0 4px; } .se
 .fala { border-left: 4px solid #1F6B9C; padding-left: 10px; }
 .pg-cx { background: #F4F9FD; border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; margin-bottom: 10px; } .pg-cx .two { gap: 10px 18px; } .ruim { color: #9A1F17; } #copia > .row { margin: 10px 0; }
 .pg-arq { position: relative; overflow: hidden; } .pg-arq input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 60px; } .pg-arq:focus-within { outline: 3px solid #1F6B9C; outline-offset: 2px; }
+.lk1 { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; } .lk1 b { font-weight: 800; } .lk1 .q { display: block; font-size: 15px; } details { border-top: 2px solid #EAF4FB; padding-top: 8px; } summary { font: 800 18px/1.3 'Baloo 2', system-ui, sans-serif; min-height: 44px; padding: 10px 0; cursor: pointer; } ol { margin: 0 0 10px; padding-left: 24px; } #lim-um { display: grid; gap: 10px; } #senha input { width: 130px; } .ok { color: #22682E; }
 dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin: 0; color: #5B5968; }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
-<script src="familia.js?v=cc872775"></script>
-<script src="progresso.js?v=cc872775"></script>
+<script src="familia.js?v=ae00f409"></script>
+<script src="progresso.js?v=ae00f409"></script>
 </head>
 <body>
 <main hidden>
@@ -46,8 +47,16 @@ dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin:
   <section aria-labelledby="h-k"><h2 id="h-k">Como as crianças estão indo</h2><div id="kids"></div></section>
   <section aria-labelledby="h-b" id="s-copia"><h2 id="h-b">Guardar o progresso</h2><div id="copia"></div></section>
   <section aria-labelledby="h-l"><h2 id="h-l">Tempo de jogo por dia</h2>
-    <p class="q">Vale para cada criança. Quando o tempo acaba, ela pode terminar a fase (até 5 minutos) e vê um aviso para descansar. Só um adulto libera mais 15 minutos.</p>
-    <div class="row" id="lim" role="group" aria-label="Limite por dia"></div></section>
+    <p class="q">Quando faltam 5 minutos, a criança vê um aviso. Quando o tempo acaba, os jogos param até o dia seguinte. Só um adulto libera mais 15 minutos.</p>
+    <h3>Para cada criança</h3><div class="row" id="lim" role="group" aria-label="Limite por dia para cada criança"></div>
+    <div id="lim-um"></div>
+    <h3>No aparelho todo</h3><p class="q">Soma o tempo de todas as crianças. Assim, trocar de jogador não dá mais tempo.</p>
+    <div class="row" id="lim-total" role="group" aria-label="Limite por dia no aparelho todo"></div></section>
+  <section aria-labelledby="h-s"><h2 id="h-s">Senha dos pais</h2><div id="senha"></div></section>
+  <section aria-labelledby="h-o"><h2 id="h-o">YouTube e outros aplicativos</h2>
+    <p class="q">A Arca do Saber só consegue parar os próprios jogos. Para limitar o resto, use o controle do aparelho. Os nomes podem mudar um pouco em cada versão.</p>
+    <details><summary>iPhone e iPad: Tempo de Uso</summary><ol><li>Abra Ajustes e toque em Tempo de Uso. Se aparecer o nome da criança, toque nele.</li><li>Crie um código do Tempo de Uso que a criança não saiba.</li><li>Toque em Limites de Apps, escolha os aplicativos ou as categorias e defina o tempo por dia.</li><li>Se aparecer a opção de bloquear quando o limite acabar, deixe ligada.</li></ol></details>
+    <details><summary>Android: Family Link</summary><ol><li>Instale o Family Link, do Google, no seu celular e ligue-o à conta da criança.</li><li>Escolha a criança e toque em Tempo de tela.</li><li>Em Limites de tempo, ative o limite diário do aparelho.</li><li>Em Limites de apps, defina o tempo de cada aplicativo.</li></ol></details></section>
   <section aria-labelledby="h-g"><h2 id="h-g">O que cada jogo treina</h2><dl>
     <dt>Piu-Piu Rumo ao Ninho</dt><dd>Planejar antes de agir e escolher a ajuda certa na hora certa.</dd>
     <dt>Engenhoca Maluca</dt><dd>Causa e efeito, rampas, polias e engrenagens; testar, errar e ajustar.</dd>
@@ -61,7 +70,7 @@ dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin:
     <li>Leve para a vida: ver as horas no relógio, dividir a pizza em partes iguais, falar as cores em inglês.</li></ul></section>
   <section aria-labelledby="h-p"><h2 id="h-p">Privacidade</h2><ul>
     <li>Sem anúncios, sem compras e sem conta.</li>
-    <li>Nome ou apelido, idade, progresso e tempo de jogo ficam guardados só neste aparelho. Os jogos não enviam esses dados a ninguém. Se você salvar uma cópia do progresso, ela vai só para onde você escolher.</li>
+    <li>Nome ou apelido, idade, progresso, tempo de jogo e a senha dos pais ficam guardados só neste aparelho. Os jogos não enviam esses dados a ninguém. Se você salvar uma cópia do progresso, ela vai só para onde você escolher.</li>
     <li>Para apagar tudo de uma criança, use “Apagar” no cartão dela, aqui em cima.</li>
     <li id="web">Nesta versão da internet, as letras e a biblioteca 3D vêm de sites públicos (Google Fonts e cdnjs), e alguns navegadores usam a internet para a voz que lê os textos. Se você limpar os dados do navegador, o progresso some.</li></ul></section>
   <section aria-labelledby="h-c"><h2 id="h-c">Créditos</h2><p class="q">Programar com Blocos usa os jogos Blockly Games, da Google (licença Apache 2.0). Sons do jogo Música: FluidR3 GM e Salamander Grand Piano, de Alexander Holm (licença CC BY 3.0). Voz gravada dos jogos: gerada por computador com o Kokoro-82M, de hexgrad (licença Apache 2.0). Letras Baloo 2, Nunito e Press Start 2P (licença OFL). Visão 3D com three.js (licença MIT).</p></section>
@@ -89,18 +98,29 @@ dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin:
       var L = prog(p);
       return '<div class="kid"><div class="top"><div class="row"><span class="av" aria-hidden="true">' + p.av + '</span><h3>' + E(p.name) + ', ' + p.age + ' anos</h3></div><div class="row"><button class="b" data-e="' + E(p.id) + '">Editar</button><button class="b del" data-d="' + E(p.id) + '">Apagar</button></div></div><div class="ed"></div>'
         + '<div class="two"><div><p>Progresso</p>' + (L.length ? '<ul>' + L.map(function (t) { return '<li>' + E(t) + '</li>'; }).join('') + '</ul>' : '<p class="q">Ainda não completou nenhuma fase.</p>') + '</div><div><p>Últimos 7 dias: ' + tot + ' min</p><div class="days" role="img" aria-label="Minutos por dia: ' + ds.map(function (a) { return a[0] + ' ' + a[1]; }).join(', ') + '">' + ds.map(function (a) { return '<div><b>' + (a[1] || '') + '</b><span style="height:' + Math.round(a[1] / mx * 64) + 'px"></span>' + a[0] + '</div>'; }).join('') + '</div></div></div>' + (window.Progresso ? Progresso.semana(p) : '') + '</div>'; }).join(''); }
-  function lim() { var d = F.load(); $('#lim').innerHTML = [0, 15, 30, 45, 60, 90].map(function (m) { return '<button class="b' + (d.limit === m ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + (d.limit === m) + '">' + (m ? m + ' min' : 'Sem limite') + '</button>'; }).join(''); }
-  $('#lim').onclick = function (e) { var b = e.target.closest('[data-m]'); if (!b) return; var d = F.load(); d.limit = +b.getAttribute('data-m'); F.save(d); lim(); };
+  var hm = function (m) { return !m ? 'Sem limite' : m < 60 || m === 90 ? m + ' min' : m / 60 + (m === 60 ? ' hora' : ' horas'); };
+  var botoes = function (L, v) { return L.map(function (m) { return '<button class="b' + (v === m ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + (v === m) + '">' + hm(m) + '</button>'; }).join(''); };
+  function lim() { var d = F.load(); $('#lim').innerHTML = botoes(F.LIMS, d.limit); $('#lim-total').innerHTML = botoes(F.TOTS, d.total);
+    $('#lim-um').innerHTML = d.players.map(function (p) { var l = F.limDe(d, p), h = min(F.secs(p.id));
+      return '<label class="lk1"><span><b>' + p.av + ' ' + E(p.name) + '</b><span class="q">Hoje: ' + h + ' min' + (l ? ' de ' + l : '') + (F.over(d, p) ? ', tempo acabou' : '') + '</span></span><select data-l="' + E(p.id) + '"><option value="">Igual para todos</option>' + F.LIMS.map(function (m) { return '<option value="' + m + '"' + (p.lim === m ? ' selected' : '') + '>' + hm(m) + '</option>'; }).join('') + '</select></label>'; }).join(''); }
+  var aperta = function (campo) { return function (e) { var b = e.target.closest('[data-m]'); if (!b) return; var d = F.load(); d[campo] = +b.getAttribute('data-m'); F.save(d); lim(); }; };
+  $('#lim').onclick = aperta('limit'); $('#lim-total').onclick = aperta('total');
+  $('#lim-um').onchange = function (e) { var id = e.target.getAttribute('data-l'), d = F.load(); d.players.forEach(function (p) { if (p.id !== id) return; if (e.target.value === '') delete p.lim; else p.lim = +e.target.value; }); F.save(d); lim(); };
+  function senha(diz, ruim) { var tem = F.temSenha();
+    $('#senha').innerHTML = '<p class="q">' + (tem ? 'A senha está ligada. Ela é pedida para entrar aqui, dar mais tempo e criar outro jogador.' : 'Sem senha, o app faz uma conta de multiplicar, que uma criança maior pode acertar. Com a senha, só entra quem souber os 4 números.') + ' Ela não vai na cópia do progresso.</p><div class="row"><label>' + (tem ? 'Nova senha' : '4 números') + ' <input type="tel" inputmode="numeric" autocomplete="off" maxlength="4"></label><button class="b go" data-p="1">' + (tem ? 'Trocar' : 'Criar senha') + '</button>' + (tem ? '<button class="b" data-p="0">Tirar a senha</button>' : '') + '</div><p role="alert" class="' + (ruim ? 'ruim' : 'ok') + '">' + (diz || '') + '</p>'; }
+  $('#senha').onclick = function (e) { var b = e.target.closest('[data-p]'); if (!b) return; if (b.getAttribute('data-p') === '0') { F.tiraSenha(); senha('Senha tirada.'); } else if (F.poeSenha($('#senha input').value.trim())) senha('Senha guardada. Anote num lugar seguro.'); else senha('Digite 4 números.', 1); };
+  /* página esquecida aberta: depois de 5 minutos fora, pergunta de novo */
+  var saiu = 0; document.addEventListener('visibilitychange', function () { if (document.hidden) saiu = Date.now(); else if (saiu && Date.now() - saiu > 3e5) location.reload(); });
   $('#kids').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var k = b.closest('.kid'), ed = k.querySelector('.ed'), d = F.load(), g = function (a) { return b.getAttribute(a); };
     var who = function (id) { return d.players.filter(function (p) { return p.id === id; })[0]; }, p;
     if (p = who(g('data-e'))) ed.innerHTML = '<div class="row"><label>Nome <input maxlength="14" value="' + E(p.name) + '"></label><label>Idade <select>' + [5, 6, 7, 8, 9, 10, 11, 12].map(function (a) { return '<option value="' + a + '"' + (a === p.age ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></label><button class="b go" data-s="' + E(p.id) + '">Salvar</button><button class="b" data-c="1">Cancelar</button></div>';
     else if (p = who(g('data-d'))) ed.innerHTML = '<div class="row"><p>Apagar ' + E(p.name) + ' e todo o progresso em todos os jogos? Não dá para desfazer.</p><button class="b del" data-r="' + E(p.id) + '">Apagar de vez</button><button class="b" data-c="1">Cancelar</button></div>';
-    else if (p = who(g('data-s'))) { var nn = ed.querySelector('input').value.trim(), dup = [].some.call(document.querySelectorAll('[data-e]'), function (b) { var o = who(b.getAttribute('data-e')); return o && o.id !== p.id && o.name.toLowerCase() === nn.toLowerCase(); }); if (!nn || dup) { var er = ed.querySelector('[role=alert]') || ed.appendChild(document.createElement('p')); er.setAttribute('role', 'alert'); er.style.color = '#B3261E'; er.textContent = dup ? 'Já existe um jogador com esse nome.' : 'Escreva o nome ou apelido.'; } else { F.edit(p.id, ed.querySelector('input').value, ed.querySelector('select').value); kids(); } }
-    else if (p = who(g('data-r'))) { F.remove(p.id); if (window.Progresso) Progresso.esquece(); kids(); copia(); }
+    else if (p = who(g('data-s'))) { var nn = ed.querySelector('input').value.trim(), dup = [].some.call(document.querySelectorAll('[data-e]'), function (b) { var o = who(b.getAttribute('data-e')); return o && o.id !== p.id && o.name.toLowerCase() === nn.toLowerCase(); }); if (!nn || dup) { var er = ed.querySelector('[role=alert]') || ed.appendChild(document.createElement('p')); er.setAttribute('role', 'alert'); er.style.color = '#B3261E'; er.textContent = dup ? 'Já existe um jogador com esse nome.' : 'Escreva o nome ou apelido.'; } else { F.edit(p.id, ed.querySelector('input').value, ed.querySelector('select').value); kids(); lim(); } }
+    else if (p = who(g('data-r'))) { F.remove(p.id); if (window.Progresso) Progresso.esquece(); kids(); lim(); copia(); }
     else ed.innerHTML = ''; };
   /* guardar e recuperar: tudo em progresso.js */
   function copia() { if (window.Progresso) { var v = $('#copia'), n = v.cloneNode(false); v.parentNode.replaceChild(n, v); Progresso.painel(n, function () { kids(); lim(); }); } else $('#s-copia').hidden = true; }
-  F.gate(function () { $('main').hidden = false; kids(); lim(); copia(); }, function () { location.href = volta; });
+  F.gate(function () { $('main').hidden = false; kids(); lim(); senha(); copia(); }, function () { location.href = volta; });
 })();
 </script>
 </body>
