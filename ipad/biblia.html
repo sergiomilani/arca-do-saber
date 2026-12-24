@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=e57eb598"></script>
+<script src="antigo.js?v=04b0847d"></script>
 
-<script src="familia.js?v=e57eb598"></script>
+<script src="familia.js?v=04b0847d"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=e57eb598">
+<link rel="stylesheet" href="fonts/fonts.css?v=04b0847d">
 <style>
 
 :root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
@@ -1001,7 +1001,9 @@ const STORIES = [
     hint: '👆 Toque nas faixas para colorir a túnica',
     draw: () => `${COAT}${desert()}<rect y="390" width="800" height="110" fill="#E9C27A"/>${tent(100, 400)}${person({ ...JACO, x: 180, y: 460, s: 1, arms: 'wave' })}<g id="jo">${person({ ...JOSE, x: 650, y: 460, s: 1 })}</g>
       <defs><clipPath id="tun"><path d="${TUN}"/></clipPath></defs><g transform="translate(410 225)"><g clip-path="url(#tun)">${[0, 1, 2, 3, 4].map(i => `<rect class="t" data-i="${i}" x="-120" y="${-100 + i * 38}" width="240" height="38" fill="#EEE"/>`).join('')}</g>${dobraT()}<path d="${TUN}" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/></g>`,
-    act: c => c.count('.t', (el, k) => { el.setAttribute('fill', TU[+el.dataset.i]); SFX.note(+el.dataset.i); if (k === 5) $('#jo', c.svg).innerHTML = `<g class="pop">${person({ ...JOSE_C, x: 650, y: 460, s: 1, arms: 'wave' })}</g>`; }),
+    act: c => { const T = [...c.svg.querySelectorAll('.t')]; /* faixa já pintada: pinta a mais perto que falta (no celular elas são fininhas) */
+      T.forEach(el => c.on(el, () => { if (!el._used) return; const o = T.filter(x => !x._used).sort((a, b) => Math.abs(a.dataset.i - el.dataset.i) - Math.abs(b.dataset.i - el.dataset.i))[0]; if (o) o.dispatchEvent(new Event('pointerdown', { cancelable: true })); }));
+      c.count('.t', (el, k) => { el.setAttribute('fill', TU[+el.dataset.i]); SFX.note(+el.dataset.i); if (k === 5) $('#jo', c.svg).innerHTML = `<g class="pop">${person({ ...JOSE_C, x: 650, y: 460, s: 1, arms: 'wave' })}</g>`; }); },
     end: [bub(80, 62, 'Obrigado, papai!', 'r')] },
   { cap: 'José teve sonhos especiais: o sol, a lua e onze estrelas se curvavam diante dele. Seus irmãos ficaram com inveja.',
     hint: '👆 Toque em José para ver o sonho',

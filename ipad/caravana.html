@@ -4,15 +4,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".cards", "> :nth-child(12):last-child", "tem-1"], [".platform", "> :nth-child(13)", "tem-2"], [".mbox", ".raios", "tem-3"]]</script>
-<script src="antigo.js?v=e57eb598"></script>
+<script src="antigo.js?v=04b0847d"></script>
 
-<script src="familia.js?v=e57eb598"></script>
+<script src="familia.js?v=04b0847d"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Caravana dos Bichinhos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="fonts/fonts.css?v=e57eb598">
+<link rel="stylesheet" href="fonts/fonts.css?v=04b0847d">
 <style>
 
 :root {
@@ -365,6 +365,12 @@ h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.05; text-wra
 .track .wagon.empty { background: rgba(255,250,240,.35); } .wagon.empty::after { opacity: .55; }
 .loco svg { overflow: visible; }
 @media (max-width: 499px) and (orientation: portrait) { .platform { --bs: 66px; } }
+
+@media (max-width: 620px) { .vzones { padding: 0 9px; box-sizing: border-box; } }
+
+@media (min-height: 521px) { .builder { grid-template-columns: 1fr 1fr; align-items: center; } .builder .door, .builder .big { justify-self: center; } .builder > .trow, .builder > .btn { grid-column: 1 / -1; } }
+@media (max-width: 620px) and (min-height: 521px) { .builder { gap: 7px; padding: 10px; } .door { width: 96px; } .builder .big { width: 96px; height: 104px; } .hist { max-height: none; } }
+@media (max-height: 520px) { .quiz .btn { min-height: 44px; } }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="cor0" cx=".36" cy=".28" r=".85"><stop stop-color="#A9CCFF"/><stop offset=".5" stop-color="#5B9BFF"/><stop offset="1" stop-color="#3672DB"/></radialGradient><radialGradient id="cor1" cx=".36" cy=".28" r=".85"><stop stop-color="#FFC3E1"/><stop offset=".5" stop-color="#FF86C2"/><stop offset="1" stop-color="#DC5698"/></radialGradient><radialGradient id="cor2" cx=".36" cy=".28" r=".85"><stop stop-color="#ACF0BC"/><stop offset=".5" stop-color="#5FD27C"/><stop offset="1" stop-color="#35A755"/></radialGradient><radialGradient id="cor3" cx=".36" cy=".28" r=".85"><stop stop-color="#FFF0A8"/><stop offset=".5" stop-color="#FFD54A"/><stop offset="1" stop-color="#E0A91C"/></radialGradient><radialGradient id="sol"><stop offset=".4" stop-color="#FFF0A0" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient></defs></svg>
@@ -617,7 +623,7 @@ function hearts() {
 }
 function err(msg) {
   G.errs++; G.seg++; SFX.bad(); hearts(); toast(msg);
-  if (G.junto || G.type === 'memory') { later(coruja, G.type === 'memory' ? 200 : 1000); if (G.type === 'memory' ? G.seg === 4 && !G.viu : G.seg === 2) { G.viu = 1; later(porque, 1900); } return; }
+  if (G.junto || G.type === 'memory') { if (G.type === 'memory') coruja(); else later(coruja, 1000); if (G.type === 'memory' ? G.seg === 4 && !G.viu : G.seg === 2) { G.viu = 1; later(porque, 1900); } return; }
   if (G.errs < G.maxE && G.seg % 2 === 0 && (G.viu = (G.viu || 0) + 1) <= 2) later(porque, 1500);
   if (G.errs >= G.maxE) { G.done = true; later(lose, 900); }
 }

@@ -36,7 +36,7 @@
   if (/\/blockly\/[^/]*$/.test(location.pathname)) { JOGO = 'programar'; PASTA = '../voz/'; }
   if (!JOGO || /[?&]mute=1\b/.test(location.search) || !(window.AudioContext || window.webkitAudioContext)) { JOGO = null; return; }
   var ONDE = {}, PAC = {}, fila = [], atual = null, vez = 0, ac = null, para = S.cancel.bind(S), indice = null;
-  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=e57eb598'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
+  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=04b0847d'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
   window.vozPacote = function (n, d) { if (PAC[n]) PAC[n].d = d; };
   window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); }); };
   var limite = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); };
@@ -156,6 +156,14 @@
     d.players = d.players.filter(function (x) { return x.id !== id; }); if (d.cur === id) d.cur = null; save(d);
     var u = read(USO) || {}; Object.keys(u).forEach(function (x) { if (u[x] && u[x][id]) delete u[x][id]; }); write(USO, u);
     var ms = read('missao.v1'); if (ms && ms.j && ms.j[id]) { delete ms.j[id]; write('missao.v1', ms); } }
+
+  /* Gravação danificada: tira jogador vazio e completa só o que falta, para o jogo não abrir travado. Nunca muda o que já existe. */
+  (function () { var F = { 'trilha.v1': { xp: 0, gems: 0, streak: 0, last: '', td: { d: '', xp: 0 }, pos: { ing: 0, mat: 0 }, skin: 0, owned: [0], seen: {} }, 'biblia.v1': { prog: {} }, 'jesusblox.v1': { age: 6, prog: {} } };
+    F[BL] = { caps: {}, builds: {}, blocks: [6, 12, 7, 15, 8], av: { pele: 0, cabelo: 0, roupa: 0 } };
+    Object.keys(F).forEach(function (k) { try { var db = read(k), c = campo(k), mudou = false; if (!db || typeof db !== 'object' || !Array.isArray(db[c])) return;
+      var L = db[c].filter(function (q) { return q && typeof q === 'object'; }); if (L.length !== db[c].length) { db[c] = L; mudou = true; }
+      L.forEach(function (q) { Object.keys(F[k]).forEach(function (x) { if (q[x] === undefined || q[x] === null) { q[x] = JSON.parse(JSON.stringify(F[k][x])); mudou = true; } }); });
+      if (mudou) write(k, db); } catch (e) {} }); })();
 
   /* Programar com Blocos guardava um progresso só para todos (chaves soltas maze1, bq-rascunho-...). Cada jogador do cadastro fica com uma cópia; as chaves soltas só saem depois de conferir a gravação. */
   function migraProg() { var soltas = [], i, k; try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (/^(puzzle|maze|bird|turtle|movie|music)\d+$|^bq-(rascunho-|maze-pele$)/.test(k)) soltas.push(k); } } catch (e) { return; }
