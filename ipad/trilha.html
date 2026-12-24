@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=cf5dc23b"></script>
+<script src="antigo.js?v=5b9379dd"></script>
 
-<script src="familia.js?v=cf5dc23b"></script>
+<script src="familia.js?v=5b9379dd"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=cf5dc23b">
+<link rel="stylesheet" href="fonts/fonts.css?v=5b9379dd">
 <style>
 
 :root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #3C960A; --okd: #2A6E04; --bad: #E03535; --badd: #A92626; --gold: #FFC800; --paper: #FFFDF6; --blue: #1283C4; --blued: #0C6394; }
@@ -219,6 +219,33 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @media (min-width: 700px) and (min-height: 521px) { .card { max-width: 540px; } }
 @media (min-width: 1000px) and (min-height: 700px) { .lbody { zoom: 1.2; } .lt { max-width: 912px; } } @media (min-width: 1200px) and (min-height: 900px) { .lbody { zoom: 1.4; } .lt { max-width: 1064px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+#scr-lesson, #scr-done { background: #A6DCFF url(arte-trilha/fundo.jpg) center bottom / cover no-repeat; }
+.palco { flex: 1 1 0%; min-height: 0; display: flex; flex-direction: column; justify-content: center; position: relative; padding: 6px 12px 10px; }
+.lt { background: rgba(255,255,255,.88); border-radius: 0 0 20px 20px; box-shadow: 0 4px 0 rgba(30,80,120,.16); }
+.lt .pbar { background: #DCE9F2; } .lt .pbar i { background: linear-gradient(#86D93A, #58B80F); }
+.lbody { flex: 0 1 auto; min-height: 0; background: rgba(255,254,249,.97); border-radius: 26px; border: 3px solid #fff; box-shadow: 0 8px 0 rgba(40,90,130,.30), 0 16px 34px rgba(20,60,100,.24); padding-top: 16px; padding-bottom: 20px; }
+.lfoot { border-top: 0; background: rgba(255,255,255,.90); box-shadow: 0 -4px 0 rgba(30,80,120,.12); }
+.lfoot.ok { background: #DDFBC2; } .lfoot.bad { background: #FFF0C9; } .lfoot.bad h3, .lfoot.bad p { color: #6B4300; } .btn.tenta { background: #B45309; border-color: #8A3F06; box-shadow: 0 5px 0 #8A3F06; color: #fff; } .tile.certa { background: #EEFFDC; border-color: var(--ok); box-shadow: 0 4px 0 var(--ok); color: var(--okd); } .answer.certa { background: #EEFFDC; border: 3px solid var(--ok); color: var(--okd); }
+.opt, .tile, .keypad button, .abc button { background: linear-gradient(#FFFFFF, #EEF6FD); border-color: #C6DDF0; box-shadow: 0 5px 0 #A9C9E2; color: #24405A; }
+.opt.sel { background: linear-gradient(#EAF8FF, #C6EBFF); } .opt.right { background: linear-gradient(#EEFFDC, #C9F59F); border-color: var(--ok); box-shadow: 0 5px 0 var(--ok); }
+.opt.wrong { background: linear-gradient(#FFF1F0, #FFDCDA); border-color: var(--bad); box-shadow: 0 5px 0 var(--bad); }
+.answer { background: #F4FAFF; border-color: #8DBADB; } .line { border-color: #C6DDF0; }
+.dica.depois { align-self: center; -webkit-animation: chega .35s; animation: chega .35s; } @-webkit-keyframes chega { from { opacity: 0; -webkit-transform: translateY(12px); } } @keyframes chega { from { opacity: 0; transform: translateY(12px); } }
+.lbody > * { -ms-flex-negative: 0; flex-shrink: 0; }
+.errou .opt, .errou .opt.txt { min-height: 54px; padding: 4px 8px; } .errou .opt .em { font-size: 38px; } .errou .qv .big { font-size: 60px; } .lbody.errou { gap: 10px; } .mascot .bub.fig { font-size: 58px; line-height: 1.15; padding: 4px 16px; }
+.torce { display: none; }
+.fb { grid-template-columns: auto 1fr auto; } .fb .tito { width: 62px; }
+.torce .base, .podio .base { display: block; width: 100%; margin-top: -58%; position: relative; z-index: -1; } .torce .tito { width: 74% !important; margin: 0 auto; }
+.torce.pula .tito { -webkit-animation: hop .5s ease-in-out 3; animation: hop .5s ease-in-out 3; }
+.podio { width: 170px; position: relative; z-index: 0; } .podio .tito { width: 74% !important; margin: 0 auto; }
+.fimc { background: rgba(255,254,249,.97); border-radius: 26px; padding: 18px 24px 8px; border: 3px solid #fff; box-shadow: 0 8px 0 rgba(40,90,130,.30); }
+.skins button { background: linear-gradient(#DDF3FF, #F6FCFF); }
+@media (min-width: 960px) and (min-height: 521px) { .palco { flex-direction: row; align-items: center; } .torce { display: block; flex: none; width: 128px; margin: 0 16px 0 0; -ms-flex-item-align: end; align-self: flex-end; } .palco .lbody { margin: 0; flex: 0 1 auto; min-width: 0; max-height: 100%; } .palco .mascot .tito, .fb .tito { display: none; } .fb { grid-template-columns: 1fr auto; } }
+@media (min-width: 700px) and (min-height: 521px) { .lbody { padding: 18px 24px 22px; gap: 16px; } .ins { font-size: 26px; } .opt { min-height: 100px; font-size: 26px; } .opt.txt { min-height: 74px; } .opt .em { font-size: 58px; } .opts { gap: 14px; } .qv.pal .em { font-size: 86px; } .qv.pal b { font-size: 50px; } .opts.larga .opt { font-size: 21px; min-height: 76px; } }
+@media (min-width: 700px) and (min-height: 521px) and (max-height: 820px) { .palco { padding: 4px 12px 8px; } .lbody { padding: 12px 22px 16px; gap: 11px; } .lbody .qv svg { max-height: 118px; width: auto; } .lbody .qv .say button { height: 74px; } .opt { min-height: 88px; } .opt .em { font-size: 52px; } .answer { min-height: 54px; } .lfoot { padding-top: 9px; padding-bottom: 11px; } .lbody.errou { gap: 9px; } }
+@media (max-height: 520px) and (orientation: landscape) { .palco { padding: 4px 8px 8px; } .lbody { padding-top: 8px; padding-bottom: 12px; border-radius: 18px; } .lt { padding-top: 5px; padding-bottom: 5px; } .fb .tito { width: 44px; } .podio { width: 120px; } .fimc { padding: 8px 18px 2px; } .mascot .bub.fig { font-size: 40px; padding: 0 12px; } .errou .opt, .errou .opt.txt { min-height: 44px; padding: 2px 6px; } .errou .opt .em { font-size: 28px; } .lbody.errou { gap: 6px; } .errou .ins { font-size: 17px; } .errou .qv svg { max-height: 84px; } .errou .answer { min-height: 38px; font-size: 24px; } .lfoot.bad { padding-top: 4px; padding-bottom: 4px; } }
+@media (max-width: 520px) { .fb .tito { width: 46px; } .fb .btn { min-width: 120px; } .palco { padding: 6px 8px 10px; } }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
 </head>
 <body>
@@ -259,7 +286,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
     <div class="pbar"><i id="l-bar"></i></div>
     <span class="hearts" id="l-hearts"></span>
   </div>
-  <div class="lbody" id="lbody"></div>
+  <div class="palco"><div class="torce" id="torce" aria-hidden="true"></div><div class="lbody" id="lbody"></div></div>
   <div class="lfoot" id="lfoot"></div>
 </section>
 
@@ -1220,7 +1247,8 @@ function hdr() { L.bar = Math.max(L.bar, L.ok / L.total * 100); $('#l-bar').styl
 function insHTML(ins) { return ins.map(([t, l]) => l === 'en' ? `<b class="en">${esc(t)}</b>` : esc(t)).join(''); }
 function sayEx(ex) { if (ex.t === 'teach') return speak(ex.w ? [S(ex.de ? 'Escute!' : 'Nova palavra!'), S(ex.w[0], 'en'), S(`quer dizer ${ex.w[1]}`)] : [S(ex.text)]);
   const parts = ex.say || ex.ins; speak(ex.listen ? [...parts, S(ex.listen, 'en')] : ex.t === 'build' ? [...parts, ...(ex.mudo ? [] : [S(ex.src, ex.srcL)])] : parts); }
-function next() { hdr(); let ex = L.q.shift(); if (!ex) return finish(); ex = ajuda(ex); L.ex = ex; L.val = null;
+const torce = (m, pula) => { const t = $('#torce'); if (t) { t.className = 'torce' + (pula ? ' ' + pula : ''); t.innerHTML = tito(m) + `<img class="base" src="${arq('no_chao')}" alt="" draggable="false">`; } };
+function next() { $('#lbody').classList.remove('errou'); torce('happy'); hdr(); let ex = L.q.shift(); if (!ex) return finish(); ex = ajuda(ex); L.ex = ex; L.val = null;
   const b = $('#lbody'), foot = $('#lfoot'); foot.className = 'lfoot'; foot.innerHTML = '<button class="btn go" id="chk" disabled>Verificar</button>';
   let h = `<div class="ins"><button class="spk" data-act="sayEx" aria-label="Ouvir de novo">🔊</button><span>${insHTML(ex.ins)}</span></div>`;
   if (ex.t === 'teach') { if (ex.w) { h = `<span class="new px">${ex.de ? 'VAMOS LEMBRAR' : 'NOVA PALAVRA'}</span><div class="teach"><span class="em">${ex.w[2]}</span><span class="w">${esc(ex.w[0])}</span><span class="pt">${esc(ex.w[1])}</span><button class="btn blue" data-say="${esc(ex.w[0])}">🔊 Ouvir</button></div>`; const p = P(); (p.seen = p.seen || {})[ex.w[0]] = 1; }
@@ -1232,7 +1260,7 @@ function next() { hdr(); let ex = L.q.shift(); if (!ex) return finish(); ex = aj
   if (ex.t === 'type') h += `<div class="answer" id="ans" aria-live="polite">?</div><div class="abc">${ABC}</div>`;
   if (ex.t === 'num') h += `<div class="answer" id="ans" aria-live="polite">?</div><div class="keypad">${KEYS}</div>`;
   if (ex.t === 'pairs') { const L1 = shuffle(ex.ws), R1 = shuffle(ex.ws); h += `<div class="pairs"><div class="col">${L1.map(w => `<button class="opt txt" data-pl="${esc(w[0])}">${esc(w[0])}</button>`).join('')}</div><div class="col">${R1.map(w => `<button class="opt" data-pr="${esc(w[0])}"><span class="em">${w[2]}</span></button>`).join('')}</div></div>`; }
-  if (ex.t === 'build') h += `<div class="mascot">${tito()}<div class="bub">${ex.srcL === 'en' ? `<button class="spk ib" data-say="${esc(ex.src)}" aria-label="Ouvir" style="display:inline-grid;width:36px;height:36px;font-size:16px;vertical-align:middle">🔊</button> ` : ''}${esc(ex.vis || ex.src)}</div>${dica}</div><div class="line" id="line"></div><div class="bank">${ex.bank.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div>`;
+  if (ex.t === 'build') h += `<div class="mascot">${tito()}<div class="bub${ex.vis && !/[a-z]/i.test(ex.vis.replace(/<[^>]*>/g, "")) ? " fig" : ""}">${ex.srcL === 'en' ? `<button class="spk ib" data-say="${esc(ex.src)}" aria-label="Ouvir" style="display:inline-grid;width:36px;height:36px;font-size:16px;vertical-align:middle">🔊</button> ` : ''}${esc(ex.vis || ex.src)}</div>${dica}</div><div class="line" id="line"></div><div class="bank">${ex.bank.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div>`;
   b.innerHTML = h; b.scrollTop = 0; $('#chk').onclick = check; bind(ex); sayEx(ex); }
 const ABC = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((l, i) => `<div>${[...l].map(x => `<button data-l="${x}">${x}</button>`).join('')}${i === 2 ? '<button data-l="del" class="del" aria-label="Apagar">⌫</button>' : ''}</div>`).join('');
 let TYPE = null;   /* teclado de verdade, quando houver */
@@ -1258,12 +1286,19 @@ function check() { const ex = L.ex; let ok;
   if (ex.t === 'pick') { const sel = $('.opt.sel'); if (sel) sel.classList.add(ok ? 'right' : 'wrong'); }
   result(ok); }
 const PRAISE = ['Muito bem!', 'Incrível!', 'Mandou bem!', 'Perfeito!', 'Isso aí!', 'Show de bola!'];
+function explica(ex) { const b = $('#lbody'); b.classList.add('errou'); if (ex.t === 'pick') ex.opts.forEach((o, i) => { const e = b.querySelector(`[data-o="${i}"]`); if (e && o.v === ex.ans) e.classList.add('right'); });
+  const an = b.querySelector('#ans'); if (an) { an.textContent = ex.ans; an.classList.add('certa'); }
+  if (ex.t === 'build') { const l = b.querySelector('#line'), k = b.querySelector('.bank'); l.innerHTML = ex.ans.map(w => `<span class="tile certa">${esc(w)}</span>`).join(''); if (k) k.parentNode.removeChild(k); return; }
+  if (ex.help) return; const qv = b.querySelector('.qv'), tec = b.querySelector('.keypad, .abc, .bank');
+  if (ex.qh && qv) { const d = document.createElement('div'); d.innerHTML = ex.qh; if (d.firstElementChild) { qv.parentNode.replaceChild(d.firstElementChild, qv); if (tec) tec.parentNode.removeChild(tec); } }
+  else if (ex.dica && !(ex.ref && ex.dica.includes(ex.ref))) { const d = document.createElement('div'); d.className = 'dica depois'; d.innerHTML = `<span class="lamp">💡</span><div>${ex.dica}</div>`; const o = tec || b.querySelector('.opts'); if (!o) return; o.parentNode.insertBefore(d, o); if (tec) tec.parentNode.removeChild(tec); }
+  else return; b.scrollTop = 0; }
 function result(ok) { const ex = L.ex, foot = $('#lfoot'); const rf = (ex.porq ? `<p>💡 ${esc(ex.porq)}</p>` : '') + (ex.ref ? `<p>📖 ${esc(ex.ref)}</p>` : ''); TYPE = null; const mud = ex.re ? 0 : anota(ex.s, ex.t === 'pairs' ? (ex.er || 0) < 2 : ok); mark(ex.t === 'pairs' ? ex.ws.map(w => 'e:' + w[0]) : ex.k, ok); $$('#lbody button').forEach(b => { if (!b.dataset.say && b.dataset.act !== 'sayEx') b.disabled = true; });
   if (mud) { L.q = L.q.map(x => x.s === ex.s && x.mk && !x.re ? x.mk() || x : x);   /* o resto da lição acompanha a criança */
     if (mud < 0 && L.lem < 3) { L.lem++; L.total++; L.q.unshift(lembra(ex)); } }
-  if (ok) { L.ok++; if (ex.re && L.hearts < 5) L.hearts++; SFX.ok(); const t = pickR(PRAISE); foot.className = 'lfoot ok'; foot.innerHTML = `<div class="fb"><div><h3>✅ ${t}</h3>${rf}</div><button class="btn go" id="cont">Continuar</button></div>`; speak([S(t)]); }
-  else { L.miss++; L.hearts--; SFX.bad(); if (!ex.re) L.q.push({ ...ex, re: true, opts: ex.opts && shuffle(ex.opts), bank: ex.bank && shuffle(ex.bank) });
-    foot.className = 'lfoot bad'; foot.innerHTML = `<div class="fb"><div><h3>❌ Quase!</h3><p>Resposta certa: <b>${esc(ex.show)}</b></p>${rf}</div><button class="btn red" id="cont">Continuar</button></div>`;
+  torce(ok ? 'wow' : 'happy', ok ? 'pula' : ''); if (ok) { L.ok++; if (ex.re && L.hearts < 5) L.hearts++; SFX.ok(); const t = pickR(PRAISE); foot.className = 'lfoot ok'; foot.innerHTML = `<div class="fb">${tito('wow')}<div><h3>✅ ${t}</h3>${rf}</div><button class="btn go" id="cont">Continuar</button></div>`; speak([S(t)]); }
+  else { explica(ex); L.miss++; L.hearts--; SFX.bad(); if (!ex.re) L.q.push({ ...ex, re: true, opts: ex.opts && shuffle(ex.opts), bank: ex.bank && shuffle(ex.bank) });
+    foot.className = 'lfoot bad'; foot.innerHTML = `<div class="fb">${tito('happy')}<div><h3>💪 Quase!</h3><p>Resposta certa: <b>${esc(ex.show)}</b></p>${rf}</div><button class="btn tenta" id="cont">Continuar</button></div>`;
     speak(ex.porq ? [S(ex.falaR ? 'Quase! A resposta certa é' : 'Quase!'), ...(ex.falaR ? [S(ex.ans)] : []), ...(ex.porqS || [S(ex.porq)])] : L.c === 'por' ? [S('Quase!')] : L.c === 'ing' && /^[a-z ]+/i.test(ex.show) && ex.t !== 'build' ? [S('Quase! A resposta certa é'), S(ex.show.split(' =')[0], 'en')] : [S('Quase! A resposta certa é ' + ex.show)]); }
   hdr(); $('#cont').onclick = () => { if (L.hearts <= 0) return outOfHearts(); next(); }; $('#cont').focus(); }
 function outOfHearts() { hush(); modal(`<div class="card">${tito('sad')}<h2>Os corações acabaram!</h2><p style="margin:0">Errar faz parte de aprender. Vamos tentar de novo?</p><div class="row"><button class="btn" data-act="quitNow">Sair</button><button class="btn go" data-act="segue">Tentar de novo</button></div></div>`); speak([S('Os corações acabaram! Errar faz parte de aprender. Vamos tentar de novo?')]); }
@@ -1273,7 +1308,7 @@ function finish() { const p = P(), first = L.i === (p.pos[L.c] || 0), perfect = 
   p.td = { d: today, xp: todayXP(p) + xp }; save(); SFX.win();
   const acc = Math.round(L.total / (L.total + L.miss) * 100), secs = Math.round((Date.now() - L.t0) / 1000), tm = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
   const title = L.review ? 'Revisão completa!' : L.test ? 'Castelo conquistado!' : perfect ? 'Lição perfeita!' : 'Lição completa!';
-  $('#scr-done').innerHTML = `${tito('wow')}<div><h2 class="px">${title}</h2>${newDay ? `<p style="font-size:22px;margin:8px 0">🔥 ${p.streak} ${p.streak === 1 ? 'dia' : 'dias seguidos'}!</p>` : ''}
+  $('#scr-done').innerHTML = `<div class="podio">${tito('wow')}<img class="base" src="${arq('no_chao')}" alt=""></div><div class="fimc"><h2 class="px">${title}</h2>${newDay ? `<p style="font-size:22px;margin:8px 0">🔥 ${p.streak} ${p.streak === 1 ? 'dia' : 'dias seguidos'}!</p>` : ''}
     <div class="cards"><div class="sc" style="--c:#FFC800"><small>XP</small><b>⚡ ${xp}</b></div><div class="sc" style="--c:#3C960A"><small>ACERTOS</small><b>🎯 ${acc}%</b></div><div class="sc" style="--c:#1283C4"><small>TEMPO</small><b>⏱️ ${tm}</b></div><div class="sc" style="--c:#9B5DE5"><small>DIAMANTES</small><b>💎 +${gems}</b></div></div>
     <p><button class="btn go" data-act="toMap" style="min-width:220px">Continuar</button></p></div>`;
   show('scr-done'); speak([S(`${title} Você ganhou ${xp} pontos e ${gems} diamantes!`)]); }

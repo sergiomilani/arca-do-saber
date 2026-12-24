@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=cf5dc23b"></script>
+<script src="antigo.js?v=5b9379dd"></script>
 
-<script src="familia.js?v=cf5dc23b"></script>
+<script src="familia.js?v=5b9379dd"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=cf5dc23b">
+<link rel="stylesheet" href="fonts/fonts.css?v=5b9379dd">
 <style>
 
 :root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
@@ -126,6 +126,10 @@ blockquote cite { display: block; font-style: normal; font-size: 15px; margin-to
 .opt.on .num { display: block; }
 .opt .hear { position: absolute; top: -12px; right: -12px; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); display: grid; place-items: center; font-size: 18px; box-shadow: 0 2px 0 var(--ink); }
 #q-fb { min-height: 1.4em; font-size: 19px; text-align: center; }
+#q-cena { display: flex; align-items: center; width: 100%; padding: 8px; text-align: left; background: #FFF6D6; border: 3px solid #E0A800; border-radius: 16px; font-size: 17px; line-height: 1.3; color: #3A2A1A; animation: bpop .35s ease-out; }
+#q-cena[hidden] { display: none; } #q-cena svg { flex: none; width: 190px; height: 119px; border-radius: 10px; margin-right: 12px; } #q-cena b { display: block; margin-bottom: 3px; color: #8A4B00; }
+@media (max-width: 520px) { #q-cena { font-size: 15px; } #q-cena svg { width: 128px; height: 80px; } }
+@media (max-height: 520px) and (orientation: landscape) { #q-cena { order: 3; font-size: 14px; padding: 5px; } #q-cena svg { width: 112px; height: 70px; } }
 .shake { animation: shake .4s; }
 
 
@@ -281,6 +285,7 @@ g.shake, .in.shake { animation: shake .4s; }
     <p id="q-text"></p>
     <div class="opts" id="q-opts"></div>
     <p id="q-fb" aria-live="polite"></p>
+    <button id="q-cena" data-act="cenaQ" hidden></button>
   </div></div>
 </section>
 
@@ -1774,6 +1779,15 @@ pascoa: { q6: [['O que Jesus repartiu com os amigos na ceia?', '🍞 Pão', '�
   q8: [['Por que Jesus deu a vida na cruz?', '💛 Porque nos ama e quis nos salvar', '😔 Porque ninguém gostava dele', '💰 Porque devia dinheiro'], ['Qual é a boa notícia que as mulheres foram contar?', '🌅 Jesus está vivo!', '🏠 Acharam uma casa!', '🌧️ Vai chover!']] },
 };
 for (const s of STORIES) if (QMAIS[s.id]) for (const k of ['q6', 'q8']) s[k].push(...QMAIS[s.id][k].map(([q, ...o]) => ({ q, o: o.map(x => { const i = x.indexOf(' '); return [x.slice(0, i), x.slice(i + 1)]; }) })));
+/* cena da história que ajuda a lembrar a resposta (número do quadro; _ = sem cena, porque é pergunta para a vida ou porque o quadro não conta a resposta) */
+const _ = null, CENAQ = {
+criacao: { q6: [0, 6, 8, 3, _], q8: [_, 7, 6, 3, _] }, noe: { q6: [1, 2, 9, 6, 1], q8: [_, 6, _, 9, 8, _] }, jose: { q6: [0, 2, _, 1, _], q8: [_, 3, _, 3, _] },
+moises: { q6: [4, 1, 5, 3, 6], q8: [_, _, _, 4, 6] }, josue: { q6: [6, 2, 0, 7, _], q8: [_, 8, _, 7, 6] }, samuel: { q6: [0, 6, _, 2, _], q8: [_, 5, _, 5, _] },
+davi: { q6: [0, 3, 6, 1, _], q8: [_, 2, 4, _, 2] }, daniel: { q6: [0, 3, 3, 5, _], q8: [_, 0, 3, 1, _] }, ester: { q6: [1, 0, 6, 5, _], q8: [_, 3, _, 4, _] },
+jonas: { q6: [3, 0, 4, 1, 4], q8: [_, 4, _, 6, 6] }, natal: { q6: [3, 3, 4, 6, 3], q8: [_, 6, _, 2, _] }, jesus: { q6: [3, 4, 5, 1, _], q8: [_, 2, _, 3, 3] },
+samaritano: { q6: [3, 4, 0, 5, _], q8: [_, 3, _, 6, 7] }, filho: { q6: [6, 3, 9, 7, _], q8: [_, _, _, 8, 6] }, pascoa: { q6: [0, 5, 4, 1, _], q8: [_, 4, _, 2, 5] },
+};
+for (const s of STORIES) if (CENAQ[s.id]) for (const k of ['q6', 'q8']) s[k].forEach((q, i) => { const n = CENAQ[s.id][k][i]; if (n != null && !q.order) q.cena = n; });
 /* fim do quiz a mais */
 const SOON = [];
 const AVS = ['🐑', '🦁', '🕊️', '🐘', '🦒', '🐰'];
@@ -1864,7 +1878,7 @@ addEventListener('resize', () => requestAnimationFrame(fit));
 function showLesson() { const st = G.story; hush(); $('#ls-title').textContent = st.title; $('#ls-t').textContent = st.lesson; $('#ls-v').innerHTML = `“${esc(st.verse.t)}”<cite>${esc(st.verse.r)}</cite>`; $('#ls-q').textContent = st.talk; show('scr-lesson'); sayLesson(); }
 function sayLesson() { const st = G.story; speak(['O que Deus nos ensina?', st.lesson, st.verse.t, st.verse.r, 'Para conversar em família:', st.talk]); }
 function startQuiz() { const st = G.story; G.qs = small() ? st.q6 : st.q8; G.qi = 0; G.qerr = 0; G.qlock = false; show('scr-quiz'); showQ(); }
-function showQ() { const q = G.qs[G.qi]; $('#q-n').textContent = `${G.qi + 1}/${G.qs.length}`; $('#q-text').textContent = q.q; $('#q-fb').textContent = ''; G.ord = [];
+function showQ() { const q = G.qs[G.qi]; $('#q-n').textContent = `${G.qi + 1}/${G.qs.length}`; $('#q-text').textContent = q.q; $('#q-fb').textContent = ''; $('#q-cena').hidden = true; G.ord = [];
   const items = shuffle((q.order || q.o).map((o, i) => ({ o, i })));
   $('#q-opts').innerHTML = items.map(({ o, i }) => `<button class="opt" data-i="${i}"><span class="em" aria-hidden="true">${o[0]}</span><b>${esc(o[1])}</b><i class="num"></i><span class="hear" data-hear="${i}" role="button" aria-label="Ouvir: ${esc(o[1])}">🔊</span></button>`).join('');
   G.qorder = items; sayQ(); }
@@ -1872,8 +1886,11 @@ function sayQ() { const q = G.qs[G.qi]; speak([q.q.replace('___', 'tantã'), ...
 function qPick(bt) { if (G.qlock) return; const q = G.qs[G.qi], i = +bt.dataset.i;
   if (q.order) { if (bt.classList.contains('on')) return; if (i === G.ord.length) { G.ord.push(i); bt.classList.add('on'); $('.num', bt).textContent = G.ord.length; SFX.pop(); if (G.ord.length === q.order.length) qRight(); }
     else { G.qerr++; SFX.no(); bt.classList.add('shake'); setTimeout(() => bt.classList.remove('shake'), 450); const m = 'Hmm, o que aconteceu antes? Pense na história.'; $('#q-fb').textContent = m; speak([m]); } return; }
-  if (i === 0) { bt.classList.add('right'); qRight(); } else { G.qerr++; SFX.no(); bt.classList.add('wrong'); bt.disabled = true; $('#q-fb').textContent = 'Quase! Tente outra.'; speak(['Quase! Tente outra.']); } }
-function qRight() { G.qlock = true; SFX.ok(); $('#q-fb').textContent = 'Isso mesmo! 🎉'; speak(['Isso mesmo!']); setTimeout(() => { G.qlock = false; G.qi++; if (G.qi < G.qs.length) showQ(); else finishQuiz(); }, 1300); }
+  if (i === 0) { bt.classList.add('right'); qRight(); } else { G.qerr++; SFX.no(); bt.classList.add('wrong'); bt.disabled = true; $('#q-fb').textContent = 'Quase! Tente outra.'; speak(['Quase! Tente outra.']); cenaQ(q); } }
+/* errou: volta a cena da história, para lembrar em vez de chutar; tocar nela repete a narração */
+function cenaQ(q) { const Pn = q.cena != null && G.story.panels[q.cena], b = $('#q-cena'); if (!Pn || !b.hidden) return; b.hidden = false;
+  b.innerHTML = `<svg viewBox="0 0 800 500" aria-hidden="true">${uid(deco(Pn.draw(small())), 'qc')}</svg><span><b>🔊 Lembra desta parte?</b>${esc(Pn.cap)}</span>`; b.setAttribute('aria-label', 'Ouvir de novo: ' + Pn.cap); b.scrollIntoView({ block: 'nearest' }); }
+function qRight() { $('#q-cena').hidden = true; G.qlock = true; SFX.ok(); $('#q-fb').textContent = 'Isso mesmo! 🎉'; speak(['Isso mesmo!']); setTimeout(() => { G.qlock = false; G.qi++; if (G.qi < G.qs.length) showQ(); else finishQuiz(); }, 1300); }
 function finishQuiz() { const p = P(), st = G.story, stars = G.qerr === 0 ? 3 : G.qerr <= 2 ? 2 : 1; p.prog = p.prog || {}; const old = p.prog[st.id]; p.prog[st.id] = { stars: Math.max(stars, (old && old.stars) || 0), sticker: true }; save(); SFX.win();
   const t = ['', 'Muito bem!', 'Muito bom!', 'Perfeito!'][stars];
   modal(`<div class="card res"><h2>${t}</h2><div class="bigstars" aria-label="${stars} de 3 estrelas">${'★'.repeat(stars)}<span>${'★'.repeat(3 - stars)}</span></div>${old ? '' : '<p>Você ganhou uma figurinha nova para o seu álbum!</p>'}<div class="sticker"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${st.cover()}</svg></div><div class="row"><button class="btn ghost" data-act="reread">📖 Ler de novo</button><button class="btn go" data-act="toMap">Outra história ▶</button></div></div>`);
@@ -1911,7 +1928,7 @@ const ACT = {
   pick: d => { if (DB.profiles.some(p => p.id === d.id)) { DB.cur = d.id; save(); renderMap(); } },
   style: d => { DB.style = d.v; save(); applyStyle(); renderMap(); },
   newP: newPlayer, close: closeModal, toTitle: () => { hush(); renderTitle(); }, toMap: () => { closeModal(); hush(); renderMap(); },
-  story: d => startStory(d.id), reread: () => startStory(G.story.id), quiz: startQuiz, sayLesson, sayQ,
+  story: d => startStory(d.id), reread: () => startStory(G.story.id), quiz: startQuiz, sayLesson, sayQ, cenaQ: () => { const q = G.qs[G.qi]; if (q.cena != null) speak([G.story.panels[q.cena].cap]); },
   sayAgain: () => { const Pn = panel(); speak([Pn.cap, ...(Pn.say || []).map(b => b.t), ...(G.pDone && endOf(Pn) ? endOf(Pn).map(b => b.t) : [hintOf(Pn)])]); },
   mute: () => { DB.mute = !DB.mute; save(); if (quiet()) hush(); muteIcons(); },
   prev: () => { if (G.p > 0) showPanel(G.p - 1); },
