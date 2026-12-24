@@ -4,19 +4,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=c9a87785"></script>
+<script src="antigo.js?v=cc872775"></script>
 
-<script src="familia.js?v=c9a87785"></script>
+<script src="familia.js?v=cc872775"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=c9a87785">
+<link rel="stylesheet" href="fonts/fonts.css?v=cc872775">
 <style>
 
-:root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #58CC02; --okd: #3E9A00; --bad: #FF4B4B; --badd: #C93434; --gold: #FFC800; --paper: #FFFDF6; --blue: #1CB0F6; --blued: #1289C0; }
+:root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #3C960A; --okd: #2A6E04; --bad: #E03535; --badd: #A92626; --gold: #FFC800; --paper: #FFFDF6; --blue: #1283C4; --blued: #0C6394; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
 body { font: 800 18px Nunito, system-ui, sans-serif; color: var(--ink); background: linear-gradient(#8FD3FF, #D8F1FF 60%); overflow: hidden; }
@@ -52,7 +52,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .pbar i { display: block; height: 100%; border-radius: 99px; background: var(--gold); box-shadow: inset 0 -4px 0 #0001, inset 0 4px 0 #fff6; transition: width .5s; }
 .path { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 0 110px; scroll-behavior: smooth; }.unit > * + * { margin-left: 10px; } .unit { max-width: 520px; margin: 16px auto 10px; width: calc(100% - 20px); border-radius: 12px; padding: 12px 16px; color: #fff; background: var(--b); box-shadow: 0 5px 0 var(--bd); display: flex; align-items: center; ; }
 .unit div { flex: 1; }
-.unit small { font-size: 11px; opacity: .9; }
+.unit small { font-size: 13px; opacity: .9; }
 .unit h3 { margin: 4px 0 0; font-size: 21px; }
 .unit .ue { font-size: 34px; }
 .unit .fr { background: #fff; color: #8A5200; border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 900; white-space: nowrap; } .unit .fr.ok { color: #2B6E00; }
@@ -84,7 +84,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .hearts { font-weight: 900; color: var(--bad); white-space: nowrap; }.lbody > * + * { margin-top: 14px; } .lbody { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; max-width: 760px; width: 100%; margin: 0 auto; padding: 4px 16px 16px; display: flex; flex-direction: column; ; }.ins > * + * { margin-left: 10px; } .ins { display: flex; align-items: center; ; font-size: 23px; font-weight: 900; line-height: 1.25; }
 .ins .spk { width: 52px; height: 52px; font-size: 24px; border-radius: 12px; background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blued); flex: none; }
 .ins b.en { color: #A560E8; text-decoration: underline dotted; }
-.new { align-self: flex-start; font-size: 12px; color: #A560E8; background: #F3E6FF; padding: 4px 8px; border-radius: 8px; }.qv > * { margin: calc(10px / 2) calc(10px / 2); } .qv { display: flex; justify-content: center; align-items: center; ; flex-wrap: wrap; min-height: 40px; }
+.new { align-self: flex-start; font-size: 13px; color: #7A35BD; background: #F3E6FF; padding: 4px 8px; border-radius: 8px; }.qv > * { margin: calc(10px / 2) calc(10px / 2); } .qv { display: flex; justify-content: center; align-items: center; ; flex-wrap: wrap; min-height: 40px; }
 .qv .big { font-size: 96px; line-height: 1; }
 .qv .eq { font-size: 40px; font-weight: 900; }.qv .say > * + * { margin-left: 12px; } .qv .say { display: flex; ; }
 .qv .say button { width: 110px; height: 96px; font-size: 46px; border-radius: 16px; background: var(--blue); color: #fff; box-shadow: 0 6px 0 var(--blued); }
@@ -182,7 +182,22 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   #scr-done .tito { width: 90px; }
   .card { max-width: 720px; padding: 12px 18px; gap: 7px; } .card h2 { font-size: 20px; } .card input { padding: 6px 10px; font-size: 19px; }
   .pick button { height: 44px; min-width: 46px; font-size: 21px; } #np-av { flex-wrap: nowrap; } .card .tito { width: 70px; justify-self: center; }
-}.cd > * { margin: calc(10px / 2) calc(10px / 2); } .cd { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; ; }
+}
+
+.opts.larga { grid-template-columns: 1fr 1fr !important; } .opts.larga .opt { font-size: 18px; line-height: 1.2; min-height: 60px; padding: 8px 12px; }
+.qv.pal { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; } .qv.pal .em { font-size: 64px; line-height: 1.1; } .qv.pal b { font-size: 36px; letter-spacing: 2px; margin-left: 18px; } .qv.pal i { font-style: normal; color: #A560E8; }
+.ler { background: #FFFBEF; border: 3px solid #EADBC0; border-radius: 16px; padding: 12px 18px; font-size: 20px; line-height: 1.45; font-weight: 700; color: #3A2A1A; text-align: left; }
+@media (max-width: 520px) { .opts.larga { grid-template-columns: 1fr !important; } }
+@media (max-height: 520px) and (orientation: landscape) { .opts.larga .opt { font-size: 16px; min-height: 50px; } .ler { font-size: 17px; padding: 8px 14px; line-height: 1.35; } .qv.pal .em { font-size: 52px; } .qv.pal b { font-size: 30px; } .lfoot .fb p { font-size: 15px; line-height: 1.25; margin: 2px 0; } }
+
+@media (max-width: 520px) { .tabs { flex-wrap: wrap; } .tab { flex: 1 1 30%; height: 44px; font-size: 15px; } }.gr > * { margin: calc(4px / 2) calc(4px / 2); } .gr { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; ; } .gr svg { width: auto; height: 40px; }
+@media (max-width: 430px) { .bar .tab { font-size: 14px; padding: 0 3px; } }
+@media (max-width: 379px) { .te { display: none; } }
+@media (min-width: 521px) { .tabs { min-width: 0; } .tab { flex: 1 1 auto; } }
+@media (min-width: 521px) and (max-width: 1100px) { .te { display: none; } }
+@media (max-height: 520px) and (orientation: landscape) { .tab { padding: 0 4px; } }
+@media (min-width: 521px) and (max-width: 740px) { .stats .fire { display: none; } .bar .tab { font-size: 12px; padding: 0 1px; letter-spacing: -.3px; } .bar .tabs { gap: 3px; } .bar { gap: 4px; } .stats { font-size: 13px; gap: 3px; } }
+@media (min-width: 521px) and (max-width: 600px) { .bar .stats { display: none; } }.cd > * { margin: calc(10px / 2) calc(10px / 2); } .cd { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; ; }
 .dica { background: #FFF6D6; border: 3px solid #FFD23F; border-radius: 14px; padding: 6px 12px; font-size: 18px; font-weight: 900; color: #5A4300; text-align: center; max-width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; } .dica .lamp { flex: none; margin-right: 8px; }
 .opts.two { grid-template-columns: 1fr 1fr !important; }
 .dica svg { max-width: 100%; height: auto; max-height: 120px; vertical-align: middle; } .dica .em { font-size: 40px; vertical-align: middle; } .dica .en { font-size: 24px; color: #A560E8; letter-spacing: 1px; }
@@ -209,7 +224,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
     <div id="t-tito"></div>
     <div>
       <h1 class="px">Trilha<br>dos Cubos</h1>
-      <p>Inglês, Matemática e Bíblia, um bloco de cada vez!</p>
+      <p>Português, Matemática, Inglês, Bíblia e lições para a vida, um bloco de cada vez!</p>
     </div>
     <div style="width:100%"><p>Quem vai jogar?</p><div class="profiles" id="profiles"></div></div>
   </div>
@@ -220,9 +235,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   <div class="bar">
     <button class="ib" data-act="toTitle" aria-label="Trocar de jogador">◀</button>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-act="course" data-c="ing">🔤 Inglês</button>
-      <button class="tab" role="tab" data-act="course" data-c="mat">🔢 Matemática</button>
-      <button class="tab" role="tab" data-act="course" data-c="bib">📖 Bíblia</button>
+      <button class="tab" role="tab" data-act="course" data-c="ing"><span class="te" aria-hidden="true">🔤 </span>Inglês</button>
+      <button class="tab" role="tab" data-act="course" data-c="mat"><span class="te" aria-hidden="true">🔢 </span>Matemática</button>
+      <button class="tab" role="tab" data-act="course" data-c="bib"><span class="te" aria-hidden="true">📖 </span>Bíblia</button>
+      <button class="tab" role="tab" data-act="course" data-c="por"><span class="te" aria-hidden="true">✏️ </span>Português</button>
+      <button class="tab" role="tab" data-act="course" data-c="val"><span class="te" aria-hidden="true">💛 </span>Vida</button>
     </div>
     <div class="stats"><span class="fire" id="s-fire"></span><span id="s-gem"></span></div>
     <button class="ib" data-act="shop" aria-label="Loja do Tito">🛒</button>
@@ -303,7 +320,7 @@ function tens(t, u, c = '#3FB34F') { const s = 22, w = t * (s + 6) + (u ? Math.c
 const COLS = ['#3D8BE8', '#F28C28', '#3FB34F', '#9B5DE5', '#E5484D'];
 
 /* ---------- conteúdo ---------- */
-const BIO = [['#58CC02', '#3E9A00', '🌳'], ['#1CB0F6', '#1289C0', '🌊'], ['#E5A400', '#B88300', '🏜️'], ['#7FB7D9', '#5B93B5', '❄️'], ['#9B5DE5', '#7340B0', '💎'], ['#E5484D', '#B03034', '🌋'], ['#2E9E5B', '#1E7442', '🌴'], ['#E86AA6', '#B9427E', '🌸'], ['#5C6BC0', '#3B4A9C', '🌙'], ['#C98A2B', '#9A6516', '🏰']];
+const BIO = [['#3C960A', '#2A6E04', '🌳'], ['#1283C4', '#0C6394', '🌊'], ['#B07A00', '#835A00', '🏜️'], ['#437FA6', '#2F6184', '❄️'], ['#9B5DE5', '#7340B0', '💎'], ['#E5484D', '#B03034', '🌋'], ['#2E9E5B', '#1E7442', '🌴'], ['#C94B88', '#95325F', '🌸'], ['#5C6BC0', '#3B4A9C', '🌙'], ['#A66C17', '#7A4E0E', '🏰'], ['#0E8480', '#095B58', '💰'], ['#B4532A', '#823A1B', '📏']];
 const EN = [
   { t: 'Cores', e: '🎨', w: [['red', 'vermelho', '❤️'], ['blue', 'azul', '💙'], ['green', 'verde', '💚'], ['yellow', 'amarelo', '💛'], ['orange', 'laranja', '🧡'], ['purple', 'roxo', '💜'], ['black', 'preto', '🖤'], ['white', 'branco', '⬜']],
     s: [['The ball is red', 'A bola é vermelha'], ['I like blue', 'Eu gosto de azul'], ['The sun is yellow', 'O sol é amarelo']] },
@@ -326,7 +343,7 @@ const EN = [
   { t: 'Ações', e: '🏃', w: [['run', 'correr', '🏃'], ['jump', 'pular', '🦘'], ['eat', 'comer', '🍽️'], ['drink', 'beber', '🥤'], ['sleep', 'dormir', '😴'], ['swim', 'nadar', '🏊'], ['read', 'ler', '📚'], ['sing', 'cantar', '🎤'], ['dance', 'dançar', '💃']],
     s: [['I like to swim', 'Eu gosto de nadar'], ['I want to sleep', 'Eu quero dormir'], ['We sing and dance', 'Nós cantamos e dançamos']] },
 ];
-const MA = [{ t: 'Contar', e: '🧮' }, { t: 'Somar', e: '➕' }, { t: 'Subtrair', e: '➖' }, { t: 'Maior, menor e sequências', e: '⚖️' }, { t: 'Dezenas', e: '🔟' }, { t: 'Multiplicar', t6: 'Dobro e metade', e: '✖️' }, { t: 'Dividir', t6: 'Repartir', e: '➗' }, { t: 'Horas', e: '🕒' }, { t: 'Formas e frações', t6: 'Formas', e: '🔷' }, { t: 'Problemas', t6: 'Historinhas de contas', e: '🧩' }];
+const MA = [{ t: 'Contar', e: '🧮' }, { t: 'Somar', e: '➕' }, { t: 'Subtrair', e: '➖' }, { t: 'Maior, menor e sequências', e: '⚖️' }, { t: 'Dezenas', e: '🔟' }, { t: 'Multiplicar', t6: 'Dobro e metade', e: '✖️' }, { t: 'Dividir', t6: 'Repartir', e: '➗' }, { t: 'Horas', e: '🕒' }, { t: 'Formas e frações', t6: 'Formas', e: '🔷' }, { t: 'Problemas', t6: 'Historinhas de contas', e: '🧩' }, { t: 'Dinheiro', t6: 'Moedas e notas', e: '💰' }, { t: 'Medidas e calendário', t6: 'Dias e tamanhos', e: '📏' }];
 /* desenhos das unidades novas: relógio, formas e frações */
 function clockSVG(h, m) { const a = (h % 12 + m / 60) * 30, b = m * 6, hand = (ang, len, w, c) => { const r = (ang - 90) * Math.PI / 180; return `<line x1="70" y1="70" x2="${(70 + len * Math.cos(r)).toFixed(1)}" y2="${(70 + len * Math.sin(r)).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
   let n = ''; for (let i = 1; i <= 12; i++) { const r = (i * 30 - 90) * Math.PI / 180; n += `<text x="${(70 + 50 * Math.cos(r)).toFixed(1)}" y="${(76 + 50 * Math.sin(r)).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#3C3C3C">${i}</text>`; }
@@ -338,7 +355,7 @@ function shapeSVG(n, c = '#9B5DE5', sz = 120, num) { if (!n) return `<svg viewBo
 function fracSVG(n, k) { const w = 200 / n; let g = ''; for (let i = 0; i < n; i++) g += `<rect x="${4 + i * w}" y="4" width="${w}" height="70" fill="${i < k ? '#F28C28' : '#fff'}" stroke="#3C3C3C" stroke-width="4"/>`; return `<svg viewBox="0 0 208 78" width="230" height="86" aria-hidden="true">${g}</svg>`; }
 const NOMES = ['Lia', 'Davi', 'Nina', 'Theo', 'Malu', 'Caio'];
 const hh = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
-const COURSES = { ing: EN, mat: MA, get bib() { return BIB; } };
+const COURSES = { ing: EN, mat: MA, get bib() { return BIB; }, get por() { return PO; }, get val() { return VI; } };
 const NODE = ['l', 'l', 'l', 'chest', 'l', 'l', 'test'], LK = { 0: 0, 1: 1, 2: 2, 4: 3, 5: 4 };
 const small = () => { const p = P(); return !p || p.age <= 6; };
 
@@ -348,14 +365,14 @@ const IV = [1, 3, 7, 14];
 const dayN = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 const WU = {}; EN.forEach((U, u) => U.w.forEach(w => { if (!WU[w[0]]) WU[w[0]] = { u, w }; }));
 const FR = {}; EN.forEach((U, u) => U.s.forEach((x, j) => { FR[`s:${u}.${j}`] = { u, s: x }; }));   /* frases de montar */
-const keysOf = (c, u) => c === 'ing' ? EN[u].w.map(w => 'e:' + w[0]).concat(EN[u].s.map((_, j) => `s:${u}.${j}`)) : c === 'bib' ? Object.keys(BQ).concat(BT.map((_, i) => 'o:' + i)) : ['m:' + u];
+const keysOf = (c, u) => c === 'ing' ? EN[u].w.map(w => 'e:' + w[0]).concat(EN[u].s.map((_, j) => `s:${u}.${j}`)) : c === 'bib' ? temasBib(u).reduce((a, i) => a.concat(BT[i].q.map((_, j) => `b:${i}.${j}`), 'o:' + i), []) : c === 'por' || c === 'val' ? banco(c, u).map(x => x[1]) : ['m:' + u];
 function revOf(p) { if (!p.rev || typeof p.rev !== 'object') { p.rev = {};   /* perfil antigo: o que já foi feito volta aos poucos, uma unidade por dia */
     for (const c of ['ing', 'mat']) for (let u = 0; u < COURSES[c].length && (u + 1) * 7 <= ((p.pos && p.pos[c]) || 0); u++) keysOf(c, u).filter(k => k[0] !== 's').forEach(k => { p.rev[k] = { a: 1, e: 0, n: 0, d: dayN() + 1 + u }; }); }
   return p.rev; }
 function mark(keys, ok) { const p = P(); if (!p || !keys) return; const R = revOf(p), t = dayN();
   keys.forEach(k => { const x = R[k] = R[k] || { a: 0, e: 0, n: -1, d: t };
     if (!ok) { x.e++; x.n = 0; x.d = t + 1; } else { x.a++; if (x.d <= t) { x.n = Math.min(x.n + 1, IV.length - 1); x.d = t + IV[x.n]; } } }); save(); }
-const known = (c, k) => c === 'ing' ? (k.startsWith('e:') && WU[k.slice(2)]) || FR[k] : c === 'bib' ? BQ[k] || (/^o:\d+$/.test(k) && BT[+k.slice(2)]) : k.startsWith('m:') && MA[+k.slice(2)];
+const known = (c, k) => c === 'ing' ? (k.startsWith('e:') && WU[k.slice(2)]) || FR[k] : c === 'bib' ? BQ[k] || (/^o:\d+$/.test(k) && BT[+k.slice(2)]) : c === 'por' || c === 'val' ? /^(p[eog]?|v):/.test(k) && (chave(k) || {}).c === c : k.startsWith('m:') && MA[+k.slice(2)];
 function due(p, c) { const R = revOf(p), t = dayN(), bad = x => x.e / Math.max(1, x.a + x.e);
   for (const k in R) if (R[k].d > t + 14) R[k].d = t + 1;   /* o relógio do aparelho estava adiantado: não deixa a revisão sumir */
   return Object.keys(R).filter(k => known(c, k) && R[k].d <= t).sort((a, b) => bad(R[b]) - bad(R[a]) || R[b].e - R[a].e || R[a].d - R[b].d); }
@@ -365,7 +382,7 @@ function review() { const p = P(), c = DB.course || 'ing', d = due(p, c); if (!d
   while (ks.length < 6 && mais.length) ks.push(mais.shift());
   if (c === 'mat') for (let i = 0; ks.length < 6; i++) ks.push(ks[i]);
   const TY = six ? ['listen', 'img'] : p.age >= 8 ? ['listen', 'word', 'type', 'pt2en'] : ['listen', 'word', 'pt2en'];
-  const q = c === 'mat' ? genMat(0, 0, false, ks.map(k => +k.slice(2))) : c === 'bib' ? ks.map(k => k[0] === 'o' ? bibOrd(+k.slice(2)) : bibEx(k))
+  const q = c === 'mat' ? genMat(0, 0, false, ks.map(k => +k.slice(2))) : c === 'por' || c === 'val' ? ks.map(bancoEx) : c === 'bib' ? ks.map(k => k[0] === 'o' ? bibOrd(+k.slice(2)) : bibEx(k))
     : ks.map((k, i) => { if (FR[k]) return buildEx(FR[k].u, FR[k].s, Math.random() < .35, nv('ing:' + FR[k].u)); const { u, w } = WU[k.slice(2)]; NIV = nv('ing:' + u); return assunto(engEx(NIV < 0 ? (i % 2 ? 'img' : 'listen') : TY[i % TY.length], w, EN[u].w, six), 'ing:' + u); });
   Object.assign(L, { c, u: 0, i: -1, test: false, review: true, q, hearts: 5, ok: 0, miss: 0, bar: 0, lem: 0, t0: Date.now() }); L.total = q.length; L.idx = 0; show('scr-lesson'); next(); }
 
@@ -387,6 +404,7 @@ function ajuda(ex) { if (ex.t === 'teach' || !(ex.re || (ex.s && nv(ex.s) <= -2)
   if (x.t === 'build' && x.srcL !== 'x') x.bank = shuffle(x.ans); return x; }
 /* depois de dois erros seguidos: um cartão que relembra o assunto, e só então a lição continua */
 function lembra(ex) { const [c, u] = ex.s.split(':'); if (c === 'mat') return mathTeach(+u, small());
+  if (c === 'por' || c === 'val') return { t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${COURSES[c][u].e}</span>`, text: COURSES[c][u].a };
   if (c === 'bib') return { t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${BT[u].e}</span>`, text: BT[u].a };
   const w = ex.w || pickR(EN[u].w); return { t: 'teach', w, de: 1, ins: [S('Escute!')], text: '' }; }
 const faixa = (a, sep = '') => a.map(x => `<i>${x}</i>`).join(sep);
@@ -398,6 +416,53 @@ function novo(us, f) { let ex; for (let t = 0; t < 30; t++) { ex = f(); if (!us.
 const S = (t, l = 'pt') => [t, l];
 function numOpts(ans, n = 4, spread = 3) { const s = new Set([ans]); let g = 0; while (s.size < n && g++ < 60) { const v = ans + (rnd(spread * 2 + 1) - spread); if (v >= 0) s.add(v); } let k = 1; while (s.size < n) s.add(ans + spread + k++); return shuffle([...s]).map(v => ({ h: `<b style="font-size:34px">${v}</b>`, v, txt: true })); }
 function numEx(ins, say, q, ans, kp, aj) { return Object.assign(kp ? { t: 'num', ins, say, q, ans, show: String(ans) } : { t: 'pick', ins, say, q, opts: numOpts(ans, small() && NIV < 1 ? 3 : 4, NIV > 0 ? 2 : Math.max(2, Math.ceil(ans * .2))), ans, show: String(ans) }, aj); }
+/* ---------- dinheiro, medidas e calendário (unidades 11 e 12 de Matemática) ---------- */
+const [genDinheiro, genMedidas, grana, regua] = (() => {
+const reais = n => `${n} ${n === 1 ? 'real' : 'reais'}`, um = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+function moeda(v) { const r = v === 100; return `<svg viewBox="0 0 60 60" width="56" height="56" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="${r || v < 50 ? '#D9A520' : '#A9B4BD'}" stroke="#7A5B0C" stroke-width="2"/><circle cx="30" cy="30" r="${r ? 19 : 23}" fill="${r ? '#DCE3E8' : v < 50 ? '#F2C64B' : '#CBD5DC'}"/><text x="30" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="#2B2B2B">${r ? 1 : v}</text><text x="30" y="43" text-anchor="middle" font-size="10" font-weight="800" fill="#2B2B2B">${r ? 'real' : 'cent.'}</text></svg>`; }
+const NOTA = { 2: '#4E86C6', 5: '#9A6BB5', 10: '#D0605A', 20: '#D99A2B', 50: '#B98A5A', 100: '#4FA3A5' };
+function nota(v) { return `<svg viewBox="0 0 104 56" width="98" height="53" aria-hidden="true"><rect x="2" y="2" width="100" height="52" rx="7" fill="${NOTA[v]}" stroke="#2B2B2B" stroke-opacity=".45" stroke-width="2"/><rect x="8" y="8" width="88" height="40" rx="4" fill="#fff" fill-opacity=".82"/><text x="52" y="37" text-anchor="middle" font-size="24" font-weight="900" fill="#2B2B2B">R$ ${v}</text></svg>`; }
+const grana = l => l.map(v => v === 1 ? moeda(100) : nota(v)).join(' ');
+const grupo = l => `<span class="gr">${grana(l)}</span>`, mil = n => n > 999 ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, '0')}` : String(n);
+const partes = (t, vs) => { const o = []; for (const v of vs) while (t >= v) { o.push(v); t -= v; } return o; };
+const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'], MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const PESO = [['🐘', 'O elefante', '🐜', 'A formiga'], ['🚗', 'O carro', '⚽', 'A bola'], ['🍉', 'A melancia', '🍓', 'O morango'], ['🐄', 'A vaca', '🐥', 'O pintinho'], ['🚂', 'O trem', '✏️', 'O lápis'], ['🐋', 'A baleia', '🐟', 'O peixe'], ['🏠', 'A casa', '🎈', 'O balão'], ['🐻', 'O urso', '🐝', 'A abelha']];
+const USA = [['o peso de um cachorro', 'quilos'], ['a água de uma garrafa', 'litros'], ['o comprimento de um lápis', 'centímetros'], ['a altura de uma casa', 'metros'], ['a distância entre duas cidades', 'quilômetros'], ['o tempo de um filme', 'horas'], ['o suco de uma jarra', 'litros'], ['o peso de um saco de arroz', 'quilos'], ['o tamanho de uma borracha', 'centímetros'], ['o tempo de uma corrida curta', 'segundos']];
+const UNID = ['quilos', 'litros', 'centímetros', 'metros', 'quilômetros', 'horas', 'segundos'], TIPO = { quilos: 'p', litros: 'v', 'centímetros': 'c', metros: 'c', 'quilômetros': 'c', horas: 't', segundos: 't' };
+/* [de 1, de mais, para, fator, erradas, artigo] */
+const CONV = [['metro', 'metros', 'centímetros', 100, [10, 1000, 60], 'Quantos'], ['quilo', 'quilos', 'gramas', 1000, [10, 100, 60], 'Quantos'], ['litro', 'litros', 'mililitros', 1000, [10, 100, 60], 'Quantos'], ['hora', 'horas', 'minutos', 60, [10, 100, 24], 'Quantos'], ['minuto', 'minutos', 'segundos', 60, [10, 100, 24], 'Quantos'], ['ano', 'anos', 'meses', 12, [10, 30, 7], 'Quantos'], ['semana', 'semanas', 'dias', 7, [5, 10, 30], 'Quantos'], ['dia', 'dias', 'horas', 24, [12, 60, 10], 'Quantas'], ['quilômetro', 'quilômetros', 'metros', 1000, [10, 100, 60], 'Quantos']];
+function regua(ini, fim, max) { const s = 26, x = v => 14 + v * s; let g = ''; for (let i = 0; i <= max; i++) g += `<line x1="${x(i)}" y1="46" x2="${x(i)}" y2="${i % 5 ? 56 : 60}" stroke="#4A3B12" stroke-width="2"/><text x="${x(i)}" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#4A3B12">${i}</text>`;
+  const a = x(ini), b = x(fim); return `<svg viewBox="0 0 ${28 + max * s} 84" width="${28 + max * s}" style="max-width:100%" aria-hidden="true"><rect x="2" y="46" width="${24 + max * s}" height="36" rx="5" fill="#FFE08A" stroke="#B88A17" stroke-width="2"/>${g}<rect x="${a}" y="16" width="${b - a - 16}" height="18" fill="#3D8BE8"/><rect x="${a}" y="16" width="8" height="18" fill="#F28BA8"/><path d="M${b - 16} 16L${b} 25L${b - 16} 34Z" fill="#F0C48A"/><path d="M${b - 6} 21.5L${b} 25L${b - 6} 28.5Z" fill="#2B2B2B"/><path d="M${a} 12V44M${b} 12V44" stroke="#C2302F" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`; }
+const barra = (n, c) => blocks(n, { per: n, c, s: 20 });
+const texto = v => ({ h: esc(v), v, txt: true, pt: v }), grande = v => ({ h: `<b style="font-size:28px">${mil(v)}</b>`, v, txt: true });
+function genDinheiro(six, L, kp) { const qv = x => `<div class="qv">${x}</div>`, idade = P().age;
+  if (six) return pickR([
+    () => { const n = 2 + rnd(NIV > 0 ? 9 : 5), l = NIV > 0 ? partes(n, [5, 2, 1]) : Array(n).fill(1); return numEx([S('Quantos reais tem aqui?')], null, qv(grana(l)), n, false, { dica: l.length > 1 ? faixa(l, ' + ') : 'Leia o número.' }); },
+    () => { const [a, b, c] = shuffle(NIV > 0 ? [1, 2, 5, 10, 20, 50] : [1, 2, 5, 10]), m = Math.max(a, b, c); return { t: 'pick', dica: 'Procure o número maior.', ins: [S('Qual vale mais?')], sg: [a, b, c].sort().join(), opts: [a, b, c].map(v => ({ h: grana([v]), v, pt: reais(v) })), ans: m, show: reais(m) }; },
+    () => { const n = 2 + rnd(NIV > 0 ? 7 : 4), o = new Set([n]); while (o.size < 3) o.add(1 + rnd(NIV > 0 ? 9 : 6)); const f = v => partes(v, NIV > 0 ? [5, 2, 1] : [2, 1]); return { t: 'pick', dica: faixa(f(n), ' + ') + ` = ${n}`, ins: [S(`O brinquedo custa ${reais(n)}. O que paga certinho?`)], opts: shuffle([...o]).map(v => ({ h: grupo(f(v)), v })), ans: n, show: reais(n) }; }])();
+  const G = [
+    () => { const l = Array.from({ length: L > 1 ? 4 : 3 }, () => pickR(L > 1 ? [1, 2, 5, 10, 20, 50] : [1, 2, 5, 10])).sort((a, b) => b - a), n = l.reduce((a, b) => a + b, 0); return numEx([S('Quantos reais tem aqui?')], null, qv(grana(l)), n, kp, { dica: faixa(l, ' + ') }); },
+    () => { const n = pickR(L > 1 ? [10, 20, 50] : [10, 20]), p = Math.max(1, n - 1 - rnd(Math.min(n - 2, L > 1 ? 30 : 9))); return numEx([S(`O lanche custa ${reais(p)}. Você pagou com uma nota de ${n}. Quanto volta de troco?`)], [S(`O lanche custa ${reais(p)}.`), S(`Você pagou com uma nota de ${n}.`), S('Quanto volta de troco?')], qv(nota(n)), n - p, kp, { dica: faixa([`${n} − ${p}`]) + `<br>${faixa([`${p} + ❓ = ${n}`])}` }); },
+    () => { const c = pickR(L > 1 ? [50, 25, 10] : [50, 25]), r = c === 50 ? 1 + rnd(L > 1 ? 5 : 3) : c === 25 ? 1 + rnd(2) : 1, t = `Quantas moedas de ${c} centavos formam ${reais(r)}?`; return numEx([S(t)], null, qv(moeda(c)), r * 100 / c, kp, { dica: `1 real = 100 centavos<br>${faixa(Array(100 / c).fill(c), ' + ')}` }); }];
+  if (L > 1) G.push(() => { const a = pickR([2, 3, 4, 5, 10]), s = 2 + rnd(7), t = [`Você guarda ${reais(a)} por semana.`, `Em quantas semanas junta ${reais(a * s)}?`]; return numEx([S(t.join(' '))], t.map(x => S(x)), qv('<span class="big" style="font-size:54px">🐷</span>'), s, kp, { dica: faixa([`${a} × ❓ = ${a * s}`]) }); });
+  if (L > 1 && idade >= 10) G.push(() => { const p = pickR([20, 40, 60, 80, 100]), d = pickR([10, 25, 50]), t = [`O livro custa ${reais(p)}.`, `O desconto é de ${d}%.`, 'Quanto você paga?'], q = p * d / 100; return numEx([S(t.join(' '))], [S(t[0]), S(`O desconto é de ${d} por cento.`), S(t[2])], qv('<span class="big" style="font-size:54px">📕</span>'), p - q, kp, { dica: `${d === 50 ? '50% é a metade' : d === 25 ? '25% é a metade da metade' : '10% é dividir por 10'}<br>desconto: ${faixa([q])}` }); });
+  return pickR(G)(); }
+function genMedidas(six, L, kp) { const qv = x => `<div class="qv">${x}</div>`, prox = (i, n) => DIAS[(i + n) % 7], tira = (l, a, n) => shuffle([a, ...shuffle(l.filter(x => x !== a)).slice(0, n - 1)]).map(texto);
+  if (six) return pickR([
+    () => { const i = rnd(7), a = prox(i, 1); return { t: 'pick', dica: faixa([DIAS[i], '❓']), ins: [S(`Que dia vem depois de ${DIAS[i]}?`)], opts: tira(DIAS.filter((_, j) => j !== i), a, 3), ans: a, show: a }; },
+    () => { const v = shuffle([2, 3, 4, 5, 6, 7, 8]).slice(0, 3), m = Math.random() < .5, a = m ? Math.max(...v) : Math.min(...v), cs = shuffle(COLS); return { t: 'pick', larga: true, dica: `Conte os quadradinhos: ${faixa([...v].sort((x, y) => x - y))}`, ins: [S(m ? 'Qual é o mais comprido?' : 'Qual é o mais curto?')], sg: m + v.slice().sort().join(), opts: v.map((x, i) => ({ h: barra(x, cs[i]), v: x })), ans: a, show: `o de ${a} quadradinhos` }; },
+    () => { const n = 2 + rnd(NIV > 0 ? 9 : 6); return numEx([S('Quantos quadradinhos mede o lápis?')], null, qv(regua(0, n, 10 < n ? n : 10)), n, false, { dica: 'Olhe a ponta do lápis.' }); },
+    () => { const [e1, a, e2, b] = pickR(PESO); return { t: 'pick', dica: `${e1} é difícil de carregar!`, ins: [S('Qual é mais pesado?')], sg: a, opts: shuffle([[e1, a], [e2, b]]).map(([e, x]) => ({ h: `<span class="em">${e}</span>${esc(x.replace(/^[OA] /, ''))}`, v: x, pt: x })), ans: a, show: a }; }])();
+  const G = [
+    () => { const i = rnd(7), n = L > 1 ? 2 + rnd(9) : 2 + rnd(3), a = prox(i, n), t = [`Hoje é ${DIAS[i]}.`, `Que dia será daqui a ${n} dias?`]; return { t: 'pick', dica: n >= 7 ? `7 dias é uma semana: cai no mesmo dia!` : `Conte ${n} dias depois de ${DIAS[i]}.`, ins: [S(t.join(' '))], say: t.map(x => S(x)), opts: tira(DIAS, a, 4), ans: a, show: a }; },
+    () => { const i = rnd(12); if (Math.random() < .5 || i === 1) { const a = MES[(i + 1) % 12]; return { t: 'pick', dica: faixa([MES[(i + 11) % 12], MES[i], '❓']), ins: [S(`Que mês vem depois de ${MES[i]}?`)], opts: tira(MES.filter((_, j) => j !== i), a, 4), ans: a, show: a }; }
+      const a = [3, 5, 8, 10].includes(i) ? 30 : 31; return { t: 'pick', dica: 'Com 30 dias: abril, junho, setembro e novembro.', ins: [S(`Quantos dias tem o mês de ${MES[i]}?`)], opts: shuffle([28, 30, 31]).map(grande), ans: a, show: `${a} dias` }; },
+    () => { const [s, p, d, f, w, q] = pickR(L > 1 ? CONV : CONV.slice(0, 7)), n = L > 1 ? 1 + rnd(f >= 100 ? 9 : 4) : 1 + rnd(2), a = n * f; return { t: 'pick', dica: `1 ${s} = ${mil(f)} ${d}`, ins: [S(`${q} ${d} tem ${um(n, s, p)}?`)], opts: shuffle([a, ...w.map(x => x * n)]).map(grande), ans: a, show: `${mil(a)} ${d}` }; },
+    () => { const ini = L > 1 ? rnd(5) : 0, n = 3 + rnd(L > 1 ? 7 : 8); return numEx([S('Quantos centímetros mede o lápis?')], null, qv(regua(ini, ini + n, 14)), n, kp, { dica: ini ? `Ele começa no ${ini}: ${faixa([`${ini + n} − ${ini}`])}` : 'Olhe a ponta do lápis.' }); },
+    () => { const [x, a] = pickR(USA); return { t: 'pick', dica: { p: 'Peso combina com quilos.', v: 'Água e suco combinam com litros.', c: 'Pequeno: centímetros. Grande: metros. Muito longe: quilômetros.', t: 'Tempo curtinho: segundos. Mais comprido: horas.' }[TIPO[a]], ins: [S(`Que medida combina com ${x}?`)], opts: tira(UNID.filter(u => u === a || TIPO[u] !== TIPO[a]), a, 4), ans: a, show: a }; }];
+  return pickR(G)(); }
+return [genDinheiro, genMedidas, grana, regua]; })();
+/* fim de dinheiro e medidas */
 function genMat(u, k, test, only) { const p = P(), six = p.age <= 6, N = test ? 10 : 8, out = [], us = new Set(), kp = () => !six && NIV >= 0 && Math.random() < [.4, .65, .9][NIV]; let L = 0;
   const qv = x => `<div class="qv">${x}</div>`, conta2 = (a, b) => ({ qh: qv(`${blocks(a, { c: COLS[0], num: 0 })}<span class="eq">+</span>${blocks(b, { c: COLS[1], num: a })}`) }), torres = (a, b, o) => ({ dica: `${tens(Math.floor(a / 10), a % 10)} ${o} ${tens(Math.floor(b / 10), b % 10, '#3D8BE8')}` });
   const plus = (a, b) => `<div class="qv">${blocks(a, { c: COLS[0] })}<span class="eq">+</span>${blocks(b, { c: COLS[1] })}</div>`;
@@ -444,6 +509,7 @@ function genMat(u, k, test, only) { const p = P(), six = p.age <= 6, N = test ? 
         () => { const a = 20 + rnd(L > 1 ? 60 : 30), b = 1 + rnd(15), c = 1 + rnd(10); return numEx([S(`${pickR(NOMES)} tinha ${a} blocos. Usou ${b} numa casa e ganhou ${c}. Com quantos ficou?`)], null, big, a - b + c, kp(), { dica: `Primeiro ${faixa([`${a} − ${b}`])}<br>depois ${faixa([`+ ${c}`])}` }); },
         () => { const g = pickR([2, 3, 4, 5]), e = 2 + rnd(L > 1 ? 8 : 5); return numEx([S(`${g * e} figurinhas foram divididas igualmente entre ${g} crianças. Quantas cada uma ganhou?`)], null, big, e, kp(), { dica: faixa([`${g * e} ÷ ${g}`]) + '<br>' + faixa([`${g} × ❓ = ${g * e}`]) }); },
         () => { const a = 5 + rnd(L > 1 ? 40 : 15), d = 3 + rnd(L > 1 ? 30 : 10); return numEx([S(`Um trem tem ${a} vagões. Outro tem ${a + d}. Quantos vagões a mais tem o segundo?`)], null, big, d, kp(), { dica: faixa([`${a + d} − ${a}`]) }); }])(); },
+    () => genDinheiro(six, L, kp()), () => genMedidas(six, L, kp()),
   ];
   const faz = x => { NIV = nv('mat:' + x); L = Math.max(0, Math.min(3, (six ? 0 : 1) + (k >= 3 ? 1 : 0) + (test ? 1 : 0) + NIV)); return assunto({ ...G[x](), k: ['m:' + x] }, 'mat:' + x, () => mk(x)); }, mk = x => novo(us, () => faz(x));
   if (only) return only.map(mk);
@@ -461,7 +527,9 @@ function mathTeach(u, six) { const T = [
     [blocks(6, { per: 3, c: COLS[1] }), six ? 'Repartir é dividir igualzinho: 6 blocos para 2 amigos, cada um ganha 3!' : 'Dividir é repartir em partes iguais: 6 dividido por 2 é 3.'],
     [clockSVG(3, six ? 0 : 30), six ? 'O ponteiro pequeno mostra a hora. Aqui ele aponta para o 3: são 3 horas!' : 'O ponteiro pequeno mostra a hora e o grande, os minutos. No 6 são 30 minutos: 3 e meia, 3:30.'],
     [six ? shapeSVG(3) : fracSVG(4, 1), six ? 'O triângulo tem 3 lados. O quadrado tem 4!' : 'A barra tem 4 partes iguais e 1 está pintada: isso é um quarto, 1/4.'],
-    ['<span class="big" style="font-size:60px">🧩</span>', six ? 'Nas historinhas, ganhar é somar e perder é tirar!' : 'Leia com calma, descubra o que acontece primeiro e faça uma conta de cada vez.']];
+    ['<span class="big" style="font-size:60px">🧩</span>', six ? 'Nas historinhas, ganhar é somar e perder é tirar!' : 'Leia com calma, descubra o que acontece primeiro e faça uma conta de cada vez.'],
+    [six ? grana([1, 1, 2]) : grana([10, 5, 1]), six ? 'Cada moeda aqui vale 1 real. Duas moedas valem o mesmo que uma nota de 2 reais!' : 'Some as notas e as moedas: 10 mais 5 mais 1 dá 16 reais. Troco é o que sobra depois de pagar.'],
+    [regua(0, 6, 10), six ? 'Medir é descobrir o tamanho. A ponta do lápis chega no 6: ele mede 6 quadradinhos!' : 'Este lápis mede 6 centímetros. Um metro tem 100 centímetros, e uma semana tem 7 dias!']];
   const [q, t] = T[u]; return { t: 'teach', ins: [S('Aprenda!')], q, text: t }; }
 const typable = w => /^[a-z]{2,8}$/.test(w[0]);
 /* figuras que servem para mais de uma palavra não aparecem juntas ("please" e "thank you" usam mãozinhas e carinhas parecidas) */
@@ -507,7 +575,8 @@ function genEng(u, k, test) { const p = P(), six = p.age <= 6, U = EN[u], N = te
 
 /* ---------- Bíblia: histórias e valores ----------
    Cada pergunta: [nível, pergunta, resposta, [erradas], referência]. Nível 1: até 6 anos (com figuras); 1 e 2: 7 a 9; 2 e 3: 10 a 12. Textos próprios. */
-const BIB = [{ t: 'Histórias e valores', e: '📖' }];
+const BIB = [{ t: 'Histórias e valores', e: '📖' }, { t: 'Gente de fé e coragem', e: '⭐' }, { t: 'Jesus e os primeiros cristãos', e: '🕊️' }];   /* cada unidade usa 5 temas de BT, na ordem */
+const temasBib = u => [0, 1, 2, 3, 4].map(i => u * 5 + i);
 const BT = [
   { e: '🚢🌈', a: 'Deus criou tudo: a luz, o mar, as plantas, os animais e as pessoas. Depois, Noé obedeceu a Deus e fez uma arca!', o: ['História de Noé', ['Arca', 'Chuva', 'Pomba', 'Arco-íris']], q: [
     [1, 'Quem criou o céu e a terra?', '✨ Deus', ['👑 Um rei', '💂 Um soldado', '🦁 Um leão'], 'Gênesis 1:1'],
@@ -527,7 +596,16 @@ const BT = [
     [3, 'Em que montes a arca parou?', 'Ararate', ['Sinai', 'Carmelo', 'Oliveiras'], 'Gênesis 8:4'],
     [3, 'Em que dia da criação Deus fez o sol, a lua e as estrelas?', 'No quarto dia', ['No primeiro dia', 'No segundo dia', 'No sexto dia'], 'Gênesis 1:14-19'],
     [3, 'Qual era o comprimento da arca?', '300 côvados', ['50 côvados', '30 côvados', '1.000 côvados'], 'Gênesis 6:15'],
-    [3, 'O que Noé construiu depois de sair da arca?', 'Um altar', ['Uma cidade', 'Um poço', 'Uma ponte'], 'Gênesis 8:20']] },
+    [3, 'O que Noé construiu depois de sair da arca?', 'Um altar', ['Uma cidade', 'Um poço', 'Uma ponte'], 'Gênesis 8:20'],
+    [3, 'Com o que Deus formou o primeiro homem?', 'Com o pó da terra', ['Com madeira', 'Com água do mar', 'Com ouro'], 'Gênesis 2:7'],
+    [3, 'Como se chamava o jardim onde Deus colocou o homem?', 'Éden', ['Getsêmani', 'Carmelo', 'Canaã'], 'Gênesis 2:8'],
+    [3, 'Quem foi a pessoa que mais viveu, segundo a Bíblia?', 'Matusalém', ['Noé', 'Abraão', 'Moisés'], 'Gênesis 5:27'],
+    [3, 'Quantas pessoas da família de Noé entraram na arca, contando com ele?', '8', ['4', '6', '12'], 'Gênesis 7:13'],
+    [3, 'Quantos andares tinha a arca?', '3', ['1', '2', '7'], 'Gênesis 6:16'],
+    [3, 'O que Deus fez no sexto dia da criação?', 'Os animais da terra e as pessoas', ['O sol e a lua', 'Os peixes e as aves', 'As plantas e as árvores'], 'Gênesis 1:24-27'],
+    [3, 'À imagem de quem as pessoas foram criadas?', 'De Deus', ['Dos anjos', 'Das estrelas', 'Dos animais'], 'Gênesis 1:27'],
+    [3, 'O que Deus confundiu na torre de Babel?', 'A língua das pessoas', ['O caminho das águas', 'As cores do céu', 'Os meses do ano'], 'Gênesis 11:7-9'],
+    [3, 'De que cidade Abraão saiu para seguir a promessa de Deus?', 'Ur', ['Roma', 'Jericó', 'Nazaré'], 'Gênesis 11:31']] },
   { e: '🧥🌊', a: 'José perdoou os irmãos e cuidou deles. Muito tempo depois, Deus usou Moisés para tirar o povo do Egito!', o: ['História de Moisés', ['Cesto no rio', 'Arbusto em fogo', 'Mar aberto', 'Mandamentos']], q: [
     [1, 'O que Jacó deu de presente ao seu filho José?', '🧥 Uma túnica', ['🐴 Um cavalo', '⛵ Um barco', '👑 Uma coroa'], 'Gênesis 37:3'],
     [1, 'O que José viu no sonho, junto com o sol e a lua?', '⭐ Estrelas', ['🐟 Peixes', '🐘 Elefantes', '🎈 Balões'], 'Gênesis 37:9'],
@@ -546,7 +624,16 @@ const BT = [
     [3, 'O que os irmãos de José sentiam por ele?', 'Inveja', ['Saudade', 'Orgulho', 'Pena'], 'Gênesis 37:11'],
     [3, 'Quem liderou o povo depois de Moisés?', 'Josué', ['Arão', 'Davi', 'Samuel'], 'Josué 1:1-2'],
     [3, 'Em que dia da semana o povo não encontrava o maná?', 'No sétimo dia', ['No primeiro dia', 'No terceiro dia', 'No quinto dia'], 'Êxodo 16:26'],
-    [3, 'O que o Faraó fez depois que o povo saiu do Egito?', 'Foi atrás do povo', ['Foi morar com o povo', 'Deu barcos ao povo', 'Fez uma festa'], 'Êxodo 14:5-8']] },
+    [3, 'O que o Faraó fez depois que o povo saiu do Egito?', 'Foi atrás do povo', ['Foi morar com o povo', 'Deu barcos ao povo', 'Fez uma festa'], 'Êxodo 14:5-8'],
+    [3, 'Quantos filhos homens Jacó teve?', '12', ['7', '10', '15'], 'Gênesis 35:22-26'],
+    [3, 'Quem era o irmão mais novo de José?', 'Benjamim', ['Rúben', 'Judá', 'Levi'], 'Gênesis 43:29'],
+    [3, 'Quem comprou José quando ele chegou ao Egito?', 'Potifar', ['Faraó', 'Labão', 'Golias'], 'Gênesis 39:1'],
+    [3, 'Como se chamava a esposa de Moisés?', 'Zípora', ['Miriã', 'Raquel', 'Rebeca'], 'Êxodo 2:21'],
+    [3, 'Como se chamava a irmã de Moisés e Arão?', 'Miriã', ['Raquel', 'Rute', 'Débora'], 'Êxodo 15:20'],
+    [3, 'Como Arão e Hur ajudaram Moisés quando ele ficou cansado?', 'Seguraram os braços dele', ['Trouxeram um cavalo', 'Subiram o monte no lugar dele', 'Mandaram o povo embora'], 'Êxodo 17:12'],
+    [3, 'O que guiava o povo durante o dia no deserto?', 'Uma coluna de nuvem', ['Uma estrela', 'Uma águia', 'Um mapa'], 'Êxodo 13:21'],
+    [3, 'Quantos anos o povo andou pelo deserto?', '40', ['7', '12', '100'], 'Números 14:33'],
+    [3, 'Quem escondeu os dois espiões em Jericó?', 'Raabe', ['Ester', 'Noemi', 'Marta'], 'Josué 2:1-4']] },
   { e: '🐑🦁', a: 'Davi era um pastor corajoso. Daniel orava todos os dias. E Jonas aprendeu a obedecer a Deus!', o: ['História de Jonas', ['Barco', 'Tempestade', 'Grande peixe', 'Nínive']], q: [
     [1, 'De que animais Davi cuidava?', '🐑 Ovelhas', ['🐘 Elefantes', '🐟 Peixes', '🐔 Galinhas'], '1 Samuel 16:11'],
     [1, 'O que Davi usou contra o gigante Golias?', '🌑 Uma pedra', ['🏹 Uma flecha', '🔨 Um martelo', '🧵 Uma corda'], '1 Samuel 17:49-50'],
@@ -565,7 +652,16 @@ const BT = [
     [3, 'Que rei tentou livrar Daniel dos leões e não conseguiu?', 'Dario', ['Davi', 'Salomão', 'Saul'], 'Daniel 6:9-14'],
     [3, 'Para onde Jonas queria fugir?', 'Társis', ['Nínive', 'Egito', 'Belém'], 'Jonas 1:3'],
     [3, 'Como Davi disse que enfrentaria Golias?', 'Em nome do Senhor', ['Com a armadura de Saul', 'Com um exército', 'Com um cavalo veloz'], '1 Samuel 17:45'],
-    [3, 'O que o povo de Nínive fez ao ouvir Jonas?', 'Arrependeu-se', ['Expulsou Jonas', 'Fugiu para o mar', 'Não deu atenção'], 'Jonas 3:5-10']] },
+    [3, 'O que o povo de Nínive fez ao ouvir Jonas?', 'Arrependeu-se', ['Expulsou Jonas', 'Fugiu para o mar', 'Não deu atenção'], 'Jonas 3:5-10'],
+    [3, 'Que instrumento Davi tocava para acalmar o rei Saul?', 'Harpa', ['Tambor', 'Trombeta', 'Flauta'], '1 Samuel 16:23'],
+    [3, 'Que filho de Davi construiu o templo em Jerusalém?', 'Salomão', ['Absalão', 'Saul', 'Josias'], '1 Reis 6:1'],
+    [3, 'Em que cidade morava a família de Davi?', 'Belém', ['Nínive', 'Babilônia', 'Jericó'], '1 Samuel 17:12'],
+    [3, 'O que Daniel pediu para comer e beber no palácio?', 'Legumes e água', ['Carne e vinho', 'Pão e leite', 'Peixe e mel'], 'Daniel 1:12'],
+    [3, 'Quem foi jogado na fornalha e não se queimou?', 'Sadraque, Mesaque e Abede-Nego', ['Pedro, Tiago e João', 'Sem, Cam e Jafé', 'Davi, Saul e Samuel'], 'Daniel 3:23-27'],
+    [3, 'Que profeta subiu ao céu num redemoinho, com um carro de fogo?', 'Elias', ['Isaías', 'Jonas', 'Samuel'], '2 Reis 2:11'],
+    [3, 'Quantos dias Jonas disse que faltavam para Nínive?', '40', ['3', '7', '100'], 'Jonas 3:4'],
+    [3, 'Quem animou o povo a reconstruir os muros de Jerusalém?', 'Neemias', ['Noé', 'Sansão', 'Jonas'], 'Neemias 2:17'],
+    [3, 'Quem pediu a Deus um filho e o levou para servir no templo?', 'Ana', ['Sara', 'Marta', 'Ester'], '1 Samuel 1:27-28']] },
   { e: '⭐🍞', a: 'Jesus nasceu em Belém. Ele ensinou, curou, ajudou as pessoas e recebeu as crianças com carinho!', o: ['A vida de Jesus', ['Manjedoura', 'Doze apóstolos', 'Cruz', 'Ressurreição']], q: [
     [1, 'Onde Maria deitou o bebê Jesus?', '🌾 Na manjedoura', ['👑 Em um trono', '🧺 Em um cesto, no rio', '⛵ Em um barco'], 'Lucas 2:7'],
     [1, 'A quem o anjo contou, no campo, que Jesus nasceu?', '🐑 Aos pastores', ['💂 Aos soldados', '🎣 Aos pescadores', '👑 Ao rei'], 'Lucas 2:8-11'],
@@ -584,7 +680,16 @@ const BT = [
     [3, 'Qual era o trabalho de Mateus quando Jesus o chamou?', 'Cobrador de impostos', ['Pescador', 'Pastor de ovelhas', 'Soldado'], 'Mateus 9:9'],
     [3, 'Na parábola, onde o homem sábio construiu a casa?', 'Sobre a rocha', ['Sobre a areia', 'Na beira do mar', 'No deserto'], 'Mateus 7:24'],
     [3, 'Quais são os dois maiores mandamentos, segundo Jesus?', 'Amar a Deus e ao próximo', ['Trabalhar e descansar', 'Ler e escrever', 'Ser forte e famoso'], 'Mateus 22:37-39'],
-    [3, 'O que as mulheres viram ao entrar no túmulo de Jesus?', 'Que estava vazio', ['Que estava fechado', 'Um tesouro', 'Muitos soldados'], 'Lucas 24:1-3']] },
+    [3, 'O que as mulheres viram ao entrar no túmulo de Jesus?', 'Que estava vazio', ['Que estava fechado', 'Um tesouro', 'Muitos soldados'], 'Lucas 24:1-3'],
+    [3, 'Quem batizou Jesus?', 'João Batista', ['Pedro', 'Mateus', 'Zaqueu'], 'Mateus 3:13-15'],
+    [3, 'Para onde José e Maria levaram Jesus para protegê-lo de Herodes?', 'Egito', ['Roma', 'Grécia', 'Babilônia'], 'Mateus 2:13-14'],
+    [3, 'Que idade Jesus tinha quando conversou com os mestres no templo?', '12 anos', ['5 anos', '8 anos', '20 anos'], 'Lucas 2:42-46'],
+    [3, 'Que amigo de Betânia Jesus trouxe de volta à vida?', 'Lázaro', ['Zaqueu', 'Mateus', 'Barnabé'], 'João 11:43-44'],
+    [3, 'Que discípulo andou sobre as águas até Jesus?', 'Pedro', ['João', 'Tomé', 'André'], 'Mateus 14:29'],
+    [3, 'Quem emprestou o túmulo onde Jesus foi colocado?', 'José de Arimateia', ['Nicodemos', 'Pilatos', 'Simão'], 'Mateus 27:57-60'],
+    [3, 'Que discípulo só acreditou depois de ver Jesus vivo?', 'Tomé', ['Filipe', 'André', 'Tiago'], 'João 20:24-29'],
+    [3, 'Quais são os quatro Evangelhos?', 'Mateus, Marcos, Lucas e João', ['Pedro, Paulo, Tiago e João', 'Gênesis, Êxodo, Rute e Ester', 'Isaías, Daniel, Jonas e Amós'], 'Mateus a João'],
+    [3, 'O que Jesus lavou para ensinar os discípulos a servir?', 'Os pés deles', ['As roupas deles', 'Os pratos', 'Os barcos'], 'João 13:5-15']] },
   { e: '❤️🤝', a: 'A Bíblia ensina a amar, perdoar, dizer a verdade, dividir e confiar em Deus. Vamos praticar?', o: ['História de José', ['Túnica', 'Vendido pelos irmãos', 'Governador do Egito', 'Perdão']], q: [
     [1, 'Quem Jesus nos ensinou a amar como a nós mesmos?', '🤗 O próximo', ['💰 O dinheiro', '🧸 Os brinquedos', '👑 Só os reis'], 'Marcos 12:31'],
     [1, 'Um amigo errou com você. O que a Bíblia ensina?', '🤝 Perdoar', ['👊 Bater', '😠 Guardar raiva', '🤥 Mentir'], 'Efésios 4:32'],
@@ -603,7 +708,208 @@ const BT = [
     [3, 'O que Salomão pediu a Deus para governar bem?', 'Sabedoria', ['Riqueza', 'Vida longa', 'Um exército'], '1 Reis 3:9-12'],
     [3, 'Entre a fé, a esperança e o amor, qual é o maior?', 'O amor', ['A fé', 'A esperança', 'São iguais'], '1 Coríntios 13:13'],
     [3, 'Quem prometeu ficar com a sogra, Noemi, aonde ela fosse?', 'Rute', ['Ester', 'Sara', 'Maria'], 'Rute 1:16'],
-    [3, 'Que rainha teve coragem de pedir ao rei pela vida do seu povo?', 'Ester', ['Rute', 'Débora', 'Miriã'], 'Ester 7:3']] },
+    [3, 'Que rainha teve coragem de pedir ao rei pela vida do seu povo?', 'Ester', ['Rute', 'Débora', 'Miriã'], 'Ester 7:3'],
+    [3, 'Na armadura de Deus, o que é o escudo?', 'A fé', ['A força', 'A fama', 'A espada'], 'Efésios 6:16'],
+    [3, 'Complete: a tua palavra é lâmpada para os meus…', 'pés', ['olhos', 'sonhos', 'amigos'], 'Salmos 119:105'],
+    [3, 'Onde Jesus ensinou a guardar os nossos tesouros?', 'No céu', ['No banco', 'Debaixo da terra', 'No templo'], 'Mateus 6:20'],
+    [3, 'Como é a pessoa que Deus ama ver repartindo?', 'A que dá com alegria', ['A que dá para aparecer', 'A que dá reclamando', 'A que dá só o que sobra'], '2 Coríntios 9:7'],
+    [3, 'Segundo Tiago, como é a fé que não vira atitude?', 'Morta', ['Forte', 'Perfeita', 'Secreta'], 'Tiago 2:17'],
+    [3, 'O que Dorcas fazia para ajudar as viúvas?', 'Roupas', ['Barcos', 'Casas', 'Remédios'], 'Atos 9:39'],
+    [3, 'Quem ensinou a fé a Timóteo desde pequeno?', 'A avó e a mãe', ['O rei', 'Um soldado', 'Um vizinho'], '2 Timóteo 1:5'],
+    [3, 'Segundo Tiago, para o que devemos estar sempre prontos?', 'Para ouvir', ['Para discutir', 'Para reclamar', 'Para vencer'], 'Tiago 1:19'],
+    [3, 'O que Paulo e Silas fizeram na prisão, à meia-noite?', 'Oraram e cantaram', ['Fugiram pela janela', 'Brigaram com o guarda', 'Escreveram uma carta'], 'Atos 16:25']] },
+/* unidade 2: Gente de fé e coragem */
+  { e: '⭐🏕️', a: 'Deus chamou Abraão para uma terra nova e prometeu uma família tão grande quanto as estrelas do céu. Abraão e Sara confiaram!', o: ['História de Abraão', ['Deus chama', 'A viagem', 'A promessa', 'Nasce Isaque']], q: [
+    [1, 'Quem Deus chamou para ir a uma terra nova?', '🧔 Abraão', ['👑 Faraó', '💪 Golias', '🐟 Jonas'], 'Gênesis 12:1'],
+    [1, 'O que Deus mandou Abraão olhar no céu?', '⭐ As estrelas', ['☁️ As nuvens', '🎈 Os balões', '✈️ Os aviões'], 'Gênesis 15:5'],
+    [1, 'Onde Abraão morava enquanto viajava?', '⛺ Em tendas', ['🏰 Em um castelo', '🚢 Em um navio', '🏢 Em um prédio'], 'Hebreus 11:9'],
+    [1, 'O que Deus deu a Abraão e Sara quando já eram velhinhos?', '👶 Um filho', ['👑 Uma coroa', '🐘 Um elefante', '🏰 Um palácio'], 'Gênesis 21:2'],
+    [1, 'Como se chamava o filho de Abraão e Sara?', '😄 Isaque', ['🌊 Moisés', '🚢 Noé', '🎵 Davi'], 'Gênesis 21:3'],
+    [1, 'Em que animais as pessoas viajavam pelo deserto?', '🐫 Camelos', ['🐧 Pinguins', '🐟 Peixes', '🐋 Baleias'], 'Gênesis 24:10'],
+    [1, 'O que Abraão ofereceu às três visitas?', '🍞 Comida e água', ['🎁 Brinquedos', '👞 Sapatos', '📖 Livros'], 'Gênesis 18:4-5'],
+    [1, 'O que Sara fez quando ouviu que teria um bebê?', '😂 Riu', ['😴 Dormiu', '🏃 Fugiu', '🎵 Cantou'], 'Gênesis 18:12'],
+    [2, 'Como se chamava a esposa de Abraão?', 'Sara', ['Raquel', 'Rute', 'Ester'], 'Gênesis 17:15'],
+    [2, 'O que quer dizer o nome Isaque?', 'Riso', ['Força', 'Estrela', 'Viagem'], 'Gênesis 21:6'],
+    [2, 'Quem era o sobrinho que viajou com Abraão?', 'Ló', ['Esaú', 'Arão', 'Saul'], 'Gênesis 12:5'],
+    [2, 'Os pastores de Abraão e de Ló brigavam por espaço. O que Abraão fez?', 'Deixou Ló escolher primeiro', ['Mandou Ló embora sem nada', 'Escolheu a melhor parte', 'Começou uma guerra'], 'Gênesis 13:8-9'],
+    [2, 'O que Rebeca fez para ajudar o servo de Abraão?', 'Deu água a ele e aos camelos', ['Deu a ele um cavalo', 'Cantou uma música', 'Mostrou o caminho do mar'], 'Gênesis 24:18-19'],
+    [3, 'Quantos anos Abraão tinha quando Isaque nasceu?', '100', ['50', '75', '120'], 'Gênesis 21:5'],
+    [3, 'Quem foram os dois filhos gêmeos de Isaque?', 'Esaú e Jacó', ['Caim e Abel', 'José e Benjamim', 'Moisés e Arão'], 'Gênesis 25:24-26'],
+    [3, 'Que nome novo Deus deu a Jacó?', 'Israel', ['Isaías', 'Canaã', 'Judá'], 'Gênesis 32:28'],
+    [3, 'O que Jacó viu em sonho, ligando a terra ao céu?', 'Uma escada', ['Um arco', 'Uma ponte de pedra', 'Um rio'], 'Gênesis 28:12'],
+    [3, 'Segundo a carta aos Hebreus, por que Abraão obedeceu sem saber para onde ia?', 'Porque tinha fé', ['Porque tinha um mapa', 'Porque estava com pressa', 'Porque o rei mandou'], 'Hebreus 11:8']] },
+  { e: '🎺🔥', a: 'Josué levou o povo até a terra prometida. Depois, Deus usou pessoas comuns, como Débora e Gideão, para ajudar o seu povo.', o: ['História de Jericó', ['Os dois homens', 'O rio Jordão', 'As voltas', 'O muro cai']], q: [
+    [1, 'O que caiu quando o povo gritou em Jericó?', '🧱 Os muros', ['🌳 As árvores', '⭐ As estrelas', '🌧️ A chuva'], 'Josué 6:20'],
+    [1, 'Que som os sacerdotes fizeram em volta de Jericó?', '🎺 Trombetas', ['🎹 Piano', '🎸 Violão', '🔔 Sinos'], 'Josué 6:4'],
+    [1, 'O que Deus disse a Josué?', '💪 Seja corajoso', ['😴 Vá dormir', '🏃 Fuja', '🤐 Fique triste'], 'Josué 1:9'],
+    [1, 'De que cor era o cordão na janela de Raabe?', '🔴 Vermelho', ['🔵 Azul', '⚫ Preto', '⚪ Branco'], 'Josué 2:18'],
+    [1, 'O que o povo atravessou para chegar à terra prometida?', '🌊 Um rio', ['🌋 Um vulcão', '🌉 Uma ponte', '❄️ A neve'], 'Josué 3:17'],
+    [1, 'O que os soldados de Gideão levavam na mão?', '🎺 Trombetas', ['🎈 Balões', '⚽ Bolas', '☂️ Guarda-chuvas'], 'Juízes 7:16'],
+    [1, 'Sansão era conhecido por ser muito…', '💪 forte', ['🐢 lento', '🐜 pequeno', '😴 dorminhoco'], 'Juízes 14:6'],
+    [1, 'O que Gideão pôs no chão para pedir um sinal a Deus?', '🐑 Lã de ovelha', ['🍎 Uma maçã', '📖 Um livro', '👑 Uma coroa'], 'Juízes 6:37'],
+    [2, 'Em que dia os muros de Jericó caíram?', 'No sétimo dia', ['No primeiro dia', 'No terceiro dia', 'No décimo dia'], 'Josué 6:15-20'],
+    [2, 'Quantas pedras o povo pegou no rio Jordão para lembrar?', '12', ['3', '7', '40'], 'Josué 4:3'],
+    [2, 'Débora ajudava o povo a resolver problemas. O que ela era?', 'Juíza e profetisa', ['Rainha', 'Cozinheira do rei', 'Pastora de camelos'], 'Juízes 4:4-5'],
+    [2, 'Onde Débora ficava para atender o povo?', 'Debaixo de uma palmeira', ['Dentro de um barco', 'No alto de uma torre', 'Em uma caverna'], 'Juízes 4:5'],
+    [2, 'Que frase Josué disse sobre a família dele?', 'Eu e a minha casa serviremos ao Senhor', ['Cada um cuida só de si', 'Vamos voltar para o Egito', 'Ninguém é mais forte que nós'], 'Josué 24:15'],
+    [3, 'Quantos homens ficaram com Gideão no final?', '300', ['3.000', '30', '10.000'], 'Juízes 7:7'],
+    [3, 'Por que Deus deixou Gideão com tão poucos homens?', 'Para todos saberem que a vitória veio de Deus', ['Porque a comida tinha acabado', 'Porque os outros eram fracos', 'Porque o caminho era estreito'], 'Juízes 7:2'],
+    [3, 'O que Gideão estava fazendo quando o anjo apareceu?', 'Batendo o trigo escondido', ['Pescando no rio', 'Construindo um muro', 'Cuidando de camelos'], 'Juízes 6:11'],
+    [3, 'Quem Débora chamou para ir à batalha contra Sísera?', 'Baraque', ['Calebe', 'Boaz', 'Eli'], 'Juízes 4:6'],
+    [3, 'Aos 85 anos, quem pediu a Josué a região das montanhas?', 'Calebe', ['Gideão', 'Arão', 'Ló'], 'Josué 14:10-12']] },
+  { e: '🌾👂', a: 'Rute foi amiga fiel de Noemi. Ana orou por um filho, e Samuel aprendeu a ouvir a voz de Deus ainda menino.', o: ['História de Samuel', ['Ana ora', 'Nasce Samuel', 'Vai morar com Eli', 'Deus chama Samuel']], q: [
+    [1, 'O que Rute colhia no campo?', '🌾 Espigas', ['🍍 Abacaxis', '🍕 Pizzas', '🌹 Rosas'], 'Rute 2:2-3'],
+    [1, 'Rute não deixou Noemi sozinha. Como é uma amiga assim?', '💛 Fiel', ['😠 Brava', '😴 Cansada', '🤥 Mentirosa'], 'Rute 1:16'],
+    [1, 'O que Ana pediu a Deus?', '👶 Um filho', ['👑 Uma coroa', '🐪 Um camelo', '🏰 Um castelo'], '1 Samuel 1:11'],
+    [1, 'Quem chamou Samuel à noite?', '✨ Deus', ['🦁 Um leão', '👑 O rei', '🌬️ O vento'], '1 Samuel 3:4'],
+    [1, 'O que Samuel estava fazendo quando Deus chamou?', '🛏️ Estava deitado', ['🍎 Estava comendo', '🏊 Estava nadando', '⚽ Estava jogando'], '1 Samuel 3:3'],
+    [1, 'O que Samuel respondeu a Deus?', '👂 Estou ouvindo', ['😴 Estou dormindo', '🙉 Não quero ouvir', '🏃 Vou fugir'], '1 Samuel 3:10'],
+    [1, 'O que Samuel abria todas as manhãs?', '🚪 As portas', ['🎁 Os presentes', '☂️ O guarda-chuva', '📦 As caixas'], '1 Samuel 3:15'],
+    [1, 'Que roupa a mãe de Samuel fazia para ele todo ano?', '👕 Uma túnica', ['👞 Um sapato', '🧤 Uma luva', '👓 Uns óculos'], '1 Samuel 2:19'],
+    [2, 'Quem era Noemi para Rute?', 'A sogra', ['A irmã', 'A filha', 'A professora'], 'Rute 1:4-6'],
+    [2, 'Quem deixou Rute colher no campo e foi bondoso com ela?', 'Boaz', ['Saul', 'Eli', 'Golias'], 'Rute 2:8-9'],
+    [2, 'Quantas vezes Samuel correu até Eli naquela noite?', '3', ['1', '5', '10'], '1 Samuel 3:8'],
+    [2, 'Complete: “O teu povo será o meu povo, e o teu Deus será o meu…”', 'Deus', ['rei', 'amigo', 'caminho'], 'Rute 1:16'],
+    [2, 'Como Ana orou na casa de Deus?', 'Em voz bem baixinha', ['Gritando', 'Tocando tambor', 'Dançando na rua'], '1 Samuel 1:13'],
+    [3, 'De que rei Rute foi bisavó?', 'Davi', ['Saul', 'Salomão', 'Herodes'], 'Rute 4:17'],
+    [3, 'De que terra Rute vinha?', 'Moabe', ['Egito', 'Nínive', 'Grécia'], 'Rute 1:4'],
+    [3, 'Que cidade recebeu Noemi e Rute na época da colheita?', 'Belém', ['Jericó', 'Damasco', 'Roma'], 'Rute 1:22'],
+    [3, 'Quem Samuel ungiu como o primeiro rei de Israel?', 'Saul', ['Davi', 'Salomão', 'Josias'], '1 Samuel 10:1'],
+    [3, 'Samuel levantou uma pedra e a chamou de Ebenézer. O que ela lembrava?', 'Que Deus tinha ajudado até ali', ['Que ali havia ouro', 'Que ali morava um rei', 'Que o rio era fundo'], '1 Samuel 7:12']] },
+  { e: '🔥🐦', a: 'Elias e Eliseu eram profetas, pessoas que contavam ao povo o que Deus dizia. Deus cuidou deles de jeitos surpreendentes!', o: ['História de Elias', ['Falta chuva', 'Os corvos trazem comida', 'O fogo desce', 'A chuva volta']], q: [
+    [1, 'Que aves levaram comida para Elias?', '🐦 Corvos', ['🐧 Pinguins', '🦆 Patos', '🐔 Galinhas'], '1 Reis 17:6'],
+    [1, 'O que os corvos levavam para Elias?', '🍞 Pão e carne', ['🍦 Sorvete', '🍿 Pipoca', '🍬 Balas'], '1 Reis 17:6'],
+    [1, 'O que desceu do céu sobre o altar de Elias?', '🔥 Fogo', ['❄️ Neve', '🎈 Balões', '🍂 Folhas'], '1 Reis 18:38'],
+    [1, 'O que voltou a cair depois que Elias orou?', '🌧️ Chuva', ['⭐ Estrelas', '🌸 Flores', '🍎 Maçãs'], '1 Reis 18:45'],
+    [1, 'Em que Elias subiu para o céu?', '🌪️ Num redemoinho', ['✈️ Num avião', '🚲 Numa bicicleta', '⛵ Num barco'], '2 Reis 2:11'],
+    [1, 'Uma viúva dividiu com Elias o que ela tinha. O que era?', '🍞 Pão', ['💍 Um anel', '👑 Uma coroa', '🐪 Um camelo'], '1 Reis 17:13-15'],
+    [1, 'O que Naamã fez para ficar curado?', '🌊 Mergulhou no rio', ['🏃 Correu muito', '🍯 Comeu mel', '⛰️ Subiu o monte'], '2 Reis 5:14'],
+    [1, 'O que não acabou nas vasilhas da viúva que Eliseu ajudou?', '🏺 O azeite', ['🥛 O leite', '🍯 O mel', '🍇 O suco'], '2 Reis 4:3-6'],
+    [2, 'Quantas vezes Naamã mergulhou no rio Jordão?', '7', ['1', '3', '40'], '2 Reis 5:14'],
+    [2, 'Quem contou que havia um profeta que podia ajudar Naamã?', 'Uma menina', ['Um rei', 'Um soldado', 'Um vendedor'], '2 Reis 5:2-3'],
+    [2, 'Quem continuou o trabalho de Elias?', 'Eliseu', ['Jonas', 'Saul', 'Pedro'], '2 Reis 2:9-15'],
+    [2, 'Em que monte Elias orou e o fogo desceu?', 'Carmelo', ['Sinai', 'Ararate', 'Das Oliveiras'], '1 Reis 18:19-20'],
+    [2, 'Elias ficou cansado e triste. O que o anjo levou para ele?', 'Pão e água', ['Uma espada', 'Uma capa nova', 'Um cavalo'], '1 Reis 19:5-6'],
+    [3, 'Depois do vento, do terremoto e do fogo, como Deus falou com Elias?', 'Numa voz suave', ['Num trovão', 'Num sonho com leões', 'Numa carta'], '1 Reis 19:11-13'],
+    [3, 'Que objeto de Elias ficou com Eliseu?', 'A capa', ['A harpa', 'A espada', 'O cajado'], '2 Reis 2:13'],
+    [3, 'Por que Naamã quase não mergulhou no rio?', 'Achou o pedido simples demais', ['Não sabia nadar', 'O rio estava seco', 'Tinha medo de peixes'], '2 Reis 5:11-13'],
+    [3, 'O que Eliseu pediu a Deus para o seu ajudante assustado?', 'Que os olhos dele se abrissem', ['Que ele ganhasse um cavalo', 'Que ele dormisse', 'Que ele voltasse para casa'], '2 Reis 6:17'],
+    [3, 'Que rei governava Israel no tempo de Elias?', 'Acabe', ['Davi', 'Ciro', 'Herodes'], '1 Reis 16:29-30']] },
+  { e: '👑🧱', a: 'Ester foi corajosa e ajudou a salvar o seu povo. Esdras e Neemias ajudaram o povo a recomeçar em Jerusalém.', o: ['História de Neemias', ['Notícia triste', 'O pedido ao rei', 'O povo constrói', 'A festa']], q: [
+    [1, 'O que Ester se tornou?', '👑 Rainha', ['🍳 Cozinheira', '🐑 Pastora', '⛵ Pescadora'], 'Ester 2:17'],
+    [1, 'O que Ester fez pelo seu povo?', '🗣️ Falou com o rei', ['🏃 Fugiu', '😴 Dormiu', '🙈 Se escondeu'], 'Ester 7:3'],
+    [1, 'O que Neemias reconstruiu?', '🧱 Um muro', ['🚢 Um navio', '🎡 Um parque', '🚲 Uma bicicleta'], 'Neemias 2:17'],
+    [1, 'Quem ajudou Neemias a construir?', '👪 As famílias', ['🤖 Os robôs', '🐘 Os elefantes', '🙅 Ninguém'], 'Neemias 3'],
+    [1, 'O que Neemias fez antes de falar com o rei?', '🙏 Orou', ['😡 Gritou', '🍰 Comeu bolo', '🏃 Fugiu'], 'Neemias 2:4'],
+    [1, 'O que Esdras leu para todo o povo?', '📖 O livro de Deus', ['📰 O jornal', '🍲 Uma receita', '🗺️ Um mapa'], 'Neemias 8:2-3'],
+    [1, 'Como o povo ficou quando o muro ficou pronto?', '🎉 Alegre', ['😡 Bravo', '😴 Com sono', '😨 Com medo'], 'Neemias 12:43'],
+    [1, 'O que o rei estendeu para Ester se aproximar?', '✨ Um cetro de ouro', ['🍎 Uma maçã', '🎈 Um balão', '📖 Um livro'], 'Ester 5:2'],
+    [2, 'Quem cuidou de Ester como filha?', 'Mordecai', ['Hamã', 'Neemias', 'Daniel'], 'Ester 2:7'],
+    [2, 'Qual era o trabalho de Neemias no palácio?', 'Servir a bebida do rei', ['Cuidar dos cavalos', 'Pintar as paredes', 'Tocar harpa'], 'Neemias 1:11'],
+    [2, 'Por que Neemias ficou triste?', 'Os muros de Jerusalém estavam destruídos', ['Ele perdeu uma coroa', 'O rei o mandou embora', 'Choveu no palácio'], 'Neemias 1:3-4'],
+    [2, 'Em quantos dias o muro ficou pronto?', '52', ['7', '100', '365'], 'Neemias 6:15'],
+    [2, 'Que festa lembra o dia em que o povo de Ester foi salvo?', 'Purim', ['Páscoa', 'Natal', 'Pentecostes'], 'Ester 9:26'],
+    [3, 'Complete: “A alegria do Senhor é a nossa…”', 'força', ['festa', 'casa', 'sorte'], 'Neemias 8:10'],
+    [3, 'O que Ester pediu ao povo antes de falar com o rei?', 'Que jejuassem três dias', ['Que fugissem à noite', 'Que juntassem ouro', 'Que escrevessem cartas'], 'Ester 4:16'],
+    [3, 'Sambalate e Tobias zombavam da obra. O que Neemias fez?', 'Orou e continuou trabalhando', ['Desistiu do muro', 'Brigou com eles', 'Voltou para o palácio'], 'Neemias 4:1-9'],
+    [3, 'Alguns ricos cobravam demais dos pobres. O que Neemias pediu?', 'Que devolvessem o que tinham tirado', ['Que cobrassem mais', 'Que saíssem da cidade', 'Que não contassem a ninguém'], 'Neemias 5:10-11'],
+    [3, 'Que rei da Pérsia deixou o povo voltar e reconstruir o templo?', 'Ciro', ['Faraó', 'Nabucodonosor', 'Saul'], 'Esdras 1:1-3']] },
+/* unidade 3: Jesus e os primeiros cristãos */
+  { e: '🌱🐑', a: 'Jesus contava histórias simples para ensinar coisas profundas. Elas se chamam parábolas.', o: ['História da ovelha perdida', ['Uma ovelha some', 'O pastor procura', 'Ele a encontra', 'Todos se alegram']], q: [
+    [1, 'O que o pastor foi procurar?', '🐑 A ovelha perdida', ['🐶 O cachorro', '🔑 A chave', '👞 O sapato'], 'Lucas 15:4'],
+    [1, 'O que o semeador jogava na terra?', '🌱 Sementes', ['🍬 Balas', '⚽ Bolas', '💎 Pedras preciosas'], 'Mateus 13:3-4'],
+    [1, 'Onde o homem sábio construiu a casa?', '⛰️ Na rocha', ['🏖️ Na areia', '🌊 No mar', '🌳 Na árvore'], 'Mateus 7:24'],
+    [1, 'O que a mulher procurou pela casa toda?', '💰 Uma moeda', ['🧸 Um ursinho', '🐱 Um gato', '🥄 Uma colher'], 'Lucas 15:8'],
+    [1, 'O que o pai fez quando o filho voltou?', '🤗 Abraçou o filho', ['🚪 Fechou a porta', '😴 Foi dormir', '🏃 Foi embora'], 'Lucas 15:20'],
+    [1, 'O que o bom samaritano fez pelo homem ferido?', '❤️ Cuidou dele', ['😂 Riu dele', '🙈 Fingiu que não viu', '🏃 Passou correndo'], 'Lucas 10:33-34'],
+    [1, 'Que semente bem pequena vira uma planta grande?', '🌿 A de mostarda', ['🥥 O coco', '🥔 A batata', '🍉 A melancia'], 'Mateus 13:31-32'],
+    [1, 'O que a mulher usou para procurar a moeda no escuro?', '🕯️ Uma lâmpada', ['🔭 Um telescópio', '☂️ Um guarda-chuva', '🎈 Um balão'], 'Lucas 15:8'],
+    [2, 'Quantas ovelhas o pastor tinha ao todo?', '100', ['10', '12', '40'], 'Lucas 15:4'],
+    [2, 'O que aconteceu com a casa feita na areia?', 'Caiu na tempestade', ['Ficou mais alta', 'Virou um castelo', 'Foi vendida'], 'Mateus 7:26-27'],
+    [2, 'Na parábola do semeador, em que terra a semente deu fruto?', 'Na terra boa', ['Entre os espinhos', 'No caminho', 'Entre as pedras'], 'Mateus 13:8'],
+    [2, 'Um homem vendeu tudo para comprar uma joia. Que joia era?', 'Uma pérola', ['Um anel', 'Uma coroa', 'Um relógio'], 'Mateus 13:45-46'],
+    [2, 'O que o filho que saiu de casa fez com o dinheiro?', 'Gastou tudo', ['Guardou tudo', 'Deu aos pobres', 'Comprou uma fazenda'], 'Lucas 15:13'],
+    [3, 'Na parábola do semeador, o que a semente representa?', 'A palavra de Deus', ['O dinheiro', 'A chuva', 'Os animais'], 'Lucas 8:11'],
+    [3, 'Na parábola dos talentos, o que fez o servo que teve medo?', 'Enterrou o dinheiro', ['Dobrou o dinheiro', 'Deu aos vizinhos', 'Comprou um campo'], 'Mateus 25:18'],
+    [3, 'Como ficou o irmão mais velho quando o mais novo voltou?', 'Com ciúme e raiva', ['Feliz e cantando', 'Com sono', 'Sem perceber nada'], 'Lucas 15:28-30'],
+    [3, 'Um servo foi perdoado, mas não perdoou o colega. O que Jesus ensinou com isso?', 'Quem foi perdoado também deve perdoar', ['Dívida nunca se perdoa', 'É melhor não ter colegas', 'Só o rei pode perdoar'], 'Mateus 18:32-35'],
+    [3, 'Por que cinco moças ficaram fora da festa de casamento?', 'Não levaram azeite para as lâmpadas', ['Esqueceram os vestidos', 'Erraram a rua', 'Não foram convidadas'], 'Mateus 25:1-10']] },
+  { e: '🐟💛', a: 'Jesus cuidava das pessoas. Ele curou doentes, acalmou a tempestade e alimentou uma multidão.', o: ['História da tempestade', ['Jesus dorme', 'Vento forte', 'Amigos aflitos', 'Mar calmo']], q: [
+    [1, 'O que Jesus acalmou com a sua voz?', '🌊 A tempestade', ['🦁 Um leão', '🔥 Uma fogueira', '🐝 Umas abelhas'], 'Marcos 4:39'],
+    [1, 'Onde Jesus dormia durante a tempestade?', '⛵ No barco', ['🏠 Em casa', '🌳 Na árvore', '⛺ Na tenda'], 'Marcos 4:38'],
+    [1, 'O que Jesus usou para alimentar a multidão?', '🐟 Pães e peixes', ['🍕 Pizza', '🍎 Maçãs', '🍰 Bolo'], 'João 6:9-11'],
+    [1, 'O que o homem cego conseguiu fazer depois que Jesus o curou?', '👀 Ver', ['✈️ Voar', '🏊 Nadar', '🎹 Tocar piano'], 'Marcos 10:51-52'],
+    [1, 'Por onde os amigos desceram o homem que não andava?', '🏠 Pelo telhado', ['🚪 Pela porta', '🌉 Pela ponte', '🌳 Pela árvore'], 'Lucas 5:19'],
+    [1, 'Sobre o que Jesus andou para chegar ao barco?', '🌊 Sobre a água', ['☁️ Sobre as nuvens', '🌉 Sobre a ponte', '❄️ Sobre o gelo'], 'Mateus 14:25'],
+    [1, 'Em que Jesus transformou a água na festa de casamento?', '🍇 Em vinho', ['🥛 Em leite', '🍯 Em mel', '🍊 Em suco de laranja'], 'João 2:9'],
+    [1, 'O que Zaqueu subiu para ver Jesus?', '🌳 Uma árvore', ['🏰 Uma torre', '🐪 Um camelo', '⛰️ Um monte'], 'Lucas 19:4'],
+    [2, 'Em que cidade aconteceu a festa de casamento com Jesus?', 'Caná', ['Roma', 'Jericó', 'Nínive'], 'João 2:1'],
+    [2, 'Quantos cestos sobraram depois que todos comeram?', '12', ['2', '5', '100'], 'João 6:13'],
+    [2, 'Jairo pediu ajuda a Jesus. Por quem ele pediu?', 'Pela filha', ['Pelo cavalo', 'Pelo vizinho', 'Pelo rei'], 'Lucas 8:41-42'],
+    [2, 'Depois da pesca enorme, o que Pedro e os amigos fizeram?', 'Deixaram tudo e seguiram Jesus', ['Venderam o barco e foram a Roma', 'Jogaram as redes fora com raiva', 'Foram morar no palácio'], 'Lucas 5:6-11'],
+    [2, 'O que disseram os amigos quando Jesus acalmou o mar?', 'Até o vento e o mar obedecem a ele!', ['Vamos voltar a dormir!', 'Precisamos de outro barco!', 'Quem trouxe o almoço?'], 'Marcos 4:41'],
+    [3, 'Como se chamava o cego que Jesus curou perto de Jericó?', 'Bartimeu', ['Barnabé', 'Tomé', 'Jairo'], 'Marcos 10:46'],
+    [3, 'Em que tocou a mulher que estava doente havia doze anos?', 'Na roupa de Jesus', ['No barco de Pedro', 'Na porta do templo', 'Na mesa da festa'], 'Marcos 5:25-29'],
+    [3, 'Um oficial romano disse que Jesus podia curar de longe. O que Jesus elogiou nele?', 'A fé', ['A força', 'A roupa', 'A riqueza'], 'Mateus 8:8-10'],
+    [3, 'Em que Pedro prestou atenção quando começou a afundar?', 'No vento forte', ['Nos peixes', 'Na lua', 'Nos outros barcos'], 'Mateus 14:30'],
+    [3, 'Quantas talhas de pedra foram enchidas de água em Caná?', '6', ['2', '10', '12'], 'João 2:6']] },
+  { e: '🌿🌅', a: 'Jesus entrou em Jerusalém, deu a sua vida por nós e, no terceiro dia, ressuscitou. Essa é a alegria da Páscoa!', o: ['História da Páscoa', ['Os ramos', 'A última ceia', 'A cruz', 'O túmulo vazio']], q: [
+    [1, 'Em que animal Jesus entrou em Jerusalém?', '🐴 Um jumentinho', ['🐘 Um elefante', '🐫 Um camelo', '🦁 Um leão'], 'Mateus 21:7'],
+    [1, 'O que o povo balançava quando Jesus chegou?', '🌿 Ramos', ['🎈 Balões', '☂️ Guarda-chuvas', '🥄 Colheres'], 'João 12:13'],
+    [1, 'O que Jesus repartiu com os amigos na ceia?', '🍞 Pão', ['🍕 Pizza', '🍎 Maçã', '🍬 Bala'], 'Lucas 22:19'],
+    [1, 'O que aconteceu no terceiro dia?', '🌅 Jesus ressuscitou', ['🌧️ Choveu muito', '😴 Todos dormiram', '🚢 Chegou um navio'], 'Lucas 24:6-7'],
+    [1, 'O que tinha sido tirado da entrada do túmulo?', '🌑 A pedra', ['🚪 Uma porta de ferro', '🌳 Uma árvore', '📦 Uma caixa'], 'Lucas 24:2'],
+    [1, 'Quem contou às mulheres que Jesus estava vivo?', '👼 Um anjo', ['👑 O rei', '🐑 Um pastor', '💂 Um soldado'], 'Mateus 28:5-6'],
+    [1, 'Como as mulheres ficaram com a notícia?', '😄 Muito alegres', ['😡 Bravas', '😴 Com sono', '😒 Sem vontade'], 'Mateus 28:8'],
+    [1, 'O que Jesus preparou para os amigos na praia?', '🐟 Peixe e pão', ['🍦 Sorvete', '🍰 Bolo', '🍿 Pipoca'], 'João 21:9'],
+    [2, 'O que o povo gritava quando Jesus entrou em Jerusalém?', 'Hosana!', ['Socorro!', 'Fogo!', 'Boa noite!'], 'João 12:13'],
+    [2, 'Em que lugar Jesus foi orar antes de ser preso?', 'No jardim do Getsêmani', ['No monte Sinai', 'No rio Jordão', 'No palácio do rei'], 'Mateus 26:36'],
+    [2, 'Quem viu Jesus no jardim e pensou que ele era o jardineiro?', 'Maria Madalena', ['Marta', 'Ester', 'Rute'], 'João 20:15'],
+    [2, 'Quantas vezes Pedro disse que não conhecia Jesus?', '3', ['1', '7', '12'], 'Lucas 22:61'],
+    [2, 'Que ave cantou depois que Pedro negou Jesus?', 'O galo', ['A coruja', 'A pomba', 'O corvo'], 'Lucas 22:60'],
+    [3, 'O que Jesus disse na cruz sobre os que o maltratavam?', 'Pai, perdoa-lhes', ['Vão embora daqui', 'Nunca vou esquecer', 'Chamem os soldados'], 'Lucas 23:34'],
+    [3, 'Para que aldeia iam os dois amigos que encontraram Jesus no caminho?', 'Emaús', ['Nazaré', 'Caná', 'Damasco'], 'Lucas 24:13'],
+    [3, 'Quando os dois amigos reconheceram Jesus?', 'Quando ele partiu o pão', ['Quando ele acenou de longe', 'Quando começou a chover', 'Quando chegaram ao mar'], 'Lucas 24:30-31'],
+    [3, 'O que Jesus perguntou três vezes a Pedro na praia?', 'Você me ama?', ['Onde está o barco?', 'Quantos peixes tem?', 'Você está com fome?'], 'João 21:15-17'],
+    [3, 'Quantos dias depois da ressurreição Jesus subiu ao céu?', '40', ['3', '12', '100'], 'Atos 1:3-9']] },
+  { e: '🕊️🏠', a: 'Depois que Jesus subiu ao céu, o Espírito Santo encheu os seus amigos de coragem. Assim nasceu a igreja!', o: ['História de Pedro na prisão', ['Pedro é preso', 'A igreja ora', 'O anjo solta Pedro', 'Pedro bate à porta']], q: [
+    [1, 'O que os amigos de Jesus fizeram juntos?', '🙏 Oraram', ['👊 Brigaram', '😴 Só dormiram', '🏃 Fugiram'], 'Atos 1:14'],
+    [1, 'O que os primeiros cristãos faziam com o que tinham?', '🤝 Repartiam', ['🙈 Escondiam', '🗑️ Jogavam fora', '😠 Negavam'], 'Atos 2:45'],
+    [1, 'Quem tirou Pedro da prisão?', '👼 Um anjo', ['🐘 Um elefante', '👑 O rei', '🐱 Um gato'], 'Atos 12:7'],
+    [1, 'O que caiu das mãos de Pedro na prisão?', '⛓️ As correntes', ['💍 Os anéis', '🧤 As luvas', '🍎 As maçãs'], 'Atos 12:7'],
+    [1, 'O que a igreja fazia enquanto Pedro estava preso?', '🙏 Orava por ele', ['🎉 Dava uma festa', '😴 Dormia', '⚽ Jogava bola'], 'Atos 12:5'],
+    [1, 'O que o homem que não andava fez depois da oração de Pedro?', '🏃 Andou e pulou', ['😴 Dormiu', '😢 Chorou de medo', '🐟 Foi pescar'], 'Atos 3:8'],
+    [1, 'O que Dorcas costurava para ajudar?', '👕 Roupas', ['⛵ Velas de barco', '⛺ Tendas', '🎈 Balões'], 'Atos 9:39'],
+    [1, 'O que apareceu sobre cada amigo de Jesus no Pentecostes?', '🔥 Como que fogo', ['❄️ Neve', '🌸 Flores', '⭐ Estrelas'], 'Atos 2:3'],
+    [2, 'O que eles ouviram no dia de Pentecostes?', 'Um som como vento forte', ['Um sino bem alto', 'Uma música de harpa', 'O canto do galo'], 'Atos 2:2'],
+    [2, 'Naquele dia, por que as pessoas de outros países ficaram admiradas?', 'Cada uma ouvia na sua língua', ['Todos usavam a mesma roupa', 'O céu ficou verde', 'Ninguém falava nada'], 'Atos 2:6-8'],
+    [2, 'Quem explicou as Escrituras ao homem da Etiópia?', 'Filipe', ['Tomé', 'Judas', 'Zaqueu'], 'Atos 8:30-35'],
+    [2, 'Rode ouviu Pedro à porta. O que ela fez de tão alegre?', 'Correu para contar e esqueceu de abrir', ['Desmaiou no jardim', 'Preparou um bolo', 'Fechou as janelas'], 'Atos 12:13-14'],
+    [2, 'Que apelido deram a José, que animava a todos?', 'Barnabé', ['Pedro', 'Marcos', 'Silas'], 'Atos 4:36'],
+    [3, 'Quantas pessoas creram depois que Pedro falou no Pentecostes?', 'Cerca de três mil', ['Doze', 'Setenta', 'Cerca de cem mil'], 'Atos 2:41'],
+    [3, 'Onde os discípulos foram chamados de cristãos pela primeira vez?', 'Em Antioquia', ['Em Belém', 'Em Roma', 'Em Jericó'], 'Atos 11:26'],
+    [3, 'O que Estêvão pediu a Deus pelos que o maltratavam?', 'Que os perdoasse', ['Que os castigasse', 'Que fugissem', 'Que ficassem ricos'], 'Atos 7:60'],
+    [3, 'Que oficial romano recebeu Pedro em casa com toda a família?', 'Cornélio', ['Pilatos', 'Félix', 'Júlio César'], 'Atos 10:24-27'],
+    [3, 'O que Pedro aprendeu na casa de Cornélio?', 'Deus recebe pessoas de todos os povos', ['Só um povo pode ouvir a Deus', 'É melhor morar sozinho', 'Soldados não podem orar'], 'Atos 10:34-35']] },
+  { e: '⛵✉️', a: 'Paulo perseguia os cristãos, mas encontrou Jesus e mudou de vida. Ele viajou muito e escreveu cartas que lemos até hoje.', o: ['História de Paulo', ['Vê uma luz', 'Fica sem ver', 'Volta a ver', 'Viaja e ensina']], q: [
+    [1, 'O que Saulo viu no caminho?', '💡 Uma luz forte', ['🎈 Um balão', '🦁 Um leão', '⛵ Um barco'], 'Atos 9:3'],
+    [1, 'Quem falou com Saulo no caminho?', '✨ Jesus', ['👑 O rei', '🐴 O cavalo', '💂 Um guarda'], 'Atos 9:5'],
+    [1, 'Em que Paulo viajava pelo mar?', '⛵ De barco', ['✈️ De avião', '🚲 De bicicleta', '🚂 De trem'], 'Atos 27:2'],
+    [1, 'O que Paulo escrevia para os amigos da igreja?', '✉️ Cartas', ['🎵 Músicas de festa', '📱 Mensagens no celular', '🍲 Receitas'], '2 Coríntios 10:10'],
+    [1, 'O que Paulo e Silas fizeram na prisão?', '🎶 Cantaram', ['😡 Brigaram', '😭 Só choraram', '🏃 Fugiram'], 'Atos 16:25'],
+    [1, 'O que balançou a prisão naquela noite?', '🌍 Um terremoto', ['🐘 Um elefante', '🌬️ Um ventilador', '🌊 Uma onda'], 'Atos 16:26'],
+    [1, 'O que Paulo fabricava para trabalhar?', '⛺ Tendas', ['👞 Sapatos', '🍞 Pães', '🎺 Trombetas'], 'Atos 18:3'],
+    [1, 'O que aconteceu com o barco de Paulo na tempestade?', '🌊 Ele se quebrou', ['✈️ Ele voou', '🏆 Ele ganhou uma corrida', '🎨 Ele foi pintado'], 'Atos 27:41'],
+    [2, 'Para que cidade Saulo ia quando viu a luz?', 'Damasco', ['Belém', 'Nazaré', 'Jericó'], 'Atos 9:3'],
+    [2, 'Quem orou por Saulo para ele voltar a enxergar?', 'Ananias', ['Mateus', 'Herodes', 'Lázaro'], 'Atos 9:17-18'],
+    [2, 'Todos do barco se salvaram. Em que ilha eles chegaram?', 'Malta', ['Creta', 'Chipre', 'Patmos'], 'Atos 28:1'],
+    [2, 'Como Paulo fugiu de Damasco?', 'Dentro de um cesto, pelo muro', ['Montado num camelo', 'Nadando no rio', 'Vestido de soldado'], 'Atos 9:25'],
+    [2, 'O que aconteceu com o carcereiro depois do terremoto?', 'Ele e a família creram em Jesus', ['Ele trancou Paulo de novo', 'Ele fugiu para Roma', 'Ele virou rei'], 'Atos 16:31-34'],
+    [3, 'Quem vendia tecido de púrpura e recebeu Paulo em casa?', 'Lídia', ['Dorcas', 'Priscila', 'Marta'], 'Atos 16:14-15'],
+    [3, 'O sobrinho de Paulo era jovem e o ajudou. Como?', 'Avisou sobre um plano contra ele', ['Deu a ele um navio', 'Escreveu uma carta para ele', 'Pagou a viagem dele'], 'Atos 23:16'],
+    [3, 'O que Paulo disse a Timóteo, que era jovem?', 'Seja um exemplo para os outros', ['Espere ficar velho', 'Não fale com ninguém', 'Mude de cidade'], '1 Timóteo 4:12'],
+    [3, 'Complete: “Tudo posso naquele que me…”', 'fortalece', ['aplaude', 'visita', 'conhece'], 'Filipenses 4:13'],
+    [3, 'Que casal fazia tendas junto com Paulo?', 'Priscila e Áquila', ['Ananias e Safira', 'Zacarias e Isabel', 'Boaz e Rute'], 'Atos 18:2-3']] }
 ];
 const BQ = {}; BT.forEach((T, i) => T.q.forEach((q, j) => { BQ[`b:${i}.${j}`] = q; }));
 /* níveis das perguntas, na ordem em que são usadas, e quantas do nível mais difícil entram */
@@ -612,16 +918,243 @@ const bibMax = (l, v) => v > 0 && l === (small() ? 2 : 3) && P().age <= 9 ? v * 
 function bibEx(k) { const [, q, a, w, ref] = BQ[k], six = small(), i0 = k.slice(2).split('.')[0], o = shuffle([a, ...shuffle(w).slice(0, six ? 2 : 3)]), pic = /\p{Extended_Pictographic}/u.test(a); NIV = nv('bib:' + i0);
   return assunto({ t: 'pick', k: [k], ins: [S(q)], opts: o.map(x => { const i = x.indexOf(' '); return { h: pic ? `<span class="em">${x.slice(0, i)}</span>${esc(x.slice(i + 1))}` : esc(x), v: x, pt: x, txt: !pic }; }), ans: a, show: pic ? a.slice(a.indexOf(' ') + 1) : a, ref, dica: `📖 ${esc(ref)}` }, 'bib:' + i0); }
 function bibOrd(i) { const [src, a] = BT[i].o; return { t: 'build', k: ['o:' + i], s: 'bib:' + i, ins: [S('Toque na ordem em que aconteceu:')], src, srcL: 'x', ans: a, bank: shuffle(a), show: a.join(' → '), dica: `Começa com ${faixa([esc(a[0])])}` }; }
-function genBib(u, k, test) { const six = small(), N = test ? 10 : 8, T = test ? BT.map((_, i) => i) : [k], out = [], usa = new Set();
+function genBib(u, k, test) { const six = small(), N = test ? 10 : 8, T = test ? shuffle(temasBib(u)) : [u * 5 + k], out = [], usa = new Set();
   /* a próxima pergunta ainda não usada, no nível em que a criança está naquele assunto */
   const tira = i => { const v = nv('bib:' + i), n = l => [...usa].filter(x => x.startsWith(`b:${i}.`) && BQ[x][0] === l).length;
     for (const l of bibLv(v)) { if (n(l) >= bibMax(l, v)) continue; const c = BT[i].q.map((q, j) => [q[0], `b:${i}.${j}`]).filter(x => x[0] === l && !usa.has(x[1])); if (c.length) { const x = pickR(c)[1]; usa.add(x); return x; } } return null; };
   const faz = (x, i) => Object.assign(bibEx(x), { mk: () => { const y = tira(i); return y && faz(y, i); } });
   const ord = six ? [] : shuffle(T).slice(0, test ? 2 : 1).map(bibOrd), qs = []; for (let i = 0, g = 0; qs.length < N - ord.length && g < 99; i++, g++) { const t = T[i % T.length], x = tira(t); if (x) qs.push([x, t]); }
   qs.sort((x, y) => BQ[x[0]][0] - BQ[y[0]][0]).forEach(x => out.push(faz(x[0], x[1]))); out.push(...ord);
-  if (!test) out.unshift({ t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${BT[k].e}</span>`, text: BT[k].a });
+  if (!test) out.unshift({ t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${BT[T[0]].e}</span>`, text: BT[T[0]].a });
   return out; }
-const GEN = { ing: genEng, mat: genMat, bib: genBib };
+/* ---------- curso de Português ---------- */
+/* palavra, desenho, sílabas (a forte em maiúsculas) */
+const PW = [['gato', '🐱', 'GA-to'], ['pato', '🦆', 'PA-to'], ['rato', '🐭', 'RA-to'], ['bola', '⚽', 'BO-la'], ['casa', '🏠', 'CA-sa'], ['vaca', '🐮', 'VA-ca'], ['sapo', '🐸', 'SA-po'], ['uva', '🍇', 'U-va'], ['ovo', '🥚', 'O-vo'], ['bolo', '🎂', 'BO-lo'], ['galo', '🐓', 'GA-lo'], ['pera', '🍐', 'PE-ra'], ['lua', '🌙', 'LU-a'], ['dado', '🎲', 'DA-do'], ['urso', '🐻', 'UR-so'], ['porco', '🐷', 'POR-co'], ['cobra', '🐍', 'CO-bra'], ['livro', '📖', 'LI-vro'], ['chave', '🔑', 'CHA-ve'], ['peixe', '🐟', 'PEI-xe'], ['milho', '🌽', 'MI-lho'], ['queijo', '🧀', 'QUEI-jo'], ['luva', '🧤', 'LU-va'], ['barco', '⛵', 'BAR-co'],
+  ['pão', '🍞', 'PÃO'], ['sol', '☀️', 'SOL'], ['flor', '🌸', 'FLOR'], ['mel', '🍯', 'MEL'], ['trem', '🚂', 'TREM'], ['leão', '🦁', 'le-ÃO'], ['limão', '🍋', 'li-MÃO'], ['maçã', '🍎', 'ma-ÇÃ'], ['balão', '🎈', 'ba-LÃO'], ['anel', '💍', 'a-NEL'], ['avião', '✈️', 'a-vi-ÃO'], ['tambor', '🥁', 'tam-BOR'], ['lápis', '✏️', 'LÁ-pis'],
+  ['macaco', '🐵', 'ma-CA-co'], ['banana', '🍌', 'ba-NA-na'], ['cavalo', '🐴', 'ca-VA-lo'], ['tomate', '🍅', 'to-MA-te'], ['girafa', '🦒', 'gi-RA-fa'], ['coelho', '🐰', 'co-E-lho'], ['abelha', '🐝', 'a-BE-lha'], ['ovelha', '🐑', 'o-VE-lha'], ['galinha', '🐔', 'ga-LI-nha'], ['cachorro', '🐶', 'ca-CHOR-ro'], ['cenoura', '🥕', 'ce-NOU-ra'], ['morango', '🍓', 'mo-RAN-go'], ['sapato', '👞', 'sa-PA-to'], ['estrela', '⭐', 'es-TRE-la'], ['foguete', '🚀', 'fo-GUE-te'], ['formiga', '🐜', 'for-MI-ga'], ['coruja', '🦉', 'co-RU-ja'], ['camelo', '🐫', 'ca-ME-lo'], ['coroa', '👑', 'co-RO-a'], ['sorvete', '🍦', 'sor-VE-te'], ['árvore', '🌳', 'ÁR-vo-re'], ['relógio', '⌚', 're-LÓ-gio'], ['coração', '❤️', 'co-ra-ÇÃO'],
+  ['elefante', '🐘', 'e-le-FAN-te'], ['tartaruga', '🐢', 'tar-ta-RU-ga'], ['borboleta', '🦋', 'bor-bo-LE-ta'], ['bicicleta', '🚲', 'bi-ci-CLE-ta'], ['abacaxi', '🍍', 'a-ba-ca-XI'], ['computador', '💻', 'com-pu-ta-DOR'], ['telefone', '📞', 'te-le-FO-ne'], ['crocodilo', '🐊', 'cro-co-DI-lo']]
+  .map(([w, e, s]) => ({ w, e, s: s.toLowerCase().split('-'), f: s.split('-').findIndex(x => x === x.toUpperCase()) }));
+const PR = [['gato', 'pato', 'rato', 'sapato'], ['leão', 'limão', 'pão', 'avião', 'balão', 'coração'], ['abelha', 'ovelha'], ['mel', 'anel'], ['flor', 'tambor', 'computador'], ['uva', 'luva'], ['foguete', 'sorvete'], ['galo', 'cavalo']];
+/* unidades: q = [nível, pergunta, certa, erradas, porquê, texto para ler (opcional)]; o = [nível, frase para montar] */
+const PO = [
+  { t: 'Letras e sons', e: '🔤', g: 'letra', a: 'As palavras são feitas de letras, e cada letra tem um som. Vamos escutar com atenção!', q: [
+    [2, 'Que letra vem logo depois do M no alfabeto?', 'N', ['L', 'O', 'P'], 'A ordem é L, M, N, O.'], [2, 'Que letra vem logo antes do D?', 'C', ['B', 'E', 'F'], 'A ordem é A, B, C, D.'],
+    [2, 'Quantas vogais tem o nosso alfabeto?', '5', ['3', '7', '10'], 'As vogais são A, E, I, O e U.'], [2, 'Qual destas letras é uma vogal?', 'U', ['V', 'N', 'S'], 'As vogais são A, E, I, O e U.'],
+    [3, 'Quantas letras tem o nosso alfabeto?', '26', ['23', '24', '30'], 'São 26 letras, contando K, W e Y.'], [3, 'Em qual palavra a letra H não tem som?', 'Hoje', ['Chave', 'Ninho', 'Folha'], 'No começo da palavra, o H é mudo. Em CH, NH e LH, ele muda o som.'],
+    [3, 'Em qual palavra o X tem som de Z?', 'Exame', ['Xícara', 'Peixe', 'Táxi'], 'Falamos “ezame”. O X muda de som conforme a palavra.'], [3, 'Em qual palavra o R tem som forte?', 'Rato', ['Barata', 'Pera', 'Coruja'], 'No começo da palavra, o R tem som forte.']] },
+  { t: 'Sílabas', e: '👏', g: 'silaba', a: 'Sílaba é cada pedacinho que a gente fala de uma vez. Bata uma palma para cada pedaço: ma, ca, co!', q: [
+    [3, 'Como se chama a palavra que tem uma sílaba só?', 'Monossílaba', ['Dissílaba', 'Trissílaba', 'Polissílaba'], 'Sol, pão e flor são monossílabas. Mono quer dizer um.'], [3, 'Qual palavra tem a última sílaba mais forte?', 'Café', ['Mesa', 'Lápis', 'Árvore'], 'Em café, a voz sobe no final. Essa palavra é oxítona.'],
+    [3, 'Qual palavra tem a antepenúltima sílaba mais forte?', 'Música', ['Cadeira', 'Jacaré', 'Janela'], 'Mú é a mais forte. Palavras assim são proparoxítonas e sempre levam acento.'], [3, 'Como se separa a palavra “carro”?', 'car-ro', ['ca-rro', 'carr-o', 'c-ar-ro'], 'Os dois erres ficam em sílabas diferentes.'],
+    [3, 'Como se separa a palavra “passarinho”?', 'pas-sa-ri-nho', ['pa-ssa-ri-nho', 'pas-sa-rin-ho', 'pass-a-ri-nho'], 'SS se separa, e NH fica junto.'], [3, 'Como se separa a palavra “chuveiro”?', 'chu-vei-ro', ['c-hu-vei-ro', 'chu-ve-i-ro', 'chuv-ei-ro'], 'CH fica junto, e o ditongo EI também.']] },
+  { t: 'Rimas', e: '🎵', g: 'rima', a: 'Palavras que rimam terminam com o mesmo som, como gato e pato. As músicas e os poemas usam rimas.', q: [
+    [2, 'Complete a rima: “O sapo na lagoa vive cantando à…”', 'toa', ['noite', 'tarde', 'beira'], 'Lagoa rima com toa.'], [2, 'Complete a rima: “A dona aranha fez uma teia. Depois jantou à luz da lua…”', 'cheia', ['nova', 'branca', 'bonita'], 'Teia rima com cheia.'],
+    [2, 'Qual palavra rima com “janela”?', 'panela', ['porta', 'vidro', 'jantar'], 'Janela e panela terminam com o mesmo som.'], [2, 'Qual palavra rima com “amor”?', 'calor', ['amigo', 'amar', 'coração'], 'Amor e calor terminam em or.'],
+    [3, 'Complete a rima: “Quem planta com paciência colhe com…”', 'experiência', ['alegria', 'cuidado', 'as mãos'], 'Paciência rima com experiência.'], [3, 'Qual palavra não rima com as outras?', 'caderno', ['caneta', 'gaveta', 'borboleta'], 'Caneta, gaveta e borboleta terminam em eta.'],
+    [3, 'Qual palavra não rima com as outras?', 'verdade', ['perdão', 'irmão', 'coração'], 'Perdão, irmão e coração terminam em ão.'], [3, 'Como se chama cada linha de um poema?', 'Verso', ['Parágrafo', 'Capítulo', 'Título'], 'Um grupo de versos se chama estrofe.'],
+    [3, 'Complete a rima: “No alto da serra, o vento assobia. Embaixo, o riacho responde…”', 'com alegria', ['com barulho', 'bem devagar', 'para a serra'], 'Assobia rima com alegria.'], [3, 'Qual palavra rima com “coragem”?', 'viagem', ['corajoso', 'coração', 'medo'], 'Coragem e viagem terminam em agem.']] },
+  { t: 'Como se escreve?', e: '✍️', g: 'escreve', a: 'Algumas letras têm o mesmo som. Por isso, é bom olhar bem a palavra e guardar o jeito dela na memória.', q: [], esc: [
+    [1, '🐰', 'coelho', ['coelio', 'coeio'], 'O som de “lho” se escreve com L e H.'], [1, '🔑', 'chave', ['xave', 'jave'], 'Chave se escreve com CH.'], [1, '🐟', 'peixe', ['peiche', 'peise'], 'Depois de EI, quase sempre usamos X.'], [1, '🏠', 'casa', ['caza', 'cassa'], 'Entre duas vogais, o S tem som de Z.'], [1, '🐶', 'cachorro', ['cachoro', 'caxorro'], 'O som forte no meio da palavra pede dois erres.'], [1, '🐔', 'galinha', ['galinia', 'galina'], 'O som de “nha” se escreve com N e H.'], [1, '🍎', 'maçã', ['massã', 'masã'], 'Maçã se escreve com cedilha.'], [1, '🥁', 'tambor', ['tanbor', 'tabor'], 'Antes de P e B, usamos M.'], [1, '🧀', 'queijo', ['ceijo', 'queixo'], 'O som de “quei” se escreve com Q e U.'], [1, '🌧️', 'chuva', ['xuva', 'juva'], 'Chuva se escreve com CH.'], [1, '🐝', 'abelha', ['abelia', 'abela'], 'O som de “lha” se escreve com L e H.'],
+    [2, '🐦', 'pássaro', ['pásaro', 'páçaro', 'pázaro'], 'O som de S entre vogais pode ser escrito com SS.'], [2, '🦒', 'girafa', ['jirafa', 'guirafa', 'girrafa'], 'Girafa se escreve com G.'], [2, '🎁', 'presente', ['prezente', 'pressente', 'precente'], 'Entre vogais, o S sozinho tem som de Z.'], [2, '👞', 'sapato', ['çapato', 'zapato', 'sapatto'], 'Nenhuma palavra começa com cedilha.'], [2, '☂️', 'guarda-chuva', ['guarda-xuva', 'garda-chuva', 'guardachuva'], 'São duas palavras ligadas por um tracinho, o hífen.'], [2, '⛪', 'igreja', ['igreija', 'igrega', 'ingreja'], 'Falamos e escrevemos igreja.'], [2, '🍍', 'abacaxi', ['abacachi', 'abacaci', 'abacasi'], 'Abacaxi se escreve com X.'], [2, '🚂', 'viagem', ['viajem', 'viaxem', 'viagen'], 'A viagem, com G. Já “que eles viajem”, do verbo viajar, é com J.'],
+    [3, '😮', 'exceção', ['excessão', 'esceção', 'exeção'], 'Exceção tem XC e cedilha. Excesso é outra palavra.'], [3, '🧠', 'consciência', ['conciência', 'consciênçia', 'conssiência'], 'Consciência tem SC, como ciência e nascer.'], [3, '🏆', 'conseguir', ['conceguir', 'consseguir', 'consegir'], 'Depois de N, usamos um S só, e GUI mantém o som do G.'], [3, '🎂', 'aniversário', ['aniverssário', 'aniverçário', 'anniversário'], 'Depois de R, usamos um S só.'], [3, '👑', 'princesa', ['princeza', 'prinsesa', 'princessa'], 'Feminino de príncipe termina em ESA, com S.'], [3, '💎', 'riqueza', ['riquesa', 'riquessa', 'rriqueza'], 'Rico vira riqueza, com Z, como belo e beleza.'], [3, '😴', 'descanso', ['descanço', 'descansso', 'discanso'], 'Descanso se escreve com S.'], [3, '🗣️', 'obrigado', ['obrigádo', 'abrigado', 'brigado'], 'A palavra inteira é obrigado. Brigado é de quem brigou!']] },
+  { t: 'Um e muitos', e: '👯', a: 'Quando falamos de mais de um, a palavra muda no final: um gato, dois gatos.', q: [
+    [1, 'Um gato. Dois…', '🐱 gatos', ['🐱 gato', '🐱 gata', '🐱 gatinho'], 'Mais de um: colocamos S no final.'], [1, 'Uma flor. Muitas…', '🌸 flores', ['🌸 flors', '🌸 flor', '🌸 florzinha'], 'Palavras com R no final ganham ES.'], [1, 'Uma bola. Três…', '⚽ bolas', ['⚽ bola', '⚽ bolo', '⚽ bolão'], 'Mais de uma: colocamos S no final.'],
+    [1, 'Um leão. Dois…', '🦁 leões', ['🦁 leãos', '🦁 leão', '🦁 leães'], 'Leão vira leões.'], [1, 'O menino. A…', '👧 menina', ['👧 menino', '👧 meninos', '👧 menininho'], 'O feminino de menino é menina.'], [1, 'O galo. A…', '🐔 galinha', ['🐔 gala', '🐔 galo', '🐔 galona'], 'A fêmea do galo é a galinha.'],
+    [1, 'Um pão. Quatro…', '🍞 pães', ['🍞 pãos', '🍞 pões', '🍞 pão'], 'Pão vira pães.'], [1, 'O rei. A…', '👸 rainha', ['👸 reia', '👸 reizinha', '👸 rei'], 'O feminino de rei é rainha.'], [1, 'Uma casa. Uma casa pequena é uma…', '🏠 casinha', ['🏠 casona', '🏠 casas', '🏠 caso'], 'O final “inha” mostra que é pequeno.'], [1, 'Eu tenho um peixe. Ele tem dois…', '🐟 peixes', ['🐟 peixe', '🐟 peixão', '🐟 peixa'], 'Dois peixes, com S.'],
+    [2, 'Qual é o plural de “animal”?', 'animais', ['animals', 'animales', 'animaus'], 'Palavras em AL trocam o L por IS.'], [2, 'Qual é o plural de “papel”?', 'papéis', ['papeles', 'papels', 'papéus'], 'Palavras em EL trocam o L por IS.'], [2, 'Qual é o plural de “mão”?', 'mãos', ['mões', 'mães', 'mãoses'], 'Mão só ganha S: mãos.'], [2, 'Qual é o plural de “homem”?', 'homens', ['homems', 'homes', 'homões'], 'Palavras em M trocam o M por NS.'], [2, 'Qual é o feminino de “bode”?', 'cabra', ['boda', 'ovelha', 'vaca'], 'O bode e a cabra. O carneiro e a ovelha.'], [2, 'Qual é o feminino de “cavalo”?', 'égua', ['cavala', 'vaca', 'potra'], 'O cavalo e a égua. O filhote é o potro.'], [2, 'Qual frase está certa?', 'Os meninos correm.', ['Os menino corre.', 'O meninos correm.', 'Os meninos corre.'], 'Quando são muitos, as palavras combinam: os, meninos, correm.'],
+    [3, 'Qual é o plural de “lápis”?', 'lápis', ['lápises', 'lapes', 'lápi'], 'Lápis não muda: um lápis, dois lápis.'], [3, 'Qual é o plural de “cidadão”?', 'cidadãos', ['cidadões', 'cidadães', 'cidadãs'], 'Cidadão, irmão e mão só ganham S.'], [3, 'Qual é o coletivo de peixes?', 'cardume', ['rebanho', 'matilha', 'enxame'], 'Cardume de peixes, enxame de abelhas, rebanho de ovelhas.'], [3, 'Qual é o coletivo de estrelas?', 'constelação', ['alcateia', 'frota', 'pomar'], 'Constelação é um grupo de estrelas.'], [3, 'Qual frase está certa?', 'A gente vai ao parque.', ['A gente vamos ao parque.', 'Nós vai ao parque.', 'Nós foi ao parque.'], '“A gente” combina com “vai”. “Nós” combina com “vamos”.'], [3, 'Qual frase está certa?', 'Faz dois anos que moro aqui.', ['Fazem dois anos que moro aqui.', 'Faz dois ano que moro aqui.', 'Fazem dois ano que moro aqui.'], 'Quando fala de tempo, “faz” fica no singular.']] },
+  { t: 'Contrários e parecidos', e: '🔁', a: 'Algumas palavras querem dizer o oposto, como dia e noite. Outras querem dizer quase o mesmo, como bonito e belo.', q: [
+    [1, 'Qual é o contrário de grande?', '🐜 pequeno', ['🐘 enorme', '🦒 alto', '🐂 forte'], 'A formiga é pequena, e o elefante é grande.'], [1, 'Qual é o contrário de dia?', '🌙 noite', ['☀️ sol', '⏰ hora', '🌅 manhã'], 'De dia vemos o sol. De noite vemos a lua.'], [1, 'Qual é o contrário de quente?', '❄️ frio', ['🔥 fogo', '☀️ calor', '🍲 sopa'], 'O gelo é frio, e o fogo é quente.'], [1, 'Qual é o contrário de triste?', '😊 alegre', ['😢 chorão', '😴 cansado', '😠 bravo'], 'Quem não está triste pode estar alegre.'], [1, 'Qual é o contrário de rápido?', '🐢 lento', ['🐆 ligeiro', '🚀 veloz', '🏃 apressado'], 'A tartaruga é lenta.'], [1, 'Qual é o contrário de aberto?', '🔒 fechado', ['🔑 chave', '🚪 porta', '🏠 telhado'], 'A porta pode estar aberta ou fechada.'], [1, 'Qual é o contrário de limpo?', '🐷 sujo', ['🛁 banho', '💧 água', '✨ brilhante'], 'Depois do banho, quem estava sujo fica limpo.'], [1, 'Qual é o contrário de cheio?', '📭 vazio', ['🌊 muito', '🎒 pesado', '💧 molhado'], 'O copo sem nada está vazio.'], [1, 'Qual palavra quer dizer quase o mesmo que bonito?', '🌸 lindo', ['🐢 lento', '🌧️ molhado', '🐜 pequeno'], 'Bonito e lindo são palavras parecidas.'], [1, 'Qual palavra quer dizer quase o mesmo que feliz?', '😊 contente', ['😢 triste', '😴 sonolento', '😠 bravo'], 'Feliz e contente são palavras parecidas.'],
+    [2, 'Qual é o contrário de “corajoso”?', 'medroso', ['valente', 'forte', 'alegre'], 'Valente quer dizer o mesmo que corajoso.'], [2, 'Qual palavra é parecida com “começar”?', 'iniciar', ['terminar', 'parar', 'esquecer'], 'Começar e iniciar são sinônimos.'], [2, 'Qual é o contrário de “lembrar”?', 'esquecer', ['recordar', 'pensar', 'guardar'], 'Recordar é parecido com lembrar.'], [2, 'Qual palavra é parecida com “morada”?', 'casa', ['rua', 'escola', 'viagem'], 'Morada é o lugar onde se mora.'], [2, 'Qual é o contrário de “generoso”?', 'egoísta', ['bondoso', 'gentil', 'rico'], 'O generoso divide. O egoísta quer tudo para si.'], [2, 'O que quer dizer “desfazer”?', 'o contrário de fazer', ['fazer outra vez', 'fazer bem', 'fazer antes'], 'O “des” no começo dá a ideia de contrário.'],
+    [3, 'O que o “re” quer dizer em “reler”?', 'ler outra vez', ['não ler', 'ler antes', 'ler mal'], 'Reler, refazer e reconstruir: fazer de novo.'], [3, 'Qual é um sinônimo de “sábio”?', 'prudente', ['teimoso', 'ligeiro', 'antigo'], 'A pessoa prudente pensa antes de agir.'], [3, 'Qual é o antônimo de “humilde”?', 'orgulhoso', ['simples', 'modesto', 'calmo'], 'Antônimo quer dizer palavra de sentido contrário.'], [3, 'O que significa “estar com a cabeça nas nuvens”?', 'estar distraído', ['ser muito alto', 'viajar de avião', 'estar com frio'], 'É uma expressão. A cabeça não vai mesmo para o céu!'], [3, 'O que significa “dar uma mão” para alguém?', 'ajudar', ['cumprimentar', 'emprestar uma luva', 'brigar'], 'É uma expressão que quer dizer ajudar.'], [3, 'Qual é um sinônimo de “perseverante”?', 'persistente', ['preguiçoso', 'apressado', 'distraído'], 'Perseverante é quem não desiste.']] },
+  { t: 'Montar frases', e: '🧱', a: 'A frase começa com letra maiúscula e termina com um ponto. As palavras precisam ficar na ordem certa para fazer sentido.', q: [
+    [1, 'Qual sinal usamos para fazer uma pergunta?', '❓ interrogação', ['❗ exclamação', '⚫ ponto final'], 'Você quer brincar? Pergunta termina com ponto de interrogação.'], [1, 'Qual sinal mostra espanto ou alegria?', '❗ exclamação', ['❓ interrogação', '⚫ ponto final'], 'Que lindo! Aqui usamos ponto de exclamação.'], [1, 'Qual sinal termina uma frase comum?', '⚫ ponto final', ['❓ interrogação', '❗ exclamação'], 'O gato dorme. A frase termina com ponto final.'],
+    [2, 'Qual frase está escrita do jeito certo?', 'Ana mora em Recife.', ['ana mora em recife.', 'Ana mora em recife.', 'ana mora em Recife.'], 'Nome de pessoa e de cidade começa com letra maiúscula.'], [2, 'Que sinal falta? “Onde está o meu caderno”', '?', ['!', '.', ','], '“Onde” faz uma pergunta.'], [2, 'Para que serve a vírgula em “Comprei uva, pera e banana.”?', 'separar as coisas da lista', ['terminar a frase', 'fazer uma pergunta', 'mostrar espanto'], 'A vírgula separa os itens da lista.'],
+    [3, 'Que sinal mostra que um personagem vai falar?', 'travessão', ['vírgula', 'ponto e vírgula', 'parênteses'], '— Bom dia! — disse o padeiro. O travessão marca a fala.'], [3, 'Qual frase chama a Maria com a vírgula certa?', 'Maria, venha jantar!', ['Maria venha, jantar!', 'Maria venha jantar,', ', Maria venha jantar!'], 'Quando chamamos alguém, o nome fica separado por vírgula.'], [3, 'Quem faz a ação em “O vento derrubou a folha.”?', 'o vento', ['a folha', 'derrubou', 'ninguém'], 'Quem derrubou? O vento. Ele é o sujeito da frase.']],
+    o: [[1, 'O gato bebe leite'], [1, 'A bola é azul'], [1, 'Eu gosto de uva'], [1, 'O sol é quente'], [1, 'A menina lê um livro'], [1, 'O pato nada no lago'], [1, 'Deus cuida de mim'], [1, 'O bebê já dormiu'], [2, 'O meu avô planta flores no quintal'], [2, 'A chuva molhou a roupa do varal'], [2, 'Nós lavamos a louça depois do almoço'], [2, 'O cachorro correu atrás da bola'], [2, 'A minha irmã aprendeu a nadar'], [2, 'O padeiro acorda antes do sol'], [2, 'Quem divide o lanche ganha um amigo'], [3, 'Quando a chuva parou, nós voltamos para casa'], [3, 'O menino pediu desculpas porque quebrou o vaso'], [3, 'Embora estivesse cansada, ela terminou a lição'], [3, 'A biblioteca fica aberta até as seis horas'], [3, 'Se você estudar um pouco por dia, vai aprender']] },
+  { t: 'Nome, ação e qualidade', e: '🏷️', t6: 'O que é, como é, o que faz', a: 'Algumas palavras dão nome às coisas, como bola. Outras mostram ações, como correr. E outras dizem como as coisas são, como azul.', q: [
+    [1, 'O que o peixe faz?', '🐟 nada', ['🐦 voa', '🐸 pula', '🐍 rasteja'], 'O peixe nada na água.'], [1, 'O que o passarinho faz?', '🐦 voa', ['🐟 nada', '🐢 rasteja', '🚗 dirige'], 'O passarinho voa com as asas.'], [1, 'Como é o gelo?', '❄️ frio', ['🔥 quente', '🌶️ ardido', '🧸 macio'], 'Frio é uma palavra que diz como o gelo é.'], [1, 'Como é a girafa?', '🦒 alta', ['🐜 pequena', '🐢 baixinha', '🔵 azul'], 'Alta é uma palavra que diz como a girafa é.'], [1, 'Qual palavra é o nome de um bicho?', '🐴 cavalo', ['🏃 correr', '💛 amarelo', '😋 gostoso'], 'Cavalo dá nome a um animal.'], [1, 'Qual palavra mostra uma ação?', '🏃 correr', ['🏠 casa', '🌸 flor', '❤️ vermelho'], 'Correr é uma coisa que a gente faz.'], [1, 'Qual palavra é o nome de uma comida?', '🍞 pão', ['😴 dormir', '💚 verde', '🎵 cantar'], 'Pão dá nome a uma comida.'], [1, 'O que fazemos com um livro?', '📖 ler', ['🍴 comer', '🚿 lavar', '⚽ chutar'], 'Ler é a ação que fazemos com o livro.'], [1, 'Como é o travesseiro?', '☁️ macio', ['🔪 afiado', '🔥 quente', '🌶️ ardido'], 'Macio diz como o travesseiro é.'],
+    [2, 'Qual palavra é um substantivo, isto é, dá nome?', 'mesa', ['cantar', 'bonito', 'depressa'], 'Mesa dá nome a um objeto.'], [2, 'Qual palavra é um adjetivo, isto é, uma qualidade?', 'gentil', ['correr', 'escola', 'ontem'], 'Gentil diz como a pessoa é.'], [2, 'Qual palavra é um verbo, isto é, uma ação?', 'escrever', ['caderno', 'azul', 'devagar'], 'Escrever é uma ação.'], [2, 'Na frase “A menina feliz cantou.”, qual é a ação?', 'cantou', ['menina', 'feliz', 'a'], 'O que ela fez? Cantou.'], [2, 'Na frase “O carro velho parou.”, qual é a qualidade?', 'velho', ['carro', 'parou', 'o'], 'Como é o carro? Velho.'], [2, '“Ontem eu brinquei.” Quando isso aconteceu?', 'no passado', ['no futuro', 'agora', 'nunca'], 'Brinquei já aconteceu.'], [2, 'Qual destes é um nome próprio?', 'Brasil', ['país', 'cidade', 'menino'], 'Nome próprio é o nome de um só e começa com letra maiúscula.'],
+    [3, '“Amanhã nós viajaremos.” Em que tempo está o verbo?', 'futuro', ['passado', 'presente', 'infinitivo'], 'Viajaremos ainda vai acontecer.'], [3, 'Em “Pedro chegou. Ele trouxe bolo.”, a palavra “ele” está no lugar de quem?', 'Pedro', ['bolo', 'chegou', 'trouxe'], '“Ele” é um pronome e evita repetir o nome.'], [3, 'Qual palavra diz como a ação foi feita?', 'cuidadosamente', ['cuidado', 'cuidar', 'cuidadoso'], 'Escreveu cuidadosamente: o advérbio diz como.'], [3, 'Qual é o verbo no infinitivo?', 'perdoar', ['perdoou', 'perdão', 'perdoando'], 'O infinitivo é o nome do verbo: amar, comer, partir.'], [3, 'Qual é um substantivo abstrato?', 'esperança', ['cadeira', 'pedra', 'árvore'], 'Esperança existe, mas não dá para pegar com a mão.'], [3, 'Em “uma linda manhã de sol”, qual é o adjetivo?', 'linda', ['manhã', 'sol', 'uma'], 'Linda dá qualidade à manhã.']] },
+  { t: 'Palavras que confundem', e: '🤔', t6: 'Palavras parecidas', a: 'Uma letra ou um acento pode mudar tudo: pato não é gato, e avó não é avô!', q: [
+    [1, 'Qual palavra combina com o desenho? 🐱', 'gato', ['pato', 'rato'], 'Gato começa com G.'], [1, 'Qual palavra combina com o desenho? 🦆', 'pato', ['gato', 'mato'], 'Pato começa com P.'], [1, 'Qual palavra combina com o desenho? 👵', 'avó', ['avô', 'ave'], 'Avó, com acento agudo, é a vovó.'], [1, 'Qual palavra combina com o desenho? 👴', 'avô', ['avó', 'ave'], 'Avô, com acento circunflexo, é o vovô.'], [1, 'Qual palavra combina com o desenho? 🎂', 'bolo', ['bola', 'bota'], 'Bolo termina com O.'], [1, 'Qual palavra combina com o desenho? ⚽', 'bola', ['bolo', 'mola'], 'Bola termina com A.'], [1, 'Qual palavra combina com o desenho? 🐮', 'vaca', ['faca', 'vela'], 'Vaca começa com V.'], [1, 'Qual palavra combina com o desenho? 🍐', 'pera', ['pena', 'pedra'], 'Pera tem um R no meio.'], [1, 'Qual palavra combina com o desenho? 🌙', 'lua', ['rua', 'luva'], 'Lua começa com L.'], [1, 'Qual palavra combina com o desenho? 🐓', 'galo', ['gato', 'galho'], 'Galo tem um L no meio.'],
+    [2, 'Complete: “Eu queria sair, … choveu.”', 'mas', ['mais', 'más', 'maz'], 'Mas dá a ideia de “porém”. Mais é o contrário de menos.'], [2, 'Complete: “Quero … um pedaço de bolo.”', 'mais', ['mas', 'más', 'mãs'], 'Mais é quantidade, o contrário de menos.'], [2, 'Complete: “O lobo … assustou os porquinhos.”', 'mau', ['mal', 'mais', 'mao'], 'Mau é o contrário de bom. Mal é o contrário de bem.'], [2, 'Complete: “Hoje eu dormi muito …”', 'mal', ['mau', 'mao', 'máu'], 'Dormi mal é o contrário de dormi bem.'], [2, 'Complete: “… você não veio à festa?”', 'Por que', ['Porque', 'Porquê', 'Por quê'], 'No começo da pergunta, escrevemos separado e sem acento.'], [2, 'Complete: “Não fui … estava doente.”', 'porque', ['por que', 'por quê', 'porquê'], 'Na resposta, porque é uma palavra só.'],
+    [3, 'Complete: “… muitos anos, aqui havia um rio.”', 'Há', ['A', 'Á', 'Ah'], 'Há, com H, mostra tempo que já passou.'], [3, 'Complete: “Daqui … pouco, o trem chega.”', 'a', ['há', 'à', 'ah'], 'Para o tempo que ainda vem, usamos A.'], [3, 'Complete: “A … de cinema começa às três.”', 'sessão', ['seção', 'cessão', 'sesão'], 'Sessão é uma reunião ou exibição. Seção é uma parte da loja ou do jornal.'], [3, 'Complete: “Fomos … praia no domingo.”', 'à', ['a', 'há', 'ah'], 'Fomos a + a praia = à praia. O acento se chama crase.'], [3, 'Complete: “Você parou de brincar. …?”', 'Por quê', ['Porque', 'Por que', 'Porquê'], 'No fim da pergunta, fica separado e com acento.'], [3, 'Complete: “O sábio pensa … de falar.”', 'antes', ['ante', 'anti', 'antis'], 'Antes mostra o que vem primeiro.']] },
+  { t: 'Ler e entender', e: '📚', a: 'Ler é escutar com os olhos. Leia com calma, imagine a cena e depois responda.', q: [
+    [1, 'Quem está dormindo?', '🐱 o gato', ['🐶 o cachorro', '🐭 o rato', '👶 o bebê'], 'O texto diz que o gato dorme na almofada.', 'O gato dorme na almofada. O cachorro olha para ele.'], [1, 'De que cor é a bola?', '💙 azul', ['❤️ vermelha', '💛 amarela', '💚 verde'], 'O texto diz que a bola é azul.', 'Nina tem uma bola azul. Ela joga com o irmão.'], [1, 'O que Theo plantou?', '🌱 uma semente', ['🍎 uma maçã', '⚽ uma bola', '🥄 uma colher'], 'Theo plantou uma semente e regou.', 'Theo plantou uma semente no vaso. Todo dia ele coloca água.'], [1, 'Por que Malu abriu o guarda-chuva?', '🌧️ Porque choveu', ['☀️ Porque fez sol', '🌙 Porque era noite', '❄️ Porque nevou'], 'Começou a chover, e ela abriu o guarda-chuva.', 'Malu estava na rua. Começou a chover. Ela abriu o guarda-chuva.'], [1, 'O que a vovó fez?', '🍪 biscoitos', ['🍕 pizza', '🍦 sorvete', '🥣 sopa'], 'A vovó fez biscoitos.', 'A casa está cheirosa! A vovó fez biscoitos para os netos.'], [1, 'Como Caio ficou no final?', '😊 feliz', ['😢 triste', '😠 bravo', '😴 com sono'], 'Ele achou o ursinho e sorriu.', 'Caio perdeu o ursinho. Procurou no sofá, na cama e na mochila. Achou! Caio sorriu.'], [1, 'Aonde a família foi?', '🏖️ à praia', ['🏫 à escola', '🏥 ao hospital', '🎪 ao circo'], 'Areia, mar e balde: eles foram à praia.', 'A família brincou na areia. Lia encheu o balde com água do mar.'], [1, 'Quantos patinhos tem?', 'três', ['dois', 'quatro', 'cinco'], 'O texto diz três patinhos.', 'Mamãe pata nada no lago. Três patinhos vão atrás dela.'],
+    [2, 'O que Davi aprendeu?', 'Que pedir ajuda não é feio', ['Que a pipa era pequena', 'Que o avô não sabia ajudar', 'Que é melhor brincar sozinho'], 'Davi tentou sozinho, pediu ajuda, e juntos eles conseguiram.', 'Davi tentou fazer a pipa voar cinco vezes. Não conseguiu. Então pediu ajuda ao avô. Os dois correram juntos, e a pipa subiu!'], [2, 'O que aconteceu primeiro?', 'Lia ouviu um miado', ['Lia chamou o pai', 'O gatinho desceu', 'O pai pegou a escada'], 'Primeiro ela ouviu o miado. Depois chamou o pai.', 'Lia ouviu um miado no alto da árvore. Ela chamou o pai, que pegou a escada. O gatinho desceu e lambeu a mão dela.'], [2, 'Por que a formiga guardou comida?', 'Para ter o que comer no frio', ['Para vender na feira', 'Porque não gostava de cantar', 'Para esconder da cigarra'], 'Ela pensou no tempo em que seria difícil achar comida.', 'No verão, a formiga carregava folhas e grãos. “Logo vem o frio, e vai ser difícil achar comida”, ela dizia.'], [2, 'Para que serve este texto?', 'ensinar a fazer uma receita', ['contar uma piada', 'dar uma notícia', 'convidar para uma festa'], 'Tem ingredientes e passos: é uma receita.', 'Amasse duas bananas. Misture aveia e um pouco de mel. Leve ao forno com um adulto por vinte minutos.'], [2, 'Para que serve este texto?', 'convidar para uma festa', ['ensinar um jogo', 'vender um brinquedo', 'contar uma história'], 'Diz o dia, a hora e o lugar: é um convite.', 'Venha comemorar comigo! Sábado, às três da tarde, no salão da igreja. Vai ter bolo e brincadeiras. Malu.'], [2, 'Como você sabe que era de manhã?', 'O galo cantou e o sol nasceu', ['A lua apareceu', 'Todos foram dormir', 'As estrelas brilharam'], 'O galo e o sol nascendo são pistas da manhã.', 'O galo cantou. O sol nasceu atrás do morro. Caio calçou as botas e foi tirar leite com o tio.'], [2, 'Quem é “ela” no final do texto?', 'a coruja', ['a menina', 'a árvore', 'a noite'], 'A coruja piou, e ela voou.', 'A menina olhou para a árvore. No galho, uma coruja piou bem baixo. Depois ela abriu as asas e voou.'],
+    [3, 'Qual é a ideia principal do texto?', 'As abelhas ajudam as plantas a dar frutos', ['As abelhas são perigosas', 'O mel é muito caro', 'As flores não precisam de abelhas'], 'O texto explica como as abelhas levam pólen de flor em flor.', 'Quando a abelha visita uma flor, um pozinho chamado pólen gruda no corpo dela. Na flor seguinte, um pouco do pólen cai. Assim muitas plantas conseguem dar frutos.'], [3, 'O que podemos concluir sobre Nina?', 'Ela preferiu ser honesta', ['Ela não gostava de doces', 'Ela queria comprar o mercado', 'Ela estava com pressa'], 'Ela voltou para devolver o que não era dela.', 'Nina contou o troco na calçada. Havia dez reais a mais. Ela olhou para a loja de doces, respirou fundo e voltou ao mercado.'], [3, 'Qual frase é uma opinião, e não um fato?', 'O Amazonas é o rio mais bonito do mundo', ['O rio Amazonas passa pelo Brasil', 'O Amazonas tem muitos peixes', 'O rio Amazonas chega até o mar'], '“Mais bonito” depende do gosto de cada um. Fato dá para conferir.', 'O rio Amazonas passa pelo Brasil, tem muitos peixes e chega até o mar. Para mim, é o rio mais bonito do mundo.'], [3, 'O que quer dizer “raro” neste texto?', 'difícil de encontrar', ['muito caro', 'estranho e feio', 'muito grande'], 'O texto diz que poucas pessoas já o viram.', 'O mico-leão-dourado é um animal raro. Vive só em um pedaço da Mata Atlântica, e poucas pessoas já o viram de perto.'], [3, 'Qual é a moral desta fábula?', 'Devagar e sempre se vai longe', ['Quem corre mais sempre ganha', 'Dormir faz mal', 'Não se deve correr'], 'A lebre confiou demais em si. A tartaruga não parou.', 'A lebre riu da tartaruga e apostou uma corrida. No meio do caminho, parou para dormir. A tartaruga continuou, passo a passo, e chegou primeiro.'], [3, 'Por que o autor compara a palavra a uma pena?', 'Porque é difícil recolher o que foi dito', ['Porque as palavras são macias', 'Porque as penas falam', 'Porque o vento é forte'], 'Depois de espalhada, a palavra não volta, como as penas ao vento.', 'Falar mal de alguém é como abrir um travesseiro de penas no alto da torre. Depois, tente juntar todas elas.'], [3, 'Este texto é de que tipo?', 'notícia', ['poema', 'receita', 'conto de fadas'], 'Ele conta um fato, com lugar e dia.', 'Alunos de uma escola plantaram duzentas árvores no sábado, na beira do rio. Segundo a diretora, o plantio vai continuar no próximo mês.']] },
+];
+/* ---------- curso "Para a Vida": situações do dia a dia ----------
+   [nível, pergunta, certa, erradas, porquê, referência] */
+const VI = [
+  { t: 'Falar a verdade', e: '🗣️', a: 'Quem fala a verdade pode ser acreditado. Às vezes dá medo contar, mas a verdade faz bem e deixa o coração leve.', q: [
+    [1, 'Você derrubou o suco na mesa. O que é melhor fazer?', '🗣️ Contar e ajudar a limpar', ['🙈 Se esconder', '🐶 Culpar o cachorro', '🤐 Fingir que não viu'], 'Contar logo é mais fácil, e limpar junto resolve o problema.', 'Efésios 4:25'],
+    [1, 'Você achou um brinquedo no parque. O que é certo?', '🔎 Procurar o dono', ['🎒 Levar para casa', '🙈 Esconder', '🗑️ Jogar fora'], 'Outra criança pode estar triste, procurando o brinquedo.', 'Êxodo 20:15'],
+    [1, 'O caixa da padaria deu dinheiro a mais no troco. O que fazer?', '💰 Devolver', ['🍬 Comprar bala', '🤐 Ficar quieto', '🏃 Sair correndo'], 'O dinheiro não é seu, e pode fazer falta para o caixa.', 'Levítico 19:11'],
+    [1, 'No jogo, ninguém viu que você pulou uma casa a mais. O que fazer?', '↩️ Voltar a casa', ['🤫 Ficar quieto', '😂 Rir escondido', '🎲 Pular mais uma'], 'Ganhar só é gostoso quando o jogo é justo.', 'Provérbios 11:1'],
+    [1, 'Você pegou um lápis emprestado. O que fazer depois de usar?', '✏️ Devolver', ['🎒 Guardar para você', '🗑️ Jogar fora', '🙈 Esconder'], 'Quem devolve o que pegou emprestado cuida do que é do outro.', 'Salmos 37:21'],
+    [1, 'Você não fez a lição. O que dizer para a professora?', '🗣️ Eu não fiz', ['🐶 O cachorro comeu', '🤧 Eu estava doente', '👉 Foi meu irmão'], 'A professora pode ajudar quando sabe a verdade.', 'Provérbios 12:22'],
+    [2, 'Seu amigo pede que você minta para ele não levar bronca. O que você responde?', 'Eu não minto, mas vou com você contar', ['Tudo bem, eu minto por você', 'Vou contar para todo mundo rindo', 'Não quero mais ser seu amigo'], 'Um bom amigo ajuda o outro a fazer o que é certo.', 'Provérbios 27:6'],
+    [2, 'Você copiou a resposta do colega na prova. O que mostra honestidade agora?', 'Contar para a professora', ['Copiar só mais uma', 'Dizer que foi ele que copiou', 'Esquecer o assunto'], 'Contar é difícil, mas conserta o erro e ensina a não repetir.', 'Provérbios 28:13'],
+    [2, 'Por que quem mente muito tem um problema?', 'Porque ninguém acredita mais nele', ['Porque ele fica mais alto', 'Porque ele ganha amigos', 'Porque ele fica com sono'], 'A confiança demora para crescer e se perde depressa.', 'Provérbios 12:19'],
+    [2, 'Você prometeu ajudar seu avô no sábado, mas apareceu um passeio. O que fazer?', 'Conversar com ele e cumprir o combinado', ['Ir ao passeio sem avisar', 'Dizer que nunca prometeu', 'Fingir que está doente'], 'Quando a gente promete, a outra pessoa conta com a gente.', 'Mateus 5:37'],
+    [3, 'Qual destas frases é uma meia verdade que engana?', '“Eu fiz a lição”, quando fez só metade', ['“Eu esqueci o caderno em casa”, quando esqueceu', '“Eu não sei a resposta”, quando não sabe', '“Eu quebrei o vaso”, quando quebrou'], 'Esconder uma parte importante também engana.', 'Efésios 4:25'],
+    [3, 'Zaqueu tinha tirado dinheiro das pessoas. O que ele fez depois de conhecer Jesus?', 'Devolveu quatro vezes mais', ['Mudou de cidade', 'Guardou tudo em casa', 'Pediu mais dinheiro'], 'Pedir desculpas é o começo. Consertar o que foi feito vem junto.', 'Lucas 19:8'],
+    [3, 'Um colega contou um segredo: alguém está machucando ele. O que é certo fazer?', 'Contar para um adulto de confiança', ['Guardar o segredo para sempre', 'Contar para a turma toda', 'Fingir que não ouviu'], 'Segredo que machuca alguém não se guarda. Contar é ajudar.', 'Provérbios 31:8']] },
+  { t: 'Ser bondoso', e: '🤗', a: 'Bondade é perceber o que o outro precisa e fazer alguma coisa. Pode ser um abraço, um lanche dividido ou uma palavra boa.', q: [
+    [1, 'Uma criança nova chegou e está sozinha. O que fazer?', '👋 Chamar para brincar', ['😂 Rir dela', '🙈 Fingir que não viu', '🏃 Sair de perto'], 'Um convite simples pode mudar o dia de alguém.', 'Romanos 15:7'],
+    [1, 'Seu amigo caiu e se machucou. O que fazer?', '🤝 Ajudar a levantar', ['😂 Rir', '🏃 Continuar correndo', '😠 Reclamar'], 'Primeiro a gente ajuda, depois volta a brincar.', 'Lucas 10:33-34'],
+    [1, 'Seu colega esqueceu o lanche. O que você pode fazer?', '🍎 Dividir o seu', ['😋 Comer na frente dele', '🙈 Se esconder', '😂 Rir'], 'Dividir deixa duas pessoas felizes.', 'Hebreus 13:16'],
+    [1, 'O cachorro está com sede. Como cuidar dele?', '💧 Dar água fresca', ['🎾 Jogar a bola', '😠 Dar bronca', '🚪 Fechar a porta'], 'Cuidar bem dos animais também é bondade.', 'Provérbios 12:10'],
+    [1, 'Sua amiga fez um desenho para você. O que dizer?', '😊 Obrigado!', ['😒 Que feio', '😐 Tanto faz', '👋 Tchau'], 'Agradecer mostra que você percebeu o carinho.', '1 Tessalonicenses 5:11'],
+    [1, 'Uma pessoa está carregando muitas sacolas. O que fazer?', '🛍️ Oferecer ajuda', ['👀 Só olhar', '🏃 Passar correndo', '😂 Rir'], 'Uma sacola pequena já ajuda muito.', 'Gálatas 6:2'],
+    [2, 'A turma está rindo do jeito de um colega falar. O que mostra coragem e bondade?', 'Não rir e ficar ao lado dele', ['Rir baixinho', 'Imitar o jeito dele', 'Filmar para mostrar depois'], 'Quem fica ao lado faz o outro se sentir seguro. Contar para a professora também ajuda.', 'Provérbios 31:8'],
+    [2, 'Seu amigo ganhou o prêmio que você queria. O que fazer?', 'Dar os parabéns de verdade', ['Dizer que foi sorte', 'Ficar sem falar com ele', 'Dizer que o prêmio é feio'], 'Dá para ficar triste e, mesmo assim, se alegrar com o amigo.', 'Romanos 12:15'],
+    [2, 'Contaram uma fofoca sobre uma colega. O que é melhor fazer?', 'Não passar adiante', ['Contar só para um amigo', 'Aumentar um pouquinho', 'Perguntar para a turma toda'], 'A fofoca machuca e separa os amigos.', 'Provérbios 16:28'],
+    [2, 'Qual destas frases encoraja um amigo que errou?', '“Tente de novo, eu ajudo você”', ['“Eu sabia que não ia dar certo”', '“Deixa que eu faço, você não sabe”', '“Nossa, que fácil, e você errou?”'], 'Palavras boas dão força para tentar outra vez.', '1 Tessalonicenses 5:11'],
+    [3, 'Na história do bom samaritano, por que a ajuda dele surpreendeu?', 'Os dois povos não se davam bem', ['Ele era parente do homem ferido', 'Ele recebeu dinheiro para ajudar', 'Ele era médico famoso'], 'Jesus ensinou que o próximo é qualquer pessoa que precisa de nós.', 'Lucas 10:33-37'],
+    [3, 'Você quer ajudar alguém sem aparecer. Qual atitude combina mais com isso?', 'Ajudar e não ficar contando para todos', ['Ajudar e pedir para tirarem uma foto', 'Ajudar só se alguém estiver vendo', 'Ajudar e cobrar um favor depois'], 'Jesus ensinou a ajudar sem fazer propaganda.', 'Mateus 6:3-4'],
+    [3, 'Um colega usa roupas gastas e ninguém quer fazer grupo com ele. O que a Bíblia ensina?', 'Tratar todos com o mesmo respeito', ['Escolher só quem se veste bem', 'Esperar que ele mude de roupa', 'Deixar a professora resolver sozinha'], 'As pessoas olham a aparência, mas Deus vê o coração.', '1 Samuel 16:7']] },
+  { t: 'Perdoar e fazer as pazes', e: '🤝', a: 'Todo mundo erra. Pedir desculpas e perdoar são dois jeitos de consertar uma amizade.', q: [
+    [1, 'Você pisou no pé do amigo sem querer. O que dizer?', '🙏 Desculpa!', ['😂 Que engraçado', '😠 Saia da frente', '🤐 Nada'], 'Mesmo sem querer, doeu. Pedir desculpas é carinho.', 'Mateus 5:23-24'],
+    [1, 'Sua irmã pediu desculpas de verdade. O que fazer?', '🤗 Perdoar', ['😠 Ficar de mal', '👊 Bater', '🙉 Tapar os ouvidos'], 'Perdoar tira o peso da raiva do coração.', 'Efésios 4:32'],
+    [1, 'Você está com muita raiva. O que ajuda primeiro?', '😮 Respirar fundo', ['👊 Bater', '😡 Gritar', '💥 Quebrar algo'], 'Respirar fundo dá tempo para pensar.', 'Tiago 1:19'],
+    [1, 'Dois amigos querem o mesmo brinquedo. O que fazer?', '🔄 Um de cada vez', ['👊 Brigar', '😭 Só chorar', '🏃 Sair correndo com ele'], 'Combinar a vez faz todo mundo brincar.', 'Romanos 12:18'],
+    [1, 'Seu amigo está gritando com você. Como responder?', '😌 Com voz calma', ['😡 Gritar mais alto', '👊 Empurrar', '😝 Mostrar a língua'], 'Uma resposta calma afasta a raiva.', 'Provérbios 15:1'],
+    [1, 'Você rasgou o desenho do seu irmão. O que fazer?', '🖍️ Pedir desculpas e ajudar a refazer', ['🙈 Esconder o papel', '😂 Rir', '👉 Dizer que foi o vento'], 'Desculpa com ajuda vale ainda mais.', 'Mateus 5:23-24'],
+    [2, 'Qual é um pedido de desculpas de verdade?', '“Errei quando gritei. Desculpa. Vou tentar falar com calma.”', ['“Desculpa, mas a culpa foi sua.”', '“Desculpa, pronto, já falei.”', '“Desculpa se você é chorão.”'], 'A desculpa de verdade diz o erro e quer mudar.', 'Tiago 5:16'],
+    [2, 'Perdoar quer dizer o quê?', 'Escolher não se vingar e soltar a raiva', ['Dizer que não doeu', 'Deixar que machuquem você de novo', 'Esquecer tudo na mesma hora'], 'Dá para perdoar e, ao mesmo tempo, contar para um adulto e se proteger.', 'Colossenses 3:13'],
+    [2, 'Um colega rasgou seu caderno por maldade. O que fazer?', 'Falar com um adulto e não devolver a maldade', ['Rasgar o caderno dele', 'Chamar os amigos para brigar', 'Falar mal dele para todos'], 'Devolver a maldade só aumenta a briga.', 'Romanos 12:17'],
+    [2, 'Seus dois amigos brigaram. Como ser um pacificador?', 'Ouvir os dois e ajudar a conversar', ['Escolher um lado e brigar também', 'Contar para um o que o outro disse', 'Pedir que nunca mais se falem'], 'Jesus chamou de felizes os que promovem a paz.', 'Mateus 5:9'],
+    [3, 'José perdoou os irmãos que o venderam. O que ele percebeu?', 'Que Deus transformou o mal em bem', ['Que os irmãos nunca erraram', 'Que era melhor se vingar depois', 'Que o Egito era longe demais'], 'José não disse que foi certo. Ele escolheu cuidar deles mesmo assim.', 'Gênesis 50:20-21'],
+    [3, 'O que Jesus ensinou a fazer pelos inimigos?', 'Amar e orar por eles', ['Fugir deles para sempre', 'Fazer o mesmo que eles fazem', 'Contar os erros deles a todos'], 'É difícil, e por isso a gente pede ajuda a Deus.', 'Mateus 5:44'],
+    [3, 'Você já pediu desculpas, mas seu amigo ainda está triste. O que fazer?', 'Dar tempo e mostrar a mudança com atitudes', ['Ficar bravo porque ele não perdoou logo', 'Pedir desculpas gritando', 'Dizer que ele é exagerado'], 'Um coração machucado às vezes precisa de tempo.', '1 Coríntios 13:4']] },
+  { t: 'Família e gratidão', e: '👪', a: 'A família é o primeiro lugar onde a gente aprende a amar, ajudar e agradecer.', q: [
+    [1, 'A mamãe chamou para o banho. O que fazer?', '🛁 Ir logo', ['🙉 Fingir que não ouviu', '😡 Gritar', '🙈 Se esconder'], 'Obedecer aos pais ajuda a casa toda.', 'Efésios 6:1'],
+    [1, 'O almoço ficou pronto. O que dizer para quem fez?', '😋 Obrigado!', ['😒 Demorou', '🤢 Que ruim', '🤐 Nada'], 'Alguém usou tempo e carinho para cozinhar.', '1 Tessalonicenses 5:18'],
+    [1, 'O bebê está dormindo. O que fazer?', '🤫 Brincar em silêncio', ['🥁 Tocar tambor', '📢 Gritar', '⚽ Chutar a bola na porta'], 'Pensar no sono do bebê é amar a família.', 'Filipenses 2:4'],
+    [1, 'Você acabou de brincar. O que fazer com os brinquedos?', '📦 Guardar', ['🧹 Deixar para a mamãe', '🙈 Esconder no sofá', '🏃 Sair correndo'], 'Quem brincou também ajuda a arrumar.', 'Gálatas 5:13'],
+    [1, 'O vovô está contando uma história. O que fazer?', '👂 Ouvir com atenção', ['📺 Ligar a televisão', '😴 Fingir que dorme', '🙉 Tapar os ouvidos'], 'Os avós têm muita coisa bonita para contar.', 'Levítico 19:32'],
+    [1, 'O que podemos fazer antes de comer?', '🙏 Agradecer a Deus', ['😠 Reclamar', '👊 Empurrar', '🏃 Correr em volta da mesa'], 'Jesus também agradecia antes de comer.', 'João 6:11'],
+    [2, 'Seus pais disseram não para um passeio. O que mostra respeito?', 'Perguntar o motivo com calma e aceitar', ['Bater a porta', 'Pedir para o avô sem contar que eles negaram', 'Ficar o dia sem falar'], 'Dá para ficar triste e, ainda assim, respeitar.', 'Colossenses 3:20'],
+    [2, 'Você ganhou um presente repetido. O que fazer?', 'Agradecer o carinho de quem deu', ['Dizer que já tem um igual e fazer cara feia', 'Devolver na mesma hora', 'Perguntar quanto custou'], 'O carinho vale mais que o presente.', '1 Tessalonicenses 5:18'],
+    [2, 'Seu irmão menor quer brincar e você está cansado. O que é bondoso?', 'Combinar uma brincadeira curta', ['Gritar para ele sair', 'Dizer que ele é chato', 'Trancar a porta'], 'Um tempinho com o irmão vira uma boa lembrança.', 'Salmos 133:1'],
+    [2, 'Qual atitude ajuda a casa sem ninguém precisar pedir?', 'Ver a louça suja e ajudar a lavar', ['Esperar que mandem três vezes', 'Dizer que não foi você que sujou', 'Deixar para amanhã'], 'Quem ama repara no que precisa ser feito.', 'Gálatas 5:13'],
+    [3, 'Jesus curou dez homens, mas só um voltou. Para quê?', 'Para agradecer', ['Para pedir dinheiro', 'Para reclamar', 'Para buscar a capa'], 'Agradecer é voltar o coração para quem nos ajudou.', 'Lucas 17:15-16'],
+    [3, 'O que o apóstolo Paulo aprendeu sobre ter muito ou ter pouco?', 'A ficar contente nas duas situações', ['Que só é feliz quem tem muito', 'Que não se deve ter nada', 'Que é preciso ter mais que os outros'], 'A alegria não depende só das coisas que a gente tem.', 'Filipenses 4:11-12'],
+    [3, 'Você acha uma regra de casa injusta. Qual é o melhor caminho?', 'Conversar na hora certa e com respeito', ['Quebrar a regra escondido', 'Reclamar dela com os colegas', 'Obedecer de cara fechada e batendo os pés'], 'Os pais também gostam de ouvir quando a conversa é respeitosa.', 'Provérbios 15:1']] },
+  { t: 'Capricho e perseverança', e: '💪', a: 'Coisas boas levam tempo. Quem capricha e não desiste aprende mais a cada dia.', q: [
+    [1, 'O quebra-cabeça está difícil. O que fazer?', '🧩 Tentar mais um pouco', ['💥 Jogar no chão', '😭 Desistir logo', '😠 Culpar alguém'], 'Cada peça que encaixa ensina a próxima.', 'Gálatas 6:9'],
+    [1, 'Que bichinho a Bíblia usa para ensinar a trabalhar?', '🐜 A formiga', ['🐌 O caracol', '🐱 O gato', '🦁 O leão'], 'A formiga junta comida um pouquinho por vez.', 'Provérbios 6:6-8'],
+    [1, 'Você errou a letra no caderno. O que fazer?', '✏️ Apagar e tentar de novo', ['📄 Rasgar a folha', '😭 Nunca mais escrever', '🙈 Esconder o caderno'], 'Errar faz parte de aprender.', 'Provérbios 24:16'],
+    [1, 'Na hora de arrumar a sala, o que é justo?', '🧹 Cada um faz uma parte', ['👑 Um manda e não ajuda', '🏃 Todos fogem', '😴 Um dorme'], 'Com todos ajudando, o trabalho fica leve.', 'Eclesiastes 4:9'],
+    [1, 'Você quer aprender a andar de bicicleta. O que ajuda?', '🚲 Treinar um pouco por dia', ['🛋️ Só olhar', '😠 Brigar com a bicicleta', '🙅 Desistir na primeira queda'], 'Um pouco por dia leva longe.', 'Gálatas 6:9'],
+    [1, 'Como regar a planta para ela crescer bem?', '💧 Um pouco, no dia certo', ['🌊 Um balde de uma vez', '🙅 Nunca', '🥤 Com suco'], 'Cuidar com constância faz a planta crescer.', 'Gênesis 2:15'],
+    [2, 'Você tem lição e quer jogar. Qual é a melhor ordem?', 'Fazer a lição e depois jogar', ['Jogar e fazer a lição com sono', 'Jogar e dizer que não tinha lição', 'Fazer metade e jogar'], 'Com a tarefa pronta, a brincadeira fica mais gostosa.', 'Eclesiastes 3:1'],
+    [2, 'A professora corrigiu seu texto. Como pensar?', '“Isso me ajuda a melhorar”', ['“Ela não gosta de mim”', '“Nunca vou aprender”', '“Vou parar de escrever”'], 'Quem aceita a correção aprende mais.', 'Provérbios 12:1'],
+    [2, 'Você ganhou o campeonato. Qual atitude é humilde?', 'Agradecer ao time e cumprimentar o outro lado', ['Dizer que é o melhor de todos', 'Rir de quem perdeu', 'Contar só os seus gols'], 'É mais bonito quando o elogio vem dos outros.', 'Provérbios 27:2'],
+    [2, 'Neemias tinha um muro enorme para reconstruir. Como o povo conseguiu?', 'Cada família fez um pedaço', ['Esperaram outro povo fazer', 'Fizeram tudo em um dia', 'Um homem fez sozinho'], 'Um trabalho grande cabe em pedaços pequenos.', 'Neemias 3'],
+    [3, 'O que significa fazer uma tarefa “de coração, como para o Senhor”?', 'Caprichar mesmo quando ninguém está olhando', ['Fazer só quando ganha prêmio', 'Fazer depressa para acabar logo', 'Fazer para aparecer mais que os outros'], 'O capricho mostra quem a gente é por dentro.', 'Colossenses 3:23'],
+    [3, 'Você tem um trabalho para daqui a duas semanas. O que é planejar bem?', 'Dividir em partes e começar hoje', ['Começar na noite anterior', 'Esperar o grupo fazer', 'Pensar nele só quando a professora lembrar'], 'Um plano simples evita o aperto no final.', 'Lucas 14:28'],
+    [3, 'Seu amigo tem mais facilidade que você em matemática. O que ajuda de verdade?', 'Comparar você de hoje com você de ontem', ['Desistir da matemática', 'Torcer para ele errar', 'Dizer que matemática não serve para nada'], 'Cada pessoa cresce no seu ritmo, e o que conta é continuar.', 'Gálatas 6:4']] },
+  { t: 'Coragem e sentimentos', e: '🦁', a: 'Alegria, medo, raiva e tristeza fazem parte da vida. A gente pode conversar com Deus e com quem nos ama sobre tudo.', q: [
+    [1, 'Você acordou com medo do escuro. O que pode ajudar?', '🙏 Orar e chamar os pais', ['🤐 Não contar para ninguém', '😡 Ficar bravo', '🏃 Sair de casa'], 'Deus está perto, e quem ama você quer ajudar.', 'Salmos 56:3'],
+    [1, 'Seu amigo está chorando. O que fazer?', '🤗 Ficar perto e perguntar', ['😂 Rir', '🏃 Sair correndo', '📢 Gritar para ele parar'], 'Às vezes, ficar perto já consola.', 'Romanos 12:15'],
+    [1, 'Você está triste. Com quem pode conversar?', '👪 Com os pais e com Deus', ['🤐 Com ninguém', '👻 Com um fantasma', '📺 Com a televisão'], 'Contar o que sente deixa o coração mais leve.', '1 Pedro 5:7'],
+    [1, 'O que fazer quando a alegria é muito grande?', '🎶 Cantar e agradecer', ['👊 Empurrar', '😠 Reclamar', '🤥 Mentir'], 'Agradecer a Deus faz a alegria durar.', 'Tiago 5:13'],
+    [1, 'Vai começar a aula de natação e deu medo. O que é coragem?', '🏊 Tentar com o professor perto', ['🏃 Fugir', '😡 Gritar', '🤥 Dizer que está doente'], 'Coragem é tentar mesmo com um pouco de medo.', 'Josué 1:9'],
+    [1, 'Meninos e meninas podem chorar?', '😢 Sim, todos podem', ['🙅 Ninguém pode', '👶 Só os bebês', '👵 Só os avós'], 'Jesus também chorou.', 'João 11:35'],
+    [2, 'Você está com raiva do seu irmão. O que fazer com a raiva?', 'Esperar passar um pouco e conversar', ['Bater nele', 'Guardar a raiva por muitos dias', 'Quebrar o brinquedo dele'], 'Sentir raiva acontece. Machucar o outro é que não pode.', 'Efésios 4:26'],
+    [2, 'Amanhã tem prova e você está preocupado. O que ajuda?', 'Estudar um pouco, orar e dormir cedo', ['Ficar acordado a noite toda', 'Fingir que não tem prova', 'Pensar só no pior'], 'Deus cuida de nós, e a gente faz a nossa parte.', 'Filipenses 4:6'],
+    [2, 'Um grupo chama você para fazer algo errado. O que é coragem?', 'Dizer não e sair de perto', ['Ir só para olhar', 'Ir para não rirem de você', 'Ir e colocar a culpa neles'], 'Dizer não também é ser corajoso.', 'Provérbios 1:10'],
+    [2, 'Como falar o que você sente sem machucar?', '“Eu fiquei triste quando você saiu sem avisar”', ['“Você é o pior amigo do mundo”', '“Nunca mais falo com você”', '“Você sempre estraga tudo”'], 'Começar com “eu fiquei” ajuda o outro a ouvir.', 'Efésios 4:29'],
+    [3, 'Davi enfrentou Golias. De onde vinha a coragem dele?', 'Da confiança em Deus', ['Da armadura do rei', 'De ser o mais alto', 'De ter muitos soldados com ele'], 'Davi lembrou das vezes em que Deus já o tinha ajudado.', '1 Samuel 17:37'],
+    [3, 'Você se sente triste há muitos dias. O que é mais importante?', 'Contar para um adulto que cuida de você', ['Esconder para não preocupar ninguém', 'Achar que a culpa é sua', 'Esperar até ficar adulto'], 'Tristeza que não passa pede ajuda. Pedir ajuda é força.', 'Salmos 34:18'],
+    [3, 'Um amigo se acha feio porque se compara com fotos. O que você diria?', '“Deus fez você de um jeito especial, e foto não mostra tudo”', ['“É só mudar o seu rosto”', '“É verdade, você é feio”', '“Todo mundo é mais bonito que nós”'], 'Muitas fotos são mudadas no computador. O seu valor vem de Deus.', 'Salmos 139:14']] },
+  { t: 'Cuidar de mim', e: '🛡️', a: 'Deus deu a você um corpo e uma vida preciosa. Aprender a se cuidar também é obedecer. Se algo deixar você com medo, conte logo para quem cuida de você.', q: [
+    [1, 'Um desconhecido oferece doce e pede que você vá com ele. O que fazer?', '🏃 Dizer não e correr até um adulto conhecido', ['🍬 Aceitar o doce', '🚗 Entrar no carro', '🤐 Guardar segredo'], 'Só saia com quem os seus pais combinaram com você.', 'Provérbios 22:3'],
+    [1, 'Você se perdeu no mercado. Quem pode ajudar?', '👮 Um funcionário ou um guarda', ['🚪 Ninguém, saio sozinho', '🚗 Alguém no estacionamento', '🙈 Me escondo e espero'], 'Fique dentro da loja e diga o nome dos seus pais.', 'Provérbios 22:3'],
+    [1, 'Como atravessar a rua?', '🚦 Na faixa, de mão dada', ['🏃 Correndo', '🙈 De olhos fechados', '⚽ Atrás da bola'], 'Olhe para os dois lados e espere os carros pararem.', 'Provérbios 22:3'],
+    [1, 'Alguém fez um carinho que você não gostou. O que fazer?', '✋ Dizer não e contar aos pais', ['🤐 Ficar quieto', '😊 Fingir que gostou', '🙈 Guardar segredo'], 'O seu corpo é seu. Você pode dizer não, e a culpa nunca é sua.', '1 Coríntios 6:19-20'],
+    [1, 'Um adulto pede: “não conte isso para sua mãe”. O que fazer?', '🗣️ Contar para a mamãe', ['🤐 Guardar segredo', '🎁 Aceitar o presente', '🙈 Esquecer'], 'Quem quer o seu bem não pede segredo escondido dos seus pais.', 'Efésios 5:11'],
+    [1, 'O que faz bem para o corpo?', '🥕 Comer bem e dormir cedo', ['🍭 Comer só doce', '📺 Ficar acordado a noite toda', '🛋️ Nunca se mexer'], 'Dormir, comer bem e brincar deixam você forte.', '1 Coríntios 6:19-20'],
+    [2, 'Qual a diferença entre surpresa e segredo ruim?', 'A surpresa logo é contada e deixa todos felizes', ['Não existe diferença', 'O segredo ruim é sempre divertido', 'A surpresa nunca pode ser contada'], 'Se o segredo dá medo ou vergonha, conte logo para quem cuida de você.', 'Lucas 8:17'],
+    [2, 'Quem é um adulto de confiança?', 'Alguém que cuida de você e que seus pais conhecem bem', ['Qualquer pessoa simpática', 'Quem dá muitos presentes', 'Quem você conheceu hoje'], 'Pense em três adultos de confiança e guarde os nomes na cabeça.', 'Provérbios 11:14'],
+    [2, 'Você está sozinho e batem à porta. O que fazer?', 'Não abrir e ligar para os pais', ['Abrir para ver quem é', 'Dizer que está sozinho', 'Pedir para a pessoa esperar dentro'], 'Mesmo que pareça conhecido, primeiro fale com os seus pais.', 'Provérbios 22:3'],
+    [2, 'Você contou um problema e o adulto não acreditou. O que fazer?', 'Contar para outro adulto, até alguém ajudar', ['Desistir de contar', 'Achar que a culpa é sua', 'Nunca mais falar com ninguém'], 'Continue contando. Você merece ser ouvido e protegido.', 'Lucas 18:1-5'],
+    [3, 'Colegas desafiam você a subir em um lugar perigoso para provar coragem. O que é sabedoria?', 'Recusar, mesmo que riam', ['Subir só um pouco', 'Subir se alguém filmar', 'Mandar outro colega subir'], 'Quem é prudente vê o perigo e se afasta.', 'Provérbios 22:3'],
+    [3, 'Alguém oferece um cigarro ou uma bebida e diz que todo mundo usa. O que responder?', '“Não, obrigado”, sair de perto e contar aos pais', ['Experimentar só uma vez', 'Guardar para depois', 'Aceitar para não perder os amigos'], 'Amigo de verdade respeita o seu não.', 'Provérbios 1:10'],
+    [3, 'Um amigo diz que alguém o assusta e pede que você não conte. O que fazer?', 'Contar para um adulto de confiança, mesmo assim', ['Guardar, porque prometeu', 'Resolver sozinho com a pessoa', 'Contar para os colegas da turma'], 'Proteger um amigo vale mais que guardar esse segredo.', 'Provérbios 24:11']] },
+  { t: 'Internet com sabedoria', e: '💻', a: 'A internet é como uma cidade enorme: tem coisas ótimas e lugares perigosos. A gente anda por ela junto com os pais.', q: [
+    [1, 'Apareceu um vídeo que deu medo. O que fazer?', '🙋 Parar e chamar os pais', ['👀 Ver até o fim', '🤐 Não contar', '📲 Mandar para um amigo'], 'Você não fez nada de errado. Contar ajuda.', 'Provérbios 4:23'],
+    [1, 'Alguém que você não conhece pede sua foto. O que fazer?', '🙅 Não mandar e contar aos pais', ['📷 Mandar uma', '📷 Mandar uma antiga', '🤐 Guardar segredo'], 'Foto sua só vai para quem os seus pais deixam.', 'Provérbios 22:3'],
+    [1, 'Para quem você pode contar a sua senha?', '👪 Só para os pais', ['👫 Para os amigos', '🎮 Para quem joga com você', '🌍 Para todos'], 'A senha é como a chave da sua casa.', 'Provérbios 22:3'],
+    [1, 'Antes de baixar um jogo, o que fazer?', '🙋 Perguntar aos pais', ['👇 Baixar escondido', '💳 Usar o cartão da mamãe', '🤐 Não contar'], 'Os pais ajudam a ver se o jogo é bom e seguro.', 'Efésios 6:1'],
+    [1, 'Acabou o tempo de tela. O que fazer?', '⚽ Desligar e brincar', ['😡 Gritar', '🙈 Jogar escondido', '😭 Chorar o dia todo'], 'Tem muita coisa boa fora da tela.', 'Eclesiastes 3:1'],
+    [1, 'Alguém no jogo pergunta onde você mora. O que fazer?', '🤐 Não dizer e contar aos pais', ['🏠 Dizer a rua', '🏫 Dizer a escola', '📷 Mandar foto da casa'], 'Endereço, escola e telefone não se contam na internet.', 'Provérbios 22:3'],
+    [2, 'Apareceu: “Parabéns, você ganhou um celular! Clique aqui”. O que é isso?', 'Provavelmente um golpe', ['Um presente de verdade', 'Um recado da escola', 'Um prêmio por jogar bem'], 'Prêmio que aparece do nada costuma ser armadilha. Feche e chame um adulto.', 'Provérbios 14:15'],
+    [2, 'Um “menino de 10 anos” que você só conhece pelo jogo quer encontrar você. O que fazer?', 'Não ir e contar aos pais na hora', ['Ir com um amigo', 'Ir só se for perto', 'Mandar o endereço para ele vir'], 'Na internet, a pessoa pode mentir sobre quem é.', 'Provérbios 14:15'],
+    [2, 'Estão falando mal de uma colega no grupo de mensagens. O que fazer?', 'Não entrar nisso, apoiar a colega e avisar um adulto', ['Mandar uma figurinha rindo', 'Copiar e passar para outro grupo', 'Ficar só lendo todo dia'], 'O que a gente escreve também machuca.', 'Mateus 7:12'],
+    [2, 'Antes de publicar algo, qual é a melhor pergunta?', 'Isso é verdade, faz bem e meus pais aprovam?', ['Isso vai ter muitas curtidas?', 'Isso vai deixar alguém com raiva?', 'Isso é mais engraçado que o dos outros?'], 'O que vai para a internet pode ficar lá para sempre.', 'Efésios 4:29'],
+    [3, 'Você recebeu uma notícia assustadora. O que fazer antes de passar adiante?', 'Conferir em fonte confiável com um adulto', ['Mandar logo para avisar todos', 'Mandar só para os amigos', 'Acreditar, porque tem foto'], 'Espalhar mentira, mesmo sem querer, faz mal às pessoas.', 'Provérbios 14:15'],
+    [3, 'Alguém tem uma foto sua e ameaça mostrar para todos. O que fazer?', 'Não responder, não apagar as mensagens e contar aos pais', ['Fazer o que a pessoa pede', 'Mandar mais fotos para ela parar', 'Resolver sozinho com vergonha'], 'A culpa é de quem ameaça. Seus pais podem ajudar, e a polícia também.', 'Efésios 5:11'],
+    [3, 'Como saber se um jogo ou aplicativo está mandando em você?', 'Quando você deixa de dormir, estudar ou brincar por causa dele', ['Quando você joga um pouco e para', 'Quando ele tem música', 'Quando os seus pais jogam junto'], 'Uma coisa boa vira problema quando toma o lugar de tudo.', '1 Coríntios 6:12'],
+    [3, 'Um vídeo mostra uma pessoa famosa dizendo algo estranho. O que lembrar?', 'O computador consegue criar vídeos falsos', ['Se está em vídeo, é verdade', 'Se tem muitas curtidas, é verdade', 'Se é engraçado, é verdade'], 'Hoje é fácil inventar imagem e voz. Procure a informação em outro lugar.', 'Provérbios 14:15']] },
+];
+/* ---------- motor dos cursos de Português e Para a Vida ----------
+   chaves da revisão: p:u.j e v:u.j (perguntas), pe:u.j (escrita certa), po:u.j (montar frase), pg:tipo:palavra (feitas com as palavras de PW) */
+const PWI = {}; PW.forEach(x => PWI[x.w] = x);
+const semAc = w => /^[a-z]+$/.test(w), Mai = w => w[0].toUpperCase() + w.slice(1), ORD = ['primeira', 'segunda', 'terceira', 'quarta', 'quinta'];
+const CONFUNDE = ['CKSQ', 'GJ', 'UOW', 'IEY', 'XZ'];
+const RIMA = {}; PR.forEach(g => g.forEach(w => RIMA[w] = g));
+const TIPO = {   /* em cada unidade: [nível, tipo, palavras que servem] */
+  letra: [[1, 'ini', PW.filter(x => x.s.length <= 3 && semAc(x.w[0]))], [1, 'vog', PW.filter(x => semAc(x.w) && x.w.length <= 6 && x.s.length > 1 && !/[qg]u/.test(x.w))], [2, 'dic', ['1', '2', '3', '4']], [2, 'vog', PW.filter(x => semAc(x.w) && x.s.length >= 3 && !/[qg]u/.test(x.w))], [3, 'dic', ['5', '6', '7', '8']]],
+  silaba: [[1, 'cont', PW.filter(x => x.s.length <= 3)], [1, 'mont', PW.filter(x => x.s.length === 2 || (x.s.length === 3 && semAc(x.w)))], [2, 'falta', PW.filter(x => x.s.length >= 3)], [2, 'mont', PW.filter(x => x.s.length >= 3)], [2, 'cont', PW.filter(x => x.s.length >= 3)], [3, 'forte', PW.filter(x => x.s.length >= 2 && new Set(x.s).size === x.s.length)]],
+  rima: [[1, 'rima', PW.filter(x => RIMA[x.w])]], escreve: [] };
+/* todas as chaves de uma unidade, com o nível */
+function banco(c, u) { const U = COURSES[c][u]; if (U.bk) return U.bk; const o = [];
+  U.q.forEach((q, j) => o.push([q[0], (c === 'val' ? 'v:' : 'p:') + u + '.' + j, 0])); (U.esc || []).forEach((q, j) => o.push([q[0], `pe:${u}.${j}`, 1])); (U.o || []).forEach((q, j) => o.push([q[0], `po:${u}.${j}`, 1]));
+  (TIPO[U.g] || []).forEach(([l, t, ws]) => ws.forEach(x => o.push([l, `pg:${t}:${x.w || x}`, 1]))); return U.bk = o; }
+const PU = { letra: 0, silaba: 1, rima: 2 }, TU = { ini: 0, vog: 0, dic: 0, cont: 1, mont: 1, falta: 1, forte: 1, rima: 2 };
+/* pergunta de uma chave salva; null se ela não existe mais */
+function chave(k) { const a = String(k).split(':'), n = (a[1] || '').split('.').map(Number); if (a[0] === 'pg') return TU[a[1]] === undefined || (a[1] !== 'dic' && !PWI[a[2]]) ? null : { c: 'por', u: TU[a[1]] };
+  const c = a[0] === 'v' ? 'val' : 'por', U = COURSES[c][n[0]], L_ = U && (a[0] === 'pe' ? U.esc : a[0] === 'po' ? U.o : /^[pv]$/.test(a[0]) ? U.q : null); return L_ && L_[n[1]] ? { c, u: n[0], q: L_[n[1]] } : null; }
+const grande = (e, w = '') => `<div class="qv pal"><span class="em">${e}</span>${w ? `<b>${w}</b>` : ''}</div>`;
+const letraOpt = l => ({ h: `<span style="font-size:34px">${l}</span>`, v: l, pt: l });
+function bancoEx(k) { const { c, u, q } = chave(k), s = c + ':' + u, six = small(), t = k.split(':'); NIV = nv(s); const n4 = six ? 2 : 3;
+  const ex = (() => {
+    if (t[0] === 'p' || t[0] === 'v') { const [l, qt, a, w, , extra] = q, m = qt.match(/^(.*\?) (\p{Extended_Pictographic}\uFE0F?)$/u), o = shuffle([a, ...shuffle(w).slice(0, n4)]), pic = /^[\p{Extended_Pictographic}\d]/u.test(a) && a.includes(' ') && /\p{Extended_Pictographic}|\u20E3/u.test(a.split(' ')[0]), ler = c === 'por' && extra;
+      return { t: 'pick', ins: [S(m ? m[1] : qt)], q: m ? grande(m[2]) : ler ? `<div class="ler">${esc(extra)}</div>` : '', say: ler ? [S(extra), S(qt)] : null, opts: o.map(x => { const i = x.indexOf(' '); return { h: pic ? `<span class="em">${x.slice(0, i)}</span>${esc(x.slice(i + 1))}` : esc(x), v: x, pt: l === 1 ? x : '', txt: !pic }; }), ans: a, show: pic ? a.slice(a.indexOf(' ') + 1) : a, porq: q[4], ref: c === 'val' ? q[5] : '', falaR: l === 1 }; }
+    if (t[0] === 'pe') { const [, e, a, w, r] = q; return { t: 'pick', ins: [S('Qual está escrita do jeito certo?')], say: [S('Qual está escrita do jeito certo?'), S(a)], q: grande(e), opts: shuffle([a, ...shuffle(w).slice(0, n4)]).map(x => ({ h: esc(x), v: x, txt: 1 })), ans: a, show: a, porq: r }; }
+    if (t[0] === 'po') { const a = q[1].split(' '); let bank = shuffle(a); if (bank.join() === a.join()) bank = a.slice().reverse(); return { t: 'build', ins: [S('Monte a frase. Ela começa com letra maiúscula!')], src: q[1] + '.', vis: '🧱 …', srcL: 'x', mudo: 1, ans: a, bank, show: q[1] + '.', dica: `Começa com ${faixa([esc(a[0]), esc(a[1])])}` }; }
+    if (t[1] === 'dic') { const mesma = +t[2] > 4; let g = [], base = mesma ? pickR(['c', 'b', 'g', 'l', 'p']) : '';
+      for (const x of shuffle(PW)) { if (g.length >= n4 + 1) break; if (!semAc(x.w)) continue; if (mesma ? x.w[0] === base && !g.some(y => y.w[1] === x.w[1]) : !g.some(y => y.w[0] === x.w[0])) g.push(x); }
+      if (g.length < 3) g = [PWI.casa, PWI.cenoura, PWI.cobra, PWI.chave]; const a = g.map(x => x.w).sort()[0];
+      return { t: 'pick', ins: [S('Qual palavra vem primeiro no dicionário?')], opts: g.map(x => ({ h: `<span class="em">${x.e}</span>${x.w}`, v: x.w, pt: x.w })), ans: a, show: a, sg: a + g.length, porq: mesma ? 'A primeira letra é igual. Então olhamos a segunda letra.' : 'No dicionário, as palavras ficam na ordem do alfabeto.' }; }
+    const x = PWI[t[2]], w = x.w;
+    if (t[1] === 'ini') { const a = w[0].toUpperCase(), fora = CONFUNDE.find(g => g.includes(a)) || '', o = shuffle([...'ABCDEFGLMNOPRSTUV'].filter(l => l !== a && !fora.includes(l))).slice(0, n4); return { t: 'pick', ins: [S('Com que letra começa?')], say: [S('Com que letra começa?'), S(w)], q: grande(x.e, '<i>_</i>' + w.slice(1)), opts: shuffle([a, ...o]).map(letraOpt), ans: a, show: a, porq: `${Mai(w)} começa com a letra ${a}.`, falaR: 0 }; }
+    if (t[1] === 'vog') { const vs = [...w].map((l, i) => 'aeiou'.includes(l) && i ? i : -1).filter(i => i > 0), i = vs[0], a = w[i].toUpperCase(); return { t: 'pick', ins: [S('Que vogal falta?')], say: [S('Que vogal falta?'), S(w)], q: grande(x.e, w.slice(0, i) + '<i>_</i>' + w.slice(i + 1)), opts: (e => [...'AEIOU'].filter(l => l === a || e.includes(l)).map(letraOpt))(shuffle([...'AEIOU'].filter(z => z !== a)).slice(0, n4)), ans: a, show: `${a} (${w})`, porq: 'As vogais são A, E, I, O e U.', qh: grande(x.e, w.slice(0, i) + '<i>_</i>' + w.slice(i + 1)) }; }
+    if (t[1] === 'cont') { const n = x.s.length; return { t: 'pick', ins: [S('Quantas sílabas tem?')], say: [S('Quantas sílabas tem?'), S(w)], q: grande(x.e, w), opts: numOpts(n, n4 + 1, 2).filter(o => o.v > 0), ans: n, show: x.s.join(' - '), porq: n === 1 ? `${Mai(w)} tem uma sílaba só.` : `${Mai(w)} tem ${['', '', 'duas', 'três', 'quatro', 'cinco'][n]} sílabas.`, dica: faixa(x.s) }; }
+    if (t[1] === 'mont') { const mais = !six && NIV >= 0 ? shuffle(PW.map(y => y.s[0]).filter(y => !x.s.includes(y))).slice(0, 1) : []; let bank = shuffle([...x.s, ...mais]); if (bank.join() === x.s.join()) bank = bank.slice().reverse(); return { t: 'build', ins: [S('Monte a palavra com as sílabas:')], src: w, vis: `${x.e} ${six ? w : ''}`, srcL: 'x', ans: x.s, bank, show: `${x.s.join(' - ')}`, dica: `Começa com ${faixa([x.s[0]])}` }; }
+    if (t[1] === 'falta') { const i = rnd(x.s.length), a = x.s[i], o = [...new Set(shuffle(PW).flatMap(y => y.s).filter(y => y !== a && y.length === a.length))].slice(0, n4); return { t: 'pick', ins: [S('Que sílaba falta?')], say: [S('Que sílaba falta?'), S(w)], q: grande(x.e, x.s.map((y, j) => j === i ? '<i>__</i>' : y).join(' ')), opts: shuffle([a, ...o]).map(y => ({ h: y, v: y, txt: 1 })), ans: a, show: `${a} (${w})`, sg: w }; }
+    if (t[1] === 'forte') return { t: 'pick', ins: [S('Qual é a sílaba mais forte?')], say: [S('Qual é a sílaba mais forte?'), S(w)], q: grande(x.e, w), opts: x.s.map(y => ({ h: y, v: y, txt: 1 })), ans: x.s[x.f], show: x.s[x.f], porq: `Em ${w}, a sílaba mais forte é a ${x.f === x.s.length - 1 ? 'última' : ORD[x.f]}.` };
+    /* rima */ const a = pickR(RIMA[w].filter(y => y !== w)), fim = y => y.normalize('NFD').replace(/[^a-z]/g, '').slice(-2), o = shuffle(PW.filter(y => !RIMA[w].includes(y.w) && fim(y.w) !== fim(w) && y.w.slice(-1) !== w.slice(-1))).slice(0, n4).map(y => y.w);
+    return { t: 'pick', ins: [S('O que rima com esta palavra?')], say: [S('O que rima com esta palavra?'), S(w)], q: grande(x.e, w), opts: shuffle([a, ...o]).map(y => ({ h: `<span class="em">${PWI[y].e}</span>${y}`, v: y, pt: y })), ans: a, show: a, porq: `${Mai(w)} e ${a} terminam com o mesmo som.`, porqS: [S(w), S(a), S('Terminam com o mesmo som!')], falaR: 0 };
+  })();
+  ex.k = [k]; if (ex.t === 'pick' && ex.opts.some(o => o.txt && String(o.v).length > 20)) ex.larga = 1; return assunto(ex, s); }
+const bancoLv = (c, v) => { const a = P() ? P().age : 6; return c === 'val' ? (a <= 6 ? [1, 2] : a <= 9 ? [2, 1, 3] : [3, 2, 1]) : a <= 6 ? (v > 0 ? [2, 1] : [1, 2]) : a <= 9 ? (v < 0 ? [1, 2] : v > 0 ? [3, 2, 1] : [2, 1, 3]) : v < -1 ? [1, 2, 3] : v < 0 ? [2, 3, 1] : [3, 2, 1]; };
+function genBanco(c, u, k, test) { const N = test ? 10 : 8, R = revOf(P()), usa = new Set(), vez = [0, 0], out = [], nLv = {};
+  const T = test ? shuffle([u, u, u, u, u, u, u].concat([...Array(3)].map(() => u ? rnd(u) : u))) : Array(N).fill(u);   /* o castelo também lembra as unidades de antes */
+  const tira = i => { const v = nv(c + ':' + i), lv = bancoLv(c, v), B = banco(c, i);
+    for (const l of lv) { if (l === lv[0] && lv[0] > 1 && v <= 0 && nLv[i + '.' + l] >= 5 && P().age <= 9) continue;   /* até 9 anos, algumas perguntas mais fáceis no meio */
+      const visto = x => { const r = R[x[1]]; return r ? r.a + r.e : 0; }, L_ = B.filter(x => x[0] === l && !usa.has(x[1])); if (!L_.length) continue;
+      const g = [L_.filter(x => !x[2]), L_.filter(x => x[2])], qual = !g[0].length ? 1 : !g[1].length ? 0 : vez[0] <= vez[1] / 2 ? 0 : 1; vez[qual]++;
+      const min = Math.min(...g[qual].map(visto)), x = pickR(g[qual].filter(y => visto(y) === min)); usa.add(x[1]); nLv[i + '.' + l] = (nLv[i + '.' + l] || 0) + 1; return x; } return null; };
+  const faz = (x, i) => Object.assign(bancoEx(x[1]), { mk: () => { const y = tira(i); return y && faz(y, i); } });
+  T.slice(0, N).map(i => [tira(i), i]).filter(x => x[0]).sort((a, b) => a[0][0] - b[0][0]).forEach(([x, i]) => out.push(faz(x, i)));
+  if (!test && !k) out.unshift({ t: 'teach', ins: [S('Escute!')], q: `<span class="big" style="font-size:60px">${COURSES[c][u].e}</span>`, text: COURSES[c][u].a });
+  return out; }
+const GEN = { ing: genEng, mat: genMat, bib: genBib, por: (u, k, x) => genBanco('por', u, k, x), val: (u, k, x) => genBanco('val', u, k, x) };
 
 /* ---------- telas ---------- */
 function show(id) { $$('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
@@ -647,9 +1180,9 @@ function renderMap() { const p = P(); if (!p) return renderTitle(); hush(); cons
   $('#s-fire').textContent = `🔥${sn}`; $('#s-fire').classList.toggle('off', p.last !== dayStr()); $('#s-fire').setAttribute('aria-label', `${sn} dias seguidos`); $('#s-gem').textContent = `💎${p.gems}`;
   $('#g-bar').style.width = Math.min(100, tx / 30 * 100) + '%'; $('#g-txt').textContent = `${Math.min(tx, 30)}/30 XP`;
   const OFF = ['0px', '56px', '84px', '56px', '0px', '-56px', '-84px'];
-  const dv = due(p, c), ds = new Set(dv), rb = $('#rev'); rb.hidden = !dv.length; rb.innerHTML = `🔄 Revisar <b>${dv.length > 9 ? '9+' : dv.length}</b>`; rb.setAttribute('aria-label', `Revisar, ${dv.length} ${{ ing: 'palavras e frases', mat: 'tipos de conta', bib: 'perguntas' }[c]}`);
+  const dv = due(p, c), ds = new Set(dv), rb = $('#rev'); rb.hidden = !dv.length; rb.innerHTML = `🔄 Revisar <b>${dv.length > 9 ? '9+' : dv.length}</b>`; rb.setAttribute('aria-label', `Revisar, ${dv.length} ${{ ing: 'palavras e frases', mat: 'tipos de conta', bib: 'perguntas', por: 'perguntas', val: 'perguntas' }[c]}`);
   const sinal = ui => keysOf(c, ui).some(k => ds.has(k)) ? '<span class="fr">🔄 Revisar</span>' : pos >= (ui + 1) * 7 ? '<span class="fr ok">🌱 Fresca</span>' : '';
-  let h = ''; U.forEach((un, ui) => { const [b, bd] = BIO[c === 'bib' ? 9 : ui];
+  let h = ''; U.forEach((un, ui) => { const [b, bd] = BIO[c === 'bib' ? [9, 4, 6][ui] : ui];
     h += `<div class="unit" style="--b:${b};--bd:${bd}"><div><small class="px">UNIDADE ${ui + 1}</small><h3>${(small() && un.t6) || un.t}</h3></div>${sinal(ui)}<span class="ue" aria-hidden="true">${un.e}</span></div>`;
     NODE.forEach((nt, j) => { const i = ui * 7 + j, done = i < pos, cur = i === pos, lock = i > pos;
       const kind = lock ? 'stone' : nt === 'chest' ? (done ? 'stone' : 'chest') : nt === 'test' ? (done ? 'gold' : 'obs') : done ? 'gold' : 'grass';
@@ -680,7 +1213,7 @@ function openNode(i) { const p = P(), c = DB.course || 'ing', pos = p.pos[c] || 
 function hdr() { L.bar = Math.max(L.bar, L.ok / L.total * 100); $('#l-bar').style.width = L.bar + '%'; $('#l-hearts').textContent = `❤️ ${L.hearts}`; }
 function insHTML(ins) { return ins.map(([t, l]) => l === 'en' ? `<b class="en">${esc(t)}</b>` : esc(t)).join(''); }
 function sayEx(ex) { if (ex.t === 'teach') return speak(ex.w ? [S(ex.de ? 'Escute!' : 'Nova palavra!'), S(ex.w[0], 'en'), S(`quer dizer ${ex.w[1]}`)] : [S(ex.text)]);
-  const parts = ex.say || ex.ins; speak(ex.listen ? [...parts, S(ex.listen, 'en')] : ex.t === 'build' ? [...parts, S(ex.src, ex.srcL)] : parts); }
+  const parts = ex.say || ex.ins; speak(ex.listen ? [...parts, S(ex.listen, 'en')] : ex.t === 'build' ? [...parts, ...(ex.mudo ? [] : [S(ex.src, ex.srcL)])] : parts); }
 function next() { hdr(); let ex = L.q.shift(); if (!ex) return finish(); ex = ajuda(ex); L.ex = ex; L.val = null;
   const b = $('#lbody'), foot = $('#lfoot'); foot.className = 'lfoot'; foot.innerHTML = '<button class="btn go" id="chk" disabled>Verificar</button>';
   let h = `<div class="ins"><button class="spk" data-act="sayEx" aria-label="Ouvir de novo">🔊</button><span>${insHTML(ex.ins)}</span></div>`;
@@ -689,11 +1222,11 @@ function next() { hdr(); let ex = L.q.shift(); if (!ex) return finish(); ex = aj
     b.innerHTML = h; foot.innerHTML = '<button class="btn go" id="chk">Continuar</button>'; $('#chk').onclick = () => { L.ok++; SFX.tap(); next(); }; sayEx(ex); return; }
   const dica = ex.help && !ex.qh && ex.dica ? `<div class="dica"><span class="lamp">💡</span><div>${ex.dica}</div></div>` : '', q = ex.help && ex.qh || ex.q || '';
   if (q || (dica && ex.t !== 'build')) h += dica ? `<div class="cd cd-${ex.t}">${q}${dica}</div>` : q;
-  if (ex.t === 'pick') h += `<div class="opts${ex.opts.length === 3 ? ' three' : ex.opts.length === 2 ? ' two' : ''}">${ex.opts.map((o, i) => `<button class="opt${o.txt ? ' txt' : ''}" data-o="${i}">${o.h}</button>`).join('')}</div>`;
+  if (ex.t === 'pick') h += `<div class="opts${ex.larga ? ' larga' : ex.opts.length === 3 ? ' three' : ex.opts.length === 2 ? ' two' : ''}">${ex.opts.map((o, i) => `<button class="opt${o.txt ? ' txt' : ''}" data-o="${i}">${o.h}</button>`).join('')}</div>`;
   if (ex.t === 'type') h += `<div class="answer" id="ans" aria-live="polite">?</div><div class="abc">${ABC}</div>`;
   if (ex.t === 'num') h += `<div class="answer" id="ans" aria-live="polite">?</div><div class="keypad">${KEYS}</div>`;
   if (ex.t === 'pairs') { const L1 = shuffle(ex.ws), R1 = shuffle(ex.ws); h += `<div class="pairs"><div class="col">${L1.map(w => `<button class="opt txt" data-pl="${esc(w[0])}">${esc(w[0])}</button>`).join('')}</div><div class="col">${R1.map(w => `<button class="opt" data-pr="${esc(w[0])}"><span class="em">${w[2]}</span></button>`).join('')}</div></div>`; }
-  if (ex.t === 'build') h += `<div class="mascot">${tito()}<div class="bub">${ex.srcL === 'en' ? `<button class="spk ib" data-say="${esc(ex.src)}" aria-label="Ouvir" style="display:inline-grid;width:36px;height:36px;font-size:16px;vertical-align:middle">🔊</button> ` : ''}${esc(ex.src)}</div>${dica}</div><div class="line" id="line"></div><div class="bank">${ex.bank.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div>`;
+  if (ex.t === 'build') h += `<div class="mascot">${tito()}<div class="bub">${ex.srcL === 'en' ? `<button class="spk ib" data-say="${esc(ex.src)}" aria-label="Ouvir" style="display:inline-grid;width:36px;height:36px;font-size:16px;vertical-align:middle">🔊</button> ` : ''}${esc(ex.vis || ex.src)}</div>${dica}</div><div class="line" id="line"></div><div class="bank">${ex.bank.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div>`;
   b.innerHTML = h; b.scrollTop = 0; $('#chk').onclick = check; bind(ex); sayEx(ex); }
 const ABC = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((l, i) => `<div>${[...l].map(x => `<button data-l="${x}">${x}</button>`).join('')}${i === 2 ? '<button data-l="del" class="del" aria-label="Apagar">⌫</button>' : ''}</div>`).join('');
 let TYPE = null;   /* teclado de verdade, quando houver */
@@ -719,13 +1252,13 @@ function check() { const ex = L.ex; let ok;
   if (ex.t === 'pick') { const sel = $('.opt.sel'); if (sel) sel.classList.add(ok ? 'right' : 'wrong'); }
   result(ok); }
 const PRAISE = ['Muito bem!', 'Incrível!', 'Mandou bem!', 'Perfeito!', 'Isso aí!', 'Show de bola!'];
-function result(ok) { const ex = L.ex, foot = $('#lfoot'); const rf = ex.ref ? `<p>📖 ${esc(ex.ref)}</p>` : ''; TYPE = null; const mud = ex.re ? 0 : anota(ex.s, ex.t === 'pairs' ? (ex.er || 0) < 2 : ok); mark(ex.t === 'pairs' ? ex.ws.map(w => 'e:' + w[0]) : ex.k, ok); $$('#lbody button').forEach(b => { if (!b.dataset.say && b.dataset.act !== 'sayEx') b.disabled = true; });
+function result(ok) { const ex = L.ex, foot = $('#lfoot'); const rf = (ex.porq ? `<p>💡 ${esc(ex.porq)}</p>` : '') + (ex.ref ? `<p>📖 ${esc(ex.ref)}</p>` : ''); TYPE = null; const mud = ex.re ? 0 : anota(ex.s, ex.t === 'pairs' ? (ex.er || 0) < 2 : ok); mark(ex.t === 'pairs' ? ex.ws.map(w => 'e:' + w[0]) : ex.k, ok); $$('#lbody button').forEach(b => { if (!b.dataset.say && b.dataset.act !== 'sayEx') b.disabled = true; });
   if (mud) { L.q = L.q.map(x => x.s === ex.s && x.mk && !x.re ? x.mk() || x : x);   /* o resto da lição acompanha a criança */
     if (mud < 0 && L.lem < 3) { L.lem++; L.total++; L.q.unshift(lembra(ex)); } }
   if (ok) { L.ok++; if (ex.re && L.hearts < 5) L.hearts++; SFX.ok(); const t = pickR(PRAISE); foot.className = 'lfoot ok'; foot.innerHTML = `<div class="fb"><div><h3>✅ ${t}</h3>${rf}</div><button class="btn go" id="cont">Continuar</button></div>`; speak([S(t)]); }
   else { L.miss++; L.hearts--; SFX.bad(); if (!ex.re) L.q.push({ ...ex, re: true, opts: ex.opts && shuffle(ex.opts), bank: ex.bank && shuffle(ex.bank) });
     foot.className = 'lfoot bad'; foot.innerHTML = `<div class="fb"><div><h3>❌ Quase!</h3><p>Resposta certa: <b>${esc(ex.show)}</b></p>${rf}</div><button class="btn red" id="cont">Continuar</button></div>`;
-    speak(L.c === 'ing' && /^[a-z ]+/i.test(ex.show) && ex.t !== 'build' ? [S('Quase! A resposta certa é'), S(ex.show.split(' =')[0], 'en')] : [S('Quase! A resposta certa é ' + ex.show)]); }
+    speak(ex.porq ? [S(ex.falaR ? 'Quase! A resposta certa é' : 'Quase!'), ...(ex.falaR ? [S(ex.ans)] : []), ...(ex.porqS || [S(ex.porq)])] : L.c === 'por' ? [S('Quase!')] : L.c === 'ing' && /^[a-z ]+/i.test(ex.show) && ex.t !== 'build' ? [S('Quase! A resposta certa é'), S(ex.show.split(' =')[0], 'en')] : [S('Quase! A resposta certa é ' + ex.show)]); }
   hdr(); $('#cont').onclick = () => { if (L.hearts <= 0) return outOfHearts(); next(); }; $('#cont').focus(); }
 function outOfHearts() { hush(); modal(`<div class="card">${tito('sad')}<h2>Os corações acabaram!</h2><p style="margin:0">Errar faz parte de aprender. Vamos tentar de novo?</p><div class="row"><button class="btn" data-act="quitNow">Sair</button><button class="btn go" data-act="segue">Tentar de novo</button></div></div>`); speak([S('Os corações acabaram! Errar faz parte de aprender. Vamos tentar de novo?')]); }
 function finish() { const p = P(), first = L.i === (p.pos[L.c] || 0), perfect = L.miss === 0, xp = (L.test ? 20 : 10) + (perfect ? 5 : 0), gems = first ? (L.test ? 10 : 2) + (perfect ? 3 : 0) : perfect ? 1 : 0;
@@ -735,7 +1268,7 @@ function finish() { const p = P(), first = L.i === (p.pos[L.c] || 0), perfect = 
   const acc = Math.round(L.total / (L.total + L.miss) * 100), secs = Math.round((Date.now() - L.t0) / 1000), tm = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
   const title = L.review ? 'Revisão completa!' : L.test ? 'Castelo conquistado!' : perfect ? 'Lição perfeita!' : 'Lição completa!';
   $('#scr-done').innerHTML = `${tito('wow')}<div><h2 class="px">${title}</h2>${newDay ? `<p style="font-size:22px;margin:8px 0">🔥 ${p.streak} ${p.streak === 1 ? 'dia' : 'dias seguidos'}!</p>` : ''}
-    <div class="cards"><div class="sc" style="--c:#FFC800"><small>XP</small><b>⚡ ${xp}</b></div><div class="sc" style="--c:#58CC02"><small>ACERTOS</small><b>🎯 ${acc}%</b></div><div class="sc" style="--c:#1CB0F6"><small>TEMPO</small><b>⏱️ ${tm}</b></div><div class="sc" style="--c:#9B5DE5"><small>DIAMANTES</small><b>💎 +${gems}</b></div></div>
+    <div class="cards"><div class="sc" style="--c:#FFC800"><small>XP</small><b>⚡ ${xp}</b></div><div class="sc" style="--c:#3C960A"><small>ACERTOS</small><b>🎯 ${acc}%</b></div><div class="sc" style="--c:#1283C4"><small>TEMPO</small><b>⏱️ ${tm}</b></div><div class="sc" style="--c:#9B5DE5"><small>DIAMANTES</small><b>💎 +${gems}</b></div></div>
     <p><button class="btn go" data-act="toMap" style="min-width:220px">Continuar</button></p></div>`;
   show('scr-done'); speak([S(`${title} Você ganhou ${xp} pontos e ${gems} diamantes!`)]); }
 
@@ -759,7 +1292,7 @@ function raceQ() { let a, b, op;
 function raceEnd() { clearInterval(RC.t); const p = P(), best = p.race || 0, rec = RC.n > best, gems = rec ? 5 : 0;
   if (rec) p.race = RC.n; p.gems += gems; p.td = { d: dayStr(), xp: todayXP(p) + Math.min(10, RC.n) }; save(); SFX.win();
   const title = rec ? 'Novo recorde!' : 'Tempo esgotado!';
-  $('#scr-done').innerHTML = `${tito(rec ? 'wow' : 'happy')}<div><h2 class="px">${title}</h2><div class="cards"><div class="sc" style="--c:#58CC02"><small>CONTAS CERTAS</small><b>✅ ${RC.n}</b></div><div class="sc" style="--c:#FF9600"><small>RECORDE</small><b>🏆 ${Math.max(best, RC.n)}</b></div>${gems ? `<div class="sc" style="--c:#9B5DE5"><small>DIAMANTES</small><b>💎 +${gems}</b></div>` : ''}</div>
+  $('#scr-done').innerHTML = `${tito(rec ? 'wow' : 'happy')}<div><h2 class="px">${title}</h2><div class="cards"><div class="sc" style="--c:#3C960A"><small>CONTAS CERTAS</small><b>✅ ${RC.n}</b></div><div class="sc" style="--c:#FF9600"><small>RECORDE</small><b>🏆 ${Math.max(best, RC.n)}</b></div>${gems ? `<div class="sc" style="--c:#9B5DE5"><small>DIAMANTES</small><b>💎 +${gems}</b></div>` : ''}</div>
     <p class="row"><button class="btn" data-act="toMap">Mapa</button><button class="btn go" data-act="race">Correr de novo</button></p></div>`;
   show('scr-done'); speak([S(`${title} Você acertou ${RC.n} contas!`)]); }
 
@@ -774,7 +1307,7 @@ const ACT = {
 document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { speak([[s.dataset.say, 'en', s.dataset.slow ? .45 : .8]]); return; }
   const a = e.target.closest('[data-act]'); if (a && ACT[a.dataset.act]) ACT[a.dataset.act](a.dataset); });
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
-window.__TC = { nv, DB, P, L, genEng, genMat, genBib, BT, openNode, renderMap, next, check, result, save, COURSES };
+window.__TC = { nv, DB, P, L, genEng, genMat, genBib, genBanco, bancoEx, banco, PO, VI, PW, bancoLv, review, due, BT, openNode, renderMap, next, check, result, save, COURSES };
 if (P()) renderMap(); else renderTitle();
 </script>
 </body>

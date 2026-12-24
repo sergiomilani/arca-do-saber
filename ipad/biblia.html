@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=c9a87785"></script>
+<script src="antigo.js?v=cc872775"></script>
 
-<script src="familia.js?v=c9a87785"></script>
+<script src="familia.js?v=cc872775"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=c9a87785">
+<link rel="stylesheet" href="fonts/fonts.css?v=cc872775">
 <style>
 
 :root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
@@ -594,6 +594,21 @@ const linhoS = BLKs => G_(0, 0, 1, BLK() ? cube(-34, -92, 68, 92, '#B8B55C') + R
   : '<path d="M-30 0Q-16 -46 -40 -96Q-20 -106 0 -100Q20 -106 40 -96Q16 -46 30 0Z" fill="#B8B55C" stroke="#7E7B34" stroke-width="3.5" stroke-linejoin="round"/><path d="M-18 -2Q-8 -46 -24 -96M-6 -2Q-2 -46 -8 -98M7 -2Q2 -46 9 -98M18 -2Q8 -46 25 -96" stroke="#7E7B34" stroke-width="2.5" fill="none"/><path d="M-24 -44Q0 -36 24 -44" stroke="#8E5A2B" stroke-width="8" fill="none" stroke-linecap="round"/>');
 const entulho = (x, y, s = 1) => G_(x, y, s, [[-44, -8, 40, 24, -8], [2, -10, 44, 26, 6], [-22, -30, 36, 22, 12], [38, -2, 30, 18, -14]].map(([a, b, w, h, r]) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" ${BLK() ? '' : `rx="4" transform="rotate(${r} ${a + w / 2} ${b + h / 2})"`} fill="#D9B98A" stroke="#8E6A3A" stroke-width="3"/>`).join(''));
 
+/* O filho que voltou: o pai, os dois irmãos, porquinhos e a festa */
+const PAI = { skin: '#D9A47A', hair: '#E4E4E4', beard: '#F4F4F4', robe: '#7A4FA8' }, FIL = { skin: '#D9A47A', hair: '#6B4426', robe: '#3D9BD0' }, FILP = { ...FIL, robe: '#A08A6A' }, MAIS = { skin: '#C98E62', hair: '#3B2616', beard: '#3B2616', robe: '#6E8E4A' };
+const porco = (x, y, s, f = 1) => `<g transform="translate(${x} ${y}) scale(${s * f} ${s})">${BLK() ? R(-30, -14, 9, 14, '#D98A9A') + R(-12, -14, 9, 14, '#D98A9A') + R(12, -14, 9, 14, '#D98A9A') + cube(-38, -46, 64, 34, '#F4AEBB') + cube(18, -52, 28, 28, '#F4AEBB') + R(22, -60, 7, 9, '#E58FA0') + R(37, -60, 7, 9, '#E58FA0') + R(42, -40, 9, 11, '#E58FA0') + R(34, -46, 4, 5, '#2B2B2B') + R(-44, -42, 7, 6, '#E58FA0')
+  : `<g fill="#D98A9A"><rect x="-26" y="-14" width="9" height="14" rx="3"/><rect x="-10" y="-14" width="9" height="14" rx="3"/><rect x="12" y="-14" width="9" height="14" rx="3"/></g><path d="M-37 -34q-11 -2 -8 -11q6 -3 6 4" fill="none" stroke="#E58FA0" stroke-width="4" stroke-linecap="round"/><ellipse cx="-4" cy="-30" rx="35" ry="21" fill="#F4AEBB" stroke="#D98A9A" stroke-width="2.5"/><circle cx="27" cy="-37" r="18" fill="#F4AEBB" stroke="#D98A9A" stroke-width="2.5"/><path d="M15 -50l2 -13l11 8zM31 -55l10 -9l3 13z" fill="#E58FA0"/><ellipse cx="41" cy="-34" rx="8" ry="7" fill="#E58FA0"/><circle cx="39" cy="-34" r="1.7" fill="#8A4452"/><circle cx="44" cy="-34" r="1.7" fill="#8A4452"/><circle class="blink" cx="30" cy="-42" r="2.8" fill="#2B2B2B"/>`}</g>`;
+const moedaF = (x, y, r = 20) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFD23F" stroke="#B8860B" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r * .55}" fill="none" stroke="#D9A520" stroke-width="3"/>`;
+const casaPai = (x, y) => `${house(x, y)}${house(x + 92, y + 4)}`;
+const sandalias = [-17, 17].map(x => `<g transform="translate(${x} -12)"><rect x="-12" y="-26" width="24" height="52" rx="12" fill="#B9824A" stroke="#6B4426" stroke-width="3"/><path d="M-12 4L0 -14L12 4M-12 -4H12" stroke="#6B4426" stroke-width="5" fill="none"/></g>`).join('');
+/* Samuel: a casa de Deus em Siló, lâmpada, portas e a túnica nova */
+const ANA = { skin: '#D9A47A', hair: '#5A3A22', robe: '#4F7FB8', long: true }, ELI = { skin: '#D9A47A', hair: '#EDEDED', beard: '#F7F7F7', robe: '#E8DFC8' }, ELC = { skin: '#C98E62', hair: '#3B2616', beard: '#3B2616', robe: '#8E6A3A' }, SML = { skin: '#D9A47A', hair: '#5A3A22', robe: '#F4F1EA' };
+const eli = (x, y, s, arms = 'down') => person({ ...ELI, x, y, s, arms }) + turban(x, y, s, '#C9A24E');
+const siloS = noite => { const a = noite ? ['#3A3566', '#5B4F86'] : ['#F2DDB0', '#FFF1D0'], b = noite ? ['#6A3A5E', '#4A5A9A'] : ['#B5475A', '#3F6FB0']; return `${bg(...a)}${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 200 - 30}" y="0" width="60" height="410" fill="${b[i % 2]}" opacity=".85"/><rect x="${i * 200 - 30}" y="372" width="60" height="12" fill="#E2B04A" opacity="${noite ? .6 : 1}"/>`).join('')}<rect width="800" height="34" fill="${noite ? '#6B4A2E' : '#A9743C'}"/><rect y="400" width="800" height="100" fill="${noite ? '#7A6048' : '#C9A26A'}"/>`; };
+const lampadaS = (x, y, s = 1) => G_(x, y, s, `<circle cy="-106" r="70" fill="#FFE680" opacity=".22"/><circle cy="-104" r="40" fill="#FFF0A8" opacity=".35"/>` + (BLK() ? cube(-6, -70, 12, 66, '#C9952A') + cube(-26, -10, 52, 12, '#C9952A') + cube(-24, -86, 48, 18, '#E2B04A') + R(-8, -112, 16, 26, '#FFB627') + R(-4, -104, 8, 16, '#FFF6C8')
+  : '<path d="M0 -74V-8" stroke="#C9952A" stroke-width="10" stroke-linecap="round"/><ellipse cy="-4" rx="28" ry="7" fill="#C9952A" stroke="#8E6A1A" stroke-width="3"/><path d="M-26 -86H26Q22 -64 0 -64Q-22 -64 -26 -86Z" fill="#E2B04A" stroke="#8E6A1A" stroke-width="3"/><path d="M0 -122Q16 -100 0 -86Q-16 -100 0 -122Z" fill="#FFB627"/><path d="M0 -108Q8 -96 0 -87Q-8 -96 0 -108Z" fill="#FFF6C8"/>'), '');
+const tunicaS = (x, y, s, c) => G_(x, y, s, BLK() ? cube(-26, -40, 52, 78, c) + cube(-50, -40, 24, 26, c) + cube(26, -40, 24, 26, c) + R(-26, 2, 52, 9, '#E2B04A') : `<path d="M-18 -42Q0 -30 18 -42L50 -20L38 0L26 -8L32 40H-32L-26 -8L-38 0L-50 -20Z" fill="${c}" stroke="#0004" stroke-width="3.5" stroke-linejoin="round"/><path d="M-28 6H28" stroke="#E2B04A" stroke-width="8"/>`, '');
+const portaS = (x, w) => `<rect x="${x}" y="110" width="${w}" height="300" fill="#9B6234" stroke="#5E3A1A" stroke-width="6"/><path d="M${x + w / 3} 114V406M${x + w * 2 / 3} 114V406" stroke="#7A4A22" stroke-width="4"/><rect x="${x + 8}" y="160" width="${w - 16}" height="14" fill="#C9952A"/><rect x="${x + 8}" y="340" width="${w - 16}" height="14" fill="#C9952A"/>`;
 const CL = { bg, cloud, sunF, moonS, star, tree, flower, bush, hills, waves, heart, person, AN: { ...AN }, birdS, fishS, ark, house, pyr, tent, sheafS, sackS, barn, crown, helmet, sleeper, bigFish, boatS, angel, smooth };
 const BLK = () => DB.style === 'blocos';
 function applyStyle() {
@@ -995,6 +1010,76 @@ const STORIES = [
     end: [bub(37.5, 72, 'Obrigada, meu Deus! Estamos seguros!', 'l')] },
   ] },
 
+{ id: 'samuel', title: 'Samuel ouve a Deus', ref: '1 Samuel 1 a 3',
+  lesson: 'Samuel era só um menino, mas Deus sabia o nome dele e quis falar com ele. Deus também conhece você pelo nome! Podemos ouvir a Deus quando lemos a Bíblia, oramos e prestamos atenção.',
+  verse: { t: 'Fala, Senhor, porque o teu servo está ouvindo.', r: '1 Samuel 3:9' },
+  talk: 'O que ajuda você a prestar atenção quando alguém fala? Que tal ficarmos um minuto em silêncio e depois orarmos juntos?',
+  cover: () => `${siloS(1)}${lampadaS(620, 470, 1.8)}${person({ ...SML, x: 340, y: 485, s: 2.1, cls: '' })}${star(150, 130, 24)}${star(500, 110, 16)}`,
+  q6: [
+    { q: 'O que Ana pediu a Deus?', o: [['👶', 'Um filho'], ['🏰', 'Um castelo'], ['🐪', 'Um camelo']] },
+    { q: 'Quem estava chamando Samuel à noite?', o: [['💛', 'Deus'], ['🧓', 'Eli'], ['🐑', 'Uma ovelha']] },
+    { q: 'O que Samuel respondeu a Deus?', o: [['👂', 'Fala, eu estou ouvindo'], ['😴', 'Agora não, estou com sono'], ['🏃', 'Vou me esconder']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🙏', 'Ana pede um filho a Deus'], ['🏠', 'Samuel vai morar com Eli'], ['🌙', 'Deus chama Samuel à noite'], ['📣', 'Samuel vira profeta']] },
+    { q: 'Por que Samuel correu até Eli?', o: [['👂', 'Pensou que Eli tinha chamado'], ['🌧️', 'Teve medo da chuva'], ['🍞', 'Estava com fome']] },
+    { q: 'Complete: “Fala, Senhor, porque o teu servo está ___.” (1 Samuel 3:9)', o: [['👂', 'ouvindo'], ['😴', 'dormindo'], ['🏃', 'correndo']] }],
+  panels: [
+  { cap: 'Ana era casada com Elcana e queria muito ter um filho. Um dia ela foi à casa de Deus, em Siló, e orou chorando, tão baixinho que só Deus ouvia.',
+    hint: '👆 Toque em Ana 3 vezes para orar com ela',
+    draw: () => `${siloS()}${person({ ...ELC, x: 150, y: 470, s: 1 })}${eli(660, 465, 1.1)}<g id="ana">${sad(person({ ...ANA, x: 400, y: 475, s: 1.25, arms: 'pray' }))}${hit(400, 475, 1.25)}</g>`,
+    act: c => c.taps('#ana', 3, k => { c.add(hearts(400, 290 - k * 22)); SFX.note(k); if (k === 3) SFX.chime(); }),
+    end: [bub(52, 52, 'Deus, se eu tiver um filho, ele vai servir ao Senhor.', 'd')] },
+  { cap: 'O sacerdote Eli disse: “Vá em paz! Que Deus dê o que você pediu.” O tempo passou, e Deus respondeu a oração de Ana.',
+    hint: '👆 Toque nas 3 luas para o tempo passar',
+    draw: () => `${bg('#22306B', '#5A5FA8', '#F2B58A')}${star(90, 50, 8)}${star(300, 60, 7)}${star(740, 60, 8)}${hills(385, '#7A8A6A')}<rect y="400" width="800" height="100" fill="#9A8A5A"/>${house(130, 420)}${person({ ...ELC, x: 300, y: 475, s: 1 })}<g id="mae">${person({ ...ANA, x: 440, y: 475, s: 1.1 })}</g><g id="nene"></g>
+      ${[210, 420, 630].map(x => `<g class="t" data-x="${x}"><circle cx="${x}" cy="120" r="70" fill="transparent"/>${moonS(x, 120, 34)}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { const x = +el.dataset.x; el.style.opacity = .35; c.add(ring(x, 120)); SFX.note(k); if (k === 3) { $('#nene', c.svg).innerHTML = `<g class="pop">${mangerS(580, 478, 1.1)}${baby(580, 412, 1.15)}</g>${hearts(580, 340)}`; SFX.chime(); } }),
+    end: [bub(56, 58, 'Ele vai se chamar Samuel. Eu o pedi a Deus!', 'd')] },
+  { cap: 'Quando Samuel cresceu um pouco, Ana cumpriu a promessa: ele foi morar com Eli, na casa de Deus. Todo ano, ela ia visitá-lo e levava uma túnica nova.',
+    hint: '✋ Arraste a túnica nova até Samuel',
+    draw: () => `${siloS()}${eli(640, 460, 1.1)}${person({ ...ELC, x: 90, y: 470, s: 1 })}${person({ ...ANA, x: 200, y: 475, s: 1.1 })}<g id="sam">${person({ ...SML, x: 470, y: 475, s: .85 })}</g><circle id="alvo" cx="470" cy="435" r="56" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 8"/><g class="d" data-to="s" data-x="310" data-y="330"><circle r="62" fill="transparent"/>${tunicaS(0, 0, 1.05, '#3FA66B')}</g>`,
+    act: c => c.drag({ s: [[470, 435]] }, el => { el.style.display = 'none'; $('#alvo', c.svg).remove(); $('#sam', c.svg).innerHTML = `<g class="jump">${person({ ...SML, robe: '#3FA66B', x: 470, y: 475, s: .85, arms: 'up' })}</g>`; c.add(hearts(330, 270) + confetti(470, 320)); SFX.chime(); }, 110),
+    end: [bub(26, 44, 'Fiz com muito amor, filho!', 'l'), bub(60, 67, 'Serviu! Obrigado, mamãe!', 'l')] },
+  { cap: 'Samuel ajudava Eli todos os dias. Era ele quem abria as portas da casa de Deus de manhã. Mesmo pequeno, ele já servia a Deus!',
+    hint: '👆 Toque nas 2 portas para abrir',
+    draw: () => `${bg('#F2DDB0', '#FFF1D0')}<rect y="400" width="800" height="100" fill="#C9A26A"/><rect x="236" y="96" width="328" height="320" fill="#5E3A1A"/><defs><clipPath id="po"><rect x="250" y="110" width="300" height="300"/></clipPath></defs><g clip-path="url(#po)"><rect x="250" y="110" width="300" height="300" fill="#BFE6FF"/><rect x="250" y="330" width="300" height="80" fill="#9AD371"/>${sunF(400, 210, 34)}
+      <g class="t" data-d="-1" style="transition:transform 1s ease-in-out"><g>${portaS(250, 150)}</g></g><g class="t" data-d="1" style="transition:transform 1s ease-in-out"><g>${portaS(400, 150)}</g></g></g><rect x="250" y="110" width="300" height="300" fill="none" stroke="#5E3A1A" stroke-width="8" pointer-events="none"/>${eli(660, 470, 1.1)}${person({ ...SML, robe: '#3FA66B', x: 150, y: 475, s: .95 })}`,
+    act: c => c.count('.t', (el, k) => { el.style.transform = `translateX(${+el.dataset.d * 128}px)`; SFX.knock(); if (k === 2) { c.add(ring(400, 210)); SFX.chime(); } }),
+    end: [bub(19, 60, 'Bom dia! Pode entrar!', 'l')] },
+  { cap: 'Uma noite, Samuel já estava deitado, e a lâmpada continuava acesa. Então ele ouviu alguém chamar o seu nome.',
+    hint: '👆 Toque em Samuel para ele se levantar',
+    draw: () => `${siloS(1)}${lampadaS(400, 440, 1.1)}<g id="el">${sleeper(660, 440, ELI)}</g>${zzz(600, 380)}<g class="t"><g id="sm">${sleeper(210, 460, { ...SML, robe: '#3FA66B' })}</g><rect x="80" y="395" width="240" height="100" fill="transparent"/></g>`,
+    say: [bub(30, 38, 'Samuel! Samuel!', 'v')],
+    act: c => c.count('.t', () => { $('#bubs').innerHTML = ''; $('#sm', c.svg).innerHTML = `<g class="jump">${person({ ...SML, robe: '#3FA66B', x: 520, y: 480, s: .9 })}</g>`; $('#el', c.svg).innerHTML = eli(660, 470, 1.05); $$('.rise', c.svg).forEach(e => e.remove()); }),
+    end: [bub(62, 66, 'Estou aqui! O senhor me chamou?', 'r'), bub(83, 40, 'Eu não chamei. Volte a dormir.', 'r')] },
+  { cap: 'Aconteceu de novo, e mais uma vez! Três vezes Samuel ouviu o seu nome e correu até Eli. Aí Eli entendeu quem estava chamando o menino.',
+    hint: '👆 Quem estava chamando Samuel?',
+    draw: () => `${siloS(1)}${lampadaS(400, 450, 1)}${eli(560, 475, 1.1)}${person({ ...SML, robe: '#3FA66B', x: 250, y: 480, s: .95 })}${optCard(215, 110, '💛', 'Era Deus', 1)}${optCard(585, 110, '🌬️', 'Era o vento', 0)}`,
+    act: c => c.choose(() => { c.add(ring(250, 380)); SFX.chime(); }, 'O vento não sabe o nome de ninguém. Quem conhece Samuel pelo nome?'),
+    end: [bub(71, 56, 'É Deus quem está chamando você!', 'r')] },
+  { cap: 'Eli ensinou Samuel: “Vá se deitar. Se Deus chamar outra vez, responda assim...” O que Samuel devia dizer?',
+    hint: '👆 Escolha a resposta de Samuel',
+    draw: () => `${siloS(1)}${lampadaS(400, 450, 1)}${eli(560, 475, 1.1, 'wave')}${person({ ...SML, robe: '#3FA66B', x: 250, y: 480, s: .95 })}${optCard(215, 110, '👂', 'Fala, eu escuto', 1)}${optCard(585, 110, '🙉', 'Agora não posso', 0)}`,
+    act: c => c.choose(() => c.add(hearts(250, 340)), 'Eli ensinou Samuel a escutar com atenção. Tente a outra!'),
+    end: [bub(31, 60, 'Entendi! Eu vou escutar.', 'l')] },
+  { cap: 'Samuel voltou para a cama. E Deus chamou, como das outras vezes. Agora ele já sabia o que responder!',
+    hint: '👆 Toque em Samuel para ele responder',
+    draw: () => `${siloS(1)}${lampadaS(640, 450, 1.1)}<g id="luz" opacity="0" style="transition:opacity 1.2s"><path d="M250 0H550L640 410H160Z" fill="#FFF6C8" opacity=".45"/>${star(200, 90, 14)}${star(600, 90, 14)}</g><g class="t"><g id="sm">${sleeper(400, 460, { ...SML, robe: '#3FA66B' })}</g><rect x="270" y="395" width="240" height="100" fill="transparent"/></g>`,
+    say: [bub(50, 32, 'Samuel! Samuel!', 'v')],
+    act: c => c.count('.t', () => { $('#bubs').innerHTML = ''; $('#sm', c.svg).innerHTML = person({ ...SML, robe: '#3FA66B', x: 400, y: 480, s: 1.2, arms: 'pray' }); $('#luz', c.svg).setAttribute('opacity', '1'); SFX.chime(); }),
+    end: [bub(50, 55, 'Fala, Senhor, porque o teu servo está ouvindo.', 'd')] },
+  { cap: 'Deus contou a Samuel uma notícia séria sobre a família de Eli. De manhã, Samuel ficou com medo de contar. Mesmo assim, falou toda a verdade.',
+    hint: '👆 Toque em Samuel para ele criar coragem',
+    draw: () => `${siloS()}${eli(540, 470, 1.15)}<g class="t">${sad(person({ ...SML, robe: '#3FA66B', x: 270, y: 475, s: 1 }))}${hit(270, 475, 1)}</g>`,
+    act: c => c.count('.t', el => { el.innerHTML = person({ ...SML, robe: '#3FA66B', x: 270, y: 475, s: 1 }); c.add(hearts(270, 320) + ring(270, 370)); SFX.chime(); }),
+    end: [bub(33, 64, 'Vou contar tudo, sem esconder nada.', 'l'), bub(69, 34, 'Ele é o Senhor. Que faça o que for melhor.', 'r')] },
+  { cap: 'Samuel cresceu, e Deus estava sempre com ele. Virou profeta: contava ao povo o que Deus dizia. E o país inteiro sabia que podia confiar nele!',
+    hint: '👆 Toque nas 4 pessoas para elas virem ouvir',
+    draw: () => `${meadow()}${person({ ...SML, beard: '#5A3A22', robe: '#3FA66B', x: 400, y: 440, s: 1.35, arms: 'wave' })}${[[60, 0], [165, 1], [635, 3], [740, 4]].map(([x, i]) => `<g class="t" data-i="${i}" data-x="${x}" ${at(x, 480, 'transition:transform .9s ease-in-out')}><rect x="-48" y="-130" width="96" height="140" fill="transparent"/>${person({ ...PV[i], s: .85 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { const x = +el.dataset.x; mv(el, x < 400 ? x + 70 : x - 70, 484); SFX.note(k); if (k === 4) c.add(confetti(400, 230)); }),
+    end: [bub(50, 47, 'Deus fala, e nós podemos ouvir!', 'd')] },
+  ] },
+
 { id: 'davi', title: 'Davi e Golias', ref: '1 Samuel 17',
   lesson: 'Davi era pequeno, mas confiou em Deus, que é maior do que qualquer gigante. Quando temos um problema grande, Deus nos dá coragem para enfrentá-lo.',
   verse: { t: 'Você vem com espada e lança, mas eu venho em nome do Senhor.', r: '1 Samuel 17:45' },
@@ -1366,6 +1451,77 @@ const STORIES = [
     end: [bub(52, 53, 'Vá e faça o mesmo!', 'l')] },
   ] },
 
+{ id: 'filho', title: 'O filho que voltou', ref: 'Lucas 15:11-32',
+  lesson: 'O pai nunca deixou de amar o filho, nem quando ele errou. Deus é assim com a gente! Quando erramos, podemos voltar, contar a verdade e pedir perdão. Ele nos recebe com alegria.',
+  verse: { t: 'Ele estava perdido e foi encontrado.', r: 'Lucas 15:24' },
+  talk: 'Você já ficou com medo de contar um erro? Como a nossa família pode receber bem quem pede perdão?',
+  cover: () => `${meadow()}${road}${casaPai(120, 400)}${person({ ...PAI, x: 370, y: 478, s: 1.7, arms: 'up', cls: '' })}${person({ ...FIL, x: 520, y: 480, s: 1.45, arms: 'up', cls: '' })}${hearts(445, 190)}`,
+  q6: [
+    { q: 'O que o pai fez quando viu o filho voltando?', o: [['🤗', 'Correu e abraçou'], ['🚪', 'Fechou a porta'], ['😠', 'Gritou com ele']] },
+    { q: 'De que animais o filho foi cuidar?', o: [['🐷', 'Porcos'], ['🦁', 'Leões'], ['🐧', 'Pinguins']] },
+    { q: 'O que teve na casa quando o filho voltou?', o: [['🎉', 'Uma festa'], ['🌧️', 'Uma tempestade'], ['😴', 'Silêncio']] }],
+  q8: [
+    { q: 'Toque na ordem da história:', order: [['🎒', 'O filho sai de casa'], ['💸', 'Gasta todo o dinheiro'], ['🐷', 'Cuida dos porcos'], ['🤗', 'O pai abraça o filho']] },
+    { q: 'O que o filho queria dizer ao pai?', o: [['🙏', 'Que tinha errado'], ['💰', 'Que queria mais dinheiro'], ['😎', 'Que não precisava de ninguém']] },
+    { q: 'Complete: “Ele estava perdido e foi ___.” (Lucas 15:24)', o: [['💛', 'encontrado'], ['😴', 'dormir'], ['🙈', 'esquecido']] }],
+  panels: [
+  { cap: 'Jesus contou esta história: um pai tinha dois filhos e amava muito os dois. O mais novo queria ir embora e pediu a sua parte do dinheiro.',
+    hint: '👆 Toque no pai para ele entregar o dinheiro',
+    draw: () => `${meadow()}${casaPai(90, 400)}${person({ ...MAIS, x: 690, y: 470, s: 1.05 })}${person({ ...FIL, x: 520, y: 478, s: 1.05 })}<g class="t">${sad(person({ ...PAI, x: 330, y: 475, s: 1.2 }))}${hit(330, 475, 1.2)}</g>`,
+    say: [bub(65, 60, 'Pai, eu quero a minha parte agora.', 'd')],
+    act: c => c.count('.t', () => { $('#bubs').innerHTML = ''; c.add(`<g class="pop">${moedaF(410, 420)}${moedaF(436, 402)}${moedaF(444, 432)}</g>`); SFX.chime(); }),
+    end: [bub(42, 57, 'Eu amo você, meu filho.', 'd')] },
+  { cap: 'O filho juntou tudo o que tinha e foi para uma terra bem longe. O pai ficou olhando até ele sumir na estrada.',
+    hint: '👆 Toque no filho 4 vezes para ele andar',
+    draw: () => `${meadow()}${road}${casaPai(80, 400)}${sad(person({ ...PAI, x: 280, y: 440, s: 1.05, arms: 'wave' }))}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="330" y="280" width="160" height="210" fill="transparent"/>${person({ ...FIL, x: 400, y: 482, s: 1.05 })}<g transform="translate(446 474) scale(.6)">${sackS}</g></g>`,
+    act: c => c.taps('.t', 4, k => { mv($('.t', c.svg), k * 74, -k * 3); SFX.pop(); }),
+    end: [bub(35, 55, 'Vou esperar por você todos os dias.', 'd')] },
+  { cap: 'Lá longe, ele gastou tudo com festas e coisas sem importância. Um dia, foi pegar uma moeda, e não havia mais nenhuma.',
+    hint: '👆 Toque nas 5 moedas para ver o que aconteceu',
+    draw: () => `${bg('#FFE0A8', '#FFF3D6')}<rect y="410" width="800" height="90" fill="#D9B27A"/>${house(110, 420)}${house(690, 420)}${person({ ...PV[1], x: 230, y: 470, s: .95, arms: 'up' })}${person({ ...PV[3], x: 590, y: 470, s: .95, arms: 'up' })}<g id="fi">${person({ ...FIL, x: 410, y: 480, s: 1.2 })}</g>${[230, 320, 410, 500, 590].map((x, i) => `<g class="t"><circle cx="${x}" cy="${i % 2 ? 150 : 190}" r="44" fill="transparent"/>${moedaF(x, i % 2 ? 150 : 190, 28)}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { el.style.transition = 'opacity .4s'; el.style.opacity = 0; SFX.note(6 - k); if (k === 5) $('#fi', c.svg).innerHTML = sad(person({ ...FIL, x: 410, y: 480, s: 1.2 })); }),
+    end: [bub(51, 57, 'Acabou tudo!', 'd')] },
+  { cap: 'Faltou comida naquela terra, e ninguém o ajudou. Ele foi cuidar de porcos e sentia tanta fome que queria comer a comida deles!',
+    hint: '✋ Arraste a comida até os 3 porquinhos',
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#C9A26A"/><path d="M380 350H800M380 380H800${[400, 480, 560, 640, 720, 790].map(x => `M${x} 330V400`).join('')}" stroke="#8A5A2B" stroke-width="9"/>${sad(person({ ...FILP, x: 170, y: 475, s: 1.15 }))}${porco(480, 462, 1.35)}${porco(610, 485, 1.45, -1)}${porco(730, 458, 1.35)}
+      ${[330, 440, 550].map(x => `<g class="d" data-to="p" data-x="${x}" data-y="170"><circle r="48" fill="#fff" stroke="#222" stroke-width="4"/><text y="15" font-size="42" text-anchor="middle">🌽</text></g>`).join('')}`,
+    act: c => c.drag({ p: [[480, 440], [610, 460], [730, 435]] }, (el, z) => { el.innerHTML = ''; c.add(ring(z.x, z.y)); SFX.pop(); }, 110),
+    end: [bub(27, 52, 'Eles comem, e eu aqui com fome…', 'l')] },
+  { cap: 'Então ele parou para pensar. Na casa do pai, até os empregados tinham pão de sobra! O que ele decidiu fazer?',
+    hint: '👆 Escolha o que o filho fez',
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#C9A26A"/>${person({ ...FILP, x: 400, y: 478, s: 1.2 })}${porco(610, 485, 1.35, -1)}${porco(190, 480, 1.35)}${optCard(215, 110, '🏠', 'Voltar e pedir perdão', 1)}${optCard(585, 110, '🙈', 'Esconder o erro', 0)}`,
+    act: c => c.choose(() => c.add(hearts(400, 300)), 'Esconder não resolve. Quem poderia recebê-lo com amor?'),
+    end: [bub(51, 63, 'Vou voltar para o meu pai!', 'd')] },
+  { cap: 'O caminho de volta era comprido. Enquanto andava, ele pensava no que ia dizer.',
+    hint: '👆 Toque no filho 4 vezes para ele voltar',
+    draw: () => `${meadow()}${road}${casaPai(70, 385)}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="620" y="280" width="160" height="210" fill="transparent"/>${person({ ...FILP, x: 700, y: 482, s: 1.05 })}</g>`,
+    act: c => c.taps('.t', 4, k => { mv($('.t', c.svg), -k * 68, -k * 2); SFX.pop(); }),
+    end: [bub(55, 55, 'Pai, eu errei com Deus e com o senhor.', 'd')] },
+  { cap: 'Ele ainda estava longe quando o pai o viu! O pai se encheu de amor, saiu correndo, abraçou e beijou o filho.',
+    hint: '👆 Toque no pai para ele correr',
+    draw: () => `${meadow()}${road}${casaPai(70, 385)}${sad(person({ ...FILP, x: 610, y: 480, s: 1.1 }))}<g class="t" ${at(230, 478, 'transition:transform 1.1s ease-in-out')}>${hit(0, 0, 1.3)}${person({ ...PAI, s: 1.25, arms: 'up' })}</g>`,
+    act: c => c.count('.t', el => { mv(el, 528, 482); c.add(hearts(570, 270) + hearts(500, 220)); SFX.chime(); }),
+    end: [bub(66, 40, 'Meu filho! Que saudade!', 'd')] },
+  { cap: 'O filho disse que não merecia mais ser chamado de filho. Mas o pai mandou trazer depressa a melhor roupa, um anel e sandálias!',
+    hint: '✋ Arraste os 3 presentes até o filho',
+    draw: () => `${meadow(false)}${casaPai(90, 400)}${person({ ...PAI, x: 290, y: 478, s: 1.25 })}<g id="fi">${person({ ...FILP, x: 460, y: 482, s: 1.15 })}</g><circle id="alvo" cx="460" cy="410" r="70" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 8"/>
+      ${[[tunicaS(0, -14, .62, '#E2B04A'), 'roupa'], ['<text y="8" font-size="42" text-anchor="middle">💍</text>', 'anel'], [sandalias, 'sandálias']].map(([e, t], i) => `<g class="d" data-to="f" data-x="${430 + i * 135}" data-y="170"><circle r="56" fill="#fff" stroke="#222" stroke-width="4"/>${e}<text y="38" font-size="${t.length > 6 ? 17 : 20}" font-weight="900" font-family="Nunito,sans-serif" text-anchor="middle" fill="#222">${t}</text></g>`).join('')}`,
+    act: c => { let k = 0; c.drag({ f: [[460, 410], [460, 410], [460, 410]] }, el => { el.style.display = 'none'; k++; SFX.note(k); if (k === 3) { $('#alvo', c.svg).remove(); $('#fi', c.svg).innerHTML = `<g class="jump">${person({ ...FIL, robe: '#E2B04A', x: 460, y: 482, s: 1.15, arms: 'up' })}</g>`; c.add(confetti(460, 280)); SFX.chime(); } }, 110); },
+    end: [bub(37, 54, 'Você é meu filho, e eu amo você!', 'd')] },
+  { cap: 'O irmão mais velho ficou com raiva e não quis entrar na festa. O pai também saiu para falar com ele, com carinho.',
+    hint: '👆 Toque no pai para ele ir até o outro filho',
+    draw: () => `${bg('#F9B27A', '#FFE3B8')}<rect y="400" width="800" height="100" fill="#9AB86A"/>${casaPai(100, 420)}${sad(person({ ...MAIS, x: 610, y: 475, s: 1.15 }))}<g class="t" ${at(290, 478, 'transition:transform 1.1s ease-in-out')}>${hit(0, 0, 1.25)}${person({ ...PAI, s: 1.2 })}</g>`,
+    say: [bub(76, 57, 'Eu sempre fiquei aqui, e ninguém fez festa para mim!', 'd')],
+    act: c => c.count('.t', el => { $('#bubs').innerHTML = ''; mv(el, 490, 478); c.add(hearts(560, 260)); SFX.chime(); }),
+    end: [bub(55, 52, 'Filho, você está sempre comigo. Tudo o que é meu é seu.', 'd')] },
+  { cap: 'A casa se encheu de música! Jesus contou essa história para mostrar como Deus é: Ele se alegra muito com cada pessoa que volta para perto dele.',
+    hint: '👆 Toque nas 4 pessoas para dançar',
+    draw: () => `${bg('#FFD58A', '#FFF1CF')}<rect y="410" width="800" height="90" fill="#C98F5A"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 100} 40Q${i * 100 + 50} 78 ${i * 100 + 100} 40" stroke="#8A5A2B" stroke-width="4" fill="none"/><path d="M${i * 100 + 34} 58h32l-16 34z" fill="${['#E5484D', '#3D8BE8', '#3FA66B', '#E9A93B'][i % 4]}"/>`).join('')}${person({ ...PAI, x: 350, y: 478, s: 1.25, arms: 'up' })}${person({ ...FIL, robe: '#E2B04A', x: 460, y: 480, s: 1.15, arms: 'up' })}
+      ${[[80, 1], [200, 3], [600, 0], [720, 4]].map(([x, i]) => `<g class="t" data-i="${i}" data-x="${x}"><rect x="${x - 50}" y="330" width="100" height="160" fill="transparent"/>${person({ ...PV[i], x, y: 480, s: .95 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { const x = +el.dataset.x; el.innerHTML = `<g class="jump">${person({ ...PV[+el.dataset.i], x, y: 480, s: .95, arms: 'up' })}</g>`; SFX.note(k); if (k === 4) { c.add(confetti(400, 200) + confetti(150, 220) + confetti(650, 220)); SFX.chime(); } }),
+    end: [bub(50, 47, 'Ele estava perdido e foi encontrado!', 'd')] },
+  ] },
+
 { id: 'pascoa', title: 'Jesus está vivo!', ref: 'Mateus 21 a 28',
   lesson: 'Jesus morreu na cruz por amor a nós e, no terceiro dia, voltou a viver! Por isso temos esperança: Ele está vivo e fica sempre com a gente.',
   verse: { t: 'Eu estou com vocês todos os dias, até o fim dos tempos.', r: 'Mateus 28:20' },
@@ -1417,6 +1573,41 @@ const STORIES = [
     end: [bub(52, 50, 'Eu estou com vocês todos os dias!', 'l')] },
   ] },
 ];
+/* duas perguntas a mais em cada quiz: uma da história e uma para a vida. [pergunta, certa, errada, errada] */
+const QMAIS = {
+criacao: { q6: [['O que Deus colocou no céu para brilhar de noite?', '🌙 A lua e as estrelas', '🎈 Os balões', '🐟 Os peixes'], ['Como você pode cuidar de uma plantinha?', '💧 Regando com carinho', '👣 Pisando nela', '✂️ Arrancando as folhas']],
+  q8: [['O que Deus criou no quarto dia?', '☀️ O sol, a lua e as estrelas', '🐘 Os animais da terra', '🌳 As plantas'], ['O que é cuidar da criação no dia a dia?', '🚿 Não gastar água à toa', '🗑️ Jogar lixo na rua', '🐦 Prender os passarinhos']] },
+noe: { q6: [['Quem voou para procurar terra seca?', '🕊️ A pomba', '🐔 A galinha', '🐧 O pinguim'], ['Obedecer a Deus às vezes demora. O que Noé fez?', '🔨 Continuou trabalhando', '😴 Foi dormir', '😠 Desistiu']],
+  q8: [['O que Noé fez quando saiu da arca?', '🙏 Agradeceu a Deus', '🏃 Fugiu para o deserto', '😠 Reclamou da chuva'], ['Os colegas riem porque você escolheu fazer o certo. O que Noé faria?', '💪 Continuaria fazendo o certo', '😔 Pararia para agradar', '👊 Brigaria com eles']] },
+jose: { q6: [['Com o que José sonhava?', '🌾 Feixes e estrelas', '🚗 Carros', '🍕 Pizzas'], ['Seu irmão ganhou um presente bonito. O que fazer?', '😊 Ficar feliz por ele', '😠 Estragar o presente', '🙈 Esconder o presente']],
+  q8: [['Quem ficou preocupado com um sonho e chamou José?', '👑 O faraó', '🐪 Um vendedor', '🎵 Um músico'], ['Alguém errou com você e pediu desculpas de verdade. O que José ensina?', '🤗 A perdoar', '⏳ A guardar raiva', '⚖️ A se vingar um dia']] },
+moises: { q6: [['Quem corria atrás do povo?', '🐎 Os soldados do faraó', '🦁 Os leões', '🐝 As abelhas'], ['O que o povo fez depois de atravessar o mar?', '🎶 Cantou para agradecer', '😴 Dormiu na água', '😠 Brigou']],
+  q8: [['O que Moisés estendeu sobre o mar?', '✋ A mão com o cajado', '🎣 Uma rede de pesca', '⛵ A vela de um barco'], ['Quando Deus ajuda você, o que é bom fazer?', '🙌 Agradecer e contar a alguém', '🤐 Esquecer depressa', '😎 Dizer que fez tudo sozinho']] },
+josue: { q6: [['Que instrumento os sacerdotes tocaram?', '🎺 Trombeta', '🎹 Piano', '🎸 Guitarra'], ['Você precisa fazer algo novo e está com medo. O que lembrar?', '💛 Deus está comigo', '👻 Vai dar tudo errado', '🙈 É melhor me esconder']],
+  q8: [['Quantos dias o povo deu voltas em Jericó?', '7️⃣ Sete dias', '2️⃣ Dois dias', '🔟 Dez dias'], ['O povo repetiu as voltas, dia após dia. O que isso ensina?', '👣 A obedecer com paciência', '🏃 A fazer tudo correndo', '🛑 A parar no primeiro dia']] },
+samuel: { q6: [['Com quem Samuel foi morar?', '🧓 Com Eli', '👑 Com o rei', '🐑 Com os pastores'], ['A mamãe está falando com você. O que fazer?', '👂 Parar e ouvir', '🙉 Tapar os ouvidos', '📺 Olhar a televisão']],
+  q8: [['Quantas vezes Samuel foi até a cama de Eli?', '3️⃣ Três vezes', '1️⃣ Uma vez', '🔟 Dez vezes'], ['O que ajuda a gente a ouvir o que Deus ensina?', '📖 Ler a Bíblia e orar', '📢 Falar sem parar', '😴 Fazer tudo com pressa']] },
+davi: { q6: [['Como se chamava o gigante?', '🛡️ Golias', '🐟 Jonas', '🚢 Noé'], ['Existe alguém pequeno demais para Deus usar?', '💛 Não, Deus usa crianças também', '🐜 Sim, os pequenos', '👶 Sim, os mais novos']],
+  q8: [['Por que Davi não usou a armadura do rei?', '😣 Era pesada, e ele não estava acostumado', '🎨 Não gostou da cor', '🌧️ Ela estava molhada'], ['Davi treinou cuidando das ovelhas. O que isso ensina?', '🐑 Tarefas pequenas também preparam a gente', '😴 Tarefa pequena não vale nada', '👑 Só o trabalho do rei importa']] },
+daniel: { q6: [['Como o rei encontrou Daniel de manhã?', '😊 Vivo e bem', '😴 Dormindo no palácio', '🏃 Fugindo'], ['Quando podemos falar com Deus?', '⏰ A qualquer hora', '🎂 Só no aniversário', '🌧️ Só quando chove']],
+  q8: [['Por que os outros homens não gostavam de Daniel?', '😒 Tinham inveja dele', '🦁 Ele criava leões', '🎺 Ele fazia barulho'], ['Os amigos acham estranho você orar antes do lanche. O que Daniel faria?', '🙏 Oraria assim mesmo, com calma', '🙈 Fingiria que não ora', '😠 Gritaria com eles']] },
+ester: { q6: [['Com quem Ester foi falar?', '👑 Com o rei', '🐪 Com um camelo', '🐟 Com um pescador'], ['Um colega está sendo maltratado. O que fazer?', '🗣️ Contar a um adulto', '😂 Rir junto', '🚶 Ir embora calado']],
+  q8: [['O que Ester pediu ao povo antes de falar com o rei?', '🙏 Que jejuasse com ela', '🎁 Que mandasse presentes', '🏃 Que fugisse'], ['O que é ter coragem, como Ester?', '💛 Fazer o certo mesmo com medo', '😎 Nunca sentir medo', '👊 Ganhar todas as brigas']] },
+jonas: { q6: [['Para onde Jonas fugiu?', '⛵ Para um barco', '🌳 Para uma árvore', '🏰 Para um castelo'], ['Você desobedeceu. O que é bom fazer?', '🙏 Pedir perdão e fazer o certo', '🏃 Fugir', '🤥 Mentir']],
+  q8: [['O que o povo de Nínive fez quando ouviu Jonas?', '💛 Mudou de atitude', '😂 Deu risada', '🚪 Fechou os portões'], ['Deus perdoou até quem Jonas não gostava. O que isso ensina?', '🌍 Deus ama todas as pessoas', '🏠 Deus só ama a minha turma', '🤐 É melhor não falar com ninguém']] },
+natal: { q6: [['O que guiou os sábios até Jesus?', '⭐ Uma estrela', '🗺️ Um mapa', '🐪 Um camelo'], ['Por que o Natal é uma festa?', '👶 Porque Jesus nasceu', '🎁 Só por causa dos presentes', '🍰 Só por causa do bolo']],
+  q8: [['Por que Jesus nasceu perto dos animais?', '🏠 Não havia lugar na hospedaria', '🐑 José era vendedor de ovelhas', '🌧️ A casa deles caiu'], ['Que presente podemos dar a Jesus hoje?', '💛 Amar a Deus e ajudar alguém', '💰 Só moedas de ouro', '🧸 Um brinquedo caro']] },
+jesus: { q6: [['Quem levou as crianças até Jesus?', '👪 As famílias', '💂 Os soldados', '🐑 As ovelhas'], ['Um coleguinha novo quer brincar. O que Jesus faria?', '🤗 Chamaria para perto', '🚪 Fecharia a porta', '🙈 Fingiria que não viu']],
+  q8: [['O que Jesus disse sobre o Reino de Deus?', '🧒 É de quem é como as crianças', '👑 É só dos reis', '💪 É só dos mais fortes'], ['Alguém disse que você é pequeno demais para orar. O que você responde?', '💛 “Jesus ouve as crianças”', '😔 “Então nunca vou orar”', '⏳ “Só quando eu crescer”']] },
+samaritano: { q6: [['Em que animal o homem machucado foi levado?', '🐴 Em um jumento', '🐘 Em um elefante', '🦁 Em um leão'], ['Seu amigo caiu e machucou o joelho. O que fazer?', '⛑️ Ajudar e chamar um adulto', '😂 Rir dele', '🏃 Continuar correndo']],
+  q8: [['O que o samaritano deixou com o dono da hospedaria?', '💰 Dinheiro para cuidar do homem', '📜 Uma carta para o rei', '🐑 Três ovelhas'], ['Quem é o meu próximo, segundo essa história?', '🌍 Qualquer pessoa que precise de mim', '🏠 Só quem mora perto', '👯 Só os meus amigos']] },
+filho: { q6: [['O que o pai deu ao filho que voltou?', '💍 Roupa, anel e sandálias', '🧹 Uma vassoura', '📜 Uma lista de castigos'], ['Você quebrou um copo e está com medo. O que fazer?', '🗣️ Contar a verdade e pedir desculpas', '🙈 Esconder os pedaços', '👉 Dizer que foi o irmão']],
+  q8: [['Por que o irmão mais velho ficou com raiva?', '😒 Achou que aquilo não era justo', '🎵 Não gostava de música', '🐷 Queria cuidar dos porcos'], ['Alguém que errou voltou pedindo perdão. Como agir como o pai da história?', '🤗 Receber com alegria', '📢 Lembrar o erro todo dia', '⏳ Fazer a pessoa esperar bastante']] },
+pascoa: { q6: [['O que Jesus repartiu com os amigos na ceia?', '🍞 Pão', '🍕 Pizza', '🍬 Balas'], ['O que podemos dizer a Jesus?', '💛 Obrigado por me amar', '😒 Não quero saber', '🤐 Nada']],
+  q8: [['Por que Jesus deu a vida na cruz?', '💛 Porque nos ama e quis nos salvar', '😔 Porque ninguém gostava dele', '💰 Porque devia dinheiro'], ['Qual é a boa notícia que as mulheres foram contar?', '🌅 Jesus está vivo!', '🏠 Acharam uma casa!', '🌧️ Vai chover!']] },
+};
+for (const s of STORIES) if (QMAIS[s.id]) for (const k of ['q6', 'q8']) s[k].push(...QMAIS[s.id][k].map(([q, ...o]) => ({ q, o: o.map(x => { const i = x.indexOf(' '); return [x.slice(0, i), x.slice(i + 1)]; }) })));
+/* fim do quiz a mais */
 const SOON = [];
 const AVS = ['🐑', '🦁', '🕊️', '🐘', '🦒', '🐰'];
 

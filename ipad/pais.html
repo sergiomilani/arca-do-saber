@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=c9a87785"></script>
+<script src="antigo.js?v=cc872775"></script>
 
 <title>Área dos Pais</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=c9a87785">
+<link rel="stylesheet" href="fonts/fonts.css?v=cc872775">
 <style>
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 * { box-sizing: border-box; min-width: 0; }
@@ -37,8 +37,8 @@ h4 { font: 800 17px/1.2 'Baloo 2', system-ui, sans-serif; margin: 0 0 4px; } .se
 .pg-arq { position: relative; overflow: hidden; } .pg-arq input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 60px; } .pg-arq:focus-within { outline: 3px solid #1F6B9C; outline-offset: 2px; }
 dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin: 0; color: #5B5968; }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
-<script src="familia.js?v=c9a87785"></script>
-<script src="progresso.js?v=c9a87785"></script>
+<script src="familia.js?v=cc872775"></script>
+<script src="progresso.js?v=cc872775"></script>
 </head>
 <body>
 <main hidden>
@@ -70,7 +70,7 @@ dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin:
 (function () {
   var F = window.Familia, $ = function (s) { return document.querySelector(s); }, E = F.esc;
   var EN = ['Cores', 'Animais', 'Números', 'Comida', 'Família e casa', 'Frases', 'Corpo', 'Roupas', 'Natureza', 'Ações'];
-  var MA = ['Contar', 'Somar', 'Subtrair', 'Maior, menor e sequências', 'Dezenas', 'Multiplicar', 'Dividir', 'Horas', 'Formas e frações', 'Problemas'];
+  var MA = ['Contar', 'Somar', 'Subtrair', 'Maior, menor e sequências', 'Dezenas', 'Multiplicar', 'Dividir', 'Horas', 'Formas e frações', 'Problemas', 'Dinheiro', 'Medidas e calendário'];
   var volta = 'index.html' + location.search; $('#volta').href = volta; document.querySelectorAll('.lk').forEach(function (a) { a.href += location.search; });
   if (window.Capacitor) $('#web').remove();
   var min = function (s) { return s > 0 ? Math.max(1, Math.round(s / 60)) : 0; };
@@ -78,7 +78,7 @@ dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin:
   function prog(p) { var out = [];
     Object.keys(F.GAMES).forEach(function (f) { var g = F.GAMES[f], q = F.profs(g.k).filter(function (x) { return p.g[g.k] && String(x.id) === p.g[g.k]; })[0]; if (!q) return;
       if (g.k === 'trilha.v1') { var pos = q.pos || {}, t = function (n, L) { n = +n || 0; var u = Math.floor(n / 7); return u >= L.length ? 'terminou as ' + L.length + ' unidades' : 'está em “' + L[u] + '” (unidade ' + (u + 1) + ' de ' + L.length + ')'; };
-        if (pos.ing) out.push('Inglês: ' + t(pos.ing, EN)); if (pos.mat) out.push('Matemática: ' + t(pos.mat, MA)); if (pos.bib) out.push('Bíblia: ' + (pos.bib >= 7 ? 'terminou a unidade' : pos.bib + ' de 7 fases')); return; }
+        if (pos.ing) out.push('Inglês: ' + t(pos.ing, EN)); if (pos.mat) out.push('Matemática: ' + t(pos.mat, MA)); if (pos.por) out.push('Português: ' + t(pos.por, Progresso.POU)); if (pos.val) out.push('Para a Vida: ' + t(pos.val, Progresso.VIU)); if (pos.bib) out.push('Bíblia: ' + t(pos.bib, Progresso.BIU)); return; }
       var r = g.k === 'caravana.v1' ? q.stars : q.prog, ks = Object.keys(r || {}).filter(function (k) { return nota(r[k]) > 0; }); if (!ks.length) return;
       if (g.k === 'programar.v1') { out.push(g.n + ': ' + ks.length + (ks.length === 1 ? ' fase' : ' fases')); return; }
       var st = ks.reduce(function (a, k) { return a + nota(r[k]); }, 0); out.push(g.n + ': ' + ks.length + (ks.length === 1 ? ' fase' : ' fases') + ', ' + st + ' ⭐'); });
