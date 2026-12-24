@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".ctrl", "#cam-ctl:not([hidden])", "tem-1"]]</script>
-<script src="antigo.js?v=5b9379dd"></script>
+<script src="antigo.js?v=e57eb598"></script>
 
-<script src="familia.js?v=5b9379dd"></script>
+<script src="familia.js?v=e57eb598"></script>
 <title>Engenhoca Maluca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de máquinas em cadeia para crianças: monte engenhocas malucas com rampas, bolas, polias, ventiladores, ímãs e lasers.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=5b9379dd">
+<link rel="stylesheet" href="fonts/fonts.css?v=e57eb598">
 <style>
 
 :root {
@@ -2984,7 +2984,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function buzz(pat) { try { if (navigator.vibrate && DB.set.sfx) navigator.vibrate(pat); } catch (e) { } }
   let wakeLock = null; function wake(on) { try { if (on && navigator.wakeLock && !wakeLock) navigator.wakeLock.request('screen').then(l => { wakeLock = l; l.addEventListener('release', () => { wakeLock = null; }); }).catch(() => { }); else if (!on && wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) { } }
-  const goFullscreen = () => { try { const d = document, el = d.documentElement; if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (e) { toast('Tela cheia não funciona aqui.'); } };
+  const goFullscreen = () => { try { const d = document, el = d.documentElement; if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (r && r.catch) r.catch(() => toast('Tela cheia não funciona aqui.')); } } catch (e) { toast('Tela cheia não funciona aqui.'); } };
   function show(id) { if (id !== 'scr-game') wake(false); $$('.screen').forEach(s => s.hidden = s.id !== id); if (id !== 'scr-game') { stopLoop(); } layout(); if (id === 'scr-game' && cv) resize(); }
   function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms || 2200); }
   function modal(html, cls) { const m = $('#modal'); $('#modal-card').className = 'card ' + (cls || ''); $$('.confs').forEach(e => e.remove()); $('#modal-card').innerHTML = html; m.hidden = false; $('#modal-card').scrollTop = 0; return $('#modal-card'); }
