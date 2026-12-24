@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=ae00f409"></script>
+<script src="antigo.js?v=c489a3a9"></script>
 
-<script src="familia.js?v=ae00f409"></script>
+<script src="familia.js?v=c489a3a9"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=ae00f409">
+<link rel="stylesheet" href="fonts/fonts.css?v=c489a3a9">
 <style>
 
 :root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
@@ -434,22 +434,22 @@ let sackS = `<path d="M-22 0Q-30 -30 -14 -42L14 -42Q30 -30 22 0Z" fill="#D9B98A"
 let barn = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-90" y="-120" width="180" height="120" fill="#C0533A" stroke="#7A2E1E" stroke-width="5"/><path d="M-104 -116L0 -180L104 -116Z" fill="#8E3A2A" stroke="#7A2E1E" stroke-width="5" stroke-linejoin="round"/><rect x="-34" y="-80" width="68" height="80" fill="#5E2A1A"/><path d="M-34 -80L34 0M34 -80L-34 0" stroke="#C0533A" stroke-width="5"/></g>`;
 let crown = (x, y, s = 1) => G_(x, y, s, '<path d="M-22 0L-26 -26L-12 -12L0 -30L12 -12L26 -26L22 0Z" fill="#FFD23F" stroke="#C9952A" stroke-width="3" stroke-linejoin="round"/>');
 let helmet = (x, y, s) => G_(x, y, s, '<path d="M-28 -116Q-28 -146 0 -146Q28 -146 28 -116Z" fill="#9AA3AE" stroke="#5E6670" stroke-width="4"/><rect x="-4" y="-156" width="8" height="14" rx="2" fill="#C0533A"/>');
-const columns = xs => xs.map(x => `<rect x="${x - 24}" y="80" width="48" height="340" fill="#E9C27A" stroke="#C9952A" stroke-width="4"/>`).join('') + '<rect y="60" width="800" height="30" fill="#C9952A"/>';
-function pharaoh(x, y, s) { return person({ skin: '#C98E62', hair: '#222', robe: '#FFF6E0', x, y, s }) + G_(x, y, s, '<path d="M-30 -108Q-32 -148 0 -150Q32 -148 30 -108L38 -76L24 -76L22 -106Q0 -122 -22 -106L-24 -76L-38 -76Z" fill="#F2C14E" stroke="#3D8BE8" stroke-width="4" stroke-linejoin="round"/>'); }
-const staffL = (x, y, s) => `<line x1="${x + 34 * s}" y1="${y - 4 * s}" x2="${x + 38 * s}" y2="${y - 175 * s}" stroke="#8A5A2B" stroke-width="${8 * s}" stroke-linecap="round"/>`;
+let columns = xs => xs.map(x => `<rect x="${x - 24}" y="80" width="48" height="340" fill="#E9C27A" stroke="#C9952A" stroke-width="4"/>`).join('') + '<rect y="60" width="800" height="30" fill="#C9952A"/>';
+let pharaoh = (x, y, s) => person({ skin: '#C98E62', hair: '#222', robe: '#FFF6E0', x, y, s }) + G_(x, y, s, '<path d="M-30 -108Q-32 -148 0 -150Q32 -148 30 -108L38 -76L24 -76L22 -106Q0 -122 -22 -106L-24 -76L-38 -76Z" fill="#F2C14E" stroke="#3D8BE8" stroke-width="4" stroke-linejoin="round"/>');
+let staffL = (x, y, s) => `<line x1="${x + 34 * s}" y1="${y - 4 * s}" x2="${x + 38 * s}" y2="${y - 175 * s}" stroke="#8A5A2B" stroke-width="${8 * s}" stroke-linecap="round"/>`;
 function optCard(x, y, em, label, ok) { const w = Math.max(230, label.length * 13 + 40);
   return `<g class="c" data-ok="${ok ? 1 : ''}" transform="translate(${x} ${y})"><g class="in"><rect x="${-w / 2}" y="-56" width="${w}" height="112" rx="18" fill="#fff" stroke="#222" stroke-width="5" style="transition:fill .3s"/><text y="-4" text-anchor="middle" font-size="44">${em}</text><text y="38" text-anchor="middle" font-size="26" font-weight="900" font-family="Nunito,sans-serif" fill="#222">${label}</text></g></g>`; }
 let sleeper = (x, y, o) => G_(x, y, 1, `<ellipse cx="-92" cy="4" rx="34" ry="14" fill="#F4F1EA"/><ellipse cx="10" cy="0" rx="86" ry="24" fill="${o.robe}" stroke="#0003" stroke-width="3"/><circle cx="-88" cy="-10" r="24" fill="${o.skin}"/><path d="M-110 -14Q-112 -36 -88 -36Q-70 -36 -66 -22Q-80 -28 -92 -26Q-104 -24 -110 -14Z" fill="${o.hair}"/><path d="M-98 -10q4 3 8 0M-84 -10q4 3 8 0" stroke="#333" stroke-width="2.4" fill="none"/>`);
 let bigFish = () => `<path d="M-140 0L-215 -62L-200 0L-215 62Z" fill="#4F8FC9" stroke="#2F5F94" stroke-width="5" stroke-linejoin="round"/><ellipse rx="150" ry="72" fill="#4F8FC9" stroke="#2F5F94" stroke-width="5"/><path d="M-110 24Q0 78 140 18Q60 62 -110 24Z" fill="#A9D3F2"/><path d="M-20 -66Q10 -108 44 -64Z" fill="#3E7AB2"/><circle cx="92" cy="-20" r="13" fill="#fff" stroke="#2F5F94" stroke-width="3"/><circle cx="96" cy="-20" r="6" fill="#222"/><path d="M110 14Q128 26 146 8" stroke="#2F5F94" stroke-width="5" fill="none" stroke-linecap="round"/>`;
 let boatS = `<line x1="0" y1="-30" x2="0" y2="-170" stroke="#5E3A1A" stroke-width="7"/><path d="M6 -165L92 -60L6 -60Z" fill="#fff" stroke="#BBB" stroke-width="3"/><path d="M-110 -30L110 -30L80 20L-80 20Z" fill="#9B6234" stroke="#5E3A1A" stroke-width="5" stroke-linejoin="round"/>`;
-const cityN = (x, y, s = 1) => G_(x, y, s, [[-150, 110, '#E9C27A'], [-90, 160, '#D9A85A'], [-30, 120, '#F2D49A'], [30, 190, '#C9952A'], [90, 130, '#E9C27A'], [150, 100, '#D9A85A']].map(([bx, h, c]) => `<rect x="${bx - 30}" y="${-h}" width="60" height="${h}" fill="${c}" stroke="#8E6A3A" stroke-width="3"/><rect x="${bx - 10}" y="${-h + 20}" width="20" height="18" fill="#5E3A1A"/><rect x="${bx - 10}" y="${-h + 54}" width="20" height="18" fill="#5E3A1A"/>`).join(''));
-const bricks = (x, y) => `<g transform="translate(${x} ${y})" fill="#B5522D" stroke="#7A2E1E" stroke-width="3">${[[-58, -20], [0, -20], [-29, -40], [29, -40], [0, -60]].map(([bx, by]) => `<rect x="${bx - 28}" y="${by}" width="56" height="20"/>`).join('')}</g>`;
+let cityN = (x, y, s = 1) => G_(x, y, s, [[-150, 110, '#E9C27A'], [-90, 160, '#D9A85A'], [-30, 120, '#F2D49A'], [30, 190, '#C9952A'], [90, 130, '#E9C27A'], [150, 100, '#D9A85A']].map(([bx, h, c]) => `<rect x="${bx - 30}" y="${-h}" width="60" height="${h}" fill="${c}" stroke="#8E6A3A" stroke-width="3"/><rect x="${bx - 10}" y="${-h + 20}" width="20" height="18" fill="#5E3A1A"/><rect x="${bx - 10}" y="${-h + 54}" width="20" height="18" fill="#5E3A1A"/>`).join(''));
+let bricks = (x, y) => `<g transform="translate(${x} ${y})" fill="#B5522D" stroke="#7A2E1E" stroke-width="3">${[[-58, -20], [0, -20], [-29, -40], [29, -40], [0, -60]].map(([bx, by]) => `<rect x="${bx - 28}" y="${by}" width="56" height="20"/>`).join('')}</g>`;
 let angel = (x, y) => `<g transform="translate(${x} ${y})"><circle r="92" fill="#FFF6C8" opacity=".35" class="glow"/><ellipse cx="-34" cy="-6" rx="32" ry="14" fill="#fff" transform="rotate(-25 -34 -6)"/><ellipse cx="34" cy="-6" rx="32" ry="14" fill="#fff" transform="rotate(25 34 -6)"/><path d="M-20 44L0 -12L20 44Z" fill="#fff" stroke="#E0D8B0" stroke-width="2"/><circle cy="-26" r="15" fill="#FFE9C8"/><ellipse cy="-48" rx="16" ry="5" fill="none" stroke="#FFD23F" stroke-width="4"/></g>`;
 const note = (x, y, i) => `<g transform="translate(${x} ${y})"><g class="once"><text font-size="46" font-weight="900" fill="${RB[i % 6]}" stroke="#222" stroke-width="1.5" paint-order="stroke">♪</text></g></g>`;
 const bang = (x, y, t) => `<g transform="translate(${x} ${y})"><g class="pop"><text text-anchor="middle" font-size="48" font-weight="900" font-family="'Baloo 2',sans-serif" fill="#FFD23F" stroke="#222" stroke-width="3" paint-order="stroke">${t}</text></g></g>`;
 const confetti = (x, y) => `<g transform="translate(${x} ${y})">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<g class="rise" style="animation-delay:${i * .09}s"><rect x="${-40 + i * 11}" y="${(i % 3) * 10}" width="8" height="14" fill="${RB[i % 6]}" transform="rotate(${i * 25} ${-36 + i * 11} ${(i % 3) * 10 + 7})"/></g>`).join('')}</g>`;
 let smooth = `<ellipse rx="22" ry="15" fill="#B9C2CC" stroke="#6E7A86" stroke-width="3"/><ellipse cx="-6" cy="-5" rx="7" ry="4" fill="#fff" opacity=".6"/>`;
-const wallLines = (x0, w, y0, y1) => { let s = ''; for (let y = y0 + 30; y < y1; y += 50) { let d = `M${x0 + 10} ${y}`; for (let x = 0; x < w - 40; x += 40) d += ' q10 -10 20 0t20 0'; s += `<path d="${d}" stroke="#5B9BE0" stroke-width="5" fill="none" stroke-linecap="round"/>`; } return s; };
+let wallLines = (x0, w, y0, y1) => { let s = ''; for (let y = y0 + 30; y < y1; y += 50) { let d = `M${x0 + 10} ${y}`; for (let x = 0; x < w - 40; x += 40) d += ' q10 -10 20 0t20 0'; s += `<path d="${d}" stroke="#5B9BE0" stroke-width="5" fill="none" stroke-linecap="round"/>`; } return s; };
 const mv = (el, x, y, extra = '') => { el.style.transform = `translate(${x}px,${y}px)${extra}`; };
 const at = (x, y, t = '') => `style="transform:translate(${x}px,${y}px);${t}"`;
 const JACO = { skin: '#D9A47A', hair: '#EDEDED', beard: '#F7F7F7', robe: '#6B5BA8' }, JOSE = { skin: '#C98E62', hair: '#2B1A10', robe: '#D9C9A8' }, JOSE_C = { ...JOSE, robe: 'url(#coat)' }, JOSE2 = { ...JOSE, robe: '#FFF6E0' };
@@ -458,8 +458,8 @@ const MOI = { skin: '#C98E62', hair: '#D8D8D8', beard: '#EDEDED', robe: '#C0533A
 const moises = (x, y, s, arms = 'down') => person({ ...MOI, x, y, s, arms }) + staffL(x, y, s);
 const PV = [{ skin: '#C98E62', hair: '#3B2616', robe: '#5B9BFF' }, { skin: '#E3AE84', hair: '#7A4A22', robe: '#E9A93B', long: true }, { skin: '#B87A50', hair: '#2B1A10', robe: '#4FA35A', beard: '#2B1A10' }, { skin: '#D9A47A', hair: '#5A3A22', robe: '#B07BD9', long: true }, { skin: '#8A5A3B', hair: '#1E1E1E', robe: '#3BB3B3' }, { skin: '#E8B48A', hair: '#B5651D', robe: '#F28C6B', long: true }];
 const DAVI = { skin: '#E3AE84', hair: '#B5651D', robe: '#5CC25B' };
-const soldier = (x, y, s, i = 0, arms = 'down') => person({ ...IRM[i % 3], robe: ['#8E6A3A', '#7A6A5A', '#6E7E5A'][i % 3], x, y, s, arms }) + helmet(x, y, s);
-const giant = (x, y, s) => person({ skin: '#D9A47A', hair: '#3B2616', beard: '#3B2616', robe: '#7A7A86', x, y, s, cls: '' }) + helmet(x, y, s) + `<line x1="${x + 30 * s}" y1="${y - 20 * s}" x2="${x + 36 * s}" y2="${y - 200 * s}" stroke="#6B4426" stroke-width="${6 * s}" stroke-linecap="round"/><path d="M${x + 36 * s} ${y - 222 * s}l${-8 * s} ${22 * s}h${16 * s}z" fill="#9AA3AE"/>`;
+let soldier = (x, y, s, i = 0, arms = 'down') => person({ ...IRM[i % 3], robe: ['#8E6A3A', '#7A6A5A', '#6E7E5A'][i % 3], x, y, s, arms }) + helmet(x, y, s);
+let giant = (x, y, s) => person({ skin: '#D9A47A', hair: '#3B2616', beard: '#3B2616', robe: '#7A7A86', x, y, s, cls: '' }) + helmet(x, y, s) + `<line x1="${x + 30 * s}" y1="${y - 20 * s}" x2="${x + 36 * s}" y2="${y - 200 * s}" stroke="#6B4426" stroke-width="${6 * s}" stroke-linecap="round"/><path d="M${x + 36 * s} ${y - 222 * s}l${-8 * s} ${22 * s}h${16 * s}z" fill="#9AA3AE"/>`;
 const DAN = { skin: '#B87A50', hair: '#1E1E1E', beard: '#1E1E1E', robe: '#3D8BE8' }, REI = { skin: '#D9A47A', hair: '#6B4426', beard: '#6B4426', robe: '#8A5BD6' };
 const rei = (x, y, s, arms = 'down') => person({ ...REI, x, y, s, arms }) + crown(x, y - 134 * s, s * 1.1);
 const JON = { skin: '#D9A47A', hair: '#6B4426', beard: '#6B4426', robe: '#3BB3B3' };
@@ -541,86 +541,253 @@ BK.smooth = cube(-22, -14, 44, 28, '#B9C2CC') + R(-14, -8, 10, 5, '#fff', .6);
 /* ---------- desenhos das histórias de Ester, Natal, samaritano e Páscoa ---------- */
 AN.jumento = `<g fill="#7E7468"><rect x="-32" y="-34" width="10" height="34" rx="4"/><rect x="-16" y="-34" width="10" height="34" rx="4"/><rect x="10" y="-34" width="10" height="34" rx="4"/><rect x="24" y="-34" width="10" height="34" rx="4"/></g><path d="M-38 -52q-12 8 -8 26" stroke="#7E7468" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-2" cy="-46" rx="40" ry="20" fill="#9C9184"/><path d="M20 -54L34 -88L52 -80L36 -44Z" fill="#9C9184"/><ellipse cx="34" cy="-106" rx="6" ry="19" fill="#9C9184" transform="rotate(-14 34 -106)"/><ellipse cx="47" cy="-106" rx="6" ry="19" fill="#8A7F72" transform="rotate(10 47 -106)"/><ellipse cx="52" cy="-82" rx="22" ry="13" fill="#9C9184" transform="rotate(18 52 -82)"/><ellipse cx="66" cy="-76" rx="10" ry="9" fill="#E4DACB"/><circle class="blink" cx="48" cy="-88" r="3" fill="#2B2B2B"/><path d="M-24 -66Q-2 -76 18 -66L16 -44Q-2 -36 -22 -44Z" fill="#C0533A"/>`;
 BK.AN.jumento = legs([-32, -16, 10, 24], 10, 36, '#7E7468') + R(-48, -60, 8, 28, '#7E7468') + cube(-40, -66, 78, 32, '#9C9184') + cube(24, -92, 20, 40, '#9C9184') + cube(26, -100, 42, 22, '#9C9184') + R(60, -94, 12, 16, '#E4DACB') + R(28, -124, 7, 26, '#9C9184') + R(40, -124, 7, 26, '#8A7F72') + '<rect class="blink" x="48" y="-94" width="5" height="6" fill="#2B2B2B"/>' + R(-24, -70, 40, 26, '#C0533A');
-const baby = (x, y, s = 1) => G_(x, y, s, BLK()
+let baby = (x, y, s = 1) => G_(x, y, s, BLK()
   ? cube(-34, -22, 50, 26, '#F4F1EA') + R(-22, -22, 5, 26, '#D8D2C4') + R(-6, -22, 5, 26, '#D8D2C4') + cube(12, -28, 32, 32, '#D9A47A') + R(12, -32, 32, 8, '#4A2E18') + R(18, -14, 7, 3, '#333') + R(31, -14, 7, 3, '#333')
   : `<ellipse cx="-10" cy="-10" rx="32" ry="15" fill="#F4F1EA" stroke="#D0C8B8" stroke-width="2.5"/><path d="M-26 -22L-16 3M-10 -25L0 4" stroke="#D0C8B8" stroke-width="3"/><circle cx="26" cy="-14" r="16" fill="#D9A47A" stroke="#0002" stroke-width="2"/><path d="M12 -20Q18 -34 32 -29Q42 -24 41 -16Q30 -25 12 -20Z" fill="#4A2E18"/><path d="M18 -12q4 3 7 0M29 -12q4 3 7 0" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M23 -5q4 3 8 0" stroke="#7A3B2B" stroke-width="2" fill="none"/>`, '');
-const mangerS = (x, y, s = 1) => G_(x, y, s, BLK()
+let mangerS = (x, y, s = 1) => G_(x, y, s, BLK()
   ? R(-44, -26, 12, 26, '#6B4426') + R(32, -26, 12, 26, '#6B4426') + cube(-60, -48, 120, 26, '#9B6234') + R(-56, -60, 112, 12, '#F2C14E') + R(-40, -66, 20, 6, '#E9B93A') + R(14, -66, 20, 6, '#E9B93A')
   : `<path d="M-40 -28L-52 0M40 -28L52 0" stroke="#6B4426" stroke-width="9" stroke-linecap="round"/><path d="M-58 -54Q-30 -72 0 -62Q34 -72 58 -54L48 -46H-48Z" fill="#F2C14E" stroke="#C9952A" stroke-width="2"/><path d="M-62 -52H62L46 -20H-46Z" fill="#9B6234" stroke="#5E3A1A" stroke-width="4" stroke-linejoin="round"/>`, '');
 const stable = () => `${bg('#22306B', '#4A5AA8')}${star(90, 60, 10)}${star(230, 40, 8)}${star(700, 70, 10)}<rect y="400" width="800" height="100" fill="#B08D5B"/><rect x="170" y="150" width="460" height="252" fill="#6B4A2E"/><path d="M130 165L400 60L670 165Z" fill="#8A5A2B" stroke="#5E3A1A" stroke-width="5" stroke-linejoin="round"/><rect x="170" y="150" width="20" height="260" fill="#8A5A2B"/><rect x="610" y="150" width="20" height="260" fill="#8A5A2B"/>`;
 const hall = (a = '#F3D9F0', b = '#FFF3E0', xs = [60, 740]) => `${bg(a, b)}${columns(xs)}<rect y="420" width="800" height="80" fill="#C9A88A"/>`;
 const palm = `<path d="M0 34Q4 0 0 -40" stroke="#6E8E3A" stroke-width="5" fill="none" stroke-linecap="round"/><g stroke="#4FAE4A" stroke-width="8" stroke-linecap="round">${[-34, -20, -6, 8].map(y => `<path d="M0 ${y}L-22 ${y + 12}M0 ${y}L22 ${y + 12}"/>`).join('')}</g>`;
-const gift = (i) => [`<rect x="-24" y="-18" width="48" height="36" rx="4" fill="#C9952A" stroke="#7A5512" stroke-width="3"/><rect x="-24" y="-24" width="48" height="12" fill="#FFD23F" stroke="#7A5512" stroke-width="3"/><rect x="-5" y="-14" width="10" height="12" fill="#7A5512"/>`, `<rect x="-16" y="-14" width="32" height="34" rx="8" fill="#B07BD9" stroke="#5E3A8A" stroke-width="3"/><rect x="-10" y="-28" width="20" height="14" fill="#D9B8F0" stroke="#5E3A8A" stroke-width="3"/>`, `<rect x="-20" y="-10" width="40" height="28" rx="6" fill="#3BB3B3" stroke="#1E6E6E" stroke-width="3"/><path d="M-20 -10L0 -30L20 -10Z" fill="#8FE0E0" stroke="#1E6E6E" stroke-width="3"/>`][i];
-const tombS = open => `<path d="M400 440V250Q420 130 570 130Q730 130 760 250V440Z" fill="#9A938A" stroke="#6B645C" stroke-width="6"/><path d="M500 440V320Q500 240 575 240Q650 240 650 320V440Z" fill="${open ? '#FFF6C8' : '#2A2622'}" stroke="#6B645C" stroke-width="5"/>`;
-const stoneS = BLKs => `<circle r="88" fill="#C2BBB0" stroke="#6B645C" stroke-width="6"/><circle cx="-26" cy="-28" r="13" fill="#D8D2C8"/><circle cx="30" cy="22" r="16" fill="#AEA69A"/>`;
-const crossS = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-7" y="-130" width="14" height="130" fill="#5E3A1A"/><rect x="-40" y="-100" width="80" height="14" fill="#5E3A1A"/></g>`;
+let gift = (i) => [`<rect x="-24" y="-18" width="48" height="36" rx="4" fill="#C9952A" stroke="#7A5512" stroke-width="3"/><rect x="-24" y="-24" width="48" height="12" fill="#FFD23F" stroke="#7A5512" stroke-width="3"/><rect x="-5" y="-14" width="10" height="12" fill="#7A5512"/>`, `<rect x="-16" y="-14" width="32" height="34" rx="8" fill="#B07BD9" stroke="#5E3A8A" stroke-width="3"/><rect x="-10" y="-28" width="20" height="14" fill="#D9B8F0" stroke="#5E3A8A" stroke-width="3"/>`, `<rect x="-20" y="-10" width="40" height="28" rx="6" fill="#3BB3B3" stroke="#1E6E6E" stroke-width="3"/><path d="M-20 -10L0 -30L20 -10Z" fill="#8FE0E0" stroke="#1E6E6E" stroke-width="3"/>`][i];
+let tombS = open => `<path d="M400 440V250Q420 130 570 130Q730 130 760 250V440Z" fill="#9A938A" stroke="#6B645C" stroke-width="6"/><path d="M500 440V320Q500 240 575 240Q650 240 650 320V440Z" fill="${open ? '#FFF6C8' : '#2A2622'}" stroke="#6B645C" stroke-width="5"/>`;
+let stoneS = BLKs => `<circle r="88" fill="#C2BBB0" stroke="#6B645C" stroke-width="6"/><circle cx="-26" cy="-28" r="13" fill="#D8D2C8"/><circle cx="30" cy="22" r="16" fill="#AEA69A"/>`;
+let crossS = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-7" y="-130" width="14" height="130" fill="#5E3A1A"/><rect x="-40" y="-100" width="80" height="14" fill="#5E3A1A"/></g>`;
 const road = '<path d="M0 455Q400 415 800 455" stroke="#D9C9A0" stroke-width="62" fill="none"/>';
+let estrada = () => road, palmaS = () => palm, sandaS = () => sandalias, dobraT = () => '', margem = () => waves(250, '#3C7BC8').replace('M0 250', 'M500 250').replace('H0Z', 'H500Z');
 const hit = (x, y, s = 1) => `<rect x="${x - 50 * s}" y="${y - 150 * s}" width="${100 * s}" height="${160 * s}" fill="transparent"/>`;
 const ESTER = { skin: '#E3AE84', hair: '#3B2616', robe: '#D96A8A', long: true }, MORD = { skin: '#C98E62', hair: '#8A8A8A', beard: '#A8A8A8', robe: '#3D7A8A' }, HAMA = { skin: '#D9A47A', hair: '#1E1E1E', beard: '#1E1E1E', robe: '#5A3A6B' };
 const ester = (x, y, s, arms = 'down') => person({ ...ESTER, x, y, s, arms }) + crown(x, y - 134 * s, s);
 const MARIA = { skin: '#D9A47A', hair: '#4F8FD0', robe: '#6FB1EC', long: true }, JOSEN = { skin: '#C98E62', hair: '#3B2616', beard: '#3B2616', robe: '#A0703A' };
 const SAM = { skin: '#B87A50', hair: '#2B1A10', beard: '#2B1A10', robe: '#3FA66B' }, VIA = { skin: '#E3AE84', hair: '#6B4426', robe: '#5B8FD9' };
 const MAG = [{ skin: '#8A5A3B', hair: '#1E1E1E', beard: '#1E1E1E', robe: '#8A5BD6' }, { skin: '#D9A47A', hair: '#EDEDED', beard: '#F7F7F7', robe: '#C0533A' }, { skin: '#B87A50', hair: '#3B2616', beard: '#3B2616', robe: '#2F8F6B' }];
-const turban = (x, y, s, c) => BLK() ? G_(x, y, s, cube(-29, -150, 58, 22, c) + R(-5, -146, 10, 10, '#FFD23F'), '') : G_(x, y, s, `<path d="M-28 -118Q-34 -148 0 -150Q34 -148 28 -118Q0 -132 -28 -118Z" fill="${c}" stroke="#0003" stroke-width="3"/><circle cy="-136" r="6" fill="#FFD23F"/>`, '');
-const sad = h => h.replace('Q0 -94 7 -100', 'Q0 -107 7 -100');
+let turban = (x, y, s, c) => BLK() ? G_(x, y, s, cube(-29, -150, 58, 22, c) + R(-5, -146, 10, 10, '#FFD23F'), '') : G_(x, y, s, `<path d="M-28 -118Q-34 -148 0 -150Q34 -148 28 -118Q0 -132 -28 -118Z" fill="${c}" stroke="#0003" stroke-width="3"/><circle cy="-136" r="6" fill="#FFD23F"/>`, '');
+let sad = h => h.replace('Q0 -94 7 -100', 'Q0 -107 7 -100');
 
 /* ---------- desenhos da história de Josué ---------- */
 const JSU = { skin: '#B87A50', hair: '#3B2616', beard: '#3B2616', robe: '#27708A' }, RAA = { skin: '#D9A47A', hair: '#3B2616', robe: '#D9822B', long: true }, SAC = { skin: '#C98E62', hair: '#6B4426', beard: '#6B4426', robe: '#F4F1EA' };
 const ESP = [{ skin: '#C98E62', hair: '#2B1A10', beard: '#2B1A10', robe: '#6E8E4A' }, { skin: '#E3AE84', hair: '#7A4A22', robe: '#8E6A3A' }];
 const FRA = [RAA, { skin: '#C98E62', hair: '#D8D8D8', beard: '#EDEDED', robe: '#7A8A4A' }, { skin: '#E3AE84', hair: '#A8A8A8', robe: '#B0627A', long: true }, { skin: '#D9A47A', hair: '#5A3A22', robe: '#4F8F8A' }];
 const sac = (x, y, s, arms = 'down') => person({ ...SAC, x, y, s, arms, cls: '' }) + turban(x, y, s, '#FFFDF4');
-const hornS = (x, y, s) => G_(x, y, s, BLK() ? R(2, -103, 16, 10, '#8E6A3A') + cube(18, -114, 16, 20, '#D9A84E') + cube(34, -130, 16, 32, '#D9A84E') + cube(50, -148, 14, 46, '#A9743C')
+let hornS = (x, y, s) => G_(x, y, s, BLK() ? R(2, -103, 16, 10, '#8E6A3A') + cube(18, -114, 16, 20, '#D9A84E') + cube(34, -130, 16, 32, '#D9A84E') + cube(50, -148, 14, 46, '#A9743C')
   : '<path d="M3 -101Q32 -102 42 -146L68 -134Q50 -88 3 -92Z" fill="#F3E3BC" stroke="#8E6A3A" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="55" cy="-140" rx="15" ry="6" fill="#8E6A3A" transform="rotate(25 55 -140)"/>');
 const trombeteiro = (x, y, s) => sac(x, y, s, 'wave') + hornS(x, y, s);
-const arcaA = (x, y, s) => G_(x, y, s, BLK() ? R(-130, -16, 260, 8, '#8A5A2B') + cube(-44, -50, 88, 46, '#F2C14E') + cube(-50, -62, 100, 13, '#FFD23F') + R(-34, -80, 24, 18, '#FFE680') + R(10, -80, 24, 18, '#FFE680') + R(-30, -36, 60, 6, '#C9952A')
+let arcaA = (x, y, s) => G_(x, y, s, BLK() ? R(-130, -16, 260, 8, '#8A5A2B') + cube(-44, -50, 88, 46, '#F2C14E') + cube(-50, -62, 100, 13, '#FFD23F') + R(-34, -80, 24, 18, '#FFE680') + R(10, -80, 24, 18, '#FFE680') + R(-30, -36, 60, 6, '#C9952A')
   : '<rect x="-130" y="-16" width="260" height="8" rx="4" fill="#8A5A2B"/><rect x="-44" y="-52" width="88" height="48" rx="3" fill="#F2C14E" stroke="#A87412" stroke-width="4"/><rect x="-32" y="-40" width="64" height="24" rx="3" fill="none" stroke="#C9952A" stroke-width="3"/><rect x="-51" y="-63" width="102" height="13" rx="4" fill="#FFD23F" stroke="#A87412" stroke-width="4"/><path d="M-40 -64Q-40 -90 -5 -88Q-14 -78 -18 -64ZM40 -64Q40 -90 5 -88Q14 -78 18 -64Z" fill="#FFE680" stroke="#A87412" stroke-width="3" stroke-linejoin="round"/>');
 const levitas = (x, y, s) => sac(x - 100 * s, y, s) + sac(x + 100 * s, y, s) + arcaA(x, y - 62 * s, s);
 /* pedaço de muro: y é o chão */
-const muro = (x, y, w, h, c = '#D9B98A') => { const n = Math.max(2, Math.round(w / 34)), m = w / (n * 2 - 1); let s = '', d = '';
+let muro = (x, y, w, h, c = '#D9B98A') => { const n = Math.max(2, Math.round(w / 34)), m = w / (n * 2 - 1); let s = '', d = '';
   for (let i = 0; i < n; i++) s += BLK() ? cube(x + i * 2 * m, y - h - 16, m, 18, c) : `<rect x="${(x + i * 2 * m).toFixed(1)}" y="${y - h - 16}" width="${m.toFixed(1)}" height="20" fill="${c}" stroke="#8E6A3A" stroke-width="3"/>`;
   s += BLK() ? cube(x, y - h, w, h, c) : `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${c}" stroke="#8E6A3A" stroke-width="4"/>`;
   for (let r = 1, yy = y - h + 24; yy < y - 4; yy += 24, r++) { d += `M${x + 2} ${yy}H${x + w - 2}`; for (let q = x + (r % 2 ? 20 : 40); q < x + w - 6; q += 40) d += `M${q} ${yy - 24}V${yy}`; }
   return s + `<path d="${d}" stroke="#A88452" stroke-width="2.5" fill="none" opacity=".7"/>`; };
-const portao = (x, y, s = 1) => `<path d="M${x - 40 * s} ${y}V${y - 70 * s}${BLK() ? `H${x + 40 * s}` : `Q${x} ${y - 118 * s} ${x + 40 * s} ${y - 70 * s}`}V${y}Z" fill="#7A4A22" stroke="#4A2C12" stroke-width="5"/><path d="M${x} ${y}V${y - 92 * s * (BLK() ? .76 : 1)}M${x - 38 * s} ${y - 28 * s}H${x + 38 * s}M${x - 38 * s} ${y - 58 * s}H${x + 38 * s}" stroke="#4A2C12" stroke-width="4"/>`;
-const cordao = (x, y, s = 1) => G_(x, y, s, BLK() ? R(-14, 6, 9, 20, '#D1343C') + R(-20, 26, 9, 20, '#E5484D') + R(5, 6, 9, 16, '#D1343C') + R(11, 22, 9, 16, '#E5484D') + cube(-26, -10, 20, 18, '#E5484D') + cube(6, -10, 20, 18, '#E5484D') + cube(-7, -7, 14, 14, '#B02730') : '<path d="M-6 2Q-14 30 -6 66M5 2Q12 24 6 52" stroke="#D1343C" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 2Q-24 -14 -22 4Q-20 16 0 2Q24 -14 22 4Q20 16 0 2Z" fill="#E5484D" stroke="#9C1F28" stroke-width="2.5"/>');
+let portao = (x, y, s = 1) => `<path d="M${x - 40 * s} ${y}V${y - 70 * s}${BLK() ? `H${x + 40 * s}` : `Q${x} ${y - 118 * s} ${x + 40 * s} ${y - 70 * s}`}V${y}Z" fill="#7A4A22" stroke="#4A2C12" stroke-width="5"/><path d="M${x} ${y}V${y - 92 * s * (BLK() ? .76 : 1)}M${x - 38 * s} ${y - 28 * s}H${x + 38 * s}M${x - 38 * s} ${y - 58 * s}H${x + 38 * s}" stroke="#4A2C12" stroke-width="4"/>`;
+let cordao = (x, y, s = 1) => G_(x, y, s, BLK() ? R(-14, 6, 9, 20, '#D1343C') + R(-20, 26, 9, 20, '#E5484D') + R(5, 6, 9, 16, '#D1343C') + R(11, 22, 9, 16, '#E5484D') + cube(-26, -10, 20, 18, '#E5484D') + cube(6, -10, 20, 18, '#E5484D') + cube(-7, -7, 14, 14, '#B02730') : '<path d="M-6 2Q-14 30 -6 66M5 2Q12 24 6 52" stroke="#D1343C" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 2Q-24 -14 -22 4Q-20 16 0 2Q24 -14 22 4Q20 16 0 2Z" fill="#E5484D" stroke="#9C1F28" stroke-width="2.5"/>');
 /* torre da casa de Raabe, com o cordão vermelho na janela */
 const torreR = (x, y, w, h) => muro(x - w / 2, y, w, h, '#E9CFA0') + `<rect x="${x - 21}" y="${y - h + 28}" width="42" height="44" fill="#5E3A1A" stroke="#8E5A2B" stroke-width="5"/>` + cordao(x, y - h + 80, 1);
-const telhados = (x, y) => [[-150, 90, 60, '#E9C27A'], [-88, 130, 66, '#D9A85A'], [-16, 105, 70, '#F2D49A'], [58, 145, 62, '#D9A85A'], [124, 95, 60, '#E9C27A']].map(([bx, h, w, c]) => `<rect x="${x + bx}" y="${y - h}" width="${w}" height="${h}" fill="${c}" stroke="#8E6A3A" stroke-width="3"/><rect x="${x + bx + w / 2 - 8}" y="${y - h + 16}" width="16" height="18" fill="#5E3A1A"/>`).join('');
+let telhados = (x, y) => [[-150, 90, 60, '#E9C27A'], [-88, 130, 66, '#D9A85A'], [-16, 105, 70, '#F2D49A'], [58, 145, 62, '#D9A85A'], [124, 95, 60, '#E9C27A']].map(([bx, h, w, c]) => `<rect x="${x + bx}" y="${y - h}" width="${w}" height="${h}" fill="${c}" stroke="#8E6A3A" stroke-width="3"/><rect x="${x + bx + w / 2 - 8}" y="${y - h + 16}" width="16" height="18" fill="#5E3A1A"/>`).join('');
 const jerico = (x, y, s = 1) => G_(x, y, s, telhados(0, -100) + muro(-230, 0, 460, 150) + muro(-250, 0, 74, 190, '#CFAC78') + torreR(212, 0, 82, 190) + portao(-20, 0, 1.05));
-const palmeira = (x, y, s = 1) => G_(x, y, s, BLK() ? cube(-9, -130, 18, 130, '#A9743C') + R(-9, -96, 18, 5, '#7A4F24') + R(-9, -60, 18, 5, '#7A4F24') + R(-9, -26, 18, 5, '#7A4F24') + cube(-62, -146, 124, 16, '#4FAE4A') + cube(-24, -166, 48, 20, '#5DBB4F') + R(-62, -130, 16, 18, '#3E9B47') + R(46, -130, 16, 18, '#3E9B47')
+let palmeira = (x, y, s = 1) => G_(x, y, s, BLK() ? cube(-9, -130, 18, 130, '#A9743C') + R(-9, -96, 18, 5, '#7A4F24') + R(-9, -60, 18, 5, '#7A4F24') + R(-9, -26, 18, 5, '#7A4F24') + cube(-62, -146, 124, 16, '#4FAE4A') + cube(-24, -166, 48, 20, '#5DBB4F') + R(-62, -130, 16, 18, '#3E9B47') + R(46, -130, 16, 18, '#3E9B47')
   : '<path d="M-9 0Q-2 -70 -7 -132H7Q12 -70 11 0Z" fill="#A9743C" stroke="#7A4F24" stroke-width="3"/><path d="M-5 -28H9M-2 -58H10M-3 -88H9" stroke="#7A4F24" stroke-width="3"/><g fill="#4FAE4A" stroke="#2E7A3A" stroke-width="2.5" stroke-linejoin="round"><path d="M0 -132Q-44 -168 -74 -116Q-40 -138 0 -132Z"/><path d="M0 -132Q44 -168 74 -116Q40 -138 0 -132Z"/><path d="M0 -132Q-50 -138 -52 -84Q-32 -116 0 -132Z"/><path d="M0 -132Q50 -138 52 -84Q32 -116 0 -132Z"/><path d="M0 -132Q-26 -176 -8 -190Q10 -170 0 -132Z"/></g><g fill="#8E4A22"><circle cx="-8" cy="-124" r="6"/><circle cx="8" cy="-122" r="6"/><circle cx="0" cy="-116" r="6"/></g>', 'sway');
-const pedraG = c => BLK() ? cube(-42, -24, 84, 48, c) + R(-30, -10, 14, 6, '#fff', .5) : `<path d="M-40 14Q-44 -20 -18 -23L20 -24Q44 -20 41 8Q38 24 12 24H-20Q-38 24 -40 14Z" fill="${c}" stroke="#5E666E" stroke-width="4" stroke-linejoin="round"/><path d="M-26 -10Q-12 -17 4 -15" stroke="#fff" stroke-width="5" opacity=".55" fill="none" stroke-linecap="round"/>`;
-const linhoS = BLKs => G_(0, 0, 1, BLK() ? cube(-34, -92, 68, 92, '#B8B55C') + R(-24, -92, 6, 92, '#96933F') + R(-4, -92, 6, 92, '#D6D27E') + R(16, -92, 6, 92, '#96933F') + R(-38, -50, 76, 10, '#8E5A2B')
+let pedraG = c => BLK() ? cube(-42, -24, 84, 48, c) + R(-30, -10, 14, 6, '#fff', .5) : `<path d="M-40 14Q-44 -20 -18 -23L20 -24Q44 -20 41 8Q38 24 12 24H-20Q-38 24 -40 14Z" fill="${c}" stroke="#5E666E" stroke-width="4" stroke-linejoin="round"/><path d="M-26 -10Q-12 -17 4 -15" stroke="#fff" stroke-width="5" opacity=".55" fill="none" stroke-linecap="round"/>`;
+let linhoS = BLKs => G_(0, 0, 1, BLK() ? cube(-34, -92, 68, 92, '#B8B55C') + R(-24, -92, 6, 92, '#96933F') + R(-4, -92, 6, 92, '#D6D27E') + R(16, -92, 6, 92, '#96933F') + R(-38, -50, 76, 10, '#8E5A2B')
   : '<path d="M-30 0Q-16 -46 -40 -96Q-20 -106 0 -100Q20 -106 40 -96Q16 -46 30 0Z" fill="#B8B55C" stroke="#7E7B34" stroke-width="3.5" stroke-linejoin="round"/><path d="M-18 -2Q-8 -46 -24 -96M-6 -2Q-2 -46 -8 -98M7 -2Q2 -46 9 -98M18 -2Q8 -46 25 -96" stroke="#7E7B34" stroke-width="2.5" fill="none"/><path d="M-24 -44Q0 -36 24 -44" stroke="#8E5A2B" stroke-width="8" fill="none" stroke-linecap="round"/>');
-const entulho = (x, y, s = 1) => G_(x, y, s, [[-44, -8, 40, 24, -8], [2, -10, 44, 26, 6], [-22, -30, 36, 22, 12], [38, -2, 30, 18, -14]].map(([a, b, w, h, r]) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" ${BLK() ? '' : `rx="4" transform="rotate(${r} ${a + w / 2} ${b + h / 2})"`} fill="#D9B98A" stroke="#8E6A3A" stroke-width="3"/>`).join(''));
+let entulho = (x, y, s = 1) => G_(x, y, s, [[-44, -8, 40, 24, -8], [2, -10, 44, 26, 6], [-22, -30, 36, 22, 12], [38, -2, 30, 18, -14]].map(([a, b, w, h, r]) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" ${BLK() ? '' : `rx="4" transform="rotate(${r} ${a + w / 2} ${b + h / 2})"`} fill="#D9B98A" stroke="#8E6A3A" stroke-width="3"/>`).join(''));
 
 /* O filho que voltou: o pai, os dois irmãos, porquinhos e a festa */
 const PAI = { skin: '#D9A47A', hair: '#E4E4E4', beard: '#F4F4F4', robe: '#7A4FA8' }, FIL = { skin: '#D9A47A', hair: '#6B4426', robe: '#3D9BD0' }, FILP = { ...FIL, robe: '#A08A6A' }, MAIS = { skin: '#C98E62', hair: '#3B2616', beard: '#3B2616', robe: '#6E8E4A' };
-const porco = (x, y, s, f = 1) => `<g transform="translate(${x} ${y}) scale(${s * f} ${s})">${BLK() ? R(-30, -14, 9, 14, '#D98A9A') + R(-12, -14, 9, 14, '#D98A9A') + R(12, -14, 9, 14, '#D98A9A') + cube(-38, -46, 64, 34, '#F4AEBB') + cube(18, -52, 28, 28, '#F4AEBB') + R(22, -60, 7, 9, '#E58FA0') + R(37, -60, 7, 9, '#E58FA0') + R(42, -40, 9, 11, '#E58FA0') + R(34, -46, 4, 5, '#2B2B2B') + R(-44, -42, 7, 6, '#E58FA0')
+let porco = (x, y, s, f = 1) => `<g transform="translate(${x} ${y}) scale(${s * f} ${s})">${BLK() ? R(-30, -14, 9, 14, '#D98A9A') + R(-12, -14, 9, 14, '#D98A9A') + R(12, -14, 9, 14, '#D98A9A') + cube(-38, -46, 64, 34, '#F4AEBB') + cube(18, -52, 28, 28, '#F4AEBB') + R(22, -60, 7, 9, '#E58FA0') + R(37, -60, 7, 9, '#E58FA0') + R(42, -40, 9, 11, '#E58FA0') + R(34, -46, 4, 5, '#2B2B2B') + R(-44, -42, 7, 6, '#E58FA0')
   : `<g fill="#D98A9A"><rect x="-26" y="-14" width="9" height="14" rx="3"/><rect x="-10" y="-14" width="9" height="14" rx="3"/><rect x="12" y="-14" width="9" height="14" rx="3"/></g><path d="M-37 -34q-11 -2 -8 -11q6 -3 6 4" fill="none" stroke="#E58FA0" stroke-width="4" stroke-linecap="round"/><ellipse cx="-4" cy="-30" rx="35" ry="21" fill="#F4AEBB" stroke="#D98A9A" stroke-width="2.5"/><circle cx="27" cy="-37" r="18" fill="#F4AEBB" stroke="#D98A9A" stroke-width="2.5"/><path d="M15 -50l2 -13l11 8zM31 -55l10 -9l3 13z" fill="#E58FA0"/><ellipse cx="41" cy="-34" rx="8" ry="7" fill="#E58FA0"/><circle cx="39" cy="-34" r="1.7" fill="#8A4452"/><circle cx="44" cy="-34" r="1.7" fill="#8A4452"/><circle class="blink" cx="30" cy="-42" r="2.8" fill="#2B2B2B"/>`}</g>`;
-const moedaF = (x, y, r = 20) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFD23F" stroke="#B8860B" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r * .55}" fill="none" stroke="#D9A520" stroke-width="3"/>`;
+let moedaF = (x, y, r = 20) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFD23F" stroke="#B8860B" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r * .55}" fill="none" stroke="#D9A520" stroke-width="3"/>`;
 const casaPai = (x, y) => `${house(x, y)}${house(x + 92, y + 4)}`;
 const sandalias = [-17, 17].map(x => `<g transform="translate(${x} -12)"><rect x="-12" y="-26" width="24" height="52" rx="12" fill="#B9824A" stroke="#6B4426" stroke-width="3"/><path d="M-12 4L0 -14L12 4M-12 -4H12" stroke="#6B4426" stroke-width="5" fill="none"/></g>`).join('');
 /* Samuel: a casa de Deus em Siló, lâmpada, portas e a túnica nova */
 const ANA = { skin: '#D9A47A', hair: '#5A3A22', robe: '#4F7FB8', long: true }, ELI = { skin: '#D9A47A', hair: '#EDEDED', beard: '#F7F7F7', robe: '#E8DFC8' }, ELC = { skin: '#C98E62', hair: '#3B2616', beard: '#3B2616', robe: '#8E6A3A' }, SML = { skin: '#D9A47A', hair: '#5A3A22', robe: '#F4F1EA' };
 const eli = (x, y, s, arms = 'down') => person({ ...ELI, x, y, s, arms }) + turban(x, y, s, '#C9A24E');
-const siloS = noite => { const a = noite ? ['#3A3566', '#5B4F86'] : ['#F2DDB0', '#FFF1D0'], b = noite ? ['#6A3A5E', '#4A5A9A'] : ['#B5475A', '#3F6FB0']; return `${bg(...a)}${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 200 - 30}" y="0" width="60" height="410" fill="${b[i % 2]}" opacity=".85"/><rect x="${i * 200 - 30}" y="372" width="60" height="12" fill="#E2B04A" opacity="${noite ? .6 : 1}"/>`).join('')}<rect width="800" height="34" fill="${noite ? '#6B4A2E' : '#A9743C'}"/><rect y="400" width="800" height="100" fill="${noite ? '#7A6048' : '#C9A26A'}"/>`; };
-const lampadaS = (x, y, s = 1) => G_(x, y, s, `<circle cy="-106" r="70" fill="#FFE680" opacity=".22"/><circle cy="-104" r="40" fill="#FFF0A8" opacity=".35"/>` + (BLK() ? cube(-6, -70, 12, 66, '#C9952A') + cube(-26, -10, 52, 12, '#C9952A') + cube(-24, -86, 48, 18, '#E2B04A') + R(-8, -112, 16, 26, '#FFB627') + R(-4, -104, 8, 16, '#FFF6C8')
+let siloS = noite => { const a = noite ? ['#3A3566', '#5B4F86'] : ['#F2DDB0', '#FFF1D0'], b = noite ? ['#6A3A5E', '#4A5A9A'] : ['#B5475A', '#3F6FB0']; return `${bg(...a)}${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 200 - 30}" y="0" width="60" height="410" fill="${b[i % 2]}" opacity=".85"/><rect x="${i * 200 - 30}" y="372" width="60" height="12" fill="#E2B04A" opacity="${noite ? .6 : 1}"/>`).join('')}<rect width="800" height="34" fill="${noite ? '#6B4A2E' : '#A9743C'}"/><rect y="400" width="800" height="100" fill="${noite ? '#7A6048' : '#C9A26A'}"/>`; };
+let lampadaS = (x, y, s = 1) => G_(x, y, s, `<circle cy="-106" r="70" fill="#FFE680" opacity=".22"/><circle cy="-104" r="40" fill="#FFF0A8" opacity=".35"/>` + (BLK() ? cube(-6, -70, 12, 66, '#C9952A') + cube(-26, -10, 52, 12, '#C9952A') + cube(-24, -86, 48, 18, '#E2B04A') + R(-8, -112, 16, 26, '#FFB627') + R(-4, -104, 8, 16, '#FFF6C8')
   : '<path d="M0 -74V-8" stroke="#C9952A" stroke-width="10" stroke-linecap="round"/><ellipse cy="-4" rx="28" ry="7" fill="#C9952A" stroke="#8E6A1A" stroke-width="3"/><path d="M-26 -86H26Q22 -64 0 -64Q-22 -64 -26 -86Z" fill="#E2B04A" stroke="#8E6A1A" stroke-width="3"/><path d="M0 -122Q16 -100 0 -86Q-16 -100 0 -122Z" fill="#FFB627"/><path d="M0 -108Q8 -96 0 -87Q-8 -96 0 -108Z" fill="#FFF6C8"/>'), '');
-const tunicaS = (x, y, s, c) => G_(x, y, s, BLK() ? cube(-26, -40, 52, 78, c) + cube(-50, -40, 24, 26, c) + cube(26, -40, 24, 26, c) + R(-26, 2, 52, 9, '#E2B04A') : `<path d="M-18 -42Q0 -30 18 -42L50 -20L38 0L26 -8L32 40H-32L-26 -8L-38 0L-50 -20Z" fill="${c}" stroke="#0004" stroke-width="3.5" stroke-linejoin="round"/><path d="M-28 6H28" stroke="#E2B04A" stroke-width="8"/>`, '');
-const portaS = (x, w) => `<rect x="${x}" y="110" width="${w}" height="300" fill="#9B6234" stroke="#5E3A1A" stroke-width="6"/><path d="M${x + w / 3} 114V406M${x + w * 2 / 3} 114V406" stroke="#7A4A22" stroke-width="4"/><rect x="${x + 8}" y="160" width="${w - 16}" height="14" fill="#C9952A"/><rect x="${x + 8}" y="340" width="${w - 16}" height="14" fill="#C9952A"/>`;
-const CL = { bg, cloud, sunF, moonS, star, tree, flower, bush, hills, waves, heart, person, AN: { ...AN }, birdS, fishS, ark, house, pyr, tent, sheafS, sackS, barn, crown, helmet, sleeper, bigFish, boatS, angel, smooth };
+let tunicaS = (x, y, s, c) => G_(x, y, s, BLK() ? cube(-26, -40, 52, 78, c) + cube(-50, -40, 24, 26, c) + cube(26, -40, 24, 26, c) + R(-26, 2, 52, 9, '#E2B04A') : `<path d="M-18 -42Q0 -30 18 -42L50 -20L38 0L26 -8L32 40H-32L-26 -8L-38 0L-50 -20Z" fill="${c}" stroke="#0004" stroke-width="3.5" stroke-linejoin="round"/><path d="M-28 6H28" stroke="#E2B04A" stroke-width="8"/>`, '');
+let portaS = (x, w) => `<rect x="${x}" y="110" width="${w}" height="300" fill="#9B6234" stroke="#5E3A1A" stroke-width="6"/><path d="M${x + w / 3} 114V406M${x + w * 2 / 3} 114V406" stroke="#7A4A22" stroke-width="4"/><rect x="${x + 8}" y="160" width="${w - 16}" height="14" fill="#C9952A"/><rect x="${x + 8}" y="340" width="${w - 16}" height="14" fill="#C9952A"/>`;
+const CL0 = { bg, cloud, sunF, moonS, star, tree, flower, bush, hills, waves, heart, person, AN: { ...AN }, birdS, fishS, ark, house, pyr, tent, sheafS, sackS, barn, crown, helmet, sleeper, bigFish, boatS, angel, smooth };
+/* ---------- arte realista: figuras modeladas em 3D (biblia/estudio) no lugar do desenho clássico ----------
+   Cada figura tem um nome que diz tudo sobre ela; biblia/estudio/colhe.cjs lista os nomes que as cenas pedem e pedido.cjs diz ao estúdio como fazer cada uma. */
+const ARTE = 'arte-biblia/', ARTX = ['jpg', 'png']; // [sem transparência, com transparência]; a versão do iPad antigo troca por jpg e png
+const I_ = (n, x, y, w, h, at = '') => `<image xlink:href="${ARTE}${n}.${ARTX[/^(ceu|chao|par|tex)_/.test(n) ? 0 : 1]}" x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" width="${+w.toFixed(1)}" height="${+h.toFixed(1)}" preserveAspectRatio="none"${at}/>`;
+const hx = c => hex6(c || '#000').slice(1).toUpperCase();
+const OB = {"arvore":[-0.72,-0.08,0.76,1.52],"arbusto":[-0.72,-0.05,0.72,0.75],"casa":[-0.86,-0.12,0.86,1.62],"tenda":[-1.12,-0.1,1.12,1.3],"celeiro":[-1.06,-0.1,1.06,1.82],"arca":[-2.24,-0.42,2.24,1.78],"barco":[-1.24,-0.32,1.24,1.82],"peixao":[-2.24,-1.05,1.68,1.05],"saco":[-0.32,-0.05,0.32,0.56],"trigo":[-0.36,-0.05,0.36,0.86],"pedrinha":[-0.26,-0.19,0.26,0.19],"pedrona":[-0.98,-0.98,0.98,0.98],"manjedoura":[-0.7,-0.06,0.7,0.74],"bebe":[-0.48,-0.06,0.46,0.36],"lampada":[-0.32,-0.05,0.32,0.95],"palmeira":[-0.8,-0.08,0.94,1.86],"coluna":[-0.36,-0.05,0.36,3.46],"rocha":[-0.52,-0.34,0.52,0.36],"tumulo":[-0.25,-0.05,3.85,3.4],"tumuloluz":[-0.25,-0.05,3.85,3.4],"alianca":[-1.38,-0.02,1.38,1.06],"cruz":[-0.48,-0.05,0.48,1.38],"flor":[-0.24,-0.04,0.24,0.64],"linho":[-0.44,-0.05,0.44,1.08],"chifre":[-0.05,0.85,0.78,1.62],"moeda":[-0.24,-0.24,0.24,0.24],"prata":[-0.24,-0.24,0.24,0.24],"asas":[-0.8,0.35,0.8,1.72],"piramide":[-1.35,-0.12,1.35,1.16],"cajado":[-0.2,-0.05,0.1,1.68],"lanca":[-0.12,-0.05,0.12,2.14],"ouro":[-0.3,-0.06,0.3,0.46],"jarro":[-0.24,-0.05,0.24,0.48],"incenso":[-0.22,-0.05,0.22,0.48],"portao":[-0.55,-0.05,0.55,1.24],"esteira":[-1.2,-0.22,1.16,0.42],"manta":[-1.2,-0.22,1.16,0.42],"entulho":[-0.68,-0.12,0.68,0.46],"casinha":[-0.4,-0.1,0.4,0],"trono":[-0.8,-0.1,0.8,2.36],"mesa":[-3.6,-0.1,3.6,1.3],"pao":[-0.36,-0.24,0.36,0.22],"cordao":[-0.28,-0.72,0.28,0.16],"sandalias":[-0.32,-0.3,0.32,0.3],"palma":[-0.42,-0.42,0.42,0.5],"pandeiro":[-0.34,-0.34,0.34,0.34],"cerca":[-0.15,-0.08,4.25,0.82]};
+const BI = {"leao":[-0.66,-0.05,0.66,0.88],"elefante":[-0.66,-0.05,0.8,0.98],"girafa":[-0.46,-0.05,0.66,1.52],"ovelha":[-0.4,-0.05,0.5,0.64],"coelho":[-0.34,-0.05,0.36,0.76],"tartaruga":[-0.44,-0.05,0.5,0.48],"camelo":[-0.5,-0.05,0.76,1.16],"jumento":[-0.52,-0.05,0.78,1.28],"porco":[-0.5,-0.05,0.56,0.64],"passaro":[-0.38,-0.02,0.3,0.36],"peixe":[-0.42,-0.2,0.32,0.2]};
+const cx_ = (n, b) => I_(n, b[0] * 100, -b[3] * 100, (b[2] - b[0]) * 100, (b[3] - b[1]) * 100);
+const som_ = (r, y = 1) => I_('sombra', -r, y - r * .24, 2 * r, r * .48);
+const O_ = (n, v = '') => cx_('o_' + n + (v && '-' + v), OB[n]);
+const B_ = (n, v = '') => cx_('b_' + n + (v && '-' + v), BI[n]);
+/* figura cortada num retângulo ou num contorno */
+let pt_ = 0; const jan_ = (x, y, w, h, dentro) => { if (w > 130) return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">${dentro}</svg>`;
+  let k = pt_ = (pt_ + 1) % 17576, id = 'pt'; for (let i = 0; i < 3; i++) { id += String.fromCharCode(65 + k % 26); k = Math.floor(k / 26); } // peça pequena: vira estampa, para a área de toque ser só a da peça
+  return `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}"><g transform="translate(${-x} ${-y})">${dentro}</g></pattern></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id})"/>`; };
+const lad_ = (n, tw, th, x, y, w, h) => { let s = ''; for (let b = 0; b < h; b += th) for (let a = 0; a < w; a += tw) s += I_(n, +x + a, +y + b, tw + .6, th + .6); return jan_(x, y, w, h, s); };
+let cp_ = 0; const corta_ = (d, dentro) => { let k = cp_ = (cp_ + 1) % 17576, id = 'cp'; for (let i = 0; i < 3; i++) { id += String.fromCharCode(65 + k % 26); k = Math.floor(k / 26); } return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id})">${dentro}</g>`; };
+const lum_ = c => { const v = rgb(c); return (.3 * v[0] + .59 * v[1] + .11 * v[2]) / 255; };
+const fnv_ = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619) >>> 0; return x.toString(36); };
+const gente_ = o => fnv_([o.skin || '#E8B48A', o.hair || '#5A3A22', o.robe || '#7FA6D9', o.beard || '', o.long ? 1 : 0].join('|'));
+const DENTRO = /^(FFE9C0_FFF6E0|F3D9F0|D8C4E8|FFE0B8_FFF3E0|F2DDB0|3A3566|FFD58A|5A4A6B|8A7CC8|F4E3C0|E9D3B0|F0DDB8)/, CAVERNA = /^3A2E2A/;
+const COR_ = { relva: '9AD371 8CCB64 7FB65F 6F9F55 C9D86A 3E7A4A 9AB86A 8A9A5B 9A8A5A 5A7A4A 3A4A3A 7CC860 2F5B3A 5E9F4A 5E6E4A B9C97A', areia: 'E9C27A E3BE7E', mar: '2E6FB8 3C7BC8 24508A 3C86D0 5BA7E8', terra: 'C9A26A B08D5B C9B48A D9B27A C9A86A B98A5A 7A6048 C98F5A 6B4A2E 6B5646', rocha: '9C8C7A 8A7B6B 6E6E6E B89A6A 8A8A8A', madeira: '8A5A2B 6B4A2E 5E3A1A 6B4426 8E5A2B A9743C 9B6234 7A4A22 8A5A3B C08447 8A5A3B', pedra: 'D9B98A E9CFA0 CFAC78 E9C99A', tijolo: 'B5522D C0533A', trilha: 'D9B068 D9C9A0' };
+const tipo_ = (c, l) => { c = hx(c); return l.find(k => COR_[k].includes(c)); };
+
+const AR = { AN: {} };
+AR.bg = (...cs) => { const k = cs.map(hx).join('_'); return CL0.bg(...cs) + (CAVERNA.test(k) ? I_('tex_rocha_' + hx(cs[1]), 0, 0, 800, 500) : I_((DENTRO.test(k) ? 'par_' : 'ceu_') + k, 0, 0, 800, 500)); };
+AR.cloud = (x, y, s = 1, c = '#fff', cls = 'float') => G_(x, y, s, I_('nuvem_' + (Math.abs(Math.round(x / 10)) % 3) + '_' + hx(c), -80, -40, 160, 92), cls);
+AR.sunF = (x, y, r = 40, cls = '') => { const k = r / .325; return `<g transform="translate(${x} ${y})"><g class="${cls}">${I_('sol', -k, -k, 2 * k, 2 * k)}</g></g>`; };
+AR.moonS = (x, y, r = 30) => { const k = r * 70 / 30; return `<g transform="translate(${x} ${y})">${I_('lua', -k, -k, 2 * k, 2 * k)}</g>`; };
+AR.star = (x, y, r = 14, c = '', cls = 'twinkle') => G_(x, y, 1, I_('estrela', -r * 2, -r * 2, r * 4, r * 4), cls, ` style="animation-delay:${(x % 7) / 5}s"`);
+AR.tree = (x, y, s = 1, cls = 'sway') => G_(x, y, s, som_(52)) + G_(x, y, s, O_('arvore'), cls);
+AR.bush = (x, y, s = 1) => G_(x, y, s, som_(66) + O_('arbusto'));
+AR.flower = (x, y, c = '#FF8FB1', s = 1, cls = 'sway') => G_(x, y, s, som_(16) + O_('flor', hx(c)), cls);
+AR.hills = (y, c) => y <= 300 ? I_(`colina_1_${hx(c)}_D6EAF6`, 0, y - 62, 800, 90) : I_(`morro_${y}_${hx(c)}`, 0, y - 32, 800, 532 - y);
+AR.waves = (y, c) => I_(`onda_${y}_${hx(c)}`, 0, y - 16, 800, 516 - y);
+AR.heart = heart;
+AR.person = o => { const { x = 0, y = 0, s = 1, arms = 'down', cls = 'bob' } = o; return G_(x, y, s, som_(38)) + G_(x, y, s, I_(`p_${gente_(o)}_${arms}`, -70, -160, 140, 170), cls); };
+AR.sleeper = (x, y, o) => G_(x, y + 14, 1, som_(120, 4) + O_('esteira') + `<g transform="translate(18 -14) rotate(-90)">${I_('d_' + gente_(o), -32, -160, 64, 78)}</g>` + O_('manta', /url/.test(o.robe) ? '8E2F45' : hx(o.robe)));
+for (const k of ['leao', 'elefante', 'girafa', 'ovelha', 'coelho', 'tartaruga', 'camelo', 'jumento']) AR.AN[k] = som_(k === 'coelho' || k === 'tartaruga' ? 32 : 46) + B_(k);
+AR.birdS = c => B_('passaro', hx(c)); AR.fishS = c => B_('peixe', hx(c));
+AR.ark = (x, y, s = 1, o = {}) => G_(x, y, s, O_('arca') + `<rect id="door" x="-22" y="-76" width="44" height="36" rx="2" fill="${o.door === 'closed' ? '#7A4A22' : '#1A0F08'}" stroke="#4A2C16" stroke-width="4" style="transition:fill .5s"/>`, o.cls || '');
+AR.house = (x, y) => G_(x, y, 1, som_(96) + O_('casa', Math.abs(x) % 20 < 10 ? 'a' : 'b'));
+AR.pyr = (x, y, s = 1) => G_(x, y, s, O_('piramide'));
+AR.tent = (x, y) => G_(x, y, 1, som_(110) + O_('tenda'));
+AR.sheafS = som_(20) + O_('trigo'); AR.sackS = som_(28) + O_('saco'); AR.smooth = O_('pedrinha');
+AR.barn = (x, y) => G_(x, y, 1, som_(118) + O_('celeiro'));
+const cha_ = (n, dy = 0) => I_('h_' + n, -45, -180 + dy, 90, 90);
+AR.crown = (x, y, s = 1) => G_(x, y, s, cha_('coroa', 134));
+AR.helmet = (x, y, s) => G_(x, y, s, cha_('capacete'), 'bob');
+AR.bigFish = () => O_('peixao');
+AR.boatS = O_('barco');
+const ANJO = { skin: '#E8B48A', hair: '#8A5A32', robe: '#FFFFFF' };
+AR.angel = (x, y) => `<g transform="translate(${x} ${y})"><g class="glow">${I_('clarao', -135, -135, 270, 270)}</g><g class="float"><g transform="translate(0 58) scale(.78)">${O_('asas')}${I_(`p_${gente_(ANJO)}_wave`, -70, -160, 140, 170)}</g></g></g>`;
+
+/* peças que não mudavam com o estilo: aqui ganham a versão nova (nos Blocos seguem como eram) */
+const nova_ = (velha, f) => (...a) => ART() ? f(...a) : velha(...a);
+staffL = nova_(staffL, (x, y, s) => G_(x + 35 * s, y - 2 * s, s * 1.08, O_('cajado')));
+columns = nova_(columns, xs => xs.map(x => G_(x, 422, 1, som_(46) + O_('coluna'))).join('') + lad_('tex_bloco_DCC9A6', 460, 190, 0, 52, 800, 32) + '<rect y="84" width="800" height="6" fill="#0003"/>');
+pharaoh = nova_(pharaoh, (x, y, s) => person({ skin: '#C98E62', hair: '#222', robe: '#FFF6E0', x, y, s, cls: '' }) + G_(x, y, s, cha_('nemes')));
+soldier = nova_(soldier, (x, y, s, i = 0, arms = 'down') => person({ ...IRM[i % 3], robe: ['#8E6A3A', '#7A6A5A', '#6E7E5A'][i % 3], x, y, s, arms, cls: '' }) + G_(x, y, s, cha_('capacete')));
+giant = nova_(giant, (x, y, s) => G_(x + 35 * s, y - 2 * s, s, O_('lanca')) + person({ skin: '#D9A47A', hair: '#3B2616', beard: '#3B2616', robe: '#7A7A86', x, y, s, cls: '' }) + G_(x, y, s, cha_('capacete')));
+const casi_ = (x, y, h, c, w = 60) => `<g transform="translate(${x} ${y}) scale(${(w / 60).toFixed(2)} 1)">${I_(`o_casinha-${h}-${hx(c)}`, -40, -h - 10, 80, h + 20)}</g>`;
+cityN = nova_(cityN, (x, y, s = 1) => G_(x, y, s, [[-150, 110, '#E9C27A'], [-30, 120, '#F2D49A'], [90, 130, '#E9C27A'], [-90, 160, '#D9A85A'], [30, 190, '#C9952A'], [150, 100, '#D9A85A']].map(([b, h, c]) => casi_(b, 0, h, c, 66)).join('')));
+telhados = nova_(telhados, (x, y) => [[-120, 90, 60, '#E9C27A'], [19, 105, 70, '#F2D49A'], [154, 95, 60, '#E9C27A'], [-55, 130, 66, '#D9A85A'], [89, 145, 62, '#D9A85A']].map(([b, h, w, c]) => casi_(x + b, y, h, c, w + 6)).join(''));
+bricks = nova_(bricks, (x, y) => [[-86, -20, 114], [-57, -40, 114], [-28, -60, 57]].map(([a, b, w]) => lad_('tex_bloco_B5522D', 460, 190, x + a, y + b, w, 21)).join(''));
+baby = nova_(baby, (x, y, s = 1) => G_(x, y, s, O_('bebe')));
+mangerS = nova_(mangerS, (x, y, s = 1) => G_(x, y, s, som_(62) + O_('manjedoura')));
+gift = nova_(gift, i => `<g transform="translate(0 18)">${O_(['ouro', 'incenso', 'jarro'][i])}</g>`);
+tombS = nova_(tombS, open => G_(400, 440, 1, O_(open ? 'tumuloluz' : 'tumulo')));
+stoneS = nova_(stoneS, () => O_('pedrona'));
+crossS = nova_(crossS, (x, y, s) => G_(x, y, s, O_('cruz')));
+turban = nova_(turban, (x, y, s, c) => G_(x, y, s, cha_('turbante-' + hx(c))));
+sad = nova_(sad, h => h.replace(/(p_[a-z0-9]+_\w+)\.(\w+)"/, '$1_t.$2"'));
+hornS = nova_(hornS, (x, y, s) => G_(x, y, s, O_('chifre')));
+arcaA = nova_(arcaA, (x, y, s) => G_(x, y, s, O_('alianca')));
+muro = nova_(muro, (x, y, w, h, c = '#D9B98A') => { const n = Math.max(2, Math.round(w / 34)), m = w / (n * 2 - 1), T = 'tex_bloco_' + hx(c); let s = '';
+  for (let i = 0; i < n; i++) s += lad_(T, 460, 190, +(x + i * 2 * m).toFixed(1), y - h - 16, +m.toFixed(1), 18);
+  return s + lad_(T, 460, 190, x, y - h, w, h) + `<rect x="${x}" y="${y - h}" width="${w}" height="5" fill="#fff" opacity=".22"/><rect x="${x}" y="${y - 12}" width="${w}" height="12" fill="#1008" opacity=".45"/>`; });
+portao = nova_(portao, (x, y, s = 1) => G_(x, y, s, O_('portao')));
+cordao = nova_(cordao, (x, y, s = 1) => G_(x, y, s, O_('cordao')));
+palmeira = nova_(palmeira, (x, y, s = 1) => G_(x, y, s, som_(46)) + G_(x, y, s, O_('palmeira'), 'sway'));
+pedraG = nova_(pedraG, c => O_('rocha', hx(c)));
+linhoS = nova_(linhoS, () => som_(34) + O_('linho'));
+entulho = nova_(entulho, (x, y, s = 1) => G_(x, y + 14, s * 1.15, O_('entulho')));
+porco = nova_(porco, (x, y, s, f = 1) => `<g transform="translate(${x} ${y}) scale(${s * f} ${s})">${som_(42)}${B_('porco')}</g>`);
+moedaF = nova_(moedaF, (x, y, r = 20) => G_(x, y, r / 20.6, O_('moeda')));
+wallLines = nova_(wallLines, () => '');
+palmaS = nova_(palmaS, () => O_('palma')); sandaS = nova_(sandaS, () => `<g transform="translate(0 -12)">${O_('sandalias')}</g>`);
+estrada = nova_(estrada, () => I_('estrada', 0, 380, 800, 120));
+margem = nova_(margem, () => jan_(500, 234, 300, 266, waves(250, '#3C7BC8')));
+const TUN2 = 'M-18 -42Q0 -30 18 -42L50 -20L38 0L26 -8L32 40H-32L-26 -8L-38 0L-50 -20Z';
+tunicaS = nova_(tunicaS, (x, y, s, c) => G_(x, y, s, corta_(TUN2, `<path d="${TUN2}" fill="${shade(c, -.08)}"/><path d="M-28 6H28" stroke="#C9952A" stroke-width="8"/>${I_('dobras', -56, -48, 112, 92)}`) + `<path d="${TUN2}" fill="none" stroke="#0005" stroke-width="1.5" stroke-linejoin="round"/>`));
+dobraT = nova_(dobraT, () => corta_(TUN, I_('dobras', -120, -104, 240, 196)).replace('<g ', '<g pointer-events="none" '));
+portaS = nova_(portaS, (x, w) => lad_('tex_tabua_9B6234', 204, 250, x, 110, w, 300) + [160, 340].map(y => `<rect x="${x + 6}" y="${y}" width="${w - 12}" height="13" rx="3" fill="#8E6A2A"/><rect x="${x + 6}" y="${y}" width="${w - 12}" height="4" rx="2" fill="#E8C878"/>`).join('') + `<rect x="${x}" y="110" width="${w}" height="300" fill="none" stroke="#2E1A0C" stroke-width="4"/>`);
+siloS = nova_(siloS, noite => { const a = noite ? ['#3A3566', '#5B4F86'] : ['#F2DDB0', '#FFF1D0'], b = noite ? ['#5E3450', '#3E4A7E'] : ['#A8485A', '#3F6496'];
+  return `${bg(...a)}${[0, 1, 2, 3, 4].map(i => I_('tex_cortina_' + hx(b[i % 2]), i * 200 - 34, 0, 68, 410)).join('')}<rect width="800" height="34" fill="${noite ? '#6B4A2E' : '#A9743C'}"/><rect y="400" width="800" height="100" fill="${noite ? '#7A6048' : '#C9A26A'}"/>`; });
+lampadaS = nova_(lampadaS, (x, y, s = 1) => G_(x, y, s, `${I_('clarao', -150, -254, 300, 300)}${som_(30)}${O_('lampada')}<g transform="translate(0 4)"><path d="M0 -122Q14 -100 0 -86Q-14 -100 0 -122Z" fill="#FFA629"/><path d="M0 -112Q8 -97 0 -87Q-8 -97 0 -112Z" fill="#FFF3B8"/></g>`));
+
+/* veste o que sobrou de desenho simples nas cenas: chão, parede, madeira, rocha e água */
+const at_ = (t, k) => { const m = new RegExp(`(?:^|\\s)${k}="([^"]*)"`).exec(t); return m ? m[1] : null; };
+const parede_ = lado => { const d = lado ? 'M470 150H800V500H650Z' : 'M330 150H0V500H150Z'; return corta_(d, I_('tex_dentro', lado ? 440 : -120, 150, 480, 350)) + `<path d="${lado ? 'M470 150L650 500' : 'M330 150L150 500'}" stroke="#E8F6FF" stroke-width="6" opacity=".55"/><path d="${lado ? 'M470 150H800' : 'M0 150H330'}" stroke="#fff" stroke-width="7" opacity=".6" stroke-linecap="round"/>`; };
+function veste(s) {
+  const f = /(ceu|par)_([0-9A-F_]+)\./.exec(s), cav = /tex_rocha_(6B5646|5A4636)/.test(s); let ceu = f && f[1] === 'ceu' ? f[2].split('_').pop() : 'EAD9B8', fora = !!f && f[1] === 'ceu', faixa = '';
+  const noite = f && lum_('#' + f[2].split('_')[0]) < .36;
+  s = s.replace(/<rect width="800" height="500" fill="#(F4E3C0|E9D3B0|F0DDB8)"\/>/g, (m, c) => { fora = false; return m + I_(`par_${c}`, 0, 0, 800, 500); });
+  if (/o_tenda/.test(s) && f && f[1] === 'par') { s = s.replace('par_' + f[2], 'ceu_' + f[2]); fora = true; ceu = 'FFF6E0'; }
+  if (/par_/.test(s)) fora = false;
+  s = s.replace('<rect x="330" y="270" width="140" height="170" rx="12" fill="#C9952A" stroke="#8E5A2B" stroke-width="5"/>', G_(400, 446, 1, O_('trono')))
+    .replace(/<rect x="(50|110)" y="(385|400)" width="(700|600)" height="(30|26)" rx="6" fill="#8A5A2B"[^>]*\/>(<rect [^>]*\/>){2}/g, (m, x, y, w) => `<g transform="translate(400 ${+y + 105}) scale(${w / 700} 1)">${O_('mesa')}</g>`)
+    .replace(/<ellipse rx="32" ry="20" fill="#D9A05B"[^>]*\/><path [^>]*\/>/g, () => O_('pao'))
+    .replace(/<circle r="96" fill="#8A8A8A"[^>]*\/><path [^>]*\/>/, () => O_('pedrona'))
+    .replace(/<circle r="24" fill="#D8DDE4"[^>]*\/><circle [^>]*\/>/g, () => G_(0, 0, 1.2, O_('prata')))
+    .replace(/<path d="M170 500L330 150H470L630 500Z" fill="#D9B068"\/>|<path d="M330 500L380 170H420L470 500Z" fill="#D9B068"\/>/g, '')
+    .replace(/<rect (x="570" )?y="150" width="230" height="350" fill="#2E6FB8"\/>/g, (m, x) => parede_(x))
+    .replace('<rect y="120" width="800" height="34" fill="#C9D86A"/>', '')
+    .replace(/<path d="M200 500Q220 230[^>]*\/><path [^>]*\/>/, () => G_(420 - 1.75 * 115, 500, 1.15, O_('tumulo')))
+    .replace(/<circle cx="492" cy="342" r="28"[^>]*\/><g fill="#C9C9C9">.*?<\/g>/, () => G_(492, 342, 1.15, O_('pandeiro')))
+    .replace('<circle cx="672" cy="440" r="14" fill="#8E5A2B"/>', () => G_(672, 452, .5, O_('saco')))
+    .replace(/<path d="M0 450Q400 420 800 450" stroke="#D9C9A0"[^>]*\/>/, () => I_('estrada', 0, 380, 800, 120))
+    .replace(/<path d="M(\d+) (\d+)Q[^"]*" fill="#fff" opacity=".9"\/>/g, (m, x, y) => I_('espuma', +x + 38 - 55, +y - 52, 110, 70))
+    .replace(/<circle ((?:cx="(\d+)" )?(?:cy="(\d+)" )?r="(\d+)") fill="#FFF6C8"([^>]*)class="glow"\/>/g, (m, a, x, y, r) => { const k = r * 1.5; return `<g transform="translate(${x || 0} ${y || 0})"><g class="glow">${I_('clarao', -k, -k, 2 * k, 2 * k)}</g></g>`; })
+    .replace('stroke="#D3A85C" stroke-width="46"', 'stroke="#8E6A3E" stroke-width="40" opacity=".35"')
+    .replace(/<path d="((?:M[\d.-]+ [\d.-]+(?:[LV ][\d.-]+(?: [\d.-]+)?)+Z)+)" fill="#(9C8C7A|8A7B6B|6E6E6E)"\/>(<path d="[^"]*" fill="#fff"\/>)?/g, (m, d, c, n) => d.match(/M[^M]+/g).map(q => { const X = [], Y = []; q.replace(/([MLV ]*)(-?[\d.]+)(?: (-?[\d.]+))?/g, (_, k, a, b) => { if (b !== undefined) { X.push(+a); Y.push(+b); } else Y.push(+a); }); const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); return I_(`monte_${c}${n ? '_n' : ''}`, x0 - 30, y0 - (y1 - y0) * .04, x1 - x0 + 60, (y1 - y0) * 1.08); }).join(''))
+    .replace(/<rect ([^>]*)fill="#(8FD3FF|9AD9FF|BFE6FF)"([^>]*)\/>/g, (m, a, c, b) => { const x = +at_(a, 'x'), y = +at_(a, 'y'), w = +at_(a, 'width'), h = +at_(a, 'height'); return w > 90 && w < 400 ? jan_(x, y, w, h, I_('ceu_8FD3FF_E3F5FF', x - 150, y - 20, 560, 350)) + (/stroke=/.test(b) ? `<rect ${a}fill="none"${b.replace(/#8E6A3A|#8E5A2B/, '#5E3A1A')}/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#A9743C" stroke-width="3" opacity=".7"/>` : '') : m; })
+    .replace('<rect id="skyl" width="800" height="290" fill="url(#sky)"', () => '<rect id="skyl" width="800" height="290" fill="url(#sky)"')
+    .replace('<rect width="400" height="500" fill="#9ED8FF"/>', () => jan_(0, 0, 400, 500, I_('ceu_8FD3FF_E3F5FF', 0, 0, 800, 500)))
+    .replace('<rect x="400" width="400" height="500" fill="#1D2B5C"/>', () => jan_(400, 0, 400, 500, I_('ceu_1D2B5C_3B4F8A', 0, 0, 800, 500)))
+    .replace(/<path d="(M(?:540 326L410 430|640 278L560 350))"[^>]*\/>/g, (m, d) => `<path d="${d}" stroke="#4A2C14" stroke-width="19"/><path d="${d}" stroke="#A06A3A" stroke-width="15"/><path d="${d}" stroke="#5E3A1C" stroke-width="15" stroke-dasharray="2 9"/>`)
+    .replace(/<path d="M380 350H800M380 380H800[^>]*\/>/, () => G_(382, 402, 1, O_('cerca')))
+    .replace(/<path d="M170 500L330 150H470L630 500Z" fill="#D9B068"\/>|<path d="M330 500L380 170H420L470 500Z" fill="#D9B068"\/>|<path d="M345 200H610L660 500H300Z" fill="#C9A26A"\/>/g, m => corta_(at_(m, 'd'), I_('chao_terra_150_350_A8845C_D9C9A0', 0, 150, 800, 350)))
+    .replace(/<path ([^>]*)fill="(#[0-9A-Fa-f]{6})"([^>]*)\/>/g, (m, a, c, b) => { const d = at_(a + b, 'd'), t = d && !/id=|class="pop|class="(?!pop)/.test(a + b) && tipo_(c, ['relva', 'mar', 'rocha', 'areia', 'madeira']); if (!t) return m;
+      if (t === 'madeira') return corta_(d, I_('tex_tabua_' + hx(c), 100, 40, 300, 250) + I_('tex_tabua_' + hx(c), 399, 40, 300, 250)) + m.replace(/fill="#\w+"/, 'fill="none"');
+      const y = Math.max(0, Math.round((Math.min(...(d.match(/M-?[\d.]+ (-?[\d.]+)/g) || ['M0 0']).map(q => +q.split(' ')[1]), ...(d.match(/[QL ]-?[\d.]+ (-?[\d.]+)/g) || ['Q0 0']).map(q => +q.trim().replace(/^[QL]/, '').split(' ')[1]))) / 10) * 10);
+      return corta_(d, t === 'rocha' ? I_('tex_rocha_' + hx(c), 0, 0, 800, 500) : I_(`chao_${t}_${y}_${500 - y}_${hx(c)}_${ceu}`, 0, y, 800, 500 - y)); })
+    .replace(/<rect ([^>]*)\/>/g, (m, a) => { const c = at_(a, 'fill'); if (!c || !/^#[0-9A-Fa-f]{6}$/.test(c) || /class="|id="|opacity/.test(a)) return m; const x = +(at_(a, 'x') || 0), y = +(at_(a, 'y') || 0), w = +at_(a, 'width'), h = +at_(a, 'height'), C = hx(c);
+      if (w === 800 && y >= 60 && h >= 30) { let t = tipo_(c, ['relva', 'mar', 'terra']) || 'areia'; if (t === 'relva' && fora && !/o_(cas|arca)/.test(s) && RegExp('morro_(' + (y - 1) + '|' + [...Array(31).keys()].map(i => y + i).join('|') + ')_').test(s)) return ''; if (!fora) t = cav ? 'terra' : 'piso'; if (y === 120) return corta_('M0 156V136Q200 112 400 128T800 122V156Z', I_(`chao_relva_120_36_${C}_${ceu}`, 0, 112, 800, 44));
+        if (fora && !faixa && t !== 'mar' && y >= 160 && !/tex_dentro|morro_/.test(s)) faixa = I_(`${t === 'relva' ? 'colina' : 'serra'}_${y % 3}_${C}_${ceu}`, 0, y - 86, 800, 90);
+        return I_(`chao_${t}_${y}_${h}_${C}_${ceu}`, 0, y, 800, h + 1); }
+      const t = tipo_(c, ['mar', 'tijolo', 'pedra', 'madeira']); if (w < 14 || h < 11) return m;
+      if (t === 'mar' && w === 300 && y === 250) { const b = 'M524 250Q498 290 514 330T496 412T512 500'; return corta_(b + 'H800V250Z', I_('chao_mar_250_250_2E6FB8_BFDDF5', 200, 250, 800, 251)) + `<path d="${b}" stroke="#BFE0F2" stroke-width="13" opacity=".4" fill="none"/><path d="${b}" stroke="#fff" stroke-width="5" opacity=".85" fill="none" stroke-linecap="round"/>`; } if (t === 'mar' && w === 400 && y === 180) return I_('chao_mar_200_300_3C86D0_E3F5FF', x - 200, y + 20, 800, 312); if (t === 'mar') return jan_(x, y, w, h, I_('tex_dentro', x > 300 ? x - 60 : x, y, 500, h)) + `<rect x="${x === 0 ? w - 7 : x}" y="${y}" width="7" height="${h}" fill="#fff" opacity="${w > 390 ? 0 : .35}"/>`;
+      if (t === 'madeira') return (w > h * 1.6 ? `<g transform="translate(${x} ${y + h}) rotate(-90)">${lad_('tex_tabua_' + C, 204, 250, 0, 0, h, w)}</g>` : lad_('tex_tabua_' + C, 204, 250, x, y, w, h)) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#1008" stroke-width="2"/>`;
+      if (t) return lad_('tex_bloco_' + C, 460, 190, x, y, w, h) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#0004" stroke-width="2"/>`;
+      return m; });
+  if (faixa) s = s.replace(/(<image [^>]*ceu_[^>]*\/>)/, '$1' + faixa);
+  const atras = I_('chao_relva_340_160_9AD371_E3F5FF', 0, 340, 800, 161); // chão atrás da baixada do morro: nada fica no ar
+  if (/o_cas/.test(s) && /morro_/.test(s) && !/chao_/.test(s)) s = s.replace(/<image [^>]*morro_/, m => atras + m);
+  s = s.replace(/<defs><clipPath id="\w+"><path d="M0 430Q200 380 400 420T800 410V500H0Z"/, m => atras + m);
+  s = s.replace(/<svg x="500" y="234"[^>]*>.*?<\/svg>/, '');
+  if (noite && !cav) { const v = '<rect width="800" height="500" fill="#0E1746" opacity=".17" pointer-events="none"/>', k = s.indexOf('<g class="c"'); s = k < 0 ? s + v : s.slice(0, k) + v + s.slice(k); }
+  return s;
+}
+const ART = () => DB.style !== 'blocos' && !window.SEM_ARTE;
+/* o leão adormece: olhos fechados */
+const dorme = el => { if (ART()) $$('image', el).forEach(q => { const h = q.getAttribute('xlink:href'); if (/b_leao\./.test(h)) q.setAttribute('xlink:href', h.replace('b_leao.', 'b_leao-d.')); }); };
+/* se uma pose não existir, usa a de braços abaixados */
+document.addEventListener('error', e => { const el = e.target, h = el && el.getAttribute && el.getAttribute('xlink:href'); if (h && /arte-biblia\/p_/.test(h)) { const n = h.replace(/_(up|wave|pray)?(down)?(_t)?\.(\w+)$/, (m, a, b, t, x) => (a || t) ? '_down.' + x : m); if (n !== h) el.setAttribute('xlink:href', n); } (window.ARTE_FALTA = window.ARTE_FALTA || []).push(h); }, true);
+/* deixa prontas as figuras da próxima cena */
+const pre_ = {}; const preArte = h => { if (!ART()) return; const P_ = u => { if (!pre_[u]) { pre_[u] = new Image(); pre_[u].src = u; } };
+  (h.match(/arte-biblia\/[^"]+/g) || []).forEach(u => { P_(u); const m = /^(.*p_([a-z0-9]+)_)[^.]+(\.\w+)$/.exec(u); if (m && POSES && POSES[m[2]]) POSES[m[2]].forEach(a => P_(m[1] + a + m[3])); }); };
+
+// Noé constrói a arca: tábuas de madeira de verdade e, no fim, a arca pronta
+const tabuaNoe = r => { if (!ART()) return; const g = n => +r.getAttribute(n); r.setAttribute('fill', 'none'); r.insertAdjacentHTML('beforebegin', `<svg class="tb" x="${g('x')}" y="${g('y')}" width="${g('width')}" height="24" viewBox="${g('x')} ${g('y')} ${g('width')} 24">${I_('tex_tabua_9B6234', g('x') - 40, g('y') - 60 - 24 * (+r.dataset.n % 3), 300, 250)}</svg>`); };
+const arcaNoe = svg => { if (!ART()) return; const g = $('#top', svg).parentNode; g.innerHTML = `<g class="pop">${ark(0, 0, .93)}</g><rect class="hit" x="-215" y="-60" width="430" height="100" fill="transparent"/>`; };
+const POSES = {"13whdo9":["down","wave"],j3b26c:["down","wave"],"1jjcrbq":["pray","up","down"],trruhj:["down"],"1i8plrc":["down"],wobveh:["down"],f9q74t:["down"],"1jdao5w":["down"],"1mb2fk":["down"],"1tqnfk9":["down"],"1iso7t1":["wave","down"],"1hnusp9":["wave","down"],k1udg8:["down"],"1xkd0up":["down"],"1b71nft":["up","down","wave"],"1ec9cr2":["down"],bsj8eu:["down","up","pray","pray_t"],"1r4maj9":["down","up"],"15k3025":["down","up"],"1c6wu1y":["up","down"],zstw41:["up","pray","down"],"12l4kcd":["up","pray","down"],yarts0:["up","pray","down"],bo4q0l:["down","up","pray"],"1aw9ot7":["down","up"],c2almh:["up","down"],yw3x9r:["up","down"],"12z6j8r":["down","up"],q2d30t:["wave","down"],"2ujf6i":["down","up"],"7d3pu5":["down","wave"],"1545toj":["down"],"1lofvkl":["down"],"5e39bs":["down"],"1kxxqxl":["down","up"],"1ch7ftq":["down","up"],"1era6mb":["down","up"],"1gninod":["down"],n6ny0z:["down","wave"],j9dadm:["pray","pray_t","down"],fdofms:["up","down","pray","down_t"],nq3v3n:["wave","down"],lbkbnb:["down"],olosm9:["up","down"],"1i88ec3":["down","up"],rdrghm:["down","up"],"14rs0ff":["down","up"],"196fdom":["wave","down"],"18xznao":["pray","down","wave"],k2lr9k:["down"],"5pb45q":["down"],rpgi86:["down","pray","up"],"1t5kgc2":["down","down_t"],"1pjw54j":["down"],"1ut0j3g":["down","up","pray"],"1u9yy7g":["pray","down","pray_t"],"2ybgpi":["pray","down"],"9f76e1":["down"],m3tp30:["down"],"1mbara2":["down"],"7i8osl":["up","wave","down"],"1pua5an":["down"],"1nx93gb":["down"],tstjh6:["wave","down"],fxtynr:["down"],"5w9qik":["down"],ypr992:["down"],acd5cl:["up","down","down_t","wave","wave_t"],"1wsnrm4":["up","down","down_t"],"1fek4qx":["down","down_t"],dl3eqx:["down","down_t"],"13dcare":["up","down"],"1dilpto":["down"],fy4pgy:["down"]}; // poses que existem de cada pessoa
+/* fim da arte */
 const BLK = () => DB.style === 'blocos';
 function applyStyle() {
-  const S = BLK() ? BK : CL;
+  const S = BLK() ? BK : ART() ? AR : CL0;
   ({ bg, cloud, sunF, moonS, star, tree, flower, bush, hills, waves, heart, person, birdS, fishS, ark, house, pyr, tent, sheafS, sackS, barn, crown, helmet, sleeper, bigFish, boatS, angel, smooth } = S);
-  Object.assign(AN, S.AN); document.body.classList.toggle('blk', BLK());
+  Object.assign(AN, CL0.AN, S.AN); document.body.classList.toggle('blk', BLK());
 }
 const DECO_DEFS = () => `<defs><radialGradient id="lite" cx="50%" cy="0%" r="95%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></radialGradient>
   <pattern id="gtex" width="${BLK() ? 40 : 64}" height="${BLK() ? 40 : 44}" patternUnits="userSpaceOnUse">${BLK()
     ? '<rect x="1" y="1" width="38" height="38" fill="none" stroke="#0002" stroke-width="2"/><rect x="8" y="10" width="6" height="6" fill="#0001"/><rect x="24" y="24" width="6" height="6" fill="#fff" opacity=".15"/>'
     : '<path d="M10 24l3-9 3 9M44 38l3-8 3 8" stroke="#0002" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="12" r="2.2" fill="#0001"/><circle cx="56" cy="22" r="1.8" fill="#fff" opacity=".3"/>'}</pattern></defs>`;
 function deco(s) {
+  if (ART()) return DECO_DEFS() + veste(s) + '<rect width="800" height="500" fill="url(#lite)" pointer-events="none"/>';
   s = s.replace(/<rect y="(\d+)" width="800" height="(\d+)" fill="(#[0-9A-Fa-f]{6})"\/>/g, (m, y, h) => +y < 150 ? m : `${m}<rect y="${y}" width="800" height="${h}" fill="url(#gtex)"/><rect y="${y}" width="800" height="${BLK() ? 8 : 5}" fill="#fff" opacity=".22"/>`);
   return DECO_DEFS() + s + '<rect width="800" height="500" fill="url(#lite)" pointer-events="none"/>';
 }
@@ -731,9 +898,9 @@ const STORIES = [
       return `${bg('#9ED8FF', '#E8F7FF')}${cloud(130, 80, .7)}<rect y="400" width="800" height="100" fill="#9AD371"/>${tree(740, 430, .8)}
       <g transform="translate(440 380) scale(1.3)"><g id="top"></g><g stroke="#8E5A2B" stroke-width="5" opacity=".5">${[-150, -90, -30, 30, 90, 150].map(x => `<line x1="${x}" y1="-40" x2="${x * .85}" y2="32"/>`).join('')}</g>${pl}<rect class="hit" x="-215" y="-60" width="430" height="100" fill="transparent"/></g>
       ${person({ ...NOE, x: 110, y: 460, s: .9, arms: 'up' })}`; },
-    act: c => c.taps('.hit', 6, (k, e) => { const r = $(`.pl[data-n="${k - 1}"]`, c.svg); r.setAttribute('fill', '#9B6234'); r.setAttribute('stroke', '#5E3A1A'); r.removeAttribute('stroke-dasharray'); r.classList.add('pop'); SFX.knock();
+    act: c => c.taps('.hit', 6, (k, e) => { const r = $(`.pl[data-n="${k - 1}"]`, c.svg); r.setAttribute('fill', '#9B6234'); r.setAttribute('stroke', '#5E3A1A'); r.removeAttribute('stroke-dasharray'); r.classList.add('pop'); tabuaNoe(r); SFX.knock();
       const p = c.pt(e); c.add(`<g transform="translate(${p.x.toFixed(0)} ${p.y.toFixed(0)})"><g class="once"><text text-anchor="middle" font-size="30" font-weight="900" font-family="Nunito,sans-serif" fill="#5E3A1A" stroke="#fff" stroke-width="4" paint-order="stroke">toc!</text></g></g>`);
-      if (k === 6) $('#top', c.svg).innerHTML = `<g class="pop"><rect x="-120" y="-118" width="240" height="78" fill="#C08447" stroke="#5E3A1A" stroke-width="5"/><path d="M-140 -114L0 -160L140 -114Z" fill="#7A4A22" stroke="#5E3A1A" stroke-width="5" stroke-linejoin="round"/><g fill="#3A2412">${[-95, -45, 15, 65].map(wx => `<rect x="${wx}" y="-102" width="30" height="24" rx="3"/>`).join('')}</g><rect x="-22" y="-78" width="44" height="38" fill="#2A1A0C"/></g>`; }),
+      if (k === 6) $('#top', c.svg).innerHTML = `<g class="pop"><rect x="-120" y="-118" width="240" height="78" fill="#C08447" stroke="#5E3A1A" stroke-width="5"/><path d="M-140 -114L0 -160L140 -114Z" fill="#7A4A22" stroke="#5E3A1A" stroke-width="5" stroke-linejoin="round"/><g fill="#3A2412">${[-95, -45, 15, 65].map(wx => `<rect x="${wx}" y="-102" width="30" height="24" rx="3"/>`).join('')}</g><rect x="-22" y="-78" width="44" height="38" fill="#2A1A0C"/></g>`; if (k === 6) arcaNoe(c.svg); }),
     end: [bub(16, 64, 'Pronto! A arca está pronta!', 'l')] },
   { cap: 'Os animais chegaram de dois em dois: um macho e uma fêmea de cada tipo.',
     hint: '👆 Toque em dois bichos iguais para eles entrarem na arca',
@@ -828,7 +995,7 @@ const STORIES = [
   { cap: 'Jacó tinha doze filhos. Ele deu ao filho José uma túnica colorida, muito bonita!',
     hint: '👆 Toque nas faixas para colorir a túnica',
     draw: () => `${COAT}${desert()}<rect y="390" width="800" height="110" fill="#E9C27A"/>${tent(100, 400)}${person({ ...JACO, x: 180, y: 460, s: 1, arms: 'wave' })}<g id="jo">${person({ ...JOSE, x: 650, y: 460, s: 1 })}</g>
-      <defs><clipPath id="tun"><path d="${TUN}"/></clipPath></defs><g transform="translate(410 225)"><g clip-path="url(#tun)">${[0, 1, 2, 3, 4].map(i => `<rect class="t" data-i="${i}" x="-120" y="${-100 + i * 38}" width="240" height="38" fill="#EEE"/>`).join('')}</g><path d="${TUN}" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/></g>`,
+      <defs><clipPath id="tun"><path d="${TUN}"/></clipPath></defs><g transform="translate(410 225)"><g clip-path="url(#tun)">${[0, 1, 2, 3, 4].map(i => `<rect class="t" data-i="${i}" x="-120" y="${-100 + i * 38}" width="240" height="38" fill="#EEE"/>`).join('')}</g>${dobraT()}<path d="${TUN}" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/></g>`,
     act: c => c.count('.t', (el, k) => { el.setAttribute('fill', TU[+el.dataset.i]); SFX.note(+el.dataset.i); if (k === 5) $('#jo', c.svg).innerHTML = `<g class="pop">${person({ ...JOSE_C, x: 650, y: 460, s: 1, arms: 'wave' })}</g>`; }),
     end: [bub(80, 62, 'Obrigado, papai!', 'r')] },
   { cap: 'José teve sonhos especiais: o sol, a lua e onze estrelas se curvavam diante dele. Seus irmãos ficaram com inveja.',
@@ -895,7 +1062,7 @@ const STORIES = [
     act: c => c.count('.t', (el, k) => mv(el, 600 - k * 55, 470 + (k % 2) * 10)) },
   { cap: 'Eles chegaram ao Mar Vermelho. Mas os soldados do faraó vinham atrás deles! O povo ficou com medo.',
     hint: '👆 O que Moisés disse para o povo fazer?',
-    draw: () => `${bg('#8FD3FF', '#E3F5FF')}<rect y="250" width="800" height="250" fill="#E9C27A"/><rect x="500" y="250" width="300" height="250" fill="#2E6FB8"/>${waves(250, '#3C7BC8').replace('M0 250', 'M500 250').replace('H0Z', 'H500Z')}${cloud(70, 300, .9, '#C9B48A')}
+    draw: () => `${bg('#8FD3FF', '#E3F5FF')}<rect y="250" width="800" height="250" fill="#E9C27A"/><rect x="500" y="250" width="300" height="250" fill="#2E6FB8"/>${margem()}${cloud(70, 300, .9, '#C9B48A')}
       ${[0, 1, 2, 3].map(i => person({ ...PV[i], x: 170 + i * 65, y: 480, s: .65 })).join('')}${moises(440, 470, .85)}${optCard(220, 105, '🙏', 'Confiar em Deus', 1)}${optCard(580, 105, '🏃', 'Fugir correndo', 0)}`,
     act: c => c.choose(null, 'O povo estava com medo, mas Moisés confiava em Deus!'),
     end: [bub(55, 68, 'Não tenham medo! Deus vai nos ajudar!', 'r')] },
@@ -1169,7 +1336,7 @@ const STORIES = [
     hint: '👆 Toque nos leões para eles dormirem',
     draw: () => `${bg('#3A2E2A', '#5A4636')}<rect y="400" width="800" height="100" fill="#6B5646"/>${angel(400, 130)}${person({ ...DAN, x: 400, y: 460, s: 1, arms: 'pray' })}
       ${[[110, 440], [235, 478], [565, 478], [690, 440]].map(([x, y], i) => `<g class="t" data-x="${x}" data-y="${y}"><circle cx="${x}" cy="${y - 35}" r="48" fill="transparent"/>${A('leao', x, y, 1.05, { flip: i > 1 })}</g>`).join('')}`,
-    act: c => c.count('.t', el => { $$('.blink', el).forEach(b => { b.style.animation = 'none'; b.style.transform = 'scaleY(.15)'; }); c.add(zzz(+el.dataset.x + 10, +el.dataset.y - 90)); }),
+    act: c => c.count('.t', el => { dorme(el); $$('.blink', el).forEach(b => { b.style.animation = 'none'; b.style.transform = 'scaleY(.15)'; }); c.add(zzz(+el.dataset.x + 10, +el.dataset.y - 90)); }),
     end: [bub(50, 54, 'Obrigado, Deus! Estou seguro.', 'd')] },
   { cap: 'De manhã bem cedo, o rei correu até a cova e chamou: “Daniel! O seu Deus conseguiu te salvar?”',
     hint: '✋ Arraste a pedra para abrir a cova',
@@ -1262,12 +1429,12 @@ const STORIES = [
   { cap: 'Jonas fugiu! Ele entrou num barco que ia para o lado contrário de Nínive.',
     hint: '👆 Toque no barco para ele navegar',
     draw: () => `${bg('#8FD3FF', '#E3F5FF')}${sunF(700, 80, 32)}${cloud(300, 80, .8)}<rect y="340" width="800" height="160" fill="#2E6FB8"/><rect y="330" width="120" height="40" fill="#8E5A2B"/>
-      <g id="bt" style="transition:transform 1.2s ease-in-out"><g transform="translate(230 355)"><g class="bob">${person({ ...JON, x: -40, y: -30, s: .6, cls: '' })}${boatS}</g></g><rect x="110" y="170" width="240" height="210" fill="transparent"/></g>${waves(360, '#3C7BC8')}`,
+      <g id="bt" style="transition:transform 1.2s ease-in-out"><g transform="translate(230 355)"><g class="bob">${person({ ...JON, x: BLK() ? -40 : ART() ? -84 : -40, y: -30, s: .6, cls: '' })}${boatS}</g></g><rect x="110" y="170" width="240" height="210" fill="transparent"/></g>${waves(360, '#3C7BC8')}`,
     act: c => c.taps('#bt', 3, k => { $('#bt', c.svg).style.transform = `translateX(${k * 120}px)`; SFX.pop(); }) },
   { cap: 'Veio uma grande tempestade, e o barco balançava muito! Jonas disse aos marinheiros: “A culpa é minha. Me joguem no mar, e ele vai se acalmar.”',
     hint: '👆 Toque nas ondas grandes',
     draw: () => `${bg('#2B3448', '#56627A')}${cloud(150, 70, 1, '#4A5468', '')}${cloud(600, 60, 1.2, '#4A5468', '')}<path d="M420 40L390 120H420L395 190" stroke="#FFE680" stroke-width="7" fill="none" stroke-linejoin="round"/>
-      <g transform="translate(400 330)"><g class="rock">${person({ ...JON, x: -40, y: -30, s: .6, cls: '' })}${boatS}</g></g><rect y="330" width="800" height="170" fill="#24508A"/>${waves(340, '#2E5E9E')}
+      <g transform="translate(400 330)"><g class="rock">${person({ ...JON, x: BLK() ? -40 : ART() ? -84 : -40, y: -30, s: .6, cls: '' })}${boatS}</g></g><rect y="330" width="800" height="170" fill="#24508A"/>${waves(340, '#2E5E9E')}
       ${[[110, 360], [290, 405], [520, 395], [700, 360]].map(([x, y]) => `<g class="t" data-x="${x}" data-y="${y}"><circle cx="${x}" cy="${y}" r="48" fill="transparent"/><path d="M${x - 40} ${y + 10}Q${x - 10} ${y - 50} ${x + 30} ${y - 20}Q${x + 6} ${y - 22} ${x + 4} ${y + 10}Z" fill="#fff" opacity=".9"/></g>`).join('')}`,
     act: c => c.count('.t', el => { c.add(ring(+el.dataset.x, +el.dataset.y, '#fff')); }) },
   { cap: 'Jonas caiu no mar, e a tempestade parou. Então Deus mandou um grande peixe, que engoliu Jonas!',
@@ -1314,7 +1481,7 @@ const STORIES = [
     end: [bub(74, 37, 'Você vai ter um filho, e o nome dele será Jesus!', 'r'), bub(22, 59, 'Que seja como Deus quer!', 'l')] },
   { cap: 'Maria se casou com José. Perto de o bebê nascer, os dois fizeram uma longa viagem até a cidade de Belém.',
     hint: '👆 Toque em Maria e José 3 vezes para eles andarem',
-    draw: () => `${desert()}${cityN(660, 400, .8)}<rect y="395" width="800" height="105" fill="#E3BE7E"/>${road}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="50" y="310" width="190" height="180" fill="transparent"/>${person({ ...JOSEN, x: 180, y: 475, s: 1 })}${person({ ...MARIA, x: 105, y: 475, s: .95 })}</g>`,
+    draw: () => `${desert()}${cityN(660, 400, .8)}<rect y="395" width="800" height="105" fill="#E3BE7E"/>${estrada()}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="50" y="310" width="190" height="180" fill="transparent"/>${person({ ...JOSEN, x: 180, y: 475, s: 1 })}${person({ ...MARIA, x: 105, y: 475, s: .95 })}</g>`,
     act: c => c.taps('.t', 3, (k) => { mv($('.t', c.svg), k * 115, 0); SFX.pop(); }),
     end: [bub(67, 60, 'Chegamos a Belém!', 'l')] },
   { cap: 'A cidade estava cheia, e não havia lugar para eles na hospedaria.',
@@ -1396,7 +1563,7 @@ const STORIES = [
   lesson: 'Jesus ensinou que o nosso próximo é qualquer pessoa que precisa de ajuda, mesmo que seja diferente de nós. Amar é parar, cuidar e ajudar.',
   verse: { t: 'Ame o seu próximo como a você mesmo.', r: 'Lucas 10:27' },
   talk: 'Quem perto de nós está precisando de ajuda? O que podemos fazer por essa pessoa nesta semana?',
-  cover: () => `${meadow()}${road}${person({ ...SAM, x: 330, y: 470, s: 1.7, arms: 'wave', cls: '' })}${A('jumento', 560, 480, 1.7, { cls: '' })}${hearts(330, 190)}`,
+  cover: () => `${meadow()}${estrada()}${person({ ...SAM, x: 330, y: 470, s: 1.7, arms: 'wave', cls: '' })}${A('jumento', 560, 480, 1.7, { cls: '' })}${hearts(330, 190)}`,
   q6: [
     { q: 'Quem parou para ajudar o homem machucado?', o: [['💚', 'O samaritano'], ['🚶', 'O sacerdote'], ['🐪', 'Um camelo']] },
     { q: 'O que o samaritano fez?', o: [['⛑️', 'Cuidou dos machucados'], ['😆', 'Deu risada'], ['🏃', 'Foi embora correndo']] },
@@ -1414,29 +1581,29 @@ const STORIES = [
     end: [bub(61, 57, 'Um homem viajava de Jerusalém para Jericó…', 'r')] },
   { cap: 'No caminho, ladrões atacaram o viajante. Levaram tudo o que ele tinha e o deixaram caído e machucado.',
     hint: '👆 Toque no viajante',
-    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${road}${bush(110, 380, 1)}${bush(690, 380, 1.1)}<g class="t"><rect x="270" y="370" width="260" height="110" fill="transparent"/>${sleeper(400, 445, VIA)}</g><g transform="translate(590 470) rotate(70)">${sackS}</g>`,
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${estrada()}${bush(110, 380, 1)}${bush(690, 380, 1.1)}<g class="t"><rect x="270" y="370" width="260" height="110" fill="transparent"/>${sleeper(400, 445, VIA)}</g><g transform="translate(590 470) rotate(70)">${sackS}</g>`,
     act: c => c.count('.t', el => { c.shake(el); SFX.pop(); }),
     end: [bub(33, 80, 'Ai… alguém me ajude!', 'l')] },
   { cap: 'Um sacerdote viu o homem e passou para o outro lado. Depois veio um levita, que trabalhava no templo, e fez a mesma coisa.',
     hint: '👆 Toque nos dois homens para ver o que eles fizeram',
-    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${road}
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${estrada()}
       ${[person({ skin: '#D9A47A', hair: '#F4F1EA', beard: '#BDBDBD', robe: '#F4F1EA', s: 1 }), person({ skin: '#C98E62', hair: '#3B2616', beard: '#3B2616', robe: '#7A9BD9', s: 1 })].map((h, i) => `<g class="t" data-i="${i}" ${at([200, 90][i], 395, 'transition:transform 1.6s ease-in-out')}>${hit(0, 0, 1)}${h}</g>`).join('')}${sleeper(400, 480, VIA)}`,
     act: c => c.count('.t', el => { mv(el, [720, 620][+el.dataset.i], 385); }),
     end: [bub(33, 86, 'Eles foram embora…', 'l')] },
   { cap: 'Então chegou um samaritano. Os judeus e os samaritanos não se davam bem. O que você acha que ele fez?',
     hint: '👆 Escolha o que o samaritano fez',
-    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${road}${sleeper(250, 475, VIA)}${person({ ...SAM, x: 520, y: 465, s: 1.1 })}${A('jumento', 670, 472, 1.1, { flip: 1 })}${optCard(215, 95, '💚', 'Parou para ajudar', 1)}${optCard(585, 95, '🚶', 'Passou direto', 0)}`,
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${estrada()}${sleeper(250, 475, VIA)}${person({ ...SAM, x: 520, y: 465, s: 1.1 })}${A('jumento', 670, 472, 1.1, { flip: 1 })}${optCard(215, 95, '💚', 'Parou para ajudar', 1)}${optCard(585, 95, '🚶', 'Passou direto', 0)}`,
     act: c => c.choose(() => c.add(hearts(520, 310)), 'Ele sentiu compaixão! Tente de novo.'),
     end: [bub(64, 61, 'Calma, amigo. Eu vou cuidar de você!', 'r')] },
   { cap: 'Ele limpou os machucados do homem com vinho e azeite e colocou faixas bem limpinhas.',
     hint: '✋ Arraste os 3 cuidados até o viajante',
-    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${road}${person({ ...SAM, x: 230, y: 450, s: 1.1, arms: 'wave' })}${sleeper(420, 465, VIA)}${[370, 430, 490].map(x => `<circle cx="${x}" cy="455" r="22" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>`).join('')}
+    draw: () => `${desert()}<rect y="370" width="800" height="130" fill="#E3BE7E"/>${estrada()}${person({ ...SAM, x: 230, y: 450, s: 1.1, arms: 'wave' })}${sleeper(420, 465, VIA)}${[370, 430, 490].map(x => `<circle cx="${x}" cy="455" r="22" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>`).join('')}
       ${[['🍇', 'vinho'], ['🌿', 'azeite'], ['🧻', 'faixas']].map(([e, t], i) => `<g class="d" data-to="v" data-x="${400 + i * 130}" data-y="180"><circle r="52" fill="#fff" stroke="#222" stroke-width="4"/><text y="8" font-size="38" text-anchor="middle">${e}</text><text y="34" font-size="20" font-weight="900" font-family="Nunito,sans-serif" text-anchor="middle" fill="#222">${t}</text></g>`).join('')}`,
     act: c => c.drag({ v: [[370, 455], [430, 455], [490, 455]] }, (el, z) => { el.innerHTML = ''; c.add(`<g class="pop"><rect x="${z.x - 20}" y="${z.y - 9}" width="40" height="18" rx="7" fill="#fff" stroke="#C9B8A8" stroke-width="3"/><path transform="translate(${z.x} ${z.y + 3}) scale(.7)" d="${heart}" fill="#E5484D"/></g>`); }, 110),
     end: [bub(37, 84, 'Muito obrigado!', 'l')] },
   { cap: 'O samaritano colocou o homem no seu animal e o levou até uma hospedaria, para descansar.',
     hint: '👆 Toque no jumento 4 vezes para ele andar',
-    draw: () => `${meadow()}${road}${house(690, 420)}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="40" y="250" width="240" height="240" fill="transparent"/>${person({ ...VIA, x: 128, y: 432, s: .8, cls: '' })}${A('jumento', 135, 480, 1.35, { cls: '' })}${person({ ...SAM, x: 255, y: 482, s: 1 })}</g>`,
+    draw: () => `${meadow()}${estrada()}${house(690, 420)}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="40" y="250" width="240" height="240" fill="transparent"/>${person({ ...VIA, x: 128, y: 432, s: .8, cls: '' })}${A('jumento', 135, 480, 1.35, { cls: '' })}${person({ ...SAM, x: 255, y: 482, s: 1 })}</g>`,
     act: c => c.taps('.t', 4, k => { mv($('.t', c.svg), k * 82, 0); SFX.pop(); }),
     end: [bub(73, 63, 'Chegamos! Aqui você vai ficar bem.', 'r')] },
   { cap: 'No outro dia, ele deu duas moedas ao dono da hospedaria e disse: “Cuide dele. Se gastar mais, eu pago quando voltar.”',
@@ -1455,7 +1622,7 @@ const STORIES = [
   lesson: 'O pai nunca deixou de amar o filho, nem quando ele errou. Deus é assim com a gente! Quando erramos, podemos voltar, contar a verdade e pedir perdão. Ele nos recebe com alegria.',
   verse: { t: 'Ele estava perdido e foi encontrado.', r: 'Lucas 15:24' },
   talk: 'Você já ficou com medo de contar um erro? Como a nossa família pode receber bem quem pede perdão?',
-  cover: () => `${meadow()}${road}${casaPai(120, 400)}${person({ ...PAI, x: 370, y: 478, s: 1.7, arms: 'up', cls: '' })}${person({ ...FIL, x: 520, y: 480, s: 1.45, arms: 'up', cls: '' })}${hearts(445, 190)}`,
+  cover: () => `${meadow()}${estrada()}${casaPai(120, 400)}${person({ ...PAI, x: 370, y: 478, s: 1.7, arms: 'up', cls: '' })}${person({ ...FIL, x: 520, y: 480, s: 1.45, arms: 'up', cls: '' })}${hearts(445, 190)}`,
   q6: [
     { q: 'O que o pai fez quando viu o filho voltando?', o: [['🤗', 'Correu e abraçou'], ['🚪', 'Fechou a porta'], ['😠', 'Gritou com ele']] },
     { q: 'De que animais o filho foi cuidar?', o: [['🐷', 'Porcos'], ['🦁', 'Leões'], ['🐧', 'Pinguins']] },
@@ -1473,7 +1640,7 @@ const STORIES = [
     end: [bub(42, 57, 'Eu amo você, meu filho.', 'd')] },
   { cap: 'O filho juntou tudo o que tinha e foi para uma terra bem longe. O pai ficou olhando até ele sumir na estrada.',
     hint: '👆 Toque no filho 4 vezes para ele andar',
-    draw: () => `${meadow()}${road}${casaPai(80, 400)}${sad(person({ ...PAI, x: 280, y: 440, s: 1.05, arms: 'wave' }))}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="330" y="280" width="160" height="210" fill="transparent"/>${person({ ...FIL, x: 400, y: 482, s: 1.05 })}<g transform="translate(446 474) scale(.6)">${sackS}</g></g>`,
+    draw: () => `${meadow()}${estrada()}${casaPai(80, 400)}${sad(person({ ...PAI, x: 280, y: 440, s: 1.05, arms: 'wave' }))}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="330" y="280" width="160" height="210" fill="transparent"/>${person({ ...FIL, x: 400, y: 482, s: 1.05 })}<g transform="translate(446 474) scale(.6)">${sackS}</g></g>`,
     act: c => c.taps('.t', 4, k => { mv($('.t', c.svg), k * 74, -k * 3); SFX.pop(); }),
     end: [bub(35, 55, 'Vou esperar por você todos os dias.', 'd')] },
   { cap: 'Lá longe, ele gastou tudo com festas e coisas sem importância. Um dia, foi pegar uma moeda, e não havia mais nenhuma.',
@@ -1494,18 +1661,18 @@ const STORIES = [
     end: [bub(51, 63, 'Vou voltar para o meu pai!', 'd')] },
   { cap: 'O caminho de volta era comprido. Enquanto andava, ele pensava no que ia dizer.',
     hint: '👆 Toque no filho 4 vezes para ele voltar',
-    draw: () => `${meadow()}${road}${casaPai(70, 385)}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="620" y="280" width="160" height="210" fill="transparent"/>${person({ ...FILP, x: 700, y: 482, s: 1.05 })}</g>`,
+    draw: () => `${meadow()}${estrada()}${casaPai(70, 385)}<g class="t" ${at(0, 0, 'transition:transform .8s ease-in-out')}><rect x="620" y="280" width="160" height="210" fill="transparent"/>${person({ ...FILP, x: 700, y: 482, s: 1.05 })}</g>`,
     act: c => c.taps('.t', 4, k => { mv($('.t', c.svg), -k * 68, -k * 2); SFX.pop(); }),
     end: [bub(55, 55, 'Pai, eu errei com Deus e com o senhor.', 'd')] },
   { cap: 'Ele ainda estava longe quando o pai o viu! O pai se encheu de amor, saiu correndo, abraçou e beijou o filho.',
     hint: '👆 Toque no pai para ele correr',
-    draw: () => `${meadow()}${road}${casaPai(70, 385)}${sad(person({ ...FILP, x: 610, y: 480, s: 1.1 }))}<g class="t" ${at(230, 478, 'transition:transform 1.1s ease-in-out')}>${hit(0, 0, 1.3)}${person({ ...PAI, s: 1.25, arms: 'up' })}</g>`,
+    draw: () => `${meadow()}${estrada()}${casaPai(70, 385)}${sad(person({ ...FILP, x: 610, y: 480, s: 1.1 }))}<g class="t" ${at(230, 478, 'transition:transform 1.1s ease-in-out')}>${hit(0, 0, 1.3)}${person({ ...PAI, s: 1.25, arms: 'up' })}</g>`,
     act: c => c.count('.t', el => { mv(el, 528, 482); c.add(hearts(570, 270) + hearts(500, 220)); SFX.chime(); }),
     end: [bub(66, 40, 'Meu filho! Que saudade!', 'd')] },
   { cap: 'O filho disse que não merecia mais ser chamado de filho. Mas o pai mandou trazer depressa a melhor roupa, um anel e sandálias!',
     hint: '✋ Arraste os 3 presentes até o filho',
     draw: () => `${meadow(false)}${casaPai(90, 400)}${person({ ...PAI, x: 290, y: 478, s: 1.25 })}<g id="fi">${person({ ...FILP, x: 460, y: 482, s: 1.15 })}</g><circle id="alvo" cx="460" cy="410" r="70" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 8"/>
-      ${[[tunicaS(0, -14, .62, '#E2B04A'), 'roupa'], ['<text y="8" font-size="42" text-anchor="middle">💍</text>', 'anel'], [sandalias, 'sandálias']].map(([e, t], i) => `<g class="d" data-to="f" data-x="${430 + i * 135}" data-y="170"><circle r="56" fill="#fff" stroke="#222" stroke-width="4"/>${e}<text y="38" font-size="${t.length > 6 ? 17 : 20}" font-weight="900" font-family="Nunito,sans-serif" text-anchor="middle" fill="#222">${t}</text></g>`).join('')}`,
+      ${[[tunicaS(0, -14, .62, '#E2B04A'), 'roupa'], ['<text y="8" font-size="42" text-anchor="middle">💍</text>', 'anel'], [sandaS(), 'sandálias']].map(([e, t], i) => `<g class="d" data-to="f" data-x="${430 + i * 135}" data-y="170"><circle r="56" fill="#fff" stroke="#222" stroke-width="4"/>${e}<text y="38" font-size="${t.length > 6 ? 17 : 20}" font-weight="900" font-family="Nunito,sans-serif" text-anchor="middle" fill="#222">${t}</text></g>`).join('')}`,
     act: c => { let k = 0; c.drag({ f: [[460, 410], [460, 410], [460, 410]] }, el => { el.style.display = 'none'; k++; SFX.note(k); if (k === 3) { $('#alvo', c.svg).remove(); $('#fi', c.svg).innerHTML = `<g class="jump">${person({ ...FIL, robe: '#E2B04A', x: 460, y: 482, s: 1.15, arms: 'up' })}</g>`; c.add(confetti(460, 280)); SFX.chime(); } }, 110); },
     end: [bub(37, 54, 'Você é meu filho, e eu amo você!', 'd')] },
   { cap: 'O irmão mais velho ficou com raiva e não quis entrar na festa. O pai também saiu para falar com ele, com carinho.',
@@ -1538,8 +1705,8 @@ const STORIES = [
   panels: [
   { cap: 'Jesus entrou em Jerusalém montado em um jumento. O povo ficou feliz e colocou ramos pelo caminho.',
     hint: '👆 Toque nas pessoas para elas balançarem ramos',
-    draw: () => `${desert()}${cityN(620, 330, .9)}<rect y="325" width="800" height="175" fill="#E3BE7E"/>${road}${person({ ...JES, x: 385, y: 408, s: .95, cls: '' })}${A('jumento', 400, 465, 1.5, { cls: '' })}${[[90, 0], [200, 1], [590, 2], [700, 3]].map(([x, i]) => `<g class="t" data-x="${x}" data-i="${i}">${hit(x, 485, .95)}${person({ ...PV[i], x, y: 485, s: .95 })}</g>`).join('')}`,
-    act: c => c.count('.t', (el, k) => { const x = +el.dataset.x; el.innerHTML = person({ ...PV[+el.dataset.i], x, y: 485, s: .95, arms: 'up' }) + `<g transform="translate(${x + 38} 340)"><g class="rock">${palm}</g></g>`; SFX.note(k); }),
+    draw: () => `${desert()}${cityN(620, 330, .9)}<rect y="325" width="800" height="175" fill="#E3BE7E"/>${estrada()}${person({ ...JES, x: 385, y: 408, s: .95, cls: '' })}${A('jumento', 400, 465, 1.5, { cls: '' })}${[[90, 0], [200, 1], [590, 2], [700, 3]].map(([x, i]) => `<g class="t" data-x="${x}" data-i="${i}">${hit(x, 485, .95)}${person({ ...PV[i], x, y: 485, s: .95 })}</g>`).join('')}`,
+    act: c => c.count('.t', (el, k) => { const x = +el.dataset.x; el.innerHTML = person({ ...PV[+el.dataset.i], x, y: 485, s: .95, arms: 'up' }) + `<g transform="translate(${x + 38} 340)"><g class="rock">${palmaS()}</g></g>`; SFX.note(k); }),
     end: [bub(14, 60, 'Hosana! Bendito o que vem em nome do Senhor!', 'l')] },
   { cap: 'Na última ceia com os amigos, Jesus repartiu o pão e o cálice. Ele pediu que se lembrassem sempre do seu amor.',
     hint: '✋ Arraste os pães para os amigos de Jesus',
@@ -1668,7 +1835,7 @@ function dots() { const n = G.story.panels.length; $('#dots').innerHTML = Array.
 function showPanel(i) {
   const st = G.story; G.p = i; G.tok++; G.pDone = false; clearTimeout(G.handT); hideHand(); hush();
   const Pn = st.panels[i], sm = small();
-  $('#scene').innerHTML = deco(Pn.draw(sm)); $('#cap').textContent = Pn.cap; $('#bubs').innerHTML = ''; $('#hint').textContent = hintOf(Pn);
+  $('#scene').innerHTML = deco(Pn.draw(sm)); setTimeout(() => { const q = st.panels[i + 1]; if (q) preArte(deco(q.draw(sm))); }, 350); $('#cap').textContent = Pn.cap; $('#bubs').innerHTML = ''; $('#hint').textContent = hintOf(Pn);
   const nb = $('#b-next'); nb.classList.add('wait'); nb.classList.remove('ready'); nb.textContent = i === st.panels.length - 1 ? 'Terminar ✔' : 'Continuar ▶';
   $('#b-prev').disabled = i === 0; $('#b-prev').style.visibility = i === 0 ? 'hidden' : ''; fit();
   dots(); (Pn.say || []).forEach(bubble);
