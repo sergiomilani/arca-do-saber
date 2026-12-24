@@ -36,7 +36,7 @@
   if (/\/blockly\/[^/]*$/.test(location.pathname)) { JOGO = 'programar'; PASTA = '../voz/'; }
   if (!JOGO || /[?&]mute=1\b/.test(location.search) || !(window.AudioContext || window.webkitAudioContext)) { JOGO = null; return; }
   var ONDE = {}, PAC = {}, fila = [], atual = null, vez = 0, ac = null, para = S.cancel.bind(S), indice = null;
-  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=3d282d67'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
+  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=116c9f92'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
   window.vozPacote = function (n, d) { if (PAC[n]) PAC[n].d = d; };
   window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); }); };
   var limite = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); };
