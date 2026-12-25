@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[["#familia", ".on", "tem-1"], ["header", ".fm-p:nth-of-type(4)", "tem-2"]]</script>
-<script src="antigo.js?v=36d3139b"></script>
+<script src="antigo.js?v=b20f374a"></script>
 
 <title>Arca do Saber</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=36d3139b">
+<link rel="stylesheet" href="fonts/fonts.css?v=b20f374a">
 <style>
 
 :root { color-scheme: light;
@@ -87,6 +87,7 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
 @media (min-width: 761px) and (min-height: 521px) and (orientation: landscape) { .games { grid-template-rows: repeat(2, minmax(72px, 1fr) auto); } .info { padding: 8px 14px 12px; } .play { margin-top: 6px; } }
 @media (min-width: 761px) and (max-width: 1100px) and (min-height: 521px) and (orientation: landscape) { header p { display: none; } #pomba { transform: translate(540px, 24px) scale(.5); } }
 @media (max-height: 370px) and (min-width: 600px) { body { padding-bottom: 6px; } .games { padding-bottom: 12px; } }
+.prog .pj { display: flex; max-width: 100%; min-width: 0; } .pj u { text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; margin-right: 3px; } .pj b { flex: none; font-weight: inherit; }
 .games { grid-template-columns: 1fr 1fr 1fr !important; grid-template-rows: none !important; max-width: 940px; width: 100%; margin: 0 auto; box-sizing: border-box; } .art { min-height: 128px !important; }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
 </head>
@@ -127,8 +128,8 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
   </nav>
   <a id="pais" href="pais.html">👪 Área dos Pais</a>
 </main>
-<script src="familia.js?v=36d3139b"></script>
-<script src="missao.js?v=36d3139b"></script>
+<script src="familia.js?v=b20f374a"></script>
+<script src="missao.js?v=b20f374a"></script>
 <script>
 { // leva junto ?mute=1 nos testes locais
   document.getElementById('pais').href += location.search;
@@ -230,7 +231,7 @@ header p { margin: 0; background: rgba(255,255,255,.8); border-radius: 99px; pad
     try { rows = G[a.dataset.href]().filter(r => r[1] > 0).sort((x, y) => y[1] - x[1]).slice(0, 2); } catch (e) { }
     if (!rows.length) continue;
     const box = document.createElement('div'); box.className = 'prog';
-    box.innerHTML = rows.map(([n, v, ic]) => `<i>${esc(String(n || '').slice(0, 10))} ${ic}${v}</i>`).join('');
+    box.innerHTML = rows.map(([n, v, ic]) => `<i class="pj"><u>${esc(String(n || '').slice(0, 10))}</u><b>${ic}${v}</b></i>`).join('');
     a.querySelector('.play').before(box); }
 }
 </script>
