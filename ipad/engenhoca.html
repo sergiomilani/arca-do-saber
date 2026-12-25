@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".ctrl", "#cam-ctl:not([hidden])", "tem-1"]]</script>
-<script src="antigo.js?v=c9ff6d88"></script>
+<script src="antigo.js?v=364746bf"></script>
 
-<script src="familia.js?v=c9ff6d88"></script>
+<script src="familia.js?v=364746bf"></script>
 <title>Engenhoca Maluca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de máquinas em cadeia para crianças: monte engenhocas malucas com rampas, bolas, polias, ventiladores, ímãs e lasers.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=c9ff6d88">
+<link rel="stylesheet" href="fonts/fonts.css?v=364746bf">
 <style>
 
 :root {
@@ -3443,7 +3443,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
       <label class="tg sel"><span>Lembrete de pausa</span><select id="set-break">${[0, 15, 20, 30, 45, 60].map(m => `<option value="${m}" ${s.breakMin === m ? 'selected' : ''}>${m ? m + ' minutos' : 'Desligado'}</option>`).join('')}</select></label></div>
       ${SND.canSpeak() ? '' : '<p class="tipline">Este navegador não tem voz em português; a narração fica desligada.</p>'}
       <p class="eyebrow">Progresso de ${esc(p.name)}</p><div class="row wrap"><button class="btn small" data-act="exportProg">Copiar progresso</button><button class="btn small" data-act="importProg">Colar progresso</button><button class="btn small warn" data-act="resetAsk">Apagar progresso</button><button class="btn small warn" data-act="delAsk">Excluir jogador</button></div>
-      <p class="tipline">Sem anúncios e sem compras. O jogo não envia dados: o progresso fica só neste aparelho. As letras e a biblioteca 3D são baixadas de sites públicos (Google Fonts e cdnjs).</p><div class="row"><button class="btn go" data-act="close">Pronto</button></div>`);
+      <p class="tipline">Sem anúncios e sem compras. O jogo não envia dados: o progresso fica só neste aparelho. As letras e os desenhos vêm do mesmo endereço do app.</p><div class="row"><button class="btn go" data-act="close">Pronto</button></div>`);
     $$('[data-set]').forEach(i => i.addEventListener('change', () => { DB.set[i.dataset.set] = i.checked; save(); applySettings(); if (i.dataset.set === 'unlockAll' && !$('#scr-map').hidden) renderMap(); }));
     $('#set-break').addEventListener('change', e => { DB.set.breakMin = +e.target.value; save(); }); }
   ACT.exportProg = () => { const code = 'EMP-' + btoa(unescape(encodeURIComponent(JSON.stringify(P())))); modal(`<h2>Progresso</h2><textarea id="code-out" readonly rows="6">${code}</textarea><div class="row"><button class="btn ghost" data-act="close">Fechar</button><button class="btn go" data-act="copyCode">Copiar</button></div>`); };
