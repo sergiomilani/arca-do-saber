@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=364746bf"></script>
+<script src="antigo.js?v=36d3139b"></script>
 
 <title>Área dos Pais</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=364746bf">
+<link rel="stylesheet" href="fonts/fonts.css?v=36d3139b">
 <style>
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 * { box-sizing: border-box; min-width: 0; }
@@ -35,11 +35,11 @@ h4 { font: 800 17px/1.2 'Baloo 2', system-ui, sans-serif; margin: 0 0 4px; } .se
 .fala { border-left: 4px solid #1F6B9C; padding-left: 10px; }
 .pg-cx { background: #F4F9FD; border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; margin-bottom: 10px; } .pg-cx .two { gap: 10px 18px; } .ruim { color: #9A1F17; } #copia > .row { margin: 10px 0; }
 .pg-arq { position: relative; overflow: hidden; } .pg-arq input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 60px; } .pg-arq:focus-within { outline: 3px solid #1F6B9C; outline-offset: 2px; }
-.lk1 { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; } .lk1 b { font-weight: 800; } .lk1 .q { display: block; font-size: 15px; } details { border-top: 2px solid #EAF4FB; padding-top: 8px; } summary { font: 800 18px/1.3 'Baloo 2', system-ui, sans-serif; min-height: 44px; padding: 10px 0; cursor: pointer; } ol { margin: 0 0 10px; padding-left: 24px; } #lim-um { display: grid; gap: 10px; } #senha input { width: 130px; } .ok { color: #22682E; }
+.lk1 { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; } .lk1 b { font-weight: 800; } .lkc { grid-template-columns: 1fr auto auto; } #chaves { display: grid; gap: 14px; margin: 10px 0; } @media (max-width: 640px) { .lkc { grid-template-columns: 1fr; }.lkc label > * + * { margin-left: 10px; } .lkc label { display: flex; justify-content: space-between; align-items: center; ; } } .lk1 .q { display: block; font-size: 15px; } details { border-top: 2px solid #EAF4FB; padding-top: 8px; } summary { font: 800 18px/1.3 'Baloo 2', system-ui, sans-serif; min-height: 44px; padding: 10px 0; cursor: pointer; } ol { margin: 0 0 10px; padding-left: 24px; } #lim-um { display: grid; gap: 10px; } #senha input { width: 130px; } .ok { color: #22682E; }
 dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin: 0; color: #5B5968; }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
-<script src="familia.js?v=364746bf"></script>
-<script src="progresso.js?v=364746bf"></script>
+<script src="familia.js?v=36d3139b"></script>
+<script src="progresso.js?v=36d3139b"></script>
 </head>
 <body>
 <main hidden>
@@ -52,6 +52,10 @@ dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin:
     <div id="lim-um"></div>
     <h3>No aparelho todo</h3><p class="q">Soma o tempo de todas as crianças. Assim, trocar de jogador não dá mais tempo.</p>
     <div class="row" id="lim-total" role="group" aria-label="Limite por dia no aparelho todo"></div></section>
+  <section aria-labelledby="h-ch" id="s-chaves"><h2 id="h-ch">Aprender abre portas</h2>
+    <p class="q">Para a criança que só quer os jogos em 3D. <b>Chaves:</b> as primeiras histórias da Viagem dos Blocos e do JesusBlox ficam livres; as outras abrem com chaves, ganhas ao terminar atividades novas nos outros jogos. <b>Aquecimento:</b> uma atividade (ou 5 minutos) nos outros jogos libera os dois jogos em 3D naquele dia.</p>
+    <div id="chaves"></div>
+    <p class="q">O que a criança já começou continua aberto. Errar não tira nada, e a chave não vence. Repetir a mesma fase não conta para a chave. Vale só neste aparelho.</p></section>
   <section aria-labelledby="h-s"><h2 id="h-s">Senha dos pais</h2><div id="senha"></div></section>
   <section aria-labelledby="h-o"><h2 id="h-o">YouTube e outros aplicativos</h2>
     <p class="q">A Arca do Saber só consegue parar os próprios jogos. Para limitar o resto, use o controle do aparelho. Os nomes podem mudar um pouco em cada versão.</p>
@@ -108,6 +112,10 @@ dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin:
   var aperta = function (campo) { return function (e) { var b = e.target.closest('[data-m]'); if (!b) return; var d = F.load(); d[campo] = +b.getAttribute('data-m'); F.save(d); lim(); }; };
   $('#lim').onclick = aperta('limit'); $('#lim-total').onclick = aperta('total');
   $('#lim-um').onchange = function (e) { var id = e.target.getAttribute('data-l'), d = F.load(); d.players.forEach(function (p) { if (p.id !== id) return; if (e.target.value === '') delete p.lim; else p.lim = +e.target.value; }); F.save(d); lim(); };
+  function chaves() { if (!F.TEM3D) { $('#s-chaves').style.display = 'none'; return; } var d = F.load(); if (!d.players.length) { $('#chaves').innerHTML = '<p>Nenhum jogador ainda.</p>'; return; }
+    $('#chaves').innerHTML = d.players.map(function (p) { p = F.confereChaves(p.id) || p; var c = p.ch || { n: 0, aq: 0, k: 0, c: 0, u: [] }, r = F.restam(p), st = c.n ? !r ? 'Todas as histórias já estão abertas.' : (c.k === 1 ? '1 chave guardada' : c.k + ' chaves guardadas') + '. Próxima: ' + c.c + ' de ' + c.n + ' atividades.' : c.aq ? 'Só o aquecimento.' : 'Desligado.';
+      return '<div class="lk1 lkc"><span><b>' + p.av + ' ' + E(p.name) + '</b><span class="q">' + st + '</span></span><label>Chaves <select data-c="n" data-i="' + E(p.id) + '">' + F.CUSTOS.map(function (n) { return '<option value="' + n + '"' + (n === c.n ? ' selected' : '') + '>' + (n ? '1 a cada ' + n + ' atividades' : 'Desligadas') + '</option>'; }).join('') + '</select></label><label>Aquecimento <select data-c="aq" data-i="' + E(p.id) + '"><option value="0">Desligado</option><option value="1"' + (c.aq ? ' selected' : '') + '>Ligado</option></select></label></div>'; }).join(''); }
+  $('#chaves').onchange = function (e) { var id = e.target.getAttribute('data-i'); if (!id) return; var L = e.target.closest('.lkc'); F.ligaChaves(id, +L.querySelector('[data-c="n"]').value, +L.querySelector('[data-c="aq"]').value); chaves(); };
   function senha(diz, ruim) { var tem = F.temSenha();
     $('#senha').innerHTML = '<p class="q">' + (tem ? 'A senha está ligada. Ela é pedida para entrar aqui, dar mais tempo e criar outro jogador.' : 'Sem senha, o app faz uma conta de multiplicar, que uma criança maior pode acertar. Com a senha, só entra quem souber os 4 números.') + ' Ela não vai na cópia do progresso.</p><div class="row"><label>' + (tem ? 'Nova senha' : '4 números') + ' <input type="tel" inputmode="numeric" autocomplete="off" maxlength="4"></label><button class="b go" data-p="1">' + (tem ? 'Trocar' : 'Criar senha') + '</button>' + (tem ? '<button class="b" data-p="0">Tirar a senha</button>' : '') + '</div><p role="alert" class="' + (ruim ? 'ruim' : 'ok') + '">' + (diz || '') + '</p>'; }
   $('#senha').onclick = function (e) { var b = e.target.closest('[data-p]'); if (!b) return; if (b.getAttribute('data-p') === '0') { F.tiraSenha(); senha('Senha tirada.'); } else if (F.poeSenha($('#senha input').value.trim())) senha('Senha guardada. Anote num lugar seguro.'); else senha('Digite 4 números.', 1); };
@@ -117,12 +125,12 @@ dl { margin: 0; display: grid; gap: 8px; } dt { font-weight: 800; } dd { margin:
     var who = function (id) { return d.players.filter(function (p) { return p.id === id; })[0]; }, p;
     if (p = who(g('data-e'))) ed.innerHTML = '<div class="row"><label>Nome <input maxlength="14" value="' + E(p.name) + '"></label><label>Idade <select>' + [5, 6, 7, 8, 9, 10, 11, 12].map(function (a) { return '<option value="' + a + '"' + (a === p.age ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></label><button class="b go" data-s="' + E(p.id) + '">Salvar</button><button class="b" data-c="1">Cancelar</button></div>';
     else if (p = who(g('data-d'))) ed.innerHTML = '<div class="row"><p>Apagar ' + E(p.name) + ' e todo o progresso em todos os jogos? Não dá para desfazer.</p><button class="b del" data-r="' + E(p.id) + '">Apagar de vez</button><button class="b" data-c="1">Cancelar</button></div>';
-    else if (p = who(g('data-s'))) { var nn = ed.querySelector('input').value.trim(), dup = [].some.call(document.querySelectorAll('[data-e]'), function (b) { var o = who(b.getAttribute('data-e')); return o && o.id !== p.id && o.name.toLowerCase() === nn.toLowerCase(); }); if (!nn || dup) { var er = ed.querySelector('[role=alert]') || ed.appendChild(document.createElement('p')); er.setAttribute('role', 'alert'); er.style.color = '#B3261E'; er.textContent = dup ? 'Já existe um jogador com esse nome.' : 'Escreva o nome ou apelido.'; } else { F.edit(p.id, ed.querySelector('input').value, ed.querySelector('select').value); kids(); lim(); } }
-    else if (p = who(g('data-r'))) { F.remove(p.id); if (window.Progresso) Progresso.esquece(); kids(); lim(); copia(); }
+    else if (p = who(g('data-s'))) { var nn = ed.querySelector('input').value.trim(), dup = [].some.call(document.querySelectorAll('[data-e]'), function (b) { var o = who(b.getAttribute('data-e')); return o && o.id !== p.id && o.name.toLowerCase() === nn.toLowerCase(); }); if (!nn || dup) { var er = ed.querySelector('[role=alert]') || ed.appendChild(document.createElement('p')); er.setAttribute('role', 'alert'); er.style.color = '#B3261E'; er.textContent = dup ? 'Já existe um jogador com esse nome.' : 'Escreva o nome ou apelido.'; } else { F.edit(p.id, ed.querySelector('input').value, ed.querySelector('select').value); kids(); lim(); chaves(); } }
+    else if (p = who(g('data-r'))) { F.remove(p.id); if (window.Progresso) Progresso.esquece(); kids(); lim(); chaves(); copia(); }
     else ed.innerHTML = ''; };
   /* guardar e recuperar: tudo em progresso.js */
-  function copia() { if (window.Progresso) { var v = $('#copia'), n = v.cloneNode(false); v.parentNode.replaceChild(n, v); Progresso.painel(n, function () { kids(); lim(); }); } else $('#s-copia').hidden = true; }
-  F.gate(function () { $('main').hidden = false; kids(); lim(); senha(); copia(); }, function () { location.href = volta; });
+  function copia() { if (window.Progresso) { var v = $('#copia'), n = v.cloneNode(false); v.parentNode.replaceChild(n, v); Progresso.painel(n, function () { kids(); lim(); chaves(); }); } else $('#s-copia').hidden = true; }
+  F.gate(function () { $('main').hidden = false; kids(); lim(); chaves(); senha(); copia(); }, function () { location.href = volta; });
 })();
 </script>
 </body>

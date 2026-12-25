@@ -36,7 +36,7 @@
   if (/\/blockly\/[^/]*$/.test(location.pathname)) { JOGO = 'programar'; PASTA = '../voz/'; }
   if (!JOGO || /[?&]mute=1\b/.test(location.search) || !(window.AudioContext || window.webkitAudioContext)) { JOGO = null; return; }
   var ONDE = {}, PAC = {}, fila = [], atual = null, vez = 0, ac = null, para = S.cancel.bind(S), indice = null;
-  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=364746bf'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
+  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=36d3139b'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
   window.vozPacote = function (n, d) { if (PAC[n]) PAC[n].d = d; };
   window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); }); };
   var limite = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); };
@@ -100,7 +100,7 @@
   function load() {
     var d = read(KEY), out = { v: 1, players: [], cur: null, limit: 0, total: 0 };
     if (d && Array.isArray(d.players)) {
-      d.players.slice(0, MAX).forEach(function (p) { if (p && p.id && clean(p.name)) { var q = { id: String(p.id), name: clean(p.name), age: ageOf(p.age), av: AVS.indexOf(p.av) >= 0 ? p.av : AVS[0], g: p.g && typeof p.g === 'object' ? p.g : {} }; if (LIMS.indexOf(p.lim) >= 0) q.lim = p.lim; out.players.push(q); } });
+      d.players.slice(0, MAX).forEach(function (p) { if (p && p.id && clean(p.name)) { var q = { id: String(p.id), name: clean(p.name), age: ageOf(p.age), av: AVS.indexOf(p.av) >= 0 ? p.av : AVS[0], g: p.g && typeof p.g === 'object' ? p.g : {} }; if (LIMS.indexOf(p.lim) >= 0) q.lim = p.lim; var ch = leCh(p.ch); if (ch) q.ch = ch; out.players.push(q); } });
       out.cur = out.players.some(function (p) { return p.id === d.cur; }) ? d.cur : null;
       out.limit = LIMS.indexOf(d.limit) >= 0 ? d.limit : 0; out.total = TOTS.indexOf(d.total) >= 0 ? d.total : 0;
       return out;
@@ -186,6 +186,66 @@
   var falta = function (d, p) { if (!p) return Infinity; var l = limDe(d, p); return Math.min(l ? (l + extra(p.id)) * 60 - secs(p.id) : Infinity, faltaTotal(d)); };
   var over = function (d, p) { return falta(d, p) <= 0; };
 
+  /* ---------- chaves do saber ----------
+     Aprender nos outros jogos abre histórias novas nos dois jogos 3D. Um adulto liga na Área dos Pais, para cada criança; sem isso, nada muda.
+     p.ch = { n: atividades por chave (0 desligado), aq: aquecimento do dia, c: atividades que já contam para a próxima, k: chaves na mão, nv: chaves ganhas e ainda não festejadas,
+              v: { jogo: atividades diferentes já vistas }, x: pontos da Trilha já vistos, u: histórias abertas com chave, q: último dia aquecido, qa: aquecimento ainda não festejado }
+     O que já foi começado continua aberto. Errar, repetir ou faltar não tira nada. */
+  var CUSTOS = [0, 2, 3, 5], TEM3D = !window.__TEM, AQ_SEG = 300, SALTO = 15;
+  var SABER = { 'trilha.html': 'Faça uma lição', 'biblia.html': 'Veja uma história', 'engenhoca.html': 'Monte uma máquina', 'caravana.html': 'Resolva um enigma', 'piupiu.html': 'Leve os pintinhos', 'blockly/index.html': 'Dê ordens ao computador' };
+  var FECHA = { 'blocos.v1': ['moises', 'davi', 'jonas', 'daniel', 'neemias'], 'jesusblox.v1': ['cana', 'tempestade', 'paes', 'ovelha', 'samaritano', 'semeador', 'rocha', 'pai', 'pascoa'] };
+  var int = function (v, max) { v = Math.floor(+v); return v > 0 ? Math.min(v, max || 9999) : 0; };
+  function leCh(c) { if (!c || typeof c !== 'object') return null; var v = {}, u = []; Object.keys(SABER).forEach(function (f) { if (c.v && typeof c.v[f] === 'number' && c.v[f] >= 0) v[f] = c.v[f]; });
+    if (Array.isArray(c.u)) c.u.forEach(function (x) { if (typeof x === 'string' && /^[a-z]+\.v1:[a-z]+$/.test(x) && u.indexOf(x) < 0 && u.length < 60) u.push(x); });
+    return { n: CUSTOS.indexOf(c.n) >= 0 ? c.n : 0, aq: c.aq ? 1 : 0, c: int(c.c), k: int(c.k), nv: int(c.nv), v: v, x: int(c.x, 1e9), u: u, q: /^\d{4}-\d\d-\d\d$/.test(c.q) ? c.q : '', qa: c.qa ? 1 : 0 }; }
+  var fichaDe = function (p, k) { return p.g[k] ? profs(k).filter(function (q) { return String(q.id) === p.g[k]; })[0] || null : null; };
+  /* atividades diferentes já terminadas num jogo: repetir a mesma não aumenta o número */
+  function feitas(q, f) { if (!q) return 0;
+    if (f === 'trilha.html') return Object.keys(q.pos || {}).reduce(function (t, c) { var n = int(q.pos[c]); return t + n - Math.floor(n / 7) - (n % 7 > 3 ? 1 : 0); }, 0);   /* o baú (4º de cada 7) não é lição */
+    var r = f === 'caravana.html' ? q.stars : q.prog; return Object.keys(r || {}).filter(function (i) { var x = r[i]; return typeof x === 'number' ? x > 0 : !!x && (x.stars > 0 || x.done === true); }).length; }
+  var ligado = function (p) { return TEM3D && !!p && !!p.ch && (p.ch.n > 0 || p.ch.aq > 0); };
+  /* a história está aberta? k: jogo, id: história ou mundo, q: ficha da criança nesse jogo */
+  function abertaP(p, k, id, q) { if (!TEM3D || !p || !p.ch || !p.ch.n || (FECHA[k] || []).indexOf(id) < 0 || p.ch.u.indexOf(k + ':' + id) >= 0) return true; q = q || fichaDe(p, k); if (!q) return false;
+    if (k === BL) { var c = (q.caps || q.prog || {})[id] || {}; return !!(c.done || c.stars > 0 || c.ck > 0); }
+    return [q.prog, q.meio].some(function (o) { return Object.keys(o || {}).some(function (x) { return x.indexOf(id + '-') === 0 && o[x]; }); }); }
+  var fechadas = function (p, k) { var q = fichaDe(p, k); return FECHA[k].filter(function (id) { return !abertaP(p, k, id, q); }).length; };
+  var restam = function (p) { return p.ch && p.ch.n ? fechadas(p, BL) + fechadas(p, 'jesusblox.v1') : 0; };
+  /* olha o que a criança terminou desde a última vez e soma nas chaves; devolve o jogador atualizado */
+  function confereCh(id) { var d = load(), p = d.players.filter(function (x) { return x.id === id; })[0]; if (!ligado(p)) return p || null;
+    var c = p.ch, antes = JSON.stringify(c), h = ((read(USO) || {})[day()] || {})[id] || {}, seg = 0, nova = 0, tri = fichaDe(p, 'trilha.v1'), xp = tri ? int(tri.xp, 1e9) : 0, fez = false;
+    Object.keys(SABER).forEach(function (f) { seg += +h[f] || 0; var t = feitas(fichaDe(p, GAMES[f].k), f), a = c.v[f]; if (typeof a !== 'number') c.v[f] = t; else if (t > a) { nova += Math.min(t - a, SALTO); c.v[f] = t; } });   /* nunca diminui: no app o progresso guardado pode chegar um instante depois */
+    if (xp > c.x) { fez = true; c.x = xp; }
+    if (c.aq && c.q !== day() && (seg >= AQ_SEG || seg > 0 && (nova > 0 || fez))) { c.q = day(); c.qa = 1; }
+    if (c.n && nova) { var r = restam(p) - c.k; c.c += nova; while (r > 0 && c.c >= c.n) { c.c -= c.n; c.k++; c.nv++; r--; } if (r <= 0) c.c = 0; }
+    if (JSON.stringify(c) !== antes) save(d); return p; }
+  var frio = function (p) { return ligado(p) && p.ch.aq > 0 && p.ch.q !== day(); };
+  /* um adulto liga, muda ou desliga; o que já estava feito antes de ligar não conta */
+  function ligaCh(id, n, aq) { var d = load(), p = d.players.filter(function (x) { return x.id === id; })[0]; if (!p) return; var novo = !ligado(p), c = p.ch = leCh(p.ch || {}); c.n = CUSTOS.indexOf(+n) >= 0 ? +n : 0; c.aq = aq ? 1 : 0;
+    if (novo) { Object.keys(SABER).forEach(function (f) { c.v[f] = Math.max(c.v[f] || 0, feitas(fichaDe(p, GAMES[f].k), f)); }); var t = fichaDe(p, 'trilha.v1'); c.x = Math.max(c.x, t ? int(t.xp, 1e9) : 0); }
+    save(d); }
+  function usaCh(id, k, hist) { var d = load(), p = d.players.filter(function (x) { return x.id === id; })[0]; if (!p || !p.ch || p.ch.k < 1 || (FECHA[k] || []).indexOf(hist) < 0) return false; p.ch.k--; p.ch.nv = 0; if (p.ch.u.indexOf(k + ':' + hist) < 0) p.ch.u.push(k + ':' + hist); return save(d); }
+
+  var CHAVE = '<svg class="fm-chv" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-38 32 32)"><rect x="27.500" y="28" width="9" height="33" rx="3" fill="#E0A014"/><path d="M36 45h10v7H36zM36 54h7v6h-7z" fill="#E0A014"/><circle cx="32" cy="18" r="15" fill="#F6C02F"/><circle cx="32" cy="18" r="6.500" fill="#FFF9EE"/><path d="M22 13q4 -7 11 -7" stroke="#FFE9A6" stroke-width="3.500" fill="none" stroke-linecap="round"/></g></svg>';
+  var SOL = '<svg class="fm-chv" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#F2A01E" stroke-width="5" stroke-linecap="round"><path d="M32 5v7M32 52v7M5 32h7M52 32h7M13 13l5 5M46 46l5 5M13 51l5 -5M46 18l5 -5"/></g><circle cx="32" cy="32" r="14" fill="#FFCB3D"/></svg>';
+  var sair = function () { return BLK ? (/[?&]mute=1\b/.test(location.search) ? '?mute=1' : '') : location.search; };
+  var falaCh = function (t) { if (/[?&]mute=1\b/.test(location.search) || !('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'pt-BR'; speechSynthesis.speak(u); } catch (e) {} };
+  /* três atividades: a Trilha e as duas menos jogadas nos últimos dias */
+  function sugere(p) { var u = read(USO) || {}, peso = function (f) { return Object.keys(u).reduce(function (t, x) { return t + (+((u[x] || {})[p.id] || {})[f] || 0); }, 0); };
+    return ['trilha.html'].concat(Object.keys(SABER).filter(function (f) { return f !== 'trilha.html' && !(f === 'blockly/index.html' && p.age < 7); }).map(function (f) { return [peso(f), f]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 2).map(function (x) { return x[1]; })); }
+  var opcoes = function (p) { return '<div class="fm-ats">' + sugere(p).map(function (f) { return '<a class="fm-at" href="' + esc(f + sair()) + '"><b>' + SABER[f] + '</b><small>' + GAMES[f].n + '</small></a>'; }).join('') + '</div>'; };
+  var conta3 = function (c) { var s = '', i; for (i = 0; i < c.n; i++) s += '<i' + (i < c.c ? ' class="ok"' : '') + '></i>'; return '<div class="fm-pts" role="img" aria-label="' + c.c + ' de ' + c.n + ' atividades">' + s + '</div>'; };
+  var faltam = function (c) { var f = Math.max(1, c.n - c.c); return f === 1 ? 'Falta <b>1 atividade</b> para a sua chave.' : 'Faltam <b>' + f + ' atividades</b> para a sua chave.'; };
+  function winCh(html, nome, acoes) { var o = win(html, nome); o.classList.add('fm-ch'); var fecha = function () { removeEventListener('keydown', tecla, true); o.remove(); };
+    var tecla = function (e) { if (!document.body.contains(o)) return removeEventListener('keydown', tecla, true); if (e.target.closest && e.target.closest('.fm-ov')) return; e.stopImmediatePropagation(); if (e.key !== 'Tab') e.preventDefault(); }; addEventListener('keydown', tecla, true);
+    o.addEventListener('click', function (e) { var b = e.target.closest('[data-x]'); if (!b) return; e.preventDefault(); fecha(); var f = acoes[b.getAttribute('data-x')]; if (f) f(); }); try { o.querySelector('.go,.fm-at').focus(); } catch (e) {} return o; }
+  /* dentro do jogo 3D: tocou numa história fechada */
+  function pedeCh(k, gid, hist, nome, op) { var d = load(), p = d.players.filter(function (x) { return x.g[k] === String(gid); })[0], mundo = k !== BL; if (!p) return op.abriu(); p = confereCh(p.id); if (abertaP(p, k, hist)) return op.abriu(); var c = p.ch, t;
+    if (c.k > 0) { t = mundo ? 'Você tem uma chave! Quer abrir este mundo?' : 'Você tem uma chave! Quer abrir esta história?';
+      winCh('<h2>' + CHAVE + ' ' + esc(nome) + '</h2><p>' + t + '</p><p class="fm-peq">' + (mundo ? 'O mundo fica aberto' : 'A história fica aberta') + ' para sempre.' + (c.k > 1 ? ' Você tem ' + c.k + ' chaves.' : '') + '</p><div class="fm-row"><button class="fm-b" data-x="0">Agora não</button><button class="fm-b go" data-x="1">Abrir</button></div>', nome, { 0: op.voltou, 1: function () { usaCh(p.id, k, hist) ? op.abriu() : op.voltou && op.voltou(); } }); }
+    else { t = mundo ? 'Este mundo abre com uma chave. Aprenda alguma coisa nova para ganhar a sua!' : 'Esta história abre com uma chave. Aprenda alguma coisa nova para ganhar a sua!';
+      winCh('<h2>' + CHAVE + ' ' + esc(nome) + '</h2><p>' + t + '</p>' + conta3(c) + '<p>' + faltam(c) + '</p>' + opcoes(p) + '<div class="fm-row"><button class="fm-b" data-x="0">Voltar</button></div>', nome, { 0: op.voltou }); }
+    if (!op.quieto) falaCh(t); }
+
   /* ---------- senha dos pais: 4 números, só neste aparelho (não entra na cópia do progresso) ---------- */
   var mistura = function (sal, t) { var h = 2166136261, x = sal + ':' + t, i, j; for (j = 0; j < 500; j++) for (i = 0; i < x.length; i++) { h ^= x.charCodeAt(i) + j; h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
   var lePin = function () { var o = read(PIN); return o && typeof o.h === 'string' && typeof o.s === 'string' ? o : null; };
@@ -202,6 +262,10 @@
     + '.fm-card input.fm-pin{-webkit-text-security:disc;letter-spacing:8px;max-width:170px}.fm-link{font:800 16px Nunito,system-ui,sans-serif;background:none;border:0;color:#1F5F8B;text-decoration:underline;min-height:44px;padding:0;margin-right:auto;cursor:pointer}'
     + '.fm-avi{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:9998;pointer-events:none;box-sizing:border-box;max-width:92%;background:#FFF3C4;color:#3A2A1C;border:3px solid #D9761E;border-radius:18px;padding:8px 18px;font:800 18px/1.25 "Baloo 2",system-ui,sans-serif;text-align:center}'
     + '.fm-card .fm-err{color:#B3261E}.fm-card .fm-err:empty{display:none}'
+    + '.fm-chv{width:38px;height:38px;vertical-align:middle;flex:none}.fm-peq{font-size:15px;color:#6E5843}.fm-ats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-gap:8px}.fm-at{display:block;text-align:left;text-decoration:none;font:inherit;color:#3A2A1C;background:#fff;border:3px solid #E0A814;border-radius:18px;padding:9px 14px;min-height:62px;cursor:pointer}.fm-at b{display:block;font:800 19px/1.15 "Baloo 2",system-ui,sans-serif}.fm-at small{font-size:14px;color:#6E5843}.fm-at:focus,.fm-ch .fm-b:focus{outline:4px solid #1F6B9C;outline-offset:2px}'
+    + '.fm-pts i{display:inline-block;width:30px;height:30px;border-radius:50%;border:3px solid #D9C3A0;background:#fff;margin-right:8px}.fm-pts i.ok{background:#F6C02F;border-color:#C98A0C}.fm-festa{text-align:center}.fm-festa svg{width:120px;height:120px;animation:fm-chv .8s cubic-bezier(.2,1.5,.4,1)}@keyframes fm-chv{from{transform:scale(.2) rotate(-90deg)}}@media(prefers-reduced-motion:reduce){.fm-festa svg{animation:none}}'
+    + '.fm-avi svg{width:28px;height:28px}#familia .fm-cv{padding:2px 14px 2px 8px;background:#FFF6DA;border-color:#E0A814}#familia .fm-cv svg{width:30px;height:30px}#familia .fm-cv.tem{background:#BFF0B0;border-color:#4F9A3A}'
+    + '@media(max-height:480px){.fm-ch .fm-card{padding:10px 16px}.fm-at{padding:5px 12px;min-height:50px}.fm-at b{font-size:17px}.fm-festa svg{width:84px;height:84px}.fm-pts i{width:22px;height:22px}}'
     + '@media(max-height:480px){.fm-card{gap:6px;padding:12px 18px;width:min(720px,100%)}.fm-card h2{font-size:22px}.fm-pick button{height:44px;min-width:44px;font-size:19px}}';
   function css() { if (document.getElementById('fm-css')) return; var s = document.createElement('style'); s.id = 'fm-css'; s.textContent = CSS; document.head.appendChild(s); }
   function win(html, label) { css(); var o = document.createElement('div'); o.className = 'fm-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', label); o.innerHTML = '<div class="fm-card">' + html + '</div>'; document.body.appendChild(o);
@@ -264,14 +328,14 @@
     if (matchMedia('(hover: hover)').matches) o.querySelector('#fm-n').focus(); }
 
   /* ---------- dentro de um jogo ---------- */
-  function noJogo(file) { var k = GAMES[file].k, d = load(), p = cur(d), gid = p ? ensure(d, p, k) : null; window.Familia.aqui = gid;
+  function noJogo(file) { var k = GAMES[file].k, d = load(), p = cur(d), gid = p ? ensure(d, p, k) : null; window.Familia.aqui = gid; var em3d = file === 'blocos.html' || file === 'jesusblox.html', manda = function (w) { if (em3d && w && frio(confereCh(w.id))) { location.replace(MENU + location.search); return true; } }; if (manda(p)) return;
     addEventListener('load', function () {
       var aberto = null, jafoi = over(d, p);
       if (gid && !jafoi) { var n = 0, t = setInterval(function () { var b = Array.prototype.filter.call(document.querySelectorAll('[data-act="pick"],[data-act="pickProfile"]'), function (x) { return x.getAttribute('data-id') === gid; })[0];
         if (b && b.getClientRects().length) { clearInterval(t); b.click(); } else if (++n > (file === 'jesusblox.html' ? 400 : file === 'blocos.html' ? 200 : 15)) clearInterval(t); }, 100); }
       /* trocar de jogador dentro do jogo vale também para o menu */
       document.addEventListener('click', function (e) { if (!e.isTrusted || !e.target.closest || !e.target.closest('[data-act="pick"],[data-act="pickProfile"]')) return;
-        setTimeout(function () { var f = load(), db = read(k), w = db && f.players.filter(function (x) { return x.g[k] && x.g[k] === String(db.cur); })[0]; if (w && w.id !== f.cur) { f.cur = w.id; save(f); } }, 300); }, true);
+        setTimeout(function () { var f = load(), db = read(k), w = db && f.players.filter(function (x) { return x.g[k] && x.g[k] === String(db.cur); })[0]; if (w && w.id !== f.cur) { f.cur = w.id; save(f); manda(w); } }, 300); }, true);
       var last = Date.now(), touch = function () { last = Date.now(); };
       ['pointerdown', 'pointermove', 'keydown'].forEach(function (e) { addEventListener(e, touch, { capture: true, passive: true }); });
       /* no Programar cada fase é uma página: ao sair, soma os segundos que faltavam para a próxima contagem */
@@ -288,21 +352,42 @@
     }); }
 
   /* ---------- no menu ---------- */
+  /* no menu: o aquecimento antes dos jogos 3D, a contagem e a festa da chave */
+  function aqueceWin(p) { var t = 'Primeiro, o aquecimento do dia! Faça uma atividade, e os dois jogos de aventura abrem para você.'; winCh('<h2>' + SOL + ' Aquecimento do dia</h2><p>' + t + '</p>' + opcoes(p) + '<div class="fm-row"><button class="fm-b" data-x="0">Voltar</button></div>', 'Aquecimento do dia', {}); falaCh(t); }
+  var vai3d = function (p) { return ['blocos.html', 'jesusblox.html'].filter(function (f) { return fechadas(p, GAMES[f].k) > 0 && document.querySelector('.game[data-href="' + f + '"]'); }); };
+  var irPara = function (f) { return function () { var a = document.querySelector('.game[data-href="' + f + '"]'); if (a) a.click(); }; };
+  function chavesWin(p, festa) { var c = p.ch, L = vai3d(p), t = festa ? 'Você ganhou uma chave! Escolha uma história nova para abrir.' : c.k ? 'Você tem ' + (c.k === 1 ? '1 chave' : c.k + ' chaves') + '. Escolha uma história nova para abrir.' : 'Aprenda coisas novas para ganhar chaves e abrir histórias.', ac = {}; L.forEach(function (f) { ac[f] = irPara(f); });
+    winCh('<h2>' + (festa ? '' : CHAVE) + ' ' + (festa ? 'Você ganhou uma chave!' : 'Suas chaves') + '</h2>' + (festa ? '<div class="fm-festa">' + CHAVE + '</div><p>Escolha uma história nova para abrir.</p>' : '<p>' + t + '</p>')
+      + (c.k ? '<div class="fm-ats">' + L.map(function (f) { return '<button class="fm-at" data-x="' + f + '"><b>' + GAMES[f].n + '</b><small>Abrir com a chave</small></button>'; }).join('') + '</div>' : conta3(c) + '<p>' + faltam(c) + '</p>' + opcoes(p)) + '<div class="fm-row"><button class="fm-b" data-x="0">' + (c.k ? 'Depois' : 'Voltar') + '</button></div>', 'Suas chaves', ac); falaCh(c.k && !festa ? 'Escolha uma história nova para abrir.' : t); }
+  function fichaMenu(d) { var p = cur(d); if (!ligado(p)) return ''; if (frio(p)) return '<button class="fm-p fm-cv" data-ch="1">' + SOL + 'Aquecimento</button>'; if (!restam(p)) return ''; var c = p.ch;
+    return '<button class="fm-p fm-cv' + (c.k ? ' tem' : '') + '" data-ch="1" aria-label="Suas chaves: ' + c.k + '. ' + c.c + ' de ' + c.n + ' atividades para a próxima.">' + CHAVE + (c.k ? '<b>' + c.k + '</b>' : c.c + ' de ' + c.n) + '</button>'; }
+  function festeja() { var d = load(), p = cur(d); if (!ligado(p) || over(d, p) || document.hidden || document.querySelector('.fm-ov,.ms-ov')) return; var c = p.ch;
+    if (c.qa) { c.qa = 0; save(d); var t = 'Aquecimento feito! Os jogos de aventura estão abertos.', o = document.createElement('div'); o.className = 'fm-avi'; o.setAttribute('role', 'status'); o.innerHTML = SOL + ' ' + t; document.body.appendChild(o); setTimeout(function () { o.remove(); }, 6000); if (!c.nv) falaCh(t); }
+    if (c.nv && c.k && vai3d(p).length) { c.nv = 0; save(d); chavesWin(p, true); } }
   function noMenu() { var box = document.getElementById('familia'); if (!box) return; css(); var antes = '';
     var draw = function () { var d = load(); antes = JSON.stringify(d.players) + d.cur;
-      box.innerHTML = '<span class="fm-t">' + (d.players.length ? 'Quem vai brincar?' : 'Crie o seu jogador:') + '</span>' + d.players.map(function (p) { return '<button class="fm-p' + (p.id === d.cur ? ' on' : '') + '" data-p="' + esc(p.id) + '" aria-pressed="' + (p.id === d.cur) + '"><i aria-hidden="true">' + p.av + '</i>' + esc(p.name) + '</button>'; }).join('') + (d.players.length < MAX ? '<button class="fm-p add" data-p="+" aria-label="Novo jogador">＋' + (d.players.length ? '' : ' Novo jogador') + '</button>' : ''); };
-    draw();
-    box.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; var id = b.getAttribute('data-p'); if (id === '+') return novo(draw); var d = load(); if (!d.players.some(function (p) { return p.id === id; })) { draw(); return; } d.cur = id; save(d); draw(); });
+      box.innerHTML = '<span class="fm-t">' + (d.players.length ? 'Quem vai brincar?' : 'Crie o seu jogador:') + '</span>' + d.players.map(function (p) { return '<button class="fm-p' + (p.id === d.cur ? ' on' : '') + '" data-p="' + esc(p.id) + '" aria-pressed="' + (p.id === d.cur) + '"><i aria-hidden="true">' + p.av + '</i>' + esc(p.name) + '</button>'; }).join('') + (d.players.length < MAX ? '<button class="fm-p add" data-p="+" aria-label="Novo jogador">＋' + (d.players.length ? '' : ' Novo jogador') + '</button>' : '') + fichaMenu(d); };
+    var olha = function () { var d = load(); if (d.cur) confereCh(d.cur); };
+    olha(); draw();
+    box.addEventListener('click', function (e) { if (e.target.closest('[data-ch]')) { var q = cur(load()); if (ligado(q)) frio(q) ? aqueceWin(q) : chavesWin(q); return; } var b = e.target.closest('[data-p]'); if (!b) return; var id = b.getAttribute('data-p'); if (id === '+') return novo(draw); var d = load(); if (!d.players.some(function (p) { return p.id === id; })) { draw(); return; } d.cur = id; save(d); olha(); draw(); });
     document.querySelector('.games').addEventListener('click', function (e) { var a = e.target.closest('a.game'); if (!a) return; var d = load(), p = cur(d);
       if (over(d, p)) { e.preventDefault(); descanso(p); return; }
+      if (p && (a.getAttribute('data-href') === 'blocos.html' || a.getAttribute('data-href') === 'jesusblox.html') && frio(p = confereCh(p.id))) { e.preventDefault(); aqueceWin(p); return; }
       if (!p) { e.preventDefault(); if (d.players.length === 1) { d.cur = d.players[0].id; save(d); location.href = a.href; } else if (!d.players.length) novo(function () { location.href = a.href; }); else { box.classList.remove('fm-pisca'); void box.offsetWidth; box.classList.add('fm-pisca'); box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } } });
     /* no app, o progresso guardado pode chegar um instante depois da página */
     var n = 0, t = setInterval(function () { var d = load(); if (JSON.stringify(d.players.map(function (p) { return p.name; })) !== JSON.stringify(JSON.parse(antes.slice(0, antes.lastIndexOf(']') + 1)).map(function (p) { return p.name; }))) draw(); if (++n > 8) clearInterval(t); }, 400);
+    var ficha = function () { olha(); var a = fichaMenu(load()), b = box.querySelector('[data-ch]'); if (!!a !== !!b || a && b.outerHTML.replace(/<svg.*?<\/svg>/, '') !== a.replace(/<svg.*?<\/svg>/, '')) draw(); };
+    var m = 0, fs = setInterval(function () { if (m++ < 6) ficha(); festeja(); if (m > 40) clearInterval(fs); }, 1300);   /* a festa espera a Missão do dia fechar */
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { ficha(); setTimeout(festeja, 600); } });
   }
   /* voltou pelo botão do navegador: a página congelada teria o progresso velho e salvaria por cima */
   addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
-  window.Familia = { load: load, save: save, cur: cur, ensure: ensure, add: addPlayer, edit: editPlayer, remove: removePlayer, gate: gate, secs: secs, day: day, uso: function () { return read(USO) || {}; }, profs: profs, GAMES: GAMES, esc: esc, novo: novo, over: over, falta: falta, limDe: limDe, todos: todos, more: mais, LIMS: LIMS, TOTS: TOTS, temSenha: function () { return !!lePin(); }, poeSenha: poePin, tiraSenha: tiraPin, MAX: MAX };
+  window.Familia = { load: load, save: save, cur: cur, ensure: ensure, add: addPlayer, edit: editPlayer, remove: removePlayer, gate: gate, secs: secs, day: day, uso: function () { return read(USO) || {}; }, profs: profs, GAMES: GAMES, esc: esc, novo: novo, over: over, falta: falta, limDe: limDe, todos: todos, more: mais, LIMS: LIMS, TOTS: TOTS, temSenha: function () { return !!lePin(); }, poeSenha: poePin, tiraSenha: tiraPin, MAX: MAX,
+    CUSTOS: CUSTOS, TEM3D: TEM3D, ligaChaves: ligaCh, confereChaves: confereCh, restam: restam, pedeChave: pedeCh,
+    /* para os jogos 3D: a história está aberta para a criança gid? q é a ficha dela em memória */
+    aberta: function (k, gid, id, q) { return abertaP(load().players.filter(function (x) { return x.g[k] === String(gid); })[0], k, id, q); },
+    comChaves: function (k, gid) { var p = load().players.filter(function (x) { return x.g[k] === String(gid); })[0]; return TEM3D && p && p.ch && p.ch.n ? { k: p.ch.k } : null; } };
   var file = BLK ? 'blockly/index.html' : location.pathname.split('/').pop() || 'index.html';
   if (BLK || !GAMES[file]) migraProg();
   if (GAMES[file]) noJogo(file);
