@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=e566a40c"></script>
+<script src="antigo.js?v=36537d49"></script>
 
-<script src="familia.js?v=e566a40c"></script>
+<script src="familia.js?v=36537d49"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=e566a40c">
+<link rel="stylesheet" href="fonts/fonts.css?v=36537d49">
 <style>
 
 :root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #3C960A; --okd: #2A6E04; --bad: #E03535; --badd: #A92626; --gold: #FFC800; --paper: #FFFDF6; --blue: #1283C4; --blued: #0C6394; }
@@ -1427,10 +1427,12 @@ function next() { $('#lbody').classList.remove('errou'); torce('happy'); hdr(); 
   if (ex.t === 'num') h += `<div class="answer" id="ans" aria-live="polite">?</div><div class="keypad">${KEYS}</div>`;
   if (ex.t === 'pairs') { const L1 = shuffle(ex.ws), R1 = shuffle(ex.ws); h += `<div class="pairs"><div class="col">${L1.map(w => `<button class="opt txt" data-pl="${esc(w[0])}">${esc(w[0])}</button>`).join('')}</div><div class="col">${R1.map(w => `<button class="opt" data-pr="${esc(w[0])}"><span class="em">${w[2]}</span></button>`).join('')}</div></div>`; }
   if (ex.t === 'build') h += `<div class="mascot">${tito()}<div class="bub${ex.vis && !/[a-z]/i.test(ex.vis.replace(/<[^>]*>/g, "")) ? " fig" : ""}">${ex.srcL === 'en' ? `<button class="spk ib" data-say="${esc(ex.src)}" aria-label="Ouvir" style="display:inline-grid;width:36px;height:36px;font-size:16px;vertical-align:middle">🔊</button> ` : ''}${esc(ex.vis || ex.src)}</div>${dica}</div><div class="line" id="line"></div><div class="bank">${ex.bank.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div>`;
-  b.innerHTML = h; b.scrollTop = 0; $('#chk').onclick = check; bind(ex); sayEx(ex); }
+  b.innerHTML = h; cabe(b); b.scrollTop = 0; $('#chk').onclick = check; bind(ex); sayEx(ex); }
 const ABC = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((l, i) => `<div>${[...l].map(x => `<button data-l="${x}">${x}</button>`).join('')}${i === 2 ? '<button data-l="del" class="del" aria-label="Apagar">⌫</button>' : ''}</div>`).join('');
 let TYPE = null;   /* teclado de verdade, quando houver */
 document.addEventListener('keydown', e => { if (!TYPE || e.metaKey || e.ctrlKey || e.altKey || !$('#scr-lesson').classList.contains('on') || $('#modal').classList.contains('on')) return; if (/^[a-z]$/i.test(e.key)) TYPE(e.key.toLowerCase()); else if (e.key === 'Backspace') TYPE('del'); else if (e.key === 'Enter' && !$('#chk').disabled) { e.preventDefault(); check(); } });
+/* palavra comprida: a letra diminui até as respostas caberem na caixa */
+function cabe(b) { const g = b.querySelector('.opts'); if (!g) return; const os = [].slice.call(g.children); let f = parseFloat(getComputedStyle(os[0]).fontSize); while (f > 13 && (g.scrollWidth > g.clientWidth + 1 || os.some(o => o.scrollWidth > o.clientWidth + 1))) { f -= 1; os.forEach(o => o.style.fontSize = f + 'px'); } }
 function bind(ex) { TYPE = null; const b = $('#lbody'), chk = $('#chk');
   if (ex.t === 'pick') b.querySelectorAll('.opt').forEach(el => el.onclick = () => { b.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); const o = ex.opts[+el.dataset.o]; L.val = o.v; chk.disabled = false; SFX.tap(); if (o.en) speak([S(o.en, 'en')]); else if (o.pt) speak([S(o.pt)]); });
   if (ex.t === 'num') { let v = ''; b.querySelectorAll('[data-k]').forEach(el => el.onclick = () => { const k = el.dataset.k; v = k === 'del' ? v.slice(0, -1) : (v + k).slice(0, 3); $('#ans').textContent = v || '?'; L.val = v === '' ? null : +v; chk.disabled = v === ''; SFX.tap(); }); }
