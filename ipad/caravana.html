@@ -4,15 +4,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".cards", "> :nth-child(12):last-child", "tem-1"], [".platform", "> :nth-child(13)", "tem-2"], [".mbox", ".raios", "tem-3"]]</script>
-<script src="antigo.js?v=b20f374a"></script>
+<script src="antigo.js?v=cde24d17"></script>
 
-<script src="familia.js?v=b20f374a"></script>
+<script src="familia.js?v=cde24d17"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Caravana dos Bichinhos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="fonts/fonts.css?v=b20f374a">
+<link rel="stylesheet" href="fonts/fonts.css?v=cde24d17">
 <style>
 
 :root {
@@ -504,14 +504,15 @@ const unkey = k => k.split('').map(Number);
 const totStars = q => Object.values(q.stars).reduce((a, b) => a + b, 0);
 
 // ---------- som (desligado com ?mute=1) ----------
-let AC = null;
+let AC = null, SAI = null;
 function tone(f, d, type = 'sine', v = .12, delay = 0) {
   if (MUTE || !DB.snd) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume();
     const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
     o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
-    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02);
+    if (!SAI) { SAI = AC.createGain(); SAI.gain.value = 2.4; const c = AC.createDynamicsCompressor(); SAI.connect(c); c.connect(AC.destination); } /* mesma altura dos outros jogos */
+    o.connect(g).connect(SAI); o.start(t); o.stop(t + d + .02);
   } catch (e) { }
 }
 const SFX = {
