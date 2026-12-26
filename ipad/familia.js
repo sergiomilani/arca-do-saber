@@ -36,9 +36,11 @@
   if (/\/blockly\/[^/]*$/.test(location.pathname)) { JOGO = 'programar'; PASTA = '../voz/'; }
   if (!JOGO || /[?&]mute=1\b/.test(location.search) || !(window.AudioContext || window.webkitAudioContext)) { JOGO = null; return; }
   var ONDE = {}, PAC = {}, fila = [], atual = null, vez = 0, ac = null, para = S.cancel.bind(S), indice = null;
-  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=cde24d17'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
+  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=e566a40c'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
   window.vozPacote = function (n, d) { if (PAC[n]) PAC[n].d = d; };
-  window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); }); };
+  window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); var z = semMarca(t); if (z !== t) (ONDE[z] = ONDE[z] || []).push([j + '-' + k, i]); }); };
+  /* alguns jogos tiram aspas e figuras antes de falar: a gravação é achada dos dois jeitos */
+  var semMarca = function (t) { return t.replace(/[“”"]/g, '').replace(/[\u21a9\u21aa\u231a-\u23ff\u2600-\u27bf]/g, '').replace(/\s+/g, ' ').trim(); };
   var limite = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); };
   var som = function () { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch (e) {} return ac; };
   var ultimo = '';
@@ -54,6 +56,7 @@
     return t; };
   var acha = function (u) { var t = ajeita(u.text); if (/^en/i.test(u.lang || '')) { var l = u.rate < .6 ? 'en-lento|' : 'en|'; return ONDE[l + t] ? [l + t] : ONDE['en|' + t] ? ['en|' + t] : null; }
     if (!/^pt/i.test(u.lang || 'pt')) return null; if (ONDE[t]) return [t]; var s = window.vozSemNome(t, nomeAtual().replace(/\s+/g, ' ').trim()); if (ONDE[s]) return [s]; return JOGO === 'biblia' || JOGO === 'blocos' ? null : pedacos(t) || pedacos(s); };
+  window.vozTem = function (t, l) { return !!acha({ text: t, lang: l === 'en' ? 'en-US' : 'pt-BR', rate: 1 }); };   /* para os testes */
   var abre = function (k) { var L = ONDE[k], o = L.filter(function (x) { return x[0] === ultimo; })[0] || L[0]; if (!/-comum$/.test(o[0])) ultimo = o[0];
     return limite(carrega(o[0]), 2500).then(function (d) { if (!d || !d[o[1]] || !som()) return null; var b = atob(d[o[1]]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
       return limite(new Promise(function (ok) { ac.decodeAudioData(a.buffer, ok, function () { ok(null); }); }), 2500); }); };

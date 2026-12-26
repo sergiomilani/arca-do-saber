@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=cde24d17"></script>
+<script src="antigo.js?v=e566a40c"></script>
 
-<script src="familia.js?v=cde24d17"></script>
+<script src="familia.js?v=e566a40c"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=cde24d17">
+<link rel="stylesheet" href="fonts/fonts.css?v=e566a40c">
 <style>
 
 :root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #3C960A; --okd: #2A6E04; --bad: #E03535; --badd: #A92626; --gold: #FFC800; --paper: #FFFDF6; --blue: #1283C4; --blued: #0C6394; }
@@ -255,6 +255,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
  @media (max-height: 520px) and (orientation: landscape) { .lbody.tem-1 { grid-template-columns: minmax(0, 1fr) auto minmax(150px, 200px); gap: 8px 12px; } .lbody.tem-1 .ins { grid-column: auto; font-size: 17px; } .lbody.tem-1 .answer { min-width: 0; width: 100%; } .lbody.tem-1 .dica { grid-column: 1 / -1; justify-self: center; } }
 @media (max-height: 520px) and (orientation: landscape) and (max-width: 740px) { .lbody.tem-1 { grid-template-columns: minmax(0, 1fr) auto 150px; gap: 6px 8px; } .lbody.tem-1 .ins { font-size: 14px; line-height: 1.15; } .qv.ty button { width: 54px !important; } .abc { gap: 4px; } .abc button { height: 41px; } .lbody .tile { font-size: 16px; padding: 5px 9px; min-height: 40px; height: auto; } .lbody .bank { gap: 6px; } .lbody .line { min-height: 46px; padding: 2px 0; } .lbody .mascot { margin: 0; } #lbody { padding-top: 6px; padding-bottom: 7px; gap: 6px; } #lbody.errou .opt.txt { font-size: 14px; line-height: 1.12; min-height: 40px; } #lbody.errou .ins { font-size: 16px; line-height: 1.15; } }
 @media (max-width: 520px) { .fb { grid-template-columns: auto 1fr; } .fb .tito { width: 46px; } .fb .btn { min-width: 120px; grid-column: 1 / -1; width: 100%; } .palco { padding: 6px 8px 10px; } }
+ @media (min-width: 900px) and (min-height: 521px) and (max-height: 640px) and (orientation: landscape) { .lbody .opts:not(.larga):not(.three):has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); } .lbody { padding: 9px 20px 12px; gap: 8px; } .lbody .opt { min-height: 78px; } }
  @media (max-height: 520px) and (orientation: landscape) { #scr-done { flex-wrap: nowrap; padding: 8px 16px; } #scr-done .podio { flex: none; } #scr-done .fimc { min-width: 0; } } @media (max-height: 520px) and (orientation: landscape) and (max-width: 740px) { #scr-done .podio { width: 88px; } #scr-done .cards { gap: 6px; flex-wrap: nowrap; } #scr-done .sc { min-width: 0; flex: 1 1 0%; } #scr-done h2 { font-size: 18px; } }
  .fx10 > * + * { margin-left: 10px; } #scr-game, #modal { height: 100%; box-sizing: border-box; }</style>
 </head>
@@ -1049,7 +1050,7 @@ const VI = [
     [1, 'Você derrubou o suco na mesa. O que é melhor fazer?', '🗣️ Contar e ajudar a limpar', ['🙈 Se esconder', '🐶 Culpar o cachorro', '🤐 Fingir que não viu'], 'Contar logo é mais fácil, e limpar junto resolve o problema.', 'Efésios 4:25'],
     [1, 'Você achou um brinquedo no parque. O que é certo?', '🔎 Procurar o dono', ['🎒 Levar para casa', '🙈 Esconder', '🗑️ Jogar fora'], 'Outra criança pode estar triste, procurando o brinquedo.', 'Êxodo 20:15'],
     [1, 'O caixa da padaria deu dinheiro a mais no troco. O que fazer?', '💰 Devolver', ['🍬 Comprar bala', '🤐 Ficar quieto', '🏃 Sair correndo'], 'O dinheiro não é seu, e pode fazer falta para o caixa.', 'Levítico 19:11'],
-    [1, 'No jogo, ninguém viu que você pulou uma casa a mais. O que fazer?', '↩️ Voltar a casa', ['🤫 Ficar quieto', '😂 Rir escondido', '🎲 Pular mais uma'], 'Ganhar só é gostoso quando o jogo é justo.', 'Provérbios 11:1'],
+    [1, 'No jogo, ninguém viu que você pulou uma casa a mais. O que fazer?', '↩️ Voltar uma casa', ['🤫 Ficar quieto', '😂 Rir escondido', '🎲 Pular mais uma'], 'Ganhar só é gostoso quando o jogo é justo.', 'Provérbios 11:1'],
     [1, 'Você pegou um lápis emprestado. O que fazer depois de usar?', '✏️ Devolver', ['🎒 Guardar para você', '🗑️ Jogar fora', '🙈 Esconder'], 'Quem devolve o que pegou emprestado cuida do que é do outro.', 'Salmos 37:21'],
     [1, 'Você não fez a lição. O que dizer para a professora?', '🗣️ Eu não fiz', ['🐶 O cachorro comeu', '🤧 Eu estava doente', '👉 Foi meu irmão'], 'A professora pode ajudar quando sabe a verdade.', 'Provérbios 12:22'],
     [2, 'Seu amigo pede que você minta para ele não levar bronca. O que você responde?', 'Eu não minto, mas vou com você contar', ['Tudo bem, eu minto por você', 'Vou contar para todo mundo rindo', 'Não quero mais ser seu amigo'], 'Um bom amigo ajuda o outro a fazer o que é certo.', 'Provérbios 27:6'],

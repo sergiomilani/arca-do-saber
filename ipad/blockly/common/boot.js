@@ -68,18 +68,18 @@ if (location.host === 'blockly-games.appspot.com') {
   // Load the chosen language pack.
   var script = document.createElement('script');
   if (debug) {
-    script.src = 'generated/msg/' + lang + '.js?v=cde24d17';
+    script.src = 'generated/msg/' + lang + '.js?v=e566a40c';
   } else {
-    script.src = appName + '/generated/msg/' + lang + '.js?v=cde24d17';
+    script.src = appName + '/generated/msg/' + lang + '.js?v=e566a40c';
   }
   script.type = 'text/javascript';
   document.head.appendChild(script);
   // Load the code bundle for the chosen game.
   var script = document.createElement('script');
   if (debug) {
-    script.src = appName + '/generated/uncompressed.js?v=cde24d17';
+    script.src = appName + '/generated/uncompressed.js?v=e566a40c';
   } else {
-    script.src = appName + '/generated/compressed.js?v=cde24d17';
+    script.src = appName + '/generated/compressed.js?v=e566a40c';
   }
   script.type = 'text/javascript';
   document.head.appendChild(script);
