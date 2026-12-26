@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=36537d49"></script>
+<script src="antigo.js?v=13efd111"></script>
 
-<script src="familia.js?v=36537d49"></script>
+<script src="familia.js?v=13efd111"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=36537d49">
+<link rel="stylesheet" href="fonts/fonts.css?v=13efd111">
 <style>
 
 :root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #3C960A; --okd: #2A6E04; --bad: #E03535; --badd: #A92626; --gold: #FFC800; --paper: #FFFDF6; --blue: #1283C4; --blued: #0C6394; }
@@ -541,9 +541,10 @@ function genMat(u, k, test, only) { const p = P(), six = p.age <= 6, N = test ? 
         () => { const n = 11 + rnd(88); return numEx([S(`Quantas dezenas tem o número ${n}?`)], null, `<div class="qv"><span class="big" style="font-size:72px">${n}</span></div>`, Math.floor(n / 10), kp(), { dica: tens(Math.floor(n / 10), n % 10) }); }])(),
     () => six ? (Math.random() < .5 ? (() => { const a = 1 + rnd(5) + (NIV > 0 ? rnd(6) : 0); return numEx([S(`Qual é o dobro de ${a}?`)], null, plus(a, a), a * 2, false, conta2(a, a)); })()
         : (() => { const a = 1 + rnd(5) + (NIV > 0 ? rnd(6) : 0), o = { c: COLS[4], per: a, s: a > 5 ? 28 : 40 }; return numEx([S(`Qual é a metade de ${a * 2}?`)], null, qv(blocks(a * 2, o)), a, false, { qh: qv(blocks(a * 2, { ...o, num: 0, lin: 1 })) }); })())
-      : (() => { const a = 2 + rnd(L > 1 ? 4 : 3), b = pickR(L > 1 ? [2, 3, 4, 5, 10] : [2, 3, 5]); return numEx([S(`Quanto é ${a} × ${b}?`)], [S(`Quanto é ${a} vezes ${b}?`)], `<div class="qv">${blocks(a * b, { per: b, c: COLS[rnd(5)], s: b > 5 ? 18 : 26 })}</div>`, a * b, kp(), { dica: faixa(Array.from({ length: a - 1 }, (_, i) => b * (i + 1)).concat('❓'), ` +${b} `) }); })(),
+      : (() => { const gr = p.age >= 10 && NIV >= 0, a = 2 + rnd(gr ? (L > 1 ? 8 : 5) : L > 1 ? 4 : 3), b = pickR(gr ? (L > 1 ? [3, 4, 5, 6, 7, 8, 9, 10] : [3, 4, 5, 6]) : L > 1 ? [2, 3, 4, 5, 10] : [2, 3, 5]); return numEx([S(`Quanto é ${a} × ${b}?`)], [S(`Quanto é ${a} vezes ${b}?`)], a * b > 30 ? `<div class="qv"><span class="big" style="font-size:64px">${a} × ${b}</span></div>` : `<div class="qv">${blocks(a * b, { per: b, c: COLS[rnd(5)], s: b > 5 ? 18 : 26 })}</div>`, a * b, kp(), { dica: faixa(Array.from({ length: a - 1 }, (_, i) => b * (i + 1)).concat('❓'), ` +${b} `) }); })(),
     // 7. dividir / repartir
-    () => { const g = six ? pickR(NIV > 0 ? [2, 3, 4] : [2, 3]) : pickR(L > 1 ? [2, 3, 4, 5] : [2, 3]), each = 1 + rnd(six ? (NIV > 0 ? 5 : 3) : L > 1 ? 6 : 4), tot = g * each, thing = pickR(['diamantes', 'maçãs', 'blocos', 'biscoitos']);
+    () => { if (p.age >= 10 && NIV >= 0 && Math.random() < .7) { const g = pickR(L > 1 ? [3, 4, 5, 6, 7, 8, 9, 10] : [2, 3, 4, 5, 6]), each = 2 + rnd(L > 1 ? 8 : 5), tot = g * each; return numEx([S(`Quanto é ${tot} ÷ ${g}?`)], [S(`Quanto é ${tot} dividido por ${g}?`)], `<div class="qv"><span class="big" style="font-size:64px">${tot} ÷ ${g}</span></div>`, each, kp(), { dica: faixa([`${g} × ❓ = ${tot}`]) }); }
+      const g = six ? pickR(NIV > 0 ? [2, 3, 4] : [2, 3]) : pickR(L > 1 ? [2, 3, 4, 5] : [2, 3]), each = p.age >= 10 ? 2 + rnd(L > 1 ? 5 : 3) : 1 + rnd(six ? (NIV > 0 ? 5 : 3) : L > 1 ? 6 : 4), tot = g * each, thing = pickR(['diamantes', 'maçãs', 'blocos', 'biscoitos']);
       const o = { per: each, c: COLS[rnd(5)], s: tot > 20 ? 20 : 28 }, pic = qv(blocks(tot, o)), pn = blocks(tot, { ...o, num: 0, lin: 1 });
       return Math.random() < .5 || six ? numEx([S(`São ${tot} ${thing} para ${g} amigos. Cada um ganha ${thing === 'maçãs' ? 'quantas' : 'quantos'}, igualzinho?`)], null, pic, each, kp(), { qh: qv(pn) })
         : numEx([S(`Quanto é ${tot} ÷ ${g}?`)], [S(`Quanto é ${tot} dividido por ${g}?`)], `<div class="qv"><span class="big" style="font-size:64px">${tot} ÷ ${g}</span></div>`, each, kp(), { dica: pn }); },
@@ -553,9 +554,9 @@ function genMat(u, k, test, only) { const p = P(), six = p.age <= 6, N = test ? 
       const ans = hh(h, m), opts = new Set([ans]); while (opts.size < 4) opts.add(Math.random() < .5 ? hh(NIV > 0 ? (h + pickR([0, 10])) % 12 + 1 : 1 + rnd(12), m) : hh(h, pickR([0, 15, 30, 45])));
       return { t: 'pick', dica: '<span style="color:#1F6FC4">Azul: a hora</span><br><span style="color:#C2302F">Vermelho: os minutos</span><br>3 → 15 · 6 → 30 · 9 → 45', ins: [S('Que horas são?')], q: `<div class="qv">${clockSVG(h, m)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:30px">${v}</b>`, v, txt: true })), ans, show: ans }; },
     // 9. formas e frações
-    () => { if (six || Math.random() < .45) { const sh = pickR(SHAPES.slice(0, six && NIV < 1 ? 4 : 5)), cs = pickR(COLS); if (Math.random() < .5 && sh[0]) return numEx([S(`Quantos lados tem o ${sh[1]}?`)], null, qv(shapeSVG(sh[0], cs)), sh[0], kp(), { qh: qv(shapeSVG(sh[0], cs, 120, 1)) });
+    () => { const gr = p.age >= 10 && NIV >= 0; if (six || Math.random() < (gr ? .25 : .45)) { const sh = pickR(SHAPES.slice(0, six && NIV < 1 ? 4 : 5)), cs = pickR(COLS); if (Math.random() < .5 && sh[0]) return numEx([S(`Quantos lados tem o ${sh[1]}?`)], null, qv(shapeSVG(sh[0], cs)), sh[0], kp(), { qh: qv(shapeSVG(sh[0], cs, 120, 1)) });
         const opts = shuffle(SHAPES.slice(0, six && NIV < 1 ? 4 : 5)).filter(x => x !== sh).slice(0, (six && NIV < 1 ? 3 : 4) - 1).concat([sh]); return { t: 'pick', dica: sh[0] ? `Conte os lados: ${faixa([sh[0]])}` : 'Não tem pontas', ins: [S(`Qual é o ${sh[1]}?`)], opts: shuffle(opts).map(x => ({ h: shapeSVG(x[0], COLS[rnd(5)], 70), v: x[1] })), ans: sh[1], show: sh[1] }; }
-      const n = pickR(L > 1 ? [2, 3, 4, 5, 6] : [2, 3, 4]), k = L > 1 ? 1 + rnd(n - 1) : 1, ans = `${k}/${n}`, opts = new Set([ans]); while (opts.size < 4) { const n2 = 2 + rnd(5); const k2 = 1 + rnd(n2 - 1); if (![...opts].some(o => { const [x, y] = o.split('/'); return x * n2 === k2 * y; })) opts.add(`${k2}/${n2}`); }
+      const n = pickR(gr ? [3, 4, 5, 6] : L > 1 ? [2, 3, 4, 5, 6] : [2, 3, 4]), k = L > 1 || gr ? 1 + rnd(n - 1) : 1, ans = `${k}/${n}`, opts = new Set([ans]); while (opts.size < 4) { const n2 = 2 + rnd(5); const k2 = 1 + rnd(n2 - 1); if (![...opts].some(o => { const [x, y] = o.split('/'); return x * n2 === k2 * y; })) opts.add(`${k2}/${n2}`); }
       return { t: 'pick', dica: `<span style="color:#B85A00">pintadas: ${k}</span><br>todas as partes: ${n}`, ins: [S('Que fração da barra está pintada de laranja?')], q: `<div class="qv">${fracSVG(n, k)}</div>`, opts: shuffle([...opts]).map(v => ({ h: `<b style="font-size:32px">${v}</b>`, v, txt: true })), ans, show: ans }; },
     // 10. problemas
     () => { if (six) { const alto = NIV > 0, a = alto ? 6 + rnd(5) : 2 + rnd(9), b = alto ? 3 + rnd(6) : 1 + rnd(8), add = Math.random() < .5 || b >= a || b < 2;
