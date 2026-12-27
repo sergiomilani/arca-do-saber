@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=13efd111"></script>
+<script src="antigo.js?v=79f1b413"></script>
 
-<script src="familia.js?v=13efd111"></script>
+<script src="familia.js?v=79f1b413"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=13efd111">
+<link rel="stylesheet" href="fonts/fonts.css?v=79f1b413">
 <style>
 
 :root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
@@ -431,7 +431,7 @@ AN.camelo = `<g fill="#C9965A"><rect x="-30" y="-42" width="8" height="42" rx="3
   <ellipse cx="52" cy="-96" rx="13" ry="8" fill="#D9A86A"/><circle class="blink" cx="54" cy="-99" r="2.4" fill="#2B2B2B"/><rect x="-26" y="-68" width="32" height="10" rx="3" fill="#C0533A"/>`;
 const TU = ['#8E2F45', '#E2B04A', '#2F5D8C', '#F6E7C8', '#C4623A', '#2B3F66']; // túnica de José: vinho, dourado, azul, creme, terracota (não usar as cores do arco-íris)
 const COAT = `<defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">${TU.map((c, i) => `<stop offset="${(i / 6).toFixed(3)}" stop-color="${c}"/><stop offset="${((i + 1) / 6).toFixed(3)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
-const TUN = 'M-70 -96L-28 -100Q0 -86 28 -100L70 -96L118 -46L86 -20L62 -46L70 90L-70 90L-62 -46L-86 -20L-118 -46Z';
+const TUN = 'M-30 -98Q0 -80 30 -98L62 -88L118 -14Q106 8 90 16L58 -30L66 40L84 138Q0 150 -84 138L-66 40L-58 -30L-90 16Q-106 8 -118 -14L-62 -88Z';
 let pyr = (x, y, s = 1) => `<path d="M${x - 120 * s} ${y}L${x} ${y - 110 * s}L${x + 120 * s} ${y}Z" fill="#E9C27A" stroke="#C9952A" stroke-width="3"/><path d="M${x} ${y - 110 * s}L${x + 120 * s} ${y}L${x + 30 * s} ${y}Z" fill="#D9A85A"/>`;
 let tent = (x, y) => `<path d="M${x - 90} ${y}L${x} ${y - 120}L${x + 90} ${y}Z" fill="#C0533A" stroke="#8E3A2A" stroke-width="4" stroke-linejoin="round"/><path d="M${x - 16} ${y}L${x} ${y - 62}L${x + 16} ${y}Z" fill="#5E2A1A"/>`;
 let sheafS = `<g stroke="#C9952A" stroke-width="4" stroke-linecap="round"><path d="M0 0L-16 -50M0 0L0 -58M0 0L16 -50"/></g><g fill="#F2C14E" stroke="#C9952A" stroke-width="2"><ellipse cx="-17" cy="-58" rx="7" ry="13"/><ellipse cx="0" cy="-66" rx="7" ry="13"/><ellipse cx="17" cy="-58" rx="7" ry="13"/></g><rect x="-11" y="-26" width="22" height="7" rx="3" fill="#8E5A2B"/>`;
@@ -708,7 +708,7 @@ estrada = nova_(estrada, () => I_('estrada', 0, 380, 800, 120));
 margem = nova_(margem, () => jan_(500, 234, 300, 266, waves(250, '#3C7BC8')));
 const TUN2 = 'M-18 -42Q0 -30 18 -42L50 -20L38 0L26 -8L32 40H-32L-26 -8L-38 0L-50 -20Z';
 tunicaS = nova_(tunicaS, (x, y, s, c) => G_(x, y, s, corta_(TUN2, `<path d="${TUN2}" fill="${shade(c, -.08)}"/><path d="M-28 6H28" stroke="#C9952A" stroke-width="8"/>${I_('dobras', -56, -48, 112, 92)}`) + `<path d="${TUN2}" fill="none" stroke="#0005" stroke-width="1.5" stroke-linejoin="round"/>`));
-dobraT = nova_(dobraT, () => corta_(TUN, I_('dobras', -120, -104, 240, 196)).replace('<g ', '<g pointer-events="none" '));
+dobraT = nova_(dobraT, () => corta_(TUN, I_('dobras', -120, -104, 240, 256)).replace('<g ', '<g pointer-events="none" '));
 portaS = nova_(portaS, (x, w) => lad_('tex_tabua_9B6234', 204, 250, x, 110, w, 300) + [160, 340].map(y => `<rect x="${x + 6}" y="${y}" width="${w - 12}" height="13" rx="3" fill="#8E6A2A"/><rect x="${x + 6}" y="${y}" width="${w - 12}" height="4" rx="2" fill="#E8C878"/>`).join('') + `<rect x="${x}" y="110" width="${w}" height="300" fill="none" stroke="#2E1A0C" stroke-width="4"/>`);
 siloS = nova_(siloS, noite => { const a = noite ? ['#3A3566', '#5B4F86'] : ['#F2DDB0', '#FFF1D0'], b = noite ? ['#5E3450', '#3E4A7E'] : ['#A8485A', '#3F6496'];
   return `${bg(...a)}${[0, 1, 2, 3, 4].map(i => I_('tex_cortina_' + hx(b[i % 2]), i * 200 - 34, 0, 68, 410)).join('')}<rect width="800" height="34" fill="${noite ? '#6B4A2E' : '#A9743C'}"/><rect y="400" width="800" height="100" fill="${noite ? '#7A6048' : '#C9A26A'}"/>`; });
@@ -1000,7 +1000,7 @@ const STORIES = [
   { cap: 'Jacó tinha doze filhos. Ele deu ao filho José uma túnica colorida, muito bonita!',
     hint: '👆 Toque nas faixas para colorir a túnica',
     draw: () => `${COAT}${desert()}<rect y="390" width="800" height="110" fill="#E9C27A"/>${tent(100, 400)}${person({ ...JACO, x: 180, y: 460, s: 1, arms: 'wave' })}<g id="jo">${person({ ...JOSE, x: 650, y: 460, s: 1 })}</g>
-      <defs><clipPath id="tun"><path d="${TUN}"/></clipPath></defs><g transform="translate(410 225)"><g clip-path="url(#tun)">${[0, 1, 2, 3, 4].map(i => `<rect class="t" data-i="${i}" x="-120" y="${-100 + i * 38}" width="240" height="38" fill="${i % 2 ? '#D9D3C6' : '#F4F1EA'}" stroke="#A79F8E" stroke-width="2" stroke-dasharray="9 7"/>`).join('')}</g>${dobraT()}<path d="${TUN}" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/></g>`,
+      <defs><clipPath id="tun"><path d="${TUN}"/></clipPath></defs><g transform="translate(410 225)"><g clip-path="url(#tun)">${[0, 1, 2, 3, 4].map(i => `<rect class="t" data-i="${i}" x="-120" y="${-100 + i * 50}" width="240" height="50" fill="${i % 2 ? '#D9D3C6' : '#F4F1EA'}" stroke="#A79F8E" stroke-width="2" stroke-dasharray="9 7"/>`).join('')}</g>${dobraT()}<g pointer-events="none" fill="none" stroke="#6B4A2A" stroke-width="9" stroke-linecap="round"><path d="M-61 34Q0 44 61 34"/><path d="M16 42L22 84M24 41L36 78" stroke-width="6"/></g><path d="${TUN}" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/></g>`,
     act: c => { const T = [...c.svg.querySelectorAll('.t')]; /* faixa já pintada: pinta a mais perto que falta (no celular elas são fininhas) */
       T.forEach(el => c.on(el, () => { if (!el._used) return; const o = T.filter(x => !x._used).sort((a, b) => Math.abs(a.dataset.i - el.dataset.i) - Math.abs(b.dataset.i - el.dataset.i))[0]; if (o) o.dispatchEvent(new Event('pointerdown', { cancelable: true })); }));
       c.count('.t', (el, k) => { el.setAttribute('fill', TU[+el.dataset.i]); SFX.note(+el.dataset.i); if (k === 5) $('#jo', c.svg).innerHTML = `<g class="pop">${person({ ...JOSE_C, x: 650, y: 460, s: 1, arms: 'wave' })}</g>`; }); },
