@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=79846b0d"></script>
+<script src="antigo.js?v=2ae9b3e6"></script>
 
-<script src="familia.js?v=79846b0d"></script>
+<script src="familia.js?v=2ae9b3e6"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=79846b0d">
+<link rel="stylesheet" href="fonts/fonts.css?v=2ae9b3e6">
 <style>
 
 :root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #3C960A; --okd: #2A6E04; --bad: #E03535; --badd: #A92626; --gold: #FFC800; --paper: #FFFDF6; --blue: #1283C4; --blued: #0C6394; }
@@ -604,8 +604,9 @@ function engEx0(t, w, pool, six) { const ops = shuffle([w, ...outras(w, pool, (s
   return { t: 'pick', k, ins: [S('Como se diz isto em inglês?')], q: `<div class="qv"><span class="big">${w[2]}</span></div>`, opts: txts(), ans: w[0], show: w[0] }; }
 /* completar a frase: a tradução aparece e é falada, então só uma opção serve */
 const NOPL = ['foot', 'tooth', 'hair', 'bread', 'milk', 'water', 'cheese'];
-function gapEx(U, six) { const c = []; U.s.forEach(s => U.w.forEach(w => { const m = s[0].match(new RegExp('\\b' + w[0] + '(s?)\\b', 'i')); if (m) c.push([s, w, m]); }));
-  const [s, w, m] = pickR(c), pl = m[1], form = x => x[0] + pl, pool = U.w.filter(x => x !== w && !new RegExp('\\b' + x[0] + '\\b', 'i').test(s[0]) && !(pl && NOPL.includes(x[0]))), ops = shuffle([w, ...outras(w, pool, (six && NIV < 1 ? 3 : 4) - 1)]);
+function gapEx(U, six, sabe) { const c = []; U.s.forEach(s => U.w.forEach(w => { const m = s[0].match(new RegExp('\\b' + w[0] + '(s?)\\b', 'i')); if (m) c.push([s, w, m]); }));
+  const cs = sabe ? c.filter(x => sabe.includes(x[1])) : c; if (!cs.length) return engEx('word', pickR(sabe), sabe, six);   /* nenhuma frase com palavra já ensinada */
+  const [s, w, m] = pickR(cs), pl = m[1], form = x => x[0] + pl, pool = U.w.filter(x => x !== w && !new RegExp('\\b' + x[0] + '\\b', 'i').test(s[0]) && !(pl && NOPL.includes(x[0]))), ops = shuffle([w, ...outras(w, pool, (six && NIV < 1 ? 3 : 4) - 1)]);
   return { t: 'pick', w, dica: `<span class="em">${w[2]}</span> ${esc(w[1])}`, k: ['e:' + w[0]], ins: [S('Complete a frase:')], say: [S('Complete a frase:'), S(s[1])], q: `<div class="qv gap"><b class="en">${esc(s[0].slice(0, m.index))}<i>&nbsp;?&nbsp;</i>${esc(s[0].slice(m.index + m[0].length))}</b><span>${esc(s[1])}</span></div>`,
     opts: ops.map(x => ({ h: `${six ? `<span class="em">${x[2]}</span>` : ''}${form(x)}`, v: form(x), en: form(x), txt: true })), ans: form(w), show: s[0] }; }
 /* peças que também dariam uma tradução certa ficam de fora do banco */
@@ -616,11 +617,12 @@ function buildEx(u, s, en2pt, v) { NIV = v; const src = en2pt ? s[0] : s[1], dst
 function genEng(u, k, test) { const p = P(), six = p.age <= 6, U = EN[u], N = test ? 10 : 8, pool = test || k >= 3 ? U.w : U.w.slice(0, Math.min(U.w.length, 4 + 2 * k)), out = [], us = new Set(), uso = {};
   const pal = ws => { const m = Math.min(...ws.map(w => uso[w[0]] || 0)), w = pickR(ws.filter(w => (uso[w[0]] || 0) === m)); return w; };   /* as palavras se revezam */
   p.seen = p.seen || {};
-  if (!test) pool.filter(w => !p.seen[w[0]]).slice(0, 3).forEach(w => out.push({ t: 'teach', w, ins: [S('Nova palavra!')], text: '' }));
+  const novas = test ? [] : pool.filter(w => !p.seen[w[0]]).slice(0, 3), visto = pool.filter(w => p.seen[w[0]] || novas.includes(w)), sabe = test || visto.length < 3 ? pool : visto;   /* só pergunta o que já ensinou */
+  novas.forEach(w => out.push({ t: 'teach', w, ins: [S('Nova palavra!')], text: '' }));
   const T = {
-    ...Object.fromEntries(['img', 'word', 'listen', 'pt2en', 'type'].map(t => [t, () => { const ws = t === 'type' ? pool.filter(typable) : pool; return engEx(ws.length ? t : 'word', pal(ws.length ? ws : pool), pool, six); }])),
-    gap: () => gapEx(U, six),
-    pairs: () => ({ t: 'pairs', ins: [S('Toque nos pares')], ws: shuffle(pool).reduce((a, w) => a.length < (six && NIV < 2 ? 3 : 4) && a.every(x => junto(x, w)) ? a.concat([w]) : a, []) }),
+    ...Object.fromEntries(['img', 'word', 'listen', 'pt2en', 'type'].map(t => [t, () => { const ws = t === 'type' ? sabe.filter(typable) : sabe; return engEx(ws.length ? t : 'word', pal(ws.length ? ws : sabe), pool, six); }])),
+    gap: () => gapEx(U, six, sabe),
+    pairs: () => ({ t: 'pairs', ins: [S('Toque nos pares')], ws: shuffle(sabe).reduce((a, w) => a.length < (six && NIV < 2 ? 3 : 4) && a.every(x => junto(x, w)) ? a.concat([w]) : a, []) }),
     build: () => buildEx(u, pickR(U.s), Math.random() < .35, NIV),
   };
   const order = six ? ['img', 'listen', 'pairs', 'listen', 'img', 'listen', 'img', 'pairs', 'listen', 'img'] : ['img', 'word', 'listen', 'pt2en', 'pairs', k >= 2 || test ? 'build' : 'gap', 'listen', p.age >= 8 && (k >= 1 || test) ? 'type' : 'pt2en', k >= 3 || test ? 'gap' : 'build', 'word'];

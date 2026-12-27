@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".ctrl", "#cam-ctl:not([hidden])", "tem-1"]]</script>
-<script src="antigo.js?v=79846b0d"></script>
+<script src="antigo.js?v=2ae9b3e6"></script>
 
-<script src="familia.js?v=79846b0d"></script>
+<script src="familia.js?v=2ae9b3e6"></script>
 <title>Engenhoca Maluca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de máquinas em cadeia para crianças: monte engenhocas malucas com rampas, bolas, polias, ventiladores, ímãs e lasers.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=79846b0d">
+<link rel="stylesheet" href="fonts/fonts.css?v=2ae9b3e6">
 <style>
 
 :root {
@@ -1842,7 +1842,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     none: () => {}
   };
   D.ball_marble = ballDraw('#90A4AE', DECO.marble, 'bola_marble', 14);
-  D.ball_rubber = ballDraw('#EF5350', DECO.rubber, 'bola_rubber', 18);
+  D.ball_rubber = ballDraw('#8E4FD0', DECO.rubber, 'bola_rubber', 18);
   D.ball_bowling = ballDraw('#283593', DECO.bowling, 'bola_bowling', 26);
   D.ball_beach = ballDraw('#fff', DECO.beach, 'bola_beach', 30);
   D.cart = (ctx, p) => { const b = p.bodies[0]; at(ctx, b, () => { ctx.rotate(-b.angle); if (f3(ctx, 'cart')) return; DECO.cart(ctx, 20); eyes(ctx, 0, -6, 7, 4.5, 1); }); };
@@ -3343,7 +3343,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
     { const k = c.querySelectorAll('canvas.pulo'); drawGrandma(k[0]); const heroi = L.special ? (L.icon || 'tatu') : ['tatu', 'astro'][L.id % 2]; try { R2D.preview(k[1].getContext('2d'), heroi, 140); } catch (e) { drawGrandma(k[1]); } festa(); }
     sc.stars.forEach((s, i) => setTimeout(() => { const el = c.querySelector(`.bigstar[data-i="${i}"]`); if (el && s) { el.classList.add('on'); SND.play('star'); } }, 500 + i * 450));
     const tot = c.querySelector('#score-total'); let v = 0; const step = Math.max(17, Math.round(sc.total / 40)); const iv = setInterval(() => { v = Math.min(sc.total, v + step); tot.textContent = v; if (v % (step * 4) < step) SND.play('coin'); if (v >= sc.total) clearInterval(iv); }, 30);
-    const ns = sc.stars.filter(Boolean).length; if (L.valor) SND.say(L.valor, 'vovo'); else SND.say(`${['Que engenhoca!', 'Funcionou!', 'Incrível!', 'Mandou bem!'][L.id % 4]} Você fez ${sc.total} pontos e ganhou ${ns} ${ns === 1 ? 'estrela' : 'estrelas'}!`, 'festa');
+    const ns = sc.stars.filter(Boolean).length; if (L.valor) SND.say(L.valor, 'vovo'); else { const oba = ['Que engenhoca!', 'Funcionou!', 'Incrível!', 'Mandou bem!'][L.id % 4]; SND.say(L.porque ? `${oba} ${L.porque}` : `${oba} Você ganhou ${ns} ${ns === 1 ? 'estrela' : 'estrelas'}!`, 'festa'); } /* o porquê ensina mais do que ler os pontos */;
   }
   function lineIcon(t) { return /^Máquina funcionou/.test(t) ? '⚙️' : /dourada/.test(t) ? '🌟' : /sobraram/.test(t) ? '🧰' : /cadeia/.test(t) ? '💥' : /Sem dica/.test(t) ? '🧠' : /primeira/.test(t) ? '🎯' : /rápida/.test(t) ? '⚡' : /criativa/.test(t) ? '🎨' : /Dicas/.test(t) ? '💡' : /Dia/.test(t) ? '📅' : '•'; }
   function nextId(id) { if (id >= 60) return null; const n = id + 1; return LEVELS.find(l => l.id === n) && unlocked(n) ? n : null; }
