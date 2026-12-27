@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=79f1b413"></script>
+<script src="antigo.js?v=296d1754"></script>
 
-<script src="familia.js?v=79f1b413"></script>
+<script src="familia.js?v=296d1754"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=79f1b413">
+<link rel="stylesheet" href="fonts/fonts.css?v=296d1754">
 <style>
 
 :root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
@@ -706,8 +706,8 @@ wallLines = nova_(wallLines, () => '');
 palmaS = nova_(palmaS, () => O_('palma')); sandaS = nova_(sandaS, () => `<g transform="translate(0 -12)">${O_('sandalias')}</g>`);
 estrada = nova_(estrada, () => I_('estrada', 0, 380, 800, 120));
 margem = nova_(margem, () => jan_(500, 234, 300, 266, waves(250, '#3C7BC8')));
-const TUN2 = 'M-18 -42Q0 -30 18 -42L50 -20L38 0L26 -8L32 40H-32L-26 -8L-38 0L-50 -20Z';
-tunicaS = nova_(tunicaS, (x, y, s, c) => G_(x, y, s, corta_(TUN2, `<path d="${TUN2}" fill="${shade(c, -.08)}"/><path d="M-28 6H28" stroke="#C9952A" stroke-width="8"/>${I_('dobras', -56, -48, 112, 92)}`) + `<path d="${TUN2}" fill="none" stroke="#0005" stroke-width="1.5" stroke-linejoin="round"/>`));
+const TUN2 = 'M-13 -42Q0 -34 13 -42L26 -38L50 -7Q45 3 38 6L25 -13L28 15L36 55Q0 61 -36 55L-28 15L-25 -13L-38 6Q-45 3 -50 -7L-26 -38Z';
+tunicaS = nova_(tunicaS, (x, y, s, c) => G_(x, y, s, corta_(TUN2, `<path d="${TUN2}" fill="${shade(c, -.08)}"/><path d="M-28 13H28" stroke="#C9952A" stroke-width="6"/>${I_('dobras', -56, -48, 112, 112)}`) + `<path d="${TUN2}" fill="none" stroke="#0005" stroke-width="1.5" stroke-linejoin="round"/>`));
 dobraT = nova_(dobraT, () => corta_(TUN, I_('dobras', -120, -104, 240, 256)).replace('<g ', '<g pointer-events="none" '));
 portaS = nova_(portaS, (x, w) => lad_('tex_tabua_9B6234', 204, 250, x, 110, w, 300) + [160, 340].map(y => `<rect x="${x + 6}" y="${y}" width="${w - 12}" height="13" rx="3" fill="#8E6A2A"/><rect x="${x + 6}" y="${y}" width="${w - 12}" height="4" rx="2" fill="#E8C878"/>`).join('') + `<rect x="${x}" y="110" width="${w}" height="300" fill="none" stroke="#2E1A0C" stroke-width="4"/>`);
 siloS = nova_(siloS, noite => { const a = noite ? ['#3A3566', '#5B4F86'] : ['#F2DDB0', '#FFF1D0'], b = noite ? ['#5E3450', '#3E4A7E'] : ['#A8485A', '#3F6496'];
