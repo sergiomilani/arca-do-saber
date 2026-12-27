@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".ctrl", "#cam-ctl:not([hidden])", "tem-1"]]</script>
-<script src="antigo.js?v=779a2aaa"></script>
+<script src="antigo.js?v=79846b0d"></script>
 
-<script src="familia.js?v=779a2aaa"></script>
+<script src="familia.js?v=79846b0d"></script>
 <title>Engenhoca Maluca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de máquinas em cadeia para crianças: monte engenhocas malucas com rampas, bolas, polias, ventiladores, ímãs e lasers.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=779a2aaa">
+<link rel="stylesheet" href="fonts/fonts.css?v=79846b0d">
 <style>
 
 :root {
@@ -2993,7 +2993,9 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
   // o cenário do mundo também veste o mapa e a volta do palco (pequeno e ampliado: fica desfocado de propósito)
   const vestes = {}; function veste(id, w, nitido) { const el = $(id), k = w + (nitido ? 'n' : ''); const T = R2D.THEMES[w] || R2D.THEMES[1]; $('#app').style.setProperty('--ceu', T.topo || T.sky1);
     try { if (!vestes[k]) { const big = R2D.sceneCanvas(w, nitido ? 1600 : 320); if (!big) return; const tela = (a, b, de) => { const c = document.createElement('canvas'); c.width = a; c.height = b; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(de, 0, 0, a, b); return c; }; let c; if (nitido) c = tela(1280, 720, big); else { c = big; for (const a of [160, 80, 40, 20, 40, 80, 160, 320, 640]) c = tela(a, a * 9 / 16, c); } const g = c.getContext('2d'); g.fillStyle = w === 5 || w === 8 ? 'rgba(20,10,60,.25)' : 'rgba(255,250,235,.18)'; g.fillRect(0, 0, c.width, c.height); vestes[k] = c.toDataURL('image/jpeg', 0.85); } el.style.backgroundImage = `url(${vestes[k]})`; } catch (e) { } }
-  document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) { SND.ensure(); SND.play('ui'); ACT[b.dataset.act] && ACT[b.dataset.act](b.dataset, b); } });
+  // a barrinha de girar/apagar nasce embaixo do dedo quando a peça fica no alto: só vale o clique que começou nela
+  let baixou = null, baixouT = 0; document.addEventListener('pointerdown', e => { baixou = e.target; baixouT = Date.now(); }, true);
+  document.addEventListener('click', e => { const b = e.target.closest('[data-act]'), d = baixou; baixou = null; if (b && b.closest('#floatbar') && d && Date.now() - baixouT < 1500 && !(d.closest && d.closest('#floatbar'))) return; if (b) { SND.ensure(); SND.play('ui'); ACT[b.dataset.act] && ACT[b.dataset.act](b.dataset, b); } });
 
   /* ----- título e perfis ----- */
   function renderTitle() {
