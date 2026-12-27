@@ -4,15 +4,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".cards", "> :nth-child(12):last-child", "tem-1"], [".platform", "> :nth-child(13)", "tem-2"], [".mbox", ".raios", "tem-3"]]</script>
-<script src="antigo.js?v=12db496a"></script>
+<script src="antigo.js?v=faf4f5d2"></script>
 
-<script src="familia.js?v=12db496a"></script>
+<script src="familia.js?v=faf4f5d2"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Caravana dos Bichinhos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="fonts/fonts.css?v=12db496a">
+<link rel="stylesheet" href="fonts/fonts.css?v=faf4f5d2">
 <style>
 
 :root {
@@ -901,7 +901,7 @@ PZ.lock = {
     G.hist.push({ b: G.guess.slice(), n }); this.render();
     if (n === G.vt.length) { SFX.ok(); const dr = $('.door'); dr.classList.add('open'); win('A porta abriu! Você achou o bichinho-chave. 🗝️'); }
     else {
-      err(G.count ? `${n} de ${G.vt.length} certos. Pense bem!` : 'Ainda não abriu. Veja as pistas ✔ e ✖');
+      err(G.count ? `${n} de ${G.vt.length} certos. Pense bem!` : 'Ainda não abriu. Veja as pistas! ✔✖');
       // ajuda automática da coruja depois de 4 erros (não tira estrela)
       if (!G.done && G.errs === 4 && !G.helped) {
         const t = G.vt.find(t => G.known[t] == null && G.guess[t] !== G.secret[t]);
