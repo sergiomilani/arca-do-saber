@@ -4,15 +4,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".cards", "> :nth-child(12):last-child", "tem-1"], [".platform", "> :nth-child(13)", "tem-2"], [".mbox", ".raios", "tem-3"]]</script>
-<script src="antigo.js?v=2ae9b3e6"></script>
+<script src="antigo.js?v=914f1726"></script>
 
-<script src="familia.js?v=2ae9b3e6"></script>
+<script src="familia.js?v=914f1726"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Caravana dos Bichinhos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="fonts/fonts.css?v=2ae9b3e6">
+<link rel="stylesheet" href="fonts/fonts.css?v=914f1726">
 <style>
 
 :root {
@@ -788,7 +788,7 @@ PZ.boat = {
     G.quiz = shuffle(opts); G.quizMiss = 0;
     $('.pz .label').textContent = 'Todos atravessaram!';
     $('.shore').innerHTML = `<div class="quizbox"><h3>🤔 Qual era o segredo? A tartaruga só leva quem…</h3><div class="quiz">${G.quiz.map((t, k) => `<button class="btn ghost" data-act="quiz" data-k="${k}">${t}</button>`).join('')}</div></div>`;
-    if (P().age === 6) say('Qual era o segredo? A tartaruga só leva quem: ' + G.quiz.join('; ou quem '));
+    say('Qual era o segredo? A tartaruga só leva quem: ' + G.quiz.join('; ou quem '));
   },
   quiz(k, el) {
     if (G.done) return;

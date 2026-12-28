@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".lbody", ".abc", "tem-1"], [".lbody", ".keypad", "tem-2"], [".qv", "+ .mascot", "tem-3"]]</script>
-<script src="antigo.js?v=2ae9b3e6"></script>
+<script src="antigo.js?v=914f1726"></script>
 
-<script src="familia.js?v=2ae9b3e6"></script>
+<script src="familia.js?v=914f1726"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Trilha dos Cubos</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=2ae9b3e6">
+<link rel="stylesheet" href="fonts/fonts.css?v=914f1726">
 <style>
 
 :root { --ink: #2B2B2B; --sky: #8FD3FF; --ok: #3C960A; --okd: #2A6E04; --bad: #E03535; --badd: #A92626; --gold: #FFC800; --paper: #FFFDF6; --blue: #1283C4; --blued: #0C6394; }
@@ -1322,11 +1322,13 @@ const PU = { letra: 0, silaba: 1, rima: 2 }, TU = { ini: 0, vog: 0, dic: 0, cont
 function chave(k) { const a = String(k).split(':'), n = (a[1] || '').split('.').map(Number); if (a[0] === 'pg') return TU[a[1]] === undefined || (a[1] !== 'dic' && !PWI[a[2]]) ? null : { c: 'por', u: TU[a[1]] };
   const c = { v: 'val', n: 'cie' }[a[0]] || 'por', U = COURSES[c][n[0]], L_ = U && (a[0] === 'pe' ? U.esc : a[0] === 'po' ? U.o : /^[pvn]$/.test(a[0]) ? U.q : null); return L_ && L_[n[1]] ? { c, u: n[0], q: L_[n[1]] } : null; }
 const grande = (e, w = '') => `<div class="qv pal"><span class="em">${e}</span>${w ? `<b>${w}</b>` : ''}</div>`;
+/* nestas perguntas a resposta não é lida ao tocar: a voz entregaria a grafia, a sílaba ou o som */
+const CALADA = /^(Complete: |Qual frase (est[áa]|chama)|Como se separa|Em qual palavra|Qual palavra tem|Qual é o plural)/;
 const letraOpt = l => ({ h: `<span style="font-size:34px">${l}</span>`, v: l, pt: l });
 function bancoEx(k) { const { c, u, q } = chave(k), s = c + ':' + u, six = small(), t = k.split(':'); NIV = nv(s); const n4 = six ? 2 : 3;
   const ex = (() => {
     if (/^[pvn]$/.test(t[0])) { const [l, qt, a, w, , extra] = q, m = qt.match(/^(.*\?) (\p{Extended_Pictographic}\uFE0F?)$/u), o = shuffle([a, ...shuffle(w).slice(0, n4)]), pic = /^[\p{Extended_Pictographic}\d]/u.test(a) && a.includes(' ') && /\p{Extended_Pictographic}|\u20E3/u.test(a.split(' ')[0]), ler = c === 'por' && extra;
-      return { t: 'pick', ins: [S(m ? m[1] : qt)], q: m ? grande(m[2]) : ler ? `<div class="ler">${esc(extra)}</div>` : '', say: ler ? [S(extra), S(qt)] : null, opts: o.map(x => { const i = x.indexOf(' '); return { h: pic ? `<span class="em">${x.slice(0, i)}</span>${esc(x.slice(i + 1))}` : esc(x), v: x, pt: l === 1 ? x : '', txt: !pic }; }), ans: a, show: pic ? a.slice(a.indexOf(' ') + 1) : a, porq: q[4], ref: c === 'val' ? q[5] : '', falaR: l === 1 }; }
+      return { t: 'pick', ins: [S(m ? m[1] : qt)], q: m ? grande(m[2]) : ler ? `<div class="ler">${esc(extra)}</div>` : '', say: ler ? [S(extra), S(qt)] : null, opts: o.map(x => { const i = x.indexOf(' '); return { h: pic ? `<span class="em">${x.slice(0, i)}</span>${esc(x.slice(i + 1))}` : esc(x), v: x, pt: l === 1 || !CALADA.test(qt) ? x : '', txt: !pic }; }), ans: a, show: pic ? a.slice(a.indexOf(' ') + 1) : a, porq: q[4], ref: c === 'val' ? q[5] : '', falaR: l === 1 || !CALADA.test(qt) }; }
     if (t[0] === 'pe') { const [, e, a, w, r] = q; return { t: 'pick', ins: [S('Qual está escrita do jeito certo?')], say: [S('Qual está escrita do jeito certo?'), S(a)], q: grande(e), opts: shuffle([a, ...shuffle(w).slice(0, n4)]).map(x => ({ h: esc(x), v: x, txt: 1 })), ans: a, show: a, porq: r }; }
     if (t[0] === 'po') { const a = q[1].split(' '); let bank = shuffle(a); if (bank.join() === a.join()) bank = a.slice().reverse(); return { t: 'build', ins: [S('Monte a frase. Ela começa com letra maiúscula!')], src: q[1] + '.', vis: '🧱 …', srcL: 'x', mudo: 1, ans: a, bank, show: q[1] + '.', dica: `Começa com ${faixa([esc(a[0]), esc(a[1])])}` }; }
     if (t[1] === 'dic') { const mesma = +t[2] > 4; let g = [], base = mesma ? pickR(['c', 'b', 'g', 'l', 'p']) : '';
@@ -1417,7 +1419,9 @@ function insHTML(ins) { return ins.map(([t, l]) => l === 'en' ? `<b class="en">$
 function sayEx(ex) { if (ex.t === 'teach') return speak(ex.w ? [S(ex.de ? 'Escute!' : 'Nova palavra!'), S(ex.w[0], 'en'), S(`quer dizer ${ex.w[1]}`)] : [S(ex.text)]);
   const parts = ex.say || ex.ins; speak(ex.listen ? [...parts, S(ex.listen, 'en')] : ex.t === 'build' ? [...parts, ...(ex.mudo ? [] : [S(ex.src, ex.srcL)])] : parts); }
 const torce = (m, pula) => { const t = $('#torce'); if (t) { t.className = 'torce' + (pula ? ' ' + pula : ''); t.innerHTML = tito(m) + `<img class="base" src="${arq('no_chao')}" alt="" draggable="false">`; } };
-function next() { $('#lbody').classList.remove('errou'); torce('happy'); hdr(); let ex = L.q.shift(); if (!ex) return finish(); ex = ajuda(ex); L.ex = ex; L.val = null;
+/* já vai buscando a voz desta pergunta e da próxima */
+function prepara(e) { if (!e || !window.vozPrepara) return; const L = [], v = x => x && x[0] && L.push([clean(x[0]), x[1]]); [e.ins, e.say].forEach(a => Array.isArray(a) && a.forEach(v)); (e.opts || []).forEach(o => L.push(o.en ? [clean(o.en), 'en'] : [clean(o.pt || '')])); L.push([clean(e.porq || '')]); vozPrepara(L); }
+function next() { $('#lbody').classList.remove('errou'); torce('happy'); hdr(); let ex = L.q.shift(); if (!ex) return finish(); ex = ajuda(ex); L.ex = ex; L.val = null; prepara(ex); prepara(L.q[0]);
   const b = $('#lbody'), foot = $('#lfoot'); foot.className = 'lfoot'; foot.innerHTML = '<button class="btn go" id="chk" disabled>Verificar</button>';
   let h = `<div class="ins"><button class="spk" data-act="sayEx" aria-label="Ouvir de novo">🔊</button><span>${insHTML(ex.ins)}</span></div>`;
   if (ex.t === 'teach') { if (ex.w) { h = `<span class="new px">${ex.de ? 'VAMOS LEMBRAR' : 'NOVA PALAVRA'}</span><div class="teach"><span class="em">${ex.w[2]}</span><span class="w">${esc(ex.w[0])}</span><span class="pt">${esc(ex.w[1])}</span><button class="btn blue" data-say="${esc(ex.w[0])}">🔊 Ouvir</button></div>`; const p = P(); (p.seen = p.seen || {})[ex.w[0]] = 1; }

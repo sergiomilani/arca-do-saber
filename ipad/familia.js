@@ -36,13 +36,16 @@
   if (/\/blockly\/[^/]*$/.test(location.pathname)) { JOGO = 'programar'; PASTA = '../voz/'; }
   if (!JOGO || /[?&]mute=1\b/.test(location.search) || !(window.AudioContext || window.webkitAudioContext)) { JOGO = null; return; }
   var ONDE = {}, PAC = {}, fila = [], atual = null, vez = 0, ac = null, para = S.cancel.bind(S), indice = null;
-  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=2ae9b3e6'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
+  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=914f1726'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
   window.vozPacote = function (n, d) { if (PAC[n]) PAC[n].d = d; };
   window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); var z = semMarca(t); if (z !== t) (ONDE[z] = ONDE[z] || []).push([j + '-' + k, i]); }); };
   /* alguns jogos tiram aspas e figuras antes de falar: a gravação é achada dos dois jeitos */
   var semMarca = function (t) { return t.replace(/[“”"]/g, '').replace(/[\u21a9\u21aa\u231a-\u23ff\u2600-\u27bf]/g, '').replace(/\s+/g, ' ').trim(); };
   var limite = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); };
   var som = function () { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch (e) {} return ac; };
+  /* logo depois do primeiro toque (ou de uma ligação) o som leva um instante para acordar: espera um pouco antes de desistir da gravação */
+  var acorda = function () { return new Promise(function (ok) { var n = 0; (function ve() { som(); if (!ac || ac.state === 'running' || document.hidden || ++n > 12) return ok(); setTimeout(ve, 100); })(); }); };
+  ['touchend', 'pointerup', 'click'].forEach(function (e) { document.addEventListener(e, function () { if (!ac || ac.state !== 'running') som(); }, true); });
   var ultimo = '';
   /* Falas com números sorteados ("Usou 7 numa casa e ganhou 5.") são tocadas em pedaços gravados, emendados aqui. */
   var solta = function (t) { return t.replace(/[.,;:!?]+$/, ''); }, PED = null;
@@ -57,8 +60,10 @@
   var acha = function (u) { var t = ajeita(u.text); if (/^en/i.test(u.lang || '')) { var l = u.rate < .6 ? 'en-lento|' : 'en|'; return ONDE[l + t] ? [l + t] : ONDE['en|' + t] ? ['en|' + t] : null; }
     if (!/^pt/i.test(u.lang || 'pt')) return null; if (ONDE[t]) return [t]; var s = window.vozSemNome(t, nomeAtual().replace(/\s+/g, ' ').trim()); if (ONDE[s]) return [s]; return JOGO === 'biblia' || JOGO === 'blocos' ? null : pedacos(t) || pedacos(s); };
   window.vozTem = function (t, l) { return !!acha({ text: t, lang: l === 'en' ? 'en-US' : 'pt-BR', rate: 1 }); };   /* para os testes */
+  /* o jogo avisa as próximas falas: o pacote delas já vem carregando e a voz não atrasa */
+  window.vozPrepara = function (L) { if (indice) indice.then(function () { L.forEach(function (x) { var t = x[0] ? String(x[0]) : ''; if (!t) return; var ks = acha({ text: t, lang: x[1] === 'en' ? 'en-US' : 'pt-BR', rate: 1 }); if (ks && ks.length < 4) ks.forEach(function (k) { var o = ONDE[k]; if (!o.some(function (y) { return PAC[y[0]]; })) carrega(o[0][0]); }); }); }).catch(function () {}); };
   var abre = function (k) { var L = ONDE[k], o = L.filter(function (x) { return x[0] === ultimo; })[0] || L[0]; if (!/-comum$/.test(o[0])) ultimo = o[0];
-    return limite(carrega(o[0]), 2500).then(function (d) { if (!d || !d[o[1]] || !som()) return null; var b = atob(d[o[1]]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    return limite(carrega(o[0]), 5000).then(function (d) { if (!d || !d[o[1]] || !som()) return null; var b = atob(d[o[1]]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
       return limite(new Promise(function (ok) { ac.decodeAudioData(a.buffer, ok, function () { ok(null); }); }), 2500); }); };
   var emenda = function (bs, ks) { if (bs.some(function (b) { return !b; })) return null; if (bs.length === 1) return bs[0];
     var r = bs[0].sampleRate, pausa = ks.map(function (k, i) { return i === ks.length - 1 ? 0 : Math.round(r * (/[.!?:]$/.test(k) ? .12 : 0)); }), n = bs.reduce(function (s, b, i) { return s + b.length + pausa[i]; }, 0), x = ac.createBuffer(1, n, r), p = 0;
@@ -66,7 +71,7 @@
   var grava = function (u) { return limite(indice, 1500).then(function () { var ks = acha(u); if (!ks || !ks.length) return null; return Promise.all(ks.map(abre)).then(function (bs) { return emenda(bs, ks); }); }).catch(function () { return null; }); };
   var anda = function () { if (atual || !fila.length) return; var u = fila.shift(), v = vez, feito = false; atual = { u: u };
     var fim = function (ev) { if (feito || v !== vez) return; feito = true; atual = null; if (ev && u.onend) try { u.onend({ type: 'end', utterance: u }); } catch (e) {} setTimeout(function () { if (v === vez) anda(); }, 180); };
-    grava(u).then(function (buf) { if (v !== vez) return;
+    grava(u).then(function (buf) { return buf ? acorda().then(function () { return buf; }) : null; }).then(function (buf) { if (v !== vez) return;
       if (buf && ac.state === 'running') { var f = ac.createBufferSource(); f.buffer = buf; f.connect(ac.destination); f.onended = function () { fim(true); }; atual.f = f; f.start(); window.vozUltima = ['gravada', u.text]; if (u.onstart) try { u.onstart({ type: 'start', utterance: u }); } catch (e) {} return; }
       window.vozUltima = ['aparelho', u.text]; u.addEventListener('end', function () { fim(false); }); u.addEventListener('error', function () { fim(false); }); setTimeout(function () { fim(false); }, 5000 + u.text.length * 130); fala(u); }); };
   var entra = function (u) { som(); fila.push(u); anda(); };
