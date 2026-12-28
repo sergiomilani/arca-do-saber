@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=914f1726"></script>
+<script src="antigo.js?v=7438a38f"></script>
 
-<script src="familia.js?v=914f1726"></script>
+<script src="familia.js?v=7438a38f"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=914f1726">
+<link rel="stylesheet" href="fonts/fonts.css?v=7438a38f">
 <style>
 
 :root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
@@ -1916,7 +1916,7 @@ function renderMap() { const p = P(); if (!p) return renderTitle(); p.prog = p.p
   show('scr-map'); muteIcons(); }
 function newPlayer() { let age = 0, av = AVS[0];
   modal(`<div class="card"><h2>Novo jogador</h2><label>Nome<input id="np-name" maxlength="14" autocomplete="off" enterkeyhint="done"></label>
-    <p class="lbl">Quantos anos?</p><div class="pick" id="np-age">${[5, 6, 7, 8, 9, 10, 11, 12].map(a => `<button data-a="${a}" aria-label="${a} anos">${a}</button>`).join('')}</div>
+    <p class="lbl">Quantos anos?</p><div class="pick" id="np-age">${[6, 7, 8, 9, 10, 11, 12].map(a => `<button data-a="${a}" aria-label="${a} anos">${a}</button>`).join('')}</div>
     <p class="lbl">Escolha um bichinho</p><div class="pick" id="np-av">${AVS.map((a, i) => `<button data-v="${a}" class="${i ? '' : 'on'}">${a}</button>`).join('')}</div>
     <p id="np-err" style="color:#C9407F;min-height:1.2em;margin:0"></p><div class="row"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn go" id="np-ok">Começar ▶</button></div></div>`);
   $('#np-age').onclick = e => { const b = e.target.closest('button'); if (!b) return; age = +b.dataset.a; $$('#np-age button').forEach(x => x.classList.toggle('on', x === b)); };
