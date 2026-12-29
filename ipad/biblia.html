@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=7438a38f"></script>
+<script src="antigo.js?v=20e44684"></script>
 
-<script src="familia.js?v=7438a38f"></script>
+<script src="familia.js?v=20e44684"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=7438a38f">
+<link rel="stylesheet" href="fonts/fonts.css?v=20e44684">
 <style>
 
 :root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
@@ -1258,7 +1258,7 @@ const STORIES = [
   lesson: 'Davi era pequeno, mas confiou em Deus, que é maior do que qualquer gigante. Quando temos um problema grande, Deus nos dá coragem para enfrentá-lo.',
   verse: { t: 'Você vem com espada e lança, mas eu venho em nome do Senhor.', r: '1 Samuel 17:45' },
   talk: 'Qual é um “gigante” (um medo ou um problema) que você tem? Como Deus pode te ajudar com ele?',
-  cover: () => `${meadow(false)}${giant(560, 490, 2)}${person({ ...DAVI, x: 230, y: 480, s: 1.3, arms: 'up', cls: '' })}`,
+  cover: () => `${meadow(false)}${giant(610, 420, 1.15)}${person({ ...DAVI, x: 230, y: 480, s: 1.3, arms: 'up', cls: '' })}`,
   q6: [
     { q: 'O que Davi fazia antes da luta?', o: [['🐑', 'Cuidava das ovelhas'], ['🚀', 'Pilotava foguetes'], ['🍳', 'Era cozinheiro']] },
     { q: 'Quantas pedrinhas Davi pegou?', o: [['5️⃣', 'Cinco'], ['2️⃣', 'Duas'], ['🔟', 'Dez']] },
@@ -1275,8 +1275,8 @@ const STORIES = [
     end: [bub(48, 60, 'O Senhor é o meu pastor!', 'l')] },
   { cap: 'Um dia, o exército de Israel ficou com muito medo de Golias, um gigante enorme que desafiava todos.',
     hint: '👆 Toque no gigante',
-    draw: () => `${meadow(false)}${[100, 175, 250].map((x, i) => `<g class="sold">${soldier(x, 470, .75, i)}</g>`).join('')}<g class="t">${giant(600, 485, 2)}<rect x="520" y="170" width="170" height="320" fill="transparent"/></g>`,
-    act: c => c.count('.t', () => { c.add(bang(600, 150, 'BUM! BUM!')); $$('.sold', c.svg).forEach(c.shake); SFX.knock(); }),
+    draw: () => `${meadow(false)}${[100, 175, 250].map((x, i) => `<g class="sold">${soldier(x, 470, .75, i)}</g>`).join('')}${[[545, 392], [705, 396]].map(([x, y], i) => soldier(x, y, .5, i)).join('')}<g class="t">${giant(625, 398, .95)}<rect x="545" y="225" width="160" height="190" fill="transparent"/></g>`,
+    act: c => c.count('.t', () => { c.add(ring(625, 330)); SFX.knock(); }),
     end: [bub(14, 70, 'Que medo!', 'l')] },
   { cap: 'Davi disse ao rei: “Eu vou! Deus me protegeu do leão e do urso quando eu cuidava das ovelhas, e vai me proteger agora.”',
     hint: '👆 O que Davi levou para a luta?',
@@ -1292,15 +1292,15 @@ const STORIES = [
     end: [bub(86, 66, 'Cinco pedrinhas! Pronto!', 'r')] },
   { cap: 'Golias riu de Davi: “Um menino?” Mas Davi respondeu: “Você vem com espada e lança, mas eu venho em nome do Senhor!”',
     hint: '👆 Toque em Davi',
-    draw: () => `${meadow(false)}${giant(600, 485, 2)}<g class="t">${person({ ...DAVI, x: 220, y: 470, s: 1 })}<rect x="170" y="320" width="100" height="160" fill="transparent"/></g>`,
+    draw: () => `${meadow(false)}${giant(610, 410, 1.1)}<g class="t">${person({ ...DAVI, x: 220, y: 470, s: 1 })}<rect x="170" y="320" width="100" height="160" fill="transparent"/></g>`,
     say: [bub(72, 40, 'Hahaha! Um menino?', 'r')],
     act: c => c.count('.t', () => { $('#bubs').innerHTML = ''; c.add(hearts(220, 300) + ring(220, 380)); }),
     end: [bub(29, 64, 'Eu venho em nome do Senhor!', 'l')] },
   { cap: 'Davi girou a funda e lançou uma pedrinha. Ela acertou a testa do gigante, e Golias caiu no chão!',
-    hint: '✋ Arraste a pedrinha até a testa do gigante',
-    draw: () => `${meadow(false)}<g id="gol" style="transform-box:fill-box;transform-origin:30% 100%;transition:transform 1.2s ease-in">${giant(600, 485, 2)}</g>${person({ ...DAVI, x: 200, y: 470, s: 1, arms: 'up' })}
-      <circle cx="600" cy="250" r="34" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 7"/><g class="d" data-to="g" data-x="250" data-y="330"><circle r="40" fill="transparent"/>${smooth}</g>`,
-    act: c => c.drag({ g: [[600, 250]] }, el => { el.style.opacity = 0; $('#gol', c.svg).style.transform = 'rotate(76deg)'; c.later(() => { c.add(bang(640, 420, 'BUM!')); SFX.knock(); }, 1000); }, 90),
+    hint: '✋ Arraste a pedrinha até a funda de Davi',
+    draw: () => `${meadow(false)}<g id="gol" style="transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.4s ease-in">${giant(660, 372, .72)}</g>${person({ ...DAVI, x: 210, y: 482, s: 1.25, arms: 'up' })}
+      <circle cx="265" cy="275" r="34" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 7"/><g id="voa" style="opacity:0;transition:transform .8s linear"><circle r="7" fill="#B9C2CC" stroke="#6E7A86" stroke-width="2"/></g><g class="d" data-to="g" data-x="420" data-y="440"><circle r="40" fill="transparent"/>${smooth}</g>`,
+    act: c => c.drag({ g: [[265, 275]] }, el => { el.style.opacity = 0; const v = $('#voa', c.svg); v.style.transform = 'translate(265px,275px)'; v.getBoundingClientRect(); v.style.opacity = 1; v.style.transform = 'translate(655px,262px)'; c.later(() => { v.style.opacity = 0; $('#gol', c.svg).style.transform = 'translate(20px,6px) rotate(80deg)'; }, 800); c.later(() => { c.add(ring(700, 360)); SFX.chime(); const g = $('#gol', c.svg); g.style.transition += ',opacity .8s'; g.style.opacity = 0; }, 2300); }, 90),
     end: [bub(26, 62, 'Obrigado, Deus!', 'l')] },
   { cap: 'O povo comemorou a vitória! Davi sabia que quem venceu o gigante foi Deus.',
     hint: '👆 Toque nos soldados para eles comemorarem',
