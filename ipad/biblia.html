@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[]</script>
-<script src="antigo.js?v=20e44684"></script>
+<script src="antigo.js?v=132ca692"></script>
 
-<script src="familia.js?v=20e44684"></script>
+<script src="familia.js?v=132ca692"></script>
 
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
 <title>Gibi da Bíblia</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=20e44684">
+<link rel="stylesheet" href="fonts/fonts.css?v=132ca692">
 <style>
 
 :root { --ink: #222; --paper: #FFF4DC; --yel: #FFE680; --go: #7EE07A; --pink: #FF8FB1; --blue: #7CC6FF; }
@@ -1884,7 +1884,7 @@ function showQ() { const q = G.qs[G.qi]; $('#q-n').textContent = `${G.qi + 1}/${
   const items = shuffle((q.order || q.o).map((o, i) => ({ o, i })));
   $('#q-opts').innerHTML = items.map(({ o, i }) => `<button class="opt" data-i="${i}"><span class="em" aria-hidden="true">${o[0]}</span><b>${esc(o[1])}</b><i class="num"></i><span class="hear" data-hear="${i}" role="button" aria-label="Ouvir: ${esc(o[1])}">🔊</span></button>`).join('');
   G.qorder = items; sayQ(); }
-function sayQ() { const q = G.qs[G.qi]; speak([q.q.replace('___', 'tantã'), ...G.qorder.map(x => x.o[1])]); }
+function sayQ() { const q = G.qs[G.qi]; speak([q.q.replace('___', '⸺'), ...G.qorder.map(x => x.o[1])]); }
 function qPick(bt) { if (G.qlock) return; const q = G.qs[G.qi], i = +bt.dataset.i;
   if (q.order) { if (bt.classList.contains('on')) return; if (i === G.ord.length) { G.ord.push(i); bt.classList.add('on'); $('.num', bt).textContent = G.ord.length; SFX.pop(); if (G.ord.length === q.order.length) qRight(); }
     else { G.qerr++; SFX.no(); bt.classList.add('shake'); setTimeout(() => bt.classList.remove('shake'), 450); const m = 'Hmm, o que aconteceu antes? Pense na história.'; $('#q-fb').textContent = m; speak([m]); } return; }
