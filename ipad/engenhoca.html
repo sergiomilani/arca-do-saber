@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"><style>button { padding: 1px 6px; margin: 0; }</style>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Arca do Saber"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone.png">
 <script>window.__TEM=[[".ctrl", "#cam-ctl:not([hidden])", "tem-1"]]</script>
-<script src="antigo.js?v=132ca692"></script>
+<script src="antigo.js?v=bdaf452a"></script>
 
-<script src="familia.js?v=132ca692"></script>
+<script src="familia.js?v=bdaf452a"></script>
 <title>Engenhoca Maluca</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Jogo de máquinas em cadeia para crianças: monte engenhocas malucas com rampas, bolas, polias, ventiladores, ímãs e lasers.">
 
-<link rel="stylesheet" href="fonts/fonts.css?v=132ca692">
+<link rel="stylesheet" href="fonts/fonts.css?v=bdaf452a">
 <style>
 
 :root {
@@ -2492,7 +2492,7 @@ globalThis.SOLUTIONS = {"1":{"sol":[{"type":"plank_l","x":580,"y":530,"a":15}],"
       if (e.k === 'crack') for (let i = 0; i < 12; i++) this.p.push({ x: e.x, y: e.y, vx: (R() - 0.5) * 6, vy: -R() * 5, g: 0.3, life: 50, c: i % 2 ? '#FFF3E0' : '#FFC107', s: 5 });
       if (e.k === 'gold' || e.k === 'star') for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; this.p.push({ x: e.x, y: e.y, vx: Math.cos(a) * 5, vy: Math.sin(a) * 5, g: 0, life: 35, c: '#FFD600', s: 6, star: true }); }
       if (e.k === 'splash') for (let i = 0; i < 18; i++) this.p.push({ x: e.x + (R() - 0.5) * 40, y: e.y, vx: (R() - 0.5) * 7, vy: -R() * 9 - 2, g: 0.35, life: 40, c: 'rgba(150,215,245,.9)', s: 4 + R() * 4, puff: true });
-      if (e.k === 'coracao') { for (let i = 0; i < 7; i++) this.p.push({ x: e.x, y: e.y, vx: (R() - 0.5) * 5, vy: -R() * 5 - 2, g: 0.02, life: 50, c: ['#FF5D8F', '#FFB02E', '#7ED957'][i % 3], s: 7, heart: true }); this.texts.push({ x: e.x, y: e.y - 40, t: e.t || e.n + ' de 6', life: 60 }); }
+      if (e.k === 'coracao') { for (let i = 0; i < 7; i++) this.p.push({ x: e.x, y: e.y, vx: (R() - 0.5) * 5, vy: -R() * 5 - 2, g: 0.02, life: 50, c: ['#FF5D8F', '#FFB02E', '#7ED957'][i % 3], s: 7, heart: true }); if (!e.t) this.texts = this.texts.filter(t => !t.conta); this.texts.push({ x: e.x, y: e.y - 40, t: e.t || e.n + ' de 6', life: 60, conta: !e.t }); } /* a conta nova apaga a anterior: não ficam uma por cima da outra */
       if (e.k === 'chain' && e.n > 1) this.texts.push({ x: e.x, y: e.y, t: (e.n % 5 === 0 ? 'COMBO ' : '+') + e.n, life: 50 });
       if (e.k === 'win') for (let i = 0; i < 160; i++) this.p.push({ x: R() * 1600, y: -20 - R() * 300, vx: (R() - 0.5) * 3, vy: R() * 3 + 2, g: 0.05, life: 240, c: ['#FF4081', '#FFEB3B', '#40C4FF', '#69F0AE', '#B388FF'][i % 5], s: 8, rot: R() * 6 });
     }

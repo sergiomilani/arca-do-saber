@@ -23,7 +23,7 @@
     S.getVoices().forEach(function (v) { var l = v.lang.replace('_', '-').toLowerCase(); if (l.slice(0, 2) !== k) return; var p = nota(v) + (l === L ? 25 : 0); if (p > mp) { mp = p; m = v; } }); return m; };
   S.speak = function (u) { try { var v = window.vozBoa(u.lang); if (v) { u.voice = v; u.lang = v.lang.replace('_', '-'); }
       u.pitch = Math.max(.94, Math.min(1.12, u.pitch));   /* tom muito mexido deixa a voz metálica */
-      u.text = u.text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, ' ').replace(/\s*[·•|]\s*/g, ', ').replace(/\s+/g, ' ').trim(); } catch (e) {} if (JOGO) entra(u); else fala(u); };
+      u.text = u.text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, ' ').replace(/\s*[·•|]\s*/g, ', ').replace(/\s+/g, ' ').trim(); } catch (e) {} if (JOGO) entra(u); else fala(u); };
   try { S.getVoices(); } catch (e) {}
 
   /* Falas gravadas: o jogo pede a frase; se ela está nos pacotes de voz/, toca a gravação. Se não está (ou não deu para tocar), usa a voz do aparelho.
@@ -36,11 +36,11 @@
   if (/\/blockly\/[^/]*$/.test(location.pathname)) { JOGO = 'programar'; PASTA = '../voz/'; }
   if (!JOGO || /[?&]mute=1\b/.test(location.search) || !(window.AudioContext || window.webkitAudioContext)) { JOGO = null; return; }
   var ONDE = {}, PAC = {}, fila = [], atual = null, vez = 0, ac = null, para = S.cancel.bind(S), indice = null;
-  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=132ca692'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
+  var carrega = function (n) { if (!PAC[n]) PAC[n] = new Promise(function (ok) { var e = document.createElement('script'); e.src = PASTA + n + '.js?v=bdaf452a'; e.onload = function () { ok(PAC[n].d || null); }; e.onerror = function () { PAC[n] = null; ok(null); }; setTimeout(function () { document.head.appendChild(e); }, 0); }); return PAC[n]; };
   window.vozPacote = function (n, d) { if (PAC[n]) PAC[n].d = d; };
   window.vozIndice = function (j, idx) { for (var k in idx) idx[k].forEach(function (t, i) { (ONDE[t] = ONDE[t] || []).push([j + '-' + k, i]); var z = semMarca(t); if (z !== t) (ONDE[z] = ONDE[z] || []).push([j + '-' + k, i]); }); };
   /* alguns jogos tiram aspas e figuras antes de falar: a gravação é achada dos dois jeitos */
-  var semMarca = function (t) { return t.replace(/[“”"]/g, '').replace(/[\u21a9\u21aa\u231a-\u23ff\u2600-\u27bf]/g, '').replace(/\s+/g, ' ').trim(); };
+  var semMarca = function (t) { return t.replace(/[“”"]/g, '').replace(/[\u21a9\u21aa\u231a-\u23ff\u2600-\u27bf\u2b00-\u2bff]/g, '').replace(/\s+/g, ' ').trim(); };
   var limite = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); };
   var som = function () { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch (e) {} return ac; };
   /* logo depois do primeiro toque (ou de uma ligação) o som leva um instante para acordar: espera um pouco antes de desistir da gravação */
@@ -201,7 +201,7 @@
      O que já foi começado continua aberto. Errar, repetir ou faltar não tira nada. */
   var CUSTOS = [0, 2, 3, 5], TEM3D = !window.__TEM, AQ_SEG = 300, SALTO = 15;
   var SABER = { 'trilha.html': 'Faça uma lição', 'biblia.html': 'Veja uma história', 'engenhoca.html': 'Monte uma máquina', 'caravana.html': 'Resolva um enigma', 'piupiu.html': 'Leve os pintinhos', 'blockly/index.html': 'Dê ordens ao computador' };
-  var FECHA = { 'blocos.v1': ['moises', 'davi', 'jonas', 'daniel', 'neemias'], 'jesusblox.v1': ['cana', 'tempestade', 'paes', 'ovelha', 'samaritano', 'semeador', 'rocha', 'pai', 'pascoa'] };
+  var FECHA = { 'blocos.v1': ['moises', 'josue', 'davi', 'jonas', 'daniel', 'neemias'], 'jesusblox.v1': ['cana', 'tempestade', 'paes', 'ovelha', 'samaritano', 'semeador', 'rocha', 'pai', 'pascoa', 'zaqueu', 'jairo'] };
   var int = function (v, max) { v = Math.floor(+v); return v > 0 ? Math.min(v, max || 9999) : 0; };
   function leCh(c) { if (!c || typeof c !== 'object') return null; var v = {}, u = []; Object.keys(SABER).forEach(function (f) { if (c.v && typeof c.v[f] === 'number' && c.v[f] >= 0) v[f] = c.v[f]; });
     if (Array.isArray(c.u)) c.u.forEach(function (x) { if (typeof x === 'string' && /^[a-z]+\.v1:[a-z]+$/.test(x) && u.indexOf(x) < 0 && u.length < 60) u.push(x); });
